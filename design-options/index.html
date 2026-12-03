@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LSO English — варианты дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Montserrat:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800;900&family=Onest:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800;900&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Golos Text',system-ui,sans-serif;background:#ECEEF2;color:#111}
+.top{position:sticky;top:0;z-index:10;background:#111;color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}
+.top strong{font-size:15px;margin-right:6px}
+.top a{color:#fff;opacity:.85;text-decoration:none;padding:4px 10px;border:1px solid #444;border-radius:99px}
+.top a:hover{opacity:1;border-color:#fff}
+.intro{max-width:1100px;margin:28px auto 0;padding:0 20px;color:#333;font-size:14px}
+.opt{max-width:1180px;margin:28px auto 48px;padding:0 20px;scroll-margin-top:110px}
+.label{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.label strong{font-size:20px;margin-right:10px}
+.label .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;background:#111;color:#fff;font-weight:700;margin-right:10px}
+.label .tag{font-size:12px;background:#fff;border:1px solid #ccc;border-radius:99px;padding:2px 9px;vertical-align:middle}
+.label p{font-size:14px;color:#444;max-width:820px}
+.label .fonts{font-size:12px;color:#666}
+.label i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+
+.frame{background:var(--bg);color:var(--text);font-family:var(--body),sans-serif;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.frame h1,.frame h3,.logo,.amt{font-family:var(--head),sans-serif}
+.topbar{display:flex;align-items:center;gap:18px;padding:14px 26px;background:var(--surface);border-bottom:1px solid var(--border);font-size:13px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.logo em{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:calc(var(--r)*.6);background:var(--primary);color:var(--ptext);font-size:13px}
+.logo b{color:var(--primary)}
+.t-dark .logo b,.t-brut .logo b{color:var(--accent)}
+.nav{display:flex;gap:16px;flex:1;color:var(--muted)}
+.lang{display:flex;border:1px solid var(--border);border-radius:9px;padding:2px;font-size:11px;font-weight:700}
+.lang span{padding:3px 7px;border-radius:7px;color:var(--muted)}
+.lang span.on{background:var(--primary);color:var(--ptext)}
+.login{font-weight:600}
+a{cursor:pointer}
+.btn-p,.btn-s,.btn-kaspi{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 20px;border-radius:var(--r);font-weight:700;font-size:15px;text-decoration:none;transition:filter .15s}
+.btn-p{background:var(--primary);color:var(--ptext)}
+.btn-s{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-kaspi{background:#F14635;color:#fff}
+.btn-p.sm{padding:8px 14px;font-size:13px}
+.full{width:100%;margin-top:8px;font-size:14px;padding:10px}
+.hero{display:grid;gap:40px;padding:56px 26px 40px;align-items:center}
+.hero.split{grid-template-columns:1.15fr 1fr}
+.hero.center{grid-template-columns:1fr;text-align:center;justify-items:center}
+.hero.center .copy{max-width:760px;display:flex;flex-direction:column;align-items:center}
+.hero.center .chat{width:100%;max-width:520px;text-align:left}
+.copy>*+*{margin-top:16px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--text)}
+.rule,.ornament,.streak{display:none}
+.rule{width:60px;height:3px;background:var(--accent)}
+h1{font-size:46px;line-height:1.08;font-weight:var(--hw);letter-spacing:-.015em}
+.sub{font-size:17px;color:var(--muted);max-width:560px}
+.kk{font-size:13px;color:var(--muted);opacity:.85}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero.center .ctas{justify-content:center}
+.stats{display:none;gap:28px;padding-top:6px}
+.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--muted)}
+.streak{display:none;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:7px 14px;border-radius:99px;background:#FFF1E6;color:#C2410C}
+.chat{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r)*1.4);padding:18px;box-shadow:0 18px 40px rgba(20,30,60,.10);font-size:14px;display:flex;flex-direction:column;gap:10px}
+.chat-h{display:flex;justify-content:space-between;font-weight:700;font-size:13px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.ai-tag{font-size:10px;font-weight:800;color:var(--ai);background:var(--aisoft);padding:2px 6px;border-radius:5px;vertical-align:middle;font-family:var(--body)}
+.msg-me{align-self:flex-end;background:var(--primary);color:var(--ptext);padding:10px 14px;border-radius:var(--r) var(--r) 4px var(--r)}
+.msg-ai{background:var(--aisoft);padding:12px 14px;border-radius:var(--r) var(--r) var(--r) 4px;max-width:92%}
+.msg-ai small{color:var(--ai);font-weight:800;font-size:11px}
+.msg-ai s{color:#D64545;text-decoration-thickness:2px}
+.msg-ai u{text-decoration:none;background:rgba(31,157,85,.15);color:#1F9D55;font-weight:700;padding:0 4px;border-radius:4px}
+.t-dark .msg-ai u{color:#4ADE80}
+.msg-ai .m{color:var(--muted);margin-top:4px}
+.msg-other{background:color-mix(in srgb,var(--text) 6%,transparent);padding:10px 14px;border-radius:var(--r);max-width:85%}
+.feats{display:grid;grid-template-columns:repeat(3,1fr) 1.1fr;gap:16px;padding:10px 26px 40px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r)*1.2);padding:20px;position:relative}
+.card h3{font-size:16px;margin:12px 0 6px;font-weight:700}
+.card p{font-size:13.5px;color:var(--muted)}
+.ico{display:grid;place-items:center;width:42px;height:42px;border-radius:calc(var(--r)*.8);background:color-mix(in srgb,var(--primary) 12%,transparent);font-size:20px}
+.price .amt{font-size:26px;font-weight:800;color:var(--text);margin:4px 0 4px}
+.price .amt span{font-size:13px;font-weight:500;color:var(--muted)}
+.price h3{margin-top:6px}
+.pop{position:absolute;top:-11px;left:18px;font-size:11px;font-weight:800;background:var(--accent);color:#111;padding:3px 10px;border-radius:99px}
+.btn-p:hover,.btn-s:hover{filter:brightness(1.07)}
+@media (max-width:900px){.hero.split{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.nav{display:none}h1{font-size:34px}}
+
+.t-steppe .hero{background:#0094AE;color:#fff;position:relative;padding-bottom:64px}
+.t-steppe .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-linear-gradient(135deg,#F2B705 0 9px,transparent 9px 18px),repeating-linear-gradient(45deg,#F2B705 0 9px,#0094AE 9px 18px);opacity:.9}
+.t-steppe .hero h1{color:#fff}
+.t-steppe .hero .sub,.t-steppe .hero .kk{color:rgba(255,255,255,.85)}
+.t-steppe .badge{background:#F2B705;color:#2A1F12}
+.t-steppe .hero .btn-p{background:#F2B705;color:#2A1F12}
+.t-steppe .hero .btn-s{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.t-steppe .chat{color:var(--text)}
+.t-steppe .ico{background:#FFF0C7}
+
+.t-play .btn-p{box-shadow:0 5px 0 #D64A1E;transform:translateY(-2px)}
+.t-play .btn-s{box-shadow:0 5px 0 #D5D9E8;border:2px solid #E6E8F2;transform:translateY(-2px)}
+.t-play .card{border-width:2px;box-shadow:0 4px 0 #E6E8F2}
+.t-play .ico{border-radius:16px}
+.t-play .streak{display:inline-flex}
+
+.t-dark .hero{background:radial-gradient(600px 300px at 80% 10%,rgba(61,214,196,.18),transparent),radial-gradient(500px 300px at 10% 90%,rgba(167,139,250,.16),transparent)}
+.t-dark .card,.t-dark .chat{box-shadow:0 0 0 1px var(--border),0 20px 50px rgba(0,0,0,.35)}
+.t-dark .msg-ai{background:#1D2540}
+.t-dark .msg-other{background:#1A2236}
+
+.t-edit h1{font-style:italic;letter-spacing:-.02em}
+.t-edit .badge{background:none;border:1px solid var(--text);border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.t-edit .card{box-shadow:none}
+.t-edit .rule{display:block}
+.t-edit .btn-s{border-color:var(--text)}
+
+.t-pastel .f1{background:#E3F6EE}.t-pastel .f2{background:#F4EAFC}.t-pastel .f3{background:#FFF1DC}
+.t-pastel .card{border:none}
+.t-pastel .hero{background:radial-gradient(400px 220px at 15% 20%,#E3F6EE,transparent),radial-gradient(400px 240px at 85% 10%,#FFE9D6,transparent)}
+.t-pastel .btn-p,.t-pastel .btn-s{border-radius:999px}
+
+.t-corp .topbar{background:var(--primary);color:#fff}
+.t-corp .topbar .nav a{color:rgba(255,255,255,.8)}
+.t-corp .topbar .logo b{color:#7CC4FF}
+.t-corp .topbar .login{color:#fff}
+.t-corp .topbar .btn-p{background:#fff;color:var(--primary)}
+.t-corp .topbar .lang{border-color:rgba(255,255,255,.3)}
+.t-corp .topbar .lang span.on{background:#fff;color:var(--primary)}
+.t-corp .stats{display:flex}
+
+.t-brut .card,.t-brut .chat,.t-brut .btn-p,.t-brut .btn-s,.t-brut .price{border:2.5px solid #111;box-shadow:5px 5px 0 #111}
+.t-brut .topbar{border-bottom:2.5px solid #111;background:#FFE45C}
+.t-brut .badge{background:#fff;border:2px solid #111}
+.t-brut .msg-ai{border:2px solid #111}
+</style></head>
+<body>
+<div class="top"><strong>LSO English · 8 вариантов дизайна</strong><a href="#calm">1. Спокойный бирюзовый</a><a href="#steppe">2. Степь и солнце</a><a href="#play">3. Яркий игровой</a><a href="#dark">4. Тёмный премиум</a><a href="#edit">5. Журнальный минимализм</a><a href="#pastel">6. Мягкий пастельный</a><a href="#corp">7. Деловое доверие</a><a href="#brut">8. Смелый необрутализм</a></div>
+<p class="intro">Один и тот же первый экран в 8 стилях. Контент одинаковый — сравнивайте цвет, шрифт, форму кнопок и настроение. Строка «Қазақша» проверяет, что шрифт показывает казахские буквы. Можно смешивать: например, цвета из 2 и кнопки из 3.</p>
+
+<section class="opt t-calm" id="calm" style="--bg:#F5F7FA;--surface:#FFFFFF;--text:#0F1B2A;--muted:#5B6B7C;--border:#E2E8EF;--primary:#0A84A8;--ptext:#FFFFFF;--accent:#F5B700;--ai:#6C5CE7;--aisoft:#EEEBFD;--r:14px;--head:'Golos Text';--body:'Golos Text';--hw:600">
+  <div class="label">
+    <div><span class="num">1</span><strong>Спокойный бирюзовый</strong><span class="tag">Текущий вариант</span></div>
+    <p>Нейтрально и аккуратно. Подходит всем, но мало запоминается.</p>
+    <p class="fonts">Шрифты: Golos Text · Главный цвет <i style="background:#0A84A8"></i>#0A84A8 · Акцент <i style="background:#F5B700"></i>#F5B700</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero split">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+<section class="opt t-steppe" id="steppe" style="--bg:#FBF5EA;--surface:#FFFDF8;--text:#2A1F12;--muted:#7A6A55;--border:#EADFCB;--primary:#00A3BF;--ptext:#FFFFFF;--accent:#E8A100;--ai:#7B5CD6;--aisoft:#F0EAFB;--r:18px;--head:'Montserrat';--body:'Golos Text';--hw:800">
+  <div class="label">
+    <div><span class="num">2</span><strong>Степь и солнце</strong><span class="tag">Казахстанский</span></div>
+    <p>Цвета флага: бирюза неба и золото солнца на тёплом песочном фоне. Свой, местный характер.</p>
+    <p class="fonts">Шрифты: Montserrat + Golos Text · Главный цвет <i style="background:#00A3BF"></i>#00A3BF · Акцент <i style="background:#E8A100"></i>#E8A100</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero split">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+<section class="opt t-play" id="play" style="--bg:#FFFFFF;--surface:#FFFFFF;--text:#1E2340;--muted:#62677F;--border:#E6E8F2;--primary:#FF6B3D;--ptext:#FFFFFF;--accent:#2F6BFF;--ai:#8B5CF6;--aisoft:#F1EBFE;--r:22px;--head:'Nunito';--body:'Nunito';--hw:900">
+  <div class="label">
+    <div><span class="num">3</span><strong>Яркий игровой</strong><span class="tag">Геймификация</span></div>
+    <p>Объёмные кнопки, крупные скругления, коралловый и синий. Весело, мотивирует заниматься каждый день.</p>
+    <p class="fonts">Шрифты: Nunito · Главный цвет <i style="background:#FF6B3D"></i>#FF6B3D · Акцент <i style="background:#2F6BFF"></i>#2F6BFF</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero center">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+<section class="opt t-dark" id="dark" style="--bg:#0B1020;--surface:#141B2E;--text:#EEF1F8;--muted:#98A2B8;--border:#243049;--primary:#3DD6C4;--ptext:#06201D;--accent:#F5C04A;--ai:#A78BFA;--aisoft:#211B3D;--r:16px;--head:'Unbounded';--body:'Inter';--hw:600">
+  <div class="label">
+    <div><span class="num">4</span><strong>Тёмный премиум</strong><span class="tag">Технологичный</span></div>
+    <p>Тёмный фон и мягкое свечение. Подчёркивает ИИ и выглядит дорого, но на слабых экранах тяжелее читается.</p>
+    <p class="fonts">Шрифты: Unbounded + Inter · Главный цвет <i style="background:#3DD6C4"></i>#3DD6C4 · Акцент <i style="background:#F5C04A"></i>#F5C04A</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero split">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+<section class="opt t-edit" id="edit" style="--bg:#FAF8F4;--surface:#FFFFFF;--text:#161514;--muted:#6E6A63;--border:#E5E0D7;--primary:#161514;--ptext:#FFFFFF;--accent:#C8371F;--ai:#5B4BC4;--aisoft:#EEEBFA;--r:4px;--head:'Lora';--body:'Inter';--hw:600">
+  <div class="label">
+    <div><span class="num">5</span><strong>Журнальный минимализм</strong><span class="tag">Для взрослых</span></div>
+    <p>Белый фон, крупный шрифт с засечками, один акцент. Серьёзно и спокойно, как хороший журнал.</p>
+    <p class="fonts">Шрифты: Lora + Inter · Главный цвет <i style="background:#161514"></i>#161514 · Акцент <i style="background:#C8371F"></i>#C8371F</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero split">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+<section class="opt t-pastel" id="pastel" style="--bg:#F7F5FF;--surface:#FFFFFF;--text:#25213B;--muted:#6C6884;--border:#E8E4F7;--primary:#5B5BD6;--ptext:#FFFFFF;--accent:#FFB547;--ai:#9B59D9;--aisoft:#F4EAFC;--r:28px;--head:'Rubik';--body:'Rubik';--hw:600">
+  <div class="label">
+    <div><span class="num">6</span><strong>Мягкий пастельный</strong><span class="tag">Для новичков</span></div>
+    <p>Пастельные карточки и скругления. Снимает страх перед языком, хорошо для тех, кто начинает с нуля.</p>
+    <p class="fonts">Шрифты: Rubik · Главный цвет <i style="background:#5B5BD6"></i>#5B5BD6 · Акцент <i style="background:#FFB547"></i>#FFB547</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero center">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+<section class="opt t-corp" id="corp" style="--bg:#F4F6F9;--surface:#FFFFFF;--text:#0E1B2C;--muted:#58677A;--border:#DCE2EA;--primary:#12355B;--ptext:#FFFFFF;--accent:#1FA36B;--ai:#5C4FD6;--aisoft:#ECEAFB;--r:6px;--head:'Inter';--body:'Inter';--hw:700">
+  <div class="label">
+    <div><span class="num">7</span><strong>Деловое доверие</strong><span class="tag">Для работы</span></div>
+    <p>Тёмно-синий, строгая сетка, небольшие скругления. Как банк или Kaspi: надёжно, для бизнес-английского.</p>
+    <p class="fonts">Шрифты: Inter · Главный цвет <i style="background:#12355B"></i>#12355B · Акцент <i style="background:#1FA36B"></i>#1FA36B</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero split">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+<section class="opt t-brut" id="brut" style="--bg:#FFE45C;--surface:#FFFFFF;--text:#111111;--muted:#3A3A3A;--border:#111111;--primary:#111111;--ptext:#FFE45C;--accent:#FF5C8A;--ai:#6A4DFF;--aisoft:#E7E1FF;--r:10px;--head:'Unbounded';--body:'Onest';--hw:700">
+  <div class="label">
+    <div><span class="num">8</span><strong>Смелый необрутализм</strong><span class="tag">Молодёжный</span></div>
+    <p>Жёлтый фон, чёрные рамки, жёсткие тени. Очень запоминается, но может показаться несерьёзным людям 40+.</p>
+    <p class="fonts">Шрифты: Unbounded + Onest · Главный цвет <i style="background:#111111"></i>#111111 · Акцент <i style="background:#FF5C8A"></i>#FF5C8A</p>
+  </div>
+  <div class="frame">
+    <header class="topbar">
+      <span class="logo"><em>L</em>LSO <b>English</b></span>
+      <nav class="nav"><a>Как это работает</a><a>Преподаватели</a><a>Цены</a><a>Вопросы</a></nav>
+      <span class="lang"><span>ҚАЗ</span><span class="on">РУС</span></span>
+      <a class="login">Войти</a><a class="btn-p sm">Начать бесплатно</a>
+    </header>
+    <div class="hero split">
+      <div class="copy">
+        <span class="badge">Для взрослых 18–50 · Казахстан</span>
+        <span class="rule"></span>
+        <h1>Английский, который понятен с первого урока</h1>
+        <p class="sub">Правила объясняем на русском или казахском. Каждый день — короткая практика с ИИ, раз в неделю — разговор с преподавателем.</p>
+        <p class="kk">Қазақша: Алғашқы сабақтан-ақ түсінікті ағылшын тілі — ә ғ қ ң ө ұ ү һ і</p>
+        <div class="ctas"><a class="btn-p">Пройти тест уровня — бесплатно →</a><a class="btn-s">Как это работает</a></div>
+        <div class="stats"><div><b>A1–B1</b><span>программа</span></div><div><b>24/7</b><span>ИИ-учитель</span></div><div><b>50 мин</b><span>живой урок</span></div></div>
+        <span class="streak">🔥 7 дней подряд · +40 XP</span>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span>ИИ-чат · Собеседование</span><span class="ai-tag">ИИ</span></div>
+        <div class="msg-me">Yesterday I have finished my project.</div>
+        <div class="msg-ai"><small>ИИ-учитель</small><p><s>I have finished</s> <u>I finished</u></p><p class="m">Со словом yesterday нужен Past Simple.</p></div>
+        <div class="msg-other">Отлично! А что было самым сложным?</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="card f1"><span class="ico">🎥</span><h3>Живой преподаватель</h3><p>Урок 50 минут по проверенному плану.</p></div>
+      <div class="card f2"><span class="ico">🤖</span><h3>ИИ-учитель 24/7 <span class="ai-tag">ИИ</span></h3><p>Исправляет и объясняет на вашем языке.</p></div>
+      <div class="card f3"><span class="ico">🎮</span><h3>Игры и истории</h3><p>Игра по непонятной теме за 10 секунд.</p></div>
+      <div class="card price"><span class="pop">Популярный</span><h3>Гибрид</h3><p class="amt">15 000 ₸<span>/мес</span></p><a class="btn-p full">Выбрать</a><a class="btn-kaspi full">Оплатить через Kaspi</a></div>
+    </div>
+  </div>
+</section>
+</body></html>
