@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckIcon, GiftIcon } from "lucide-react";
+import { Building2Icon, CheckIcon, GiftIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -9,6 +9,7 @@ import { PageHero, Section } from "@/components/site/section";
 import { PlanCards } from "@/components/site/plan-cards";
 import { FaqList } from "@/components/site/faq-list";
 import { CompareTable } from "@/components/site/compare-table";
+import { BusinessPlans } from "@/components/business/business-plans";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getDictionary()).pricing.title };
@@ -46,6 +47,23 @@ export default async function PricingPage() {
         </div>
 
         <CompareTable dict={dict} />
+
+        <div id="business" className="mt-16 scroll-mt-24 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-background px-3 py-1 text-sm font-medium text-brand-dark shadow-soft">
+                <Building2Icon className="size-4" />
+                B2B
+              </span>
+              <h2 className="text-3xl font-semibold tracking-tight">{dict.business.pricingTeaserTitle}</h2>
+              <p className="max-w-2xl text-muted-foreground">{dict.business.pricingTeaserText}</p>
+            </div>
+            <Link href={href(lang, "/business")} className="text-sm font-medium text-brand hover:underline">
+              {dict.business.navLabel} →
+            </Link>
+          </div>
+          <BusinessPlans dict={dict} requestHref={`${href(lang, "/business")}#request`} />
+        </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div className="space-y-4">

@@ -3,6 +3,7 @@ import {
   ArrowRightIcon,
   BookOpenIcon,
   BotIcon,
+  Building2Icon,
   CreditCardIcon,
   MapPinIcon,
   ShieldCheckIcon,
@@ -182,6 +183,23 @@ export default async function HomePage() {
             </Link>
           </div>
           <FaqList items={faqPreview} />
+        </div>
+      </Section>
+
+      {/* B2B banner */}
+      <Section className="pb-0">
+        <div className="flex flex-col gap-5 rounded-3xl bg-mint-soft p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-background text-mint">
+            <Building2Icon className="size-7" />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-xl font-semibold">{dict.business.homeTitle}</h2>
+            <p className="mt-1 text-muted-foreground">{dict.business.homeText}</p>
+          </div>
+          <Link href={href(lang, "/business")} className={buttonVariants({ variant: "outline", size: "xl" })}>
+            {dict.business.homeCta}
+            <ArrowRightIcon />
+          </Link>
         </div>
       </Section>
 

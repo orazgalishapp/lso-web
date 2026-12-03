@@ -8,11 +8,12 @@ import { Logo } from "./logo";
 import { LangSwitch } from "./lang-switch";
 import { MobileMenu } from "./mobile-menu";
 
+/** Desktop menu (5 items so it fits on one line). The phone menu adds «Как это работает». */
 export function navLinks(lang: Locale, dict: Dictionary) {
   return [
-    { href: `${href(lang)}#how`, label: dict.nav.how },
     { href: href(lang, "/tutors"), label: dict.nav.tutors },
     { href: href(lang, "/pricing"), label: dict.nav.pricing },
+    { href: href(lang, "/business"), label: dict.nav.business },
     { href: href(lang, "/faq"), label: dict.nav.faq },
     { href: href(lang, "/teach"), label: dict.nav.teach },
   ];
@@ -20,6 +21,7 @@ export function navLinks(lang: Locale, dict: Dictionary) {
 
 export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const links = navLinks(lang, dict);
+  const mobileLinks = [{ href: `${href(lang)}#how`, label: dict.nav.how }, ...links];
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/75">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
@@ -48,7 +50,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             {dict.nav.start}
           </Link>
           <MobileMenu
-            links={links}
+            links={mobileLinks}
             title={dict.nav.menu}
             login={{ href: href(lang, "/login"), label: dict.nav.login }}
             start={{ href: href(lang, "/signup"), label: dict.nav.start }}
