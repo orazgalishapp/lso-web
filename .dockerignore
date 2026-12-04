@@ -1,0 +1,8 @@
+.git
+.next
+node_modules
+.claude
+.DS_Store
+deploy/.env
+*.tsbuildinfo
+npm-debug.log*

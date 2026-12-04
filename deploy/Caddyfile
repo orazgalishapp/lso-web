@@ -1,0 +1,24 @@
+# Caddy: HTTPS + compression + (optionally) a password on the whole demo.
+# SITE_ADDRESS = your domain (e.g. demo.lso.kz) → HTTPS certificate is issued automatically.
+#                ":80" → plain HTTP on the server's IP (before a domain is connected).
+# ACCESS       = "password" (default: only people with the password see the demo) or "open".
+
+(password) {
+	basic_auth {
+		{$DEMO_USER} {$DEMO_PASSWORD_HASH}
+	}
+}
+
+(open) {
+}
+
+{$SITE_ADDRESS} {
+	import {$ACCESS}
+	encode zstd gzip
+
+	# Demo: keep it out of Google until the real launch.
+	header X-Robots-Tag "noindex, nofollow"
+	header -Server
+
+	reverse_proxy web:3000
+}
