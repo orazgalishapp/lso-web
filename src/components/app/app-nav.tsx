@@ -8,6 +8,7 @@ import {
   CreditCardIcon,
   Gamepad2Icon,
   HomeIcon,
+  MessagesSquareIcon,
   MessageCircleIcon,
   SettingsIcon,
   SparklesIcon,
@@ -28,6 +29,7 @@ function items(n: NavText): Item[] {
     { path: "/app", label: n.home, icon: HomeIcon },
     { path: "/app/course", label: n.course, icon: BookOpenIcon },
     { path: "/app/ai-teacher", label: n.aiTeacher, icon: SparklesIcon, ai: true },
+    { path: "/app/club", label: n.club, icon: MessagesSquareIcon, ai: true },
     { path: "/app/games", label: n.games, icon: Gamepad2Icon },
     { path: "/app/tutors", label: n.tutors, icon: UsersIcon },
     { path: "/app/lessons", label: n.lessons, icon: CalendarIcon },
@@ -70,11 +72,11 @@ export function AppSidebar({ lang, nav }: { lang: Locale; nav: NavText }) {
   );
 }
 
-/** Phone: the left menu becomes a bottom bar of 5 items (Главная · Учиться · ИИ · Уроки · Ещё). */
+/** Phone: the left menu becomes a bottom bar of 5 items (Главная · Учиться · Клуб · Уроки · Ещё). */
 export function AppBottomNav({ lang, nav }: { lang: Locale; nav: NavText }) {
   const isActive = useActive(lang);
   const all = items(nav);
-  const five = [all[0], all[1], all[2], all[5], { ...all[9], label: nav.more }];
+  const five = [all[0], all[1], all[3], all[6], { ...all[10], label: nav.more }];
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
       {five.map(({ path, label, icon: Icon, ai }) => (
