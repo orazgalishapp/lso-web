@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
@@ -13,6 +14,7 @@ const RESEND_SECONDS = 45;
 
 export function CodeForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const a = dict.auth;
+  const router = useRouter();
   const [digits, setDigits] = useState<string[]>(Array(LENGTH).fill(""));
   const [seconds, setSeconds] = useState(RESEND_SECONDS);
   const [phone, setPhone] = useState("");
@@ -53,6 +55,8 @@ export function CodeForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     }
     setError(null);
     setDone(a.codeDone);
+    // Demo: no real accounts yet — go straight to the student cabinet.
+    setTimeout(() => router.push(href(lang, "/app")), 900);
   }
 
   const mmss = `0:${String(seconds).padStart(2, "0")}`;

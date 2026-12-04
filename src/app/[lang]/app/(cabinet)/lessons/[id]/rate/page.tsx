@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { getLiveLesson, lessonView, liveLessons } from "@/lib/live-lessons";
+import { RateLesson } from "@/components/live/rate-lesson";
+
+export function generateStaticParams() {
+  return liveLessons.map((l) => ({ id: l.id }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
+  return { title: dict.app.rate.title };
+}
+
+/** Rating right after a live lesson. */
+export default function RatePage({ params }: PageProps<"/[lang]/app/lessons/[id]/rate">) {
+  return (
+    <Suspense fallback={null}>
+      <Rate params={params} />
+    </Suspense>
+  );
+}
+
+async function Rate({ params }: { params: PageProps<"/[lang]/app/lessons/[id]/rate">["params"] }) {
+  const l = getLiveLesson((await params).id);
+  if (!l) notFound();
+  const lang = await getLocale();
+  const dict = await getDictionary();
+  return <RateLesson lesson={lessonView(l, lang)} lang={lang} t={dict.app.rate} />;
+}

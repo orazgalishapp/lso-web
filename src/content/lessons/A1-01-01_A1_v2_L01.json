@@ -1,0 +1,121 @@
+{
+  "schema_version": "5.1-declarative+lso.1",
+  "lesson_id": "A1_v2_L01",
+  "lso_module": "A1-01",
+  "lso_lesson": "A1-01-01",
+  "level": "A1",
+  "lesson_number": 1,
+  "title_en": "What Is Your Name?",
+  "objective_ru": "Вы научитесь первому разговору с незнакомым человеком: поздороваться, назвать себя, спросить имя, сказать «приятно познакомиться», спросить «как дела?», сказать, откуда вы, и попрощаться.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Hi"
+    },
+    {
+      "chunk_en": "What is your name?",
+      "l1_interference": {
+        "ru": "Calque risk from 'Как тебя зовут?': 'How you call?', 'How are you called?'. Also 'What your name?' (no 'is'). Target is 'What is your name?'.",
+        "kk": "From 'Атың кім?' (literally 'Your name who?'): 'Who is your name?'. Repair: for names English asks 'what', not 'who'."
+      }
+    },
+    {
+      "chunk_en": "I am [name]",
+      "l1_interference": {
+        "ru": "Russian has no present-tense 'to be' ('Я Ару', 'Я из Казахстана'). Expect the learner to drop 'am/is/are': 'I Aru', 'I from Kazakhstan'. Repair every time: the 'am' is not optional.",
+        "kk": "Kazakh marks 'to be' with a suffix on the noun ('Мен мұғаліммін', 'Мен Қазақстаннанмын'), so there is no separate word to translate. Expect 'I teacher', 'I Kazakhstan from'. Repair: 'am' is a separate word and comes right after 'I'."
+      }
+    },
+    {
+      "chunk_en": "Nice to meet you",
+      "l1_interference": {
+        "ru": "Calque of 'Очень приятно': 'Very nice' / 'Very pleasant'. Accept the meaning, then model 'Nice to meet you'.",
+        "kk": "'Танысқаныма қуаныштымын' may come out as 'I am glad to meet you'. That is correct English: accept it, then also elicit the short target 'Nice to meet you'."
+      }
+    },
+    {
+      "chunk_en": "Nice to meet you too"
+    },
+    {
+      "chunk_en": "How are you?"
+    },
+    {
+      "chunk_en": "I am good, thanks",
+      "l1_interference": {
+        "ru": "'Нормально' is often translated as 'I am normal' (in English that means 'not strange'). Steer to 'I am good, thanks' or 'I am okay'.",
+        "kk": "'Жақсы' -> 'Good' alone is acceptable small talk, but elicit the full chunk 'I am good, thanks' (it also drills 'am')."
+      }
+    },
+    {
+      "chunk_en": "Where are you from?"
+    },
+    {
+      "chunk_en": "I am from [country]",
+      "l1_interference": {
+        "ru": "Russian has no present-tense 'to be' ('Я Ару', 'Я из Казахстана'). Expect the learner to drop 'am/is/are': 'I Aru', 'I from Kazakhstan'. Repair every time: the 'am' is not optional. Typical: 'I from Kazakhstan'.",
+        "kk": "Kazakh uses the ablative suffix (-нан/-нен/-дан/-ден/-тан/-тен): 'Қазақстаннан'. Expect 'I Kazakhstan from' or dropped 'from'. Model the English order: I + am + from + country."
+      }
+    },
+    {
+      "chunk_en": "Bye"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Oh nice"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name"
+    ],
+    "fallback": {
+      "name": "no vocative"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "First-contact casual social meeting between two strangers where exchanging names and basic greetings is natural. Avoid formal/professional contexts and intimate contexts."
+  },
+  "lso_examples_kz": [
+    "I am from Kazakhstan",
+    "a cafe in Almaty",
+    "a coworking space in Astana"
+  ],
+  "scheduled_review": [],
+  "adaptive_review": {
+    "enabled": false,
+    "max_minutes": 0,
+    "max_items": 0,
+    "allowed_sources": [],
+    "modes": [],
+    "placement": [],
+    "relevance_rule": "First A1 lesson: no adaptive weakness review unless the app later creates a placement-specific override.",
+    "notes": "Keep L01 focused on first-contact confidence and the fixed checklist."
+  },
+  "preview_next_ru": "В следующий раз потренируемся спрашивать и рассказывать, кто откуда: «Where are you from?», «I am from…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "notes": "First contact. Highest-priority repair for RU/KZ learners: the missing 'am' in 'I am [name]' and 'I am from [country]'. Students may answer 'My name is …' — correct English, accept it, but still get 'I am [name]' produced twice (R2).",
+    "upstream": {
+      "repo": "https://github.com/danielro16/fluidoai",
+      "path": "Curriculum/Lessons/A1_v2_L01.json",
+      "commit": "aa35bd82b57d662e9e8dbc2cfe7ea46dc7551b20",
+      "license": "Apache-2.0",
+      "upstream_version": "5.1-pilot"
+    },
+    "modified_by_lso": true,
+    "changes": [
+      "Renamed legacy Spanish-suffixed fields: title_es -> title_en, objective_es -> objective_ru, preview_next_es -> preview_next_ru, emma_freedom -> teacher_freedom.",
+      "Rewrote objective and preview in Russian; added empty objective_kk / preview_next_kk (to be written by a Kazakh-speaking methodologist).",
+      "Replaced Spanish-speaker l1_interference with Russian (ru) and Kazakh (kk) predictions.",
+      "Rewrote personal_facts fallbacks and metadata notes in English for RU/KZ learners.",
+      "Added lso_module, lso_lesson, lso_examples_kz."
+    ]
+  }
+}

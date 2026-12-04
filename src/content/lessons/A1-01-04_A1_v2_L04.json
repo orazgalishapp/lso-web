@@ -1,0 +1,136 @@
+{
+  "schema_version": "5.1-declarative+lso.1",
+  "lesson_id": "A1_v2_L04",
+  "lso_module": "A1-01",
+  "lso_lesson": "A1-01-04",
+  "level": "A1",
+  "lesson_number": 4,
+  "title_en": "What Do You Do?",
+  "objective_ru": "Вы научитесь называть свою профессию и спрашивать, кем работает собеседник. Разберём две вещи, которых нет в русском и казахском: артикль «a» перед профессией («I am a doctor») и разницу «I work in a…» и «I work at…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What do you do?",
+      "l1_interference": {
+        "ru": "Calques: 'Who do you work?' / 'Who are you by profession?' (from 'Кем ты работаешь?' / 'Кто ты по профессии?'). 'What is your job?' is correct English: accept it, then elicit 'What do you do?'. Explain once that 'do' here asks about work.",
+        "kk": "From 'Кім болып жұмыс істейсің?': 'Who do you work?'. 'What is your job?' is acceptable; elicit the target 'What do you do?'."
+      }
+    },
+    {
+      "chunk_en": "I am a [profession]",
+      "semantic_note": "Central chunk for profession. The article 'a' is REQUIRED in English before the profession noun — 'I am A doctor', never 'I am doctor'. Many languages drop it; English does not.",
+      "l1_interference": {
+        "ru": "No articles in Russian -> 'I am doctor', also 'I doctor' (no copula). Highest-priority repair of this lesson. Use 'an' before vowel sounds: 'an engineer', 'an accountant' (very common professions here).",
+        "kk": "No articles and copula-as-suffix ('Мен дәрігермін') -> 'I doctor' / 'I am doctor'. Repair both: 'am' + 'a/an'. 'an engineer', 'an accountant'."
+      }
+    },
+    {
+      "chunk_en": "I work in a [place]",
+      "semantic_note": "Use when [place] is a GENERIC place TYPE: 'a restaurant', 'an office', 'a hospital', 'a school'. The pattern is: in + a + type-of-place. 'In' here = 'inside that kind of place'.",
+      "l1_interference": {
+        "ru": "Calque of 'на заводе / на почте': 'I work on a factory', 'I work on post'. Also 'I work in bank' (no article). Target: in + a + place type.",
+        "kk": "Locative suffix ('банкте', 'зауытта') -> 'I work bank' (no preposition) or 'I bank in work' (verb-final). Model: I work + in + a + place."
+      }
+    },
+    {
+      "chunk_en": "I work at [place]",
+      "semantic_note": "Use when [place] is a SPECIFIC named place: proper nouns ('at Starbucks', 'at Google', 'at Apple'), 'at home', 'at school' (as institution), or 'the + place' ('at the hospital', 'at the bank'). No article 'a' before specific names. The pattern is: at + named-place / at home / at the + place.",
+      "l1_interference": {
+        "ru": "Russian 'в/на' covers both 'in' and 'at', so learners pick one at random. Rule of thumb: named company or 'home' -> 'at' ('at Kaspi', 'at home'). Generic type -> 'in a'.",
+        "kk": "The single locative suffix covers both; same rule of thumb as for Russian. Local named examples: 'at Kaspi', 'at Halyk Bank', 'at KazMunayGas'."
+      }
+    },
+    {
+      "chunk_en": "And you?"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "team"
+    },
+    {
+      "chunk_en": "shift"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name",
+      "profession",
+      "workplace"
+    ],
+    "fallback": {
+      "name": "no vocative",
+      "profession": "your job",
+      "workplace": "your workplace"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Casual social or first-day-at-work context where exchanging professions AND workplaces is natural: meeting a new coworker (allows 'I work at [company name]'), small talk with a stranger at an event (allows 'I work in a [generic place]'), networking encounter where both forms can be modeled."
+  },
+  "lso_examples_kz": [
+    "I work at Kaspi",
+    "I work at Halyk Bank",
+    "I work in a school in Shymkent",
+    "I am an accountant",
+    "I am an engineer"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am [name]",
+      "from_lesson": "A1_v2_L01"
+    },
+    {
+      "chunk_en": "I am from [country]",
+      "from_lesson": "A1_v2_L02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use only weak areas that naturally fit identity/profession/I am questions. Skip anything that would derail the lesson.",
+    "notes": "Adaptive review should feel like Emma remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз разделим «откуда я» и «где я живу сейчас»: «I am from…» и «I live in…» — это разные вещи.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "notes": "CRITICAL FOR RU/KZ: the article 'a/an' before a profession (neither L1 has articles) and the 'in a [type]' vs 'at [name]' contrast. Teach both explicitly in teacher mode, one sentence of L1 each, and elicit one example of each form before the simulation. Do not invent a profession if the profile lacks one; use the fallback. Students who do not work: 'I am a student' / 'I work at home' are valid.",
+    "upstream": {
+      "repo": "https://github.com/danielro16/fluidoai",
+      "path": "Curriculum/Lessons/A1_v2_L04.json",
+      "commit": "aa35bd82b57d662e9e8dbc2cfe7ea46dc7551b20",
+      "license": "Apache-2.0",
+      "upstream_version": "5.1-draft"
+    },
+    "modified_by_lso": true,
+    "changes": [
+      "Renamed legacy Spanish-suffixed fields: title_es -> title_en, objective_es -> objective_ru, preview_next_es -> preview_next_ru, emma_freedom -> teacher_freedom.",
+      "Rewrote objective and preview in Russian; added empty objective_kk / preview_next_kk (to be written by a Kazakh-speaking methodologist).",
+      "Replaced Spanish-speaker l1_interference with Russian (ru) and Kazakh (kk) predictions.",
+      "Rewrote personal_facts fallbacks and metadata notes in English for RU/KZ learners.",
+      "Added lso_module, lso_lesson, lso_examples_kz."
+    ]
+  }
+}

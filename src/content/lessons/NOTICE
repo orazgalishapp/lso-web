@@ -1,0 +1,63 @@
+Fluido AI
+Copyright 2026 Daniel Rodriguez
+
+This product includes software developed by Daniel Rodriguez.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+TRADEMARKS
+================================================================================
+
+The names "Fluido" and "Fluido AI", the Fluido logo, and the application icon
+are trademarks of Daniel Rodriguez and are NOT licensed under the Apache License
+2.0. Section 6 of that license grants no trademark rights. Forks and derivative
+works must use their own name and branding.
+
+================================================================================
+THIRD-PARTY DATA
+================================================================================
+
+The curriculum in Curriculum/ incorporates or references the following
+third-party datasets. Full details in Curriculum/ATTRIBUTIONS.md.
+
+--------------------------------------------------------------------------------
+Words-CEFR Dataset
+Copyright (c) Belikov Maxim (Maximax67)
+Licensed under the MIT License.
+https://github.com/Maximax67/Words-CEFR-Dataset
+
+Used for CEFR-level classification of English vocabulary with usage frequency.
+--------------------------------------------------------------------------------
+CEFR-J Vocabulary Profile 1.5 and CEFR-J Grammar Profile
+Copyright (c) Tono Laboratory, Tokyo University of Foreign Studies (TUFS)
+Permissive license — commercial use permitted with citation.
+https://github.com/openlanguageprofiles/olp-en-cefrj
+
+Used as a level reference for vocabulary (7,798 words) and grammar (262 items).
+--------------------------------------------------------------------------------
+MultiWOZ
+Copyright (c) Pawel Budzianowski et al. / Cambridge Dialogue Systems Group
+Licensed under the MIT License.
+https://github.com/budzianowski/multiwoz
+
+Used solely as an audit reference for task-oriented conversation naturalness.
+No dialogue text, entity names or database values are reproduced.
+--------------------------------------------------------------------------------
+CEFR (Common European Framework of Reference for Languages)
+Council of Europe
+https://www.coe.int/en/web/common-european-framework-reference-languages
+
+A public reference framework, used as the structural basis for level progression.
+--------------------------------------------------------------------------------
+
+Lesson dialogues and prompts are original work, generated internally and
+human-reviewed. No lesson text is reproduced from English Vocabulary Profile,
+Cambridge wordlists, British Council materials, Tatoeba, or VOA Learning English.
+
+================================================================================
+THIRD-PARTY SOFTWARE
+================================================================================
+
+Resolved at build time via Swift Package Manager, under their own licenses:
+
+  supabase-swift                MIT        https://github.com/supabase/supabase-swift

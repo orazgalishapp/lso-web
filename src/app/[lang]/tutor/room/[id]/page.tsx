@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { href } from "@/i18n/config";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { getLiveLesson, liveLessons, tutorView } from "@/lib/live-lessons";
+import { TutorRoom } from "@/components/live/tutor-room";
+
+export function generateStaticParams() {
+  return liveLessons.filter((l) => l.startsInMin !== undefined).map((l) => ({ id: l.id }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
+  return { title: dict.app.tutorRoom.title };
+}
+
+/** Tutor's side of the live lesson — full screen, plan panel on the right. */
+export default function TutorRoomPage({ params }: PageProps<"/[lang]/tutor/room/[id]">) {
+  return (
+    <Suspense fallback={<div className="fixed inset-0 bg-[#121118]" />}>
+      <Room params={params} />
+    </Suspense>
+  );
+}
+
+async function Room({ params }: { params: PageProps<"/[lang]/tutor/room/[id]">["params"] }) {
+  const { id } = await params;
+  const l = getLiveLesson(id);
+  if (!l) notFound();
+  const lang = await getLocale();
+  const dict = await getDictionary();
+
+  return (
+    <TutorRoom
+      lesson={tutorView(l, lang)}
+      t={dict.app.tutorRoom}
+      controls={dict.app.room.controls}
+      demoAction={dict.app.lessons.demoAction}
+      lang={lang}
+      langLabel={dict.nav.language}
+      afterHref={href(lang, `/tutor/lessons/${id}/after`)}
+    />
+  );
+}

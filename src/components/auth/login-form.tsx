@@ -29,7 +29,9 @@ export function LoginForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       sessionStorage.setItem(PHONE_KEY, contact);
       router.push(href(lang, "/signup/code"));
     } else {
+      // Demo: no real accounts yet — go straight to the student cabinet.
       setDone(dict.common.demoNotice);
+      setTimeout(() => router.push(href(lang, "/app")), 900);
     }
   }
 

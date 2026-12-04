@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { href } from "@/i18n/config";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { getLesson, getLessons } from "@/lib/lessons";
+import { getTeacher } from "@/lib/teacher";
+import { LessonBoard } from "@/components/lesson-board/lesson-board";
+
+/** One page per lesson file — a new file in src/content/lessons/ gets its page at build time. */
+export async function generateStaticParams() {
+  return (await getLessons()).map((l) => ({ id: l.lso_lesson }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/app/lesson/[id]">): Promise<Metadata> {
+  const lesson = await getLesson((await params).id);
+  return { title: lesson ? `${lesson.lso_lesson} · ${lesson.title_en}` : undefined };
+}
+
+/** Full-screen lesson with the AI teacher (no cabinet menu, like a classroom). */
+export default function LessonPage({ params }: PageProps<"/[lang]/app/lesson/[id]">) {
+  // The lesson id comes from the URL, so it is read inside Suspense to keep navigation instant.
+  return (
+    <Suspense fallback={<div className="fixed inset-0 bg-[#F5F5F5]" />}>
+      <Lesson params={params} />
+    </Suspense>
+  );
+}
+
+async function Lesson({ params }: { params: PageProps<"/[lang]/app/lesson/[id]">["params"] }) {
+  const lesson = await getLesson((await params).id);
+  if (!lesson) notFound();
+  const lang = await getLocale();
+  const dict = await getDictionary();
+
+  return (
+    <LessonBoard
+      lesson={lesson}
+      lang={lang}
+      t={dict.app.board}
+      langLabel={dict.nav.language}
+      teacher={getTeacher(lang)}
+      courseHref={href(lang, "/app/course")}
+    />
+  );
+}

@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ConstructionIcon } from "lucide-react";
+import { href } from "@/i18n/config";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { buttonVariants } from "@/components/ui/button";
+
+/** Menu sections that are not built yet → «Скоро» page. Slug → key in dict.app.nav. */
+const SECTIONS = {
+  "ai-teacher": "aiTeacher",
+  games: "games",
+  tutors: "tutors",
+  progress: "progress",
+  messages: "messages",
+  billing: "billing",
+  settings: "settings",
+} as const;
+
+type Slug = keyof typeof SECTIONS;
+const isSection = (s: string): s is Slug => s in SECTIONS;
+
+export function generateStaticParams() {
+  return Object.keys(SECTIONS).map((section) => ({ section }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/app/[section]">): Promise<Metadata> {
+  const { section } = await params;
+  const dict = await getDictionary();
+  return { title: isSection(section) ? dict.app.nav[SECTIONS[section]] : dict.app.soon.title };
+}
+
+export default function SoonPage({ params }: PageProps<"/[lang]/app/[section]">) {
+  // The section comes from the URL, so it is read inside Suspense to keep navigation instant.
+  return (
+    <Suspense fallback={null}>
+      <Soon params={params} />
+    </Suspense>
+  );
+}
+
+async function Soon({ params }: { params: PageProps<"/[lang]/app/[section]">["params"] }) {
+  const { section } = await params;
+  if (!isSection(section)) notFound();
+  const lang = await getLocale();
+  const dict = await getDictionary();
+  const s = dict.app.soon;
+
+  return (
+    <div className="mx-auto max-w-xl py-16 text-center">
+      <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-sun-soft text-warning">
+        <ConstructionIcon className="size-7" />
+      </div>
+      <h1 className="mt-5 text-2xl font-semibold">{dict.app.nav[SECTIONS[section]]}</h1>
+      <p className="mt-2 text-muted-foreground">
+        <span className="font-medium text-foreground">{s.title}.</span> {s.text}
+      </p>
+      <Link href={href(lang, "/app/course")} className={`${buttonVariants({ size: "xl" })} mt-8`}>
+        {s.cta}
+      </Link>
+    </div>
+  );
+}
