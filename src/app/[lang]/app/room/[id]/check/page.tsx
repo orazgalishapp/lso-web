@@ -5,6 +5,8 @@ import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLiveLesson, lessonView, liveLessons } from "@/lib/live-lessons";
 import { DeviceCheck } from "@/components/live/device-check";
+import { RealDeviceCheck } from "@/components/live/real-lesson";
+import { isRealLessonId } from "@/lib/api/client";
 
 export function generateStaticParams() {
   return liveLessons.map((l) => ({ id: l.id }));
@@ -26,10 +28,11 @@ export default function CheckPage({ params }: PageProps<"/[lang]/app/room/[id]/c
 
 async function Check({ params }: { params: PageProps<"/[lang]/app/room/[id]/check">["params"] }) {
   const { id } = await params;
-  const l = getLiveLesson(id);
-  if (!l) notFound();
   const lang = await getLocale();
   const dict = await getDictionary();
+  if (isRealLessonId(id)) return <RealDeviceCheck id={id} lang={lang} t={dict.app.check} />;
+  const l = getLiveLesson(id);
+  if (!l) notFound();
 
   return (
     <DeviceCheck

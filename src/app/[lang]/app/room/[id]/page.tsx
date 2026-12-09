@@ -5,6 +5,8 @@ import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLiveLesson, lessonView, liveLessons } from "@/lib/live-lessons";
 import { LiveRoom } from "@/components/live/live-room";
+import { RealStudentRoom } from "@/components/live/real-lesson";
+import { isRealLessonId } from "@/lib/api/client";
 
 export function generateStaticParams() {
   return liveLessons.map((l) => ({ id: l.id }));
@@ -27,10 +29,12 @@ export default function RoomPage({ params }: PageProps<"/[lang]/app/room/[id]">)
 
 async function Room({ params }: { params: PageProps<"/[lang]/app/room/[id]">["params"] }) {
   const { id } = await params;
-  const l = getLiveLesson(id);
-  if (!l) notFound();
   const lang = await getLocale();
   const dict = await getDictionary();
+  // Real lesson from the API (UUID); demo lessons keep their ids like "L-1041".
+  if (isRealLessonId(id)) return <RealStudentRoom id={id} lang={lang} t={dict.app.room} langLabel={dict.nav.language} />;
+  const l = getLiveLesson(id);
+  if (!l) notFound();
 
   return (
     <LiveRoom

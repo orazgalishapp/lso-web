@@ -10,8 +10,6 @@ import { buttonVariants } from "@/components/ui/button";
 /** Menu sections that are not built yet → «Скоро» page. Slug → key in dict.app.nav. */
 const SECTIONS = {
   "ai-teacher": "aiTeacher",
-  games: "games",
-  tutors: "tutors",
   progress: "progress",
   messages: "messages",
   billing: "billing",

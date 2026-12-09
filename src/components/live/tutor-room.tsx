@@ -29,7 +29,11 @@ import { STAGE_MIN, type TutorLessonView } from "@/lib/live-lessons";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { cn } from "@/lib/utils";
 import { fmtClock, hideContacts } from "./helpers";
-import { Ctl, SlideView, TutorTile } from "./live-room";
+import { Ctl, RoomClosed, SlideView, TutorTile, VideoTrackView } from "./live-room";
+import { useLessonCall } from "./use-lesson-call";
+import { LessonGame } from "./lesson-game";
+import { GAMES, canPlay, isChoice, isCorrect, makeRound, phrasesFrom, roundKey, type Answer, type GameKind, type Round } from "@/lib/lesson-games";
+import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
 
 type T = Dictionary["app"]["tutorRoom"];
 type Msg = { id: number; from: "student" | "me"; text: string; hidden?: boolean };
@@ -52,6 +56,7 @@ export function TutorRoom({
   afterHref,
   controls,
   demoAction,
+  live,
 }: {
   lesson: TutorLessonView;
   t: T;
@@ -60,16 +65,20 @@ export function TutorRoom({
   lang: Locale;
   langLabel: string;
   afterHref: string;
+  /** A real lesson: connect to its video room (the scripted student is off). */
+  live?: { bookingId: string; recording: Consent };
 }) {
   const router = useRouter();
   const student = lesson.student?.name ?? t.student;
-  const consent = true; // demo: the student agreed on the device-check screen
+  const consent = !live; // demo: the student agreed on the device-check screen
+  // Real lesson: both answers from the API; the server records only while both say yes.
+  const rec = useRecordingConsent(live?.bookingId ?? null, live?.recording ?? null, lang);
 
   const [elapsed, setElapsed] = useState(0);
   const [stage, setStage] = useState(0);
   const [stageStart, setStageStart] = useState(0);
   const [mic, setMic] = useState(true);
-  const [cam, setCam] = useState(false);
+  const [cam, setCam] = useState(Boolean(live));
   const [audioOnly, setAudioOnly] = useState(false);
   const [recording, setRecording] = useState(false);
   const [slide, setSlide] = useState(0);
@@ -97,7 +106,44 @@ export function TutorRoom({
     setToast(msg);
     setTimeout(() => setToast(null), 2800);
   };
+  /** Real lesson, the record button: my "yes" ↔ "no" (recording runs only while the student also says yes). */
+  async function toggleMyConsent() {
+    const granted = rec.consent?.mine !== true;
+    const r = await rec.save(granted);
+    if (!r) return;
+    call.send({ type: "consent", granted });
+    say(!granted ? (lang === "kk" ? "Жазба тоқтатылды" : "Запись остановлена") : r.allowed ? t.recordConsent : lang === "kk" ? `${student} келісімін күтеміз` : `Ждём согласия: ${student}`);
+  }
   const studentSays = (text: string) => setChat((c) => [...c, { id: ++msgId.current, from: "student", text }]);
+
+  // Real lesson: video room; the student's chat and game answers come back here.
+  const [game, setGame] = useState<{ round: Round; answer: Answer | null } | null>(null);
+  const [score, setScore] = useState({ right: 0, total: 0 });
+  const recent = useRef<string[]>([]);
+  const demoAnswer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** The student answered (once per round): show it and count it. */
+  // Kept in step with `game` wherever it changes (answers arrive from a callback).
+  const gameRef = useRef<typeof game>(null);
+  function gotAnswer(answer: Answer) {
+    const g = gameRef.current;
+    if (!g || g.answer !== null) return;
+    const next = { ...g, answer };
+    gameRef.current = next;
+    setGame(next);
+    setScore((s) => ({ right: s.right + (isCorrect(g.round, answer) ? 1 : 0), total: s.total + 1 }));
+  }
+  const call = useLessonCall(live?.bookingId ?? null, { mic: true, cam: true }, (m) => {
+    if (m.type === "chat") studentSays(m.text);
+    else if (m.type === "consent") rec.setTheirs(m.granted);
+    else if (m.type === "game:answer") gotAnswer(m.answer);
+  });
+  const studentSpeaking = live ? call.otherSpeaking : speaking;
+  const studentTrack = live ? call.otherVideo : null;
+  const waiting = !live
+    ? t.studentVideo
+    : !call.other
+      ? lang === "kk" ? `${student} күтілуде…` : `Ждём: ${student}…`
+      : lang === "kk" ? `${student} · камера өшірулі` : `${student} · камера выключена`;
 
   useEffect(() => {
     const id = setInterval(() => setElapsed((e) => e + 1), 1000);
@@ -106,6 +152,7 @@ export function TutorRoom({
 
   // Demo: the student talks now and then and writes in the chat.
   useEffect(() => {
+    if (live) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
     timers.push(setTimeout(() => studentSays("Hello! Yes, I can hear you 🙂"), 4000));
     const talk = setInterval(() => {
@@ -116,12 +163,12 @@ export function TutorRoom({
       clearInterval(talk);
       timers.forEach(clearTimeout);
     };
-  }, []);
+  }, [live]);
 
   // Own camera (real, only when the tutor turns it on).
   const showCam = cam && !audioOnly;
   useEffect(() => {
-    if (!showCam) return;
+    if (!showCam || live) return;
     let stream: MediaStream | null = null;
     let cancelled = false;
     navigator.mediaDevices
@@ -136,7 +183,86 @@ export function TutorRoom({
       cancelled = true;
       stream?.getTracks().forEach((tr) => tr.stop());
     };
-  }, [showCam]);
+  }, [showCam, live]);
+
+  // Real lesson: camera, microphone and own picture go through the video room.
+  useEffect(() => {
+    if (!live || call.status !== "connected") return;
+    call.setCam(showCam).then((ok) => !ok && showCam && setCam(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showCam, call.status]);
+  useEffect(() => {
+    if (live && call.status === "connected") call.setMic(mic);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mic, call.status]);
+  useEffect(() => {
+    const el = selfRef.current;
+    if (!live || !el || !call.localVideo) return;
+    call.localVideo.attach(el);
+    return () => void call.localVideo?.detach(el);
+  }, [live, call.localVideo]);
+
+  // Real lesson: what the student sees follows the tutor (slide, stage, words, game).
+  const shown = showSlide ? slide : null;
+  const slideMsg = () =>
+    ({
+      type: "slide",
+      index: shown,
+      slide: shown !== null ? lesson.slides[shown] : undefined,
+      total: lesson.slides.length,
+    }) as const;
+  useEffect(() => {
+    if (live) call.send(slideMsg());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
+  useEffect(() => {
+    if (live) call.send({ type: "stage", index: stage });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
+  useEffect(() => {
+    if (live) call.send({ type: "vocab", words });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [words]);
+  // When the student (re)joins, send the whole picture again.
+  const otherId = call.other?.identity;
+  useEffect(() => {
+    if (!live || !otherId) return;
+    const id = setTimeout(() => {
+      call.send({ type: "stage", index: stage });
+      call.send(slideMsg());
+      call.send({ type: "vocab", words });
+      if (game && game.answer === null) call.send({ type: "game:start", round: game.round });
+    }, 600);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [otherId]);
+
+  // Games use this lesson's words (added during the lesson, else the plan's) and the tutor's English lines.
+  const gameWords = words.length >= 2 ? words : lesson.vocab;
+  const gamePhrases = phrasesFrom([...lesson.stages.flatMap((s) => s.say), ...lesson.slides.flatMap((s) => [s.title, ...s.lines])]);
+  function launchGame(kind: GameKind) {
+    const round = makeRound(kind, gameWords, gamePhrases, Math.random, recent.current);
+    if (!round) return say(lang === "kk" ? "Бұл ойынға сабақта материал жеткіліксіз" : "Для этой игры в уроке мало материала");
+    recent.current = [roundKey(round), ...recent.current].slice(0, 6);
+    if (demoAnswer.current) clearTimeout(demoAnswer.current);
+    gameRef.current = { round, answer: null };
+    setGame(gameRef.current);
+    if (live) return call.send({ type: "game:start", round });
+    // Demo: the pretend student answers after a moment, right most of the time.
+    demoAnswer.current = setTimeout(() => gotAnswer(demoReply(round, Math.random() < 0.7)), round.kind === "pairs" || round.kind === "sentence" ? 4000 : 2500);
+  }
+  function stopGame() {
+    if (demoAnswer.current) clearTimeout(demoAnswer.current);
+    gameRef.current = null;
+    setGame(null);
+    if (live) call.send({ type: "game:stop" });
+  }
+  async function toggleScreen() {
+    if (!live) return say(demoAction);
+    const on = !call.localScreen;
+    const ok = await call.setScreen(on);
+    if (on) say(ok ? (lang === "kk" ? "Экран оқушыға көрсетілуде" : "Экран показан ученику") : lang === "kk" ? "Экранды көрсету мүмкін болмады" : "Не удалось показать экран");
+  }
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -161,6 +287,7 @@ export function TutorRoom({
     const res = hideContacts(text);
     setChat((c) => [...c, { id: ++msgId.current, from: "me", text: res.text, hidden: res.hidden }]);
     setDraft("");
+    if (live) return call.send({ type: "chat", text: res.text });
     if (!thanked.current) {
       thanked.current = true;
       setTimeout(() => studentSays("Thank you! 👍"), 2500);
@@ -183,10 +310,12 @@ export function TutorRoom({
   }
 
   function end() {
-    const summary: TutorSummary = { elapsed, mistakes, words, recorded: recording };
+    const summary: TutorSummary = { elapsed, mistakes, words, recorded: live ? Boolean(rec.consent?.allowed) : recording };
     sessionStorage.setItem(summaryKey(lesson.id), JSON.stringify(summary));
-    router.push(afterHref);
+    void call.leave().then(() => router.push(afterHref));
   }
+
+  if (live && call.status === "error") return <RoomClosed error={call.error} params={call.errorParams} lang={lang} backHref={afterHref} />;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-[#121118] text-white">
@@ -197,20 +326,24 @@ export function TutorRoom({
           <p className="truncate text-sm font-semibold">{lesson.topic}</p>
           <p className="truncate text-xs text-white/50">
             {t.student}: {student}
-            {lesson.student && ` · ${lesson.student.level}`}
+            {lesson.student?.level && ` · ${lesson.student.level}`}
           </p>
         </div>
         <span className="mx-auto text-sm font-medium tabular-nums">
           {fmtClock(elapsed)} <span className="text-white/40 max-sm:hidden">/ {lesson.durationMin}:00</span>
         </span>
         <div className="flex shrink-0 items-center gap-2">
-          {recording && (
-            <span className="flex items-center gap-1.5 rounded-full bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-300">
-              <i className="size-2 animate-pulse rounded-full bg-red-500" />
-              <span className="hidden sm:inline">{t.recordOn}</span>
-            </span>
+          {live ? (
+            <RecordingControl lang={lang} other={student} isRecording={call.recording} rec={rec} onChanged={(granted) => call.send({ type: "consent", granted })} />
+          ) : (
+            recording && (
+              <span className="flex items-center gap-1.5 rounded-full bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-300">
+                <i className="size-2 animate-pulse rounded-full bg-red-500" />
+                <span className="hidden sm:inline">{t.recordOn}</span>
+              </span>
+            )
           )}
-          <WifiIcon className="hidden size-4 text-mint sm:block" />
+          <WifiIcon className={cn("hidden size-4 sm:block", live && call.status !== "connected" ? "animate-pulse text-amber-300" : "text-mint")} />
           <Suspense fallback={null}>
             <LangSwitch lang={lang} label={langLabel} />
           </Suspense>
@@ -220,15 +353,38 @@ export function TutorRoom({
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-2 sm:px-3 lg:flex-row lg:overflow-hidden">
         {/* Video / slide */}
         <main className="relative h-[42vh] shrink-0 overflow-hidden rounded-2xl bg-[#1C1B24] lg:h-auto lg:min-w-0 lg:flex-[3]">
-          {current ? (
+          {live && call.otherScreen ? (
+            <VideoTrackView track={call.otherScreen} contain className="size-full bg-black" />
+          ) : current ? (
             <SlideView slide={current} caption={`${t.slides} ${slide + 1} / ${lesson.slides.length}`} />
           ) : (
-            <TutorTile name={student} speaking={speaking} big note={t.studentVideo} />
+            <TutorTile name={student} speaking={studentSpeaking} big note={waiting} track={studentTrack} />
           )}
-          {current && (
+          {(current || (live && call.otherScreen)) && (
             <div className="absolute top-3 right-3 h-24 w-36 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 sm:h-28 sm:w-44">
-              <TutorTile name={student} speaking={speaking} />
+              <TutorTile name={student} speaking={studentSpeaking} track={studentTrack} />
             </div>
+          )}
+          {game && (
+            <>
+              <LessonGame
+                round={game.round}
+                answer={game.answer}
+                lang={lang}
+                readOnly
+                score={score}
+                footer={
+                  <>
+                    <button onClick={() => launchGame(game.round.kind)} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
+                      {game.answer === null ? (lang === "kk" ? "Басқа раунд" : "Другой раунд") : lang === "kk" ? "Келесі раунд" : "Следующий раунд"}
+                    </button>
+                    <button onClick={stopGame} className="rounded-xl bg-[#f4f3f7] px-4 py-2 text-sm font-semibold hover:bg-[#ebe9f0]">
+                      {lang === "kk" ? "Ойынды жабу" : "Закрыть игру"}
+                    </button>
+                  </>
+                }
+              />
+            </>
           )}
           <div className="absolute right-3 bottom-3 h-20 w-32 overflow-hidden rounded-xl bg-[#2A2935] shadow-lg ring-1 ring-white/10 sm:h-28 sm:w-44">
             <video ref={selfRef} autoPlay playsInline muted className={cn("size-full scale-x-[-1] object-cover", !showCam && "hidden")} />
@@ -362,27 +518,39 @@ export function TutorRoom({
               <section className="rounded-xl bg-white/5 p-3">
                 <h3 className="font-semibold">
                   {t.card}: {lesson.student.name}{" "}
-                  <span className="font-normal text-white/50">
-                    · {t.level} {lesson.student.level}
-                  </span>
-                </h3>
-                <p className="mt-1 text-white/70">
-                  <span className="text-white/50">{t.goal}:</span> {lesson.student.goal}
-                </p>
-                <p className="mt-3 text-xs font-semibold text-white/50">{t.frequent}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {lesson.student.mistakes.map((m) => (
-                    <span key={m} className="rounded-full bg-red-400/15 px-2.5 py-1 text-xs text-red-200">
-                      {m}
+                  {lesson.student.level && (
+                    <span className="font-normal text-white/50">
+                      · {t.level} {lesson.student.level}
                     </span>
-                  ))}
-                </div>
-                <p className="mt-3 text-xs font-semibold text-white/50">{t.typical}</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-white/70">
-                  {lesson.student.typical.map((m) => (
-                    <li key={m}>{m}</li>
-                  ))}
-                </ul>
+                  )}
+                </h3>
+                {lesson.student.goal && (
+                  <p className="mt-1 text-white/70">
+                    <span className="text-white/50">{t.goal}:</span> {lesson.student.goal}
+                  </p>
+                )}
+                {lesson.student.mistakes.length > 0 && (
+                  <>
+                    <p className="mt-3 text-xs font-semibold text-white/50">{t.frequent}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {lesson.student.mistakes.map((m) => (
+                        <span key={m} className="rounded-full bg-red-400/15 px-2.5 py-1 text-xs text-red-200">
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                )}
+                {lesson.student.typical.length > 0 && (
+                  <>
+                    <p className="mt-3 text-xs font-semibold text-white/50">{t.typical}</p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-white/70">
+                      {lesson.student.typical.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </section>
             )}
 
@@ -517,18 +685,32 @@ export function TutorRoom({
             {tab === "game" && (
               <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-3 pb-3">
                 <p className="text-xs text-white/50">{t.gameText}</p>
-                {lesson.games.map((g) => (
-                  <div key={g} className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5">
-                    <Gamepad2Icon className="size-5 shrink-0 text-ai" />
-                    <span className="min-w-0 flex-1 text-sm">{g}</span>
-                    <button
-                      onClick={() => say(fill(t.gameOn, { name: g }))}
-                      className="rounded-full bg-brand px-3 py-1 text-xs font-semibold hover:bg-brand-dark"
-                    >
-                      {t.launch}
-                    </button>
-                  </div>
-                ))}
+                {score.total > 0 && (
+                  <p className="text-xs text-white/70">
+                    {lang === "kk" ? "Ойындардағы есеп" : "Счёт в играх"}: <b className="tabular-nums">{score.right} / {score.total}</b>
+                  </p>
+                )}
+                {GAMES.map((g) => {
+                  const ok = canPlay(g.kind, gameWords, gamePhrases);
+                  return (
+                    <div key={g.kind} className={cn("flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5", !ok && "opacity-50")}>
+                      <Gamepad2Icon className="size-5 shrink-0 text-ai" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm">{g.name[lang]}</span>
+                        <span className="block text-xs text-white/50">
+                          {ok ? g.about[lang] : g.kind === "sentence" ? (lang === "kk" ? "Жоспарда ағылшынша сөйлемдер жоқ" : "В плане нет английских фраз") : lang === "kk" ? "Алдымен сөздер қосыңыз" : "Сначала добавьте слова"}
+                        </span>
+                      </span>
+                      <button
+                        disabled={!ok}
+                        onClick={() => launchGame(g.kind)}
+                        className="rounded-full bg-brand px-3 py-1 text-xs font-semibold enabled:hover:bg-brand-dark disabled:opacity-60"
+                      >
+                        {t.launch}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -543,7 +725,7 @@ export function TutorRoom({
         <Ctl label={controls.cam} off={!showCam} onClick={() => (audioOnly ? (setAudioOnly(false), setCam(true)) : setCam((c) => !c))}>
           {showCam ? <VideoIcon /> : <VideoOffIcon />}
         </Ctl>
-        <Ctl label={controls.screen} className="max-md:hidden" onClick={() => say(demoAction)}>
+        <Ctl label={controls.screen} className="max-md:hidden" active={Boolean(call.localScreen)} onClick={toggleScreen}>
           <MonitorUpIcon />
         </Ctl>
         <Ctl label={controls.audio} active={audioOnly} onClick={() => setAudioOnly((a) => !a)}>
@@ -552,10 +734,10 @@ export function TutorRoom({
         <span className="mx-1 h-8 w-px shrink-0 bg-white/10 max-sm:hidden" />
         <Ctl
           label={t.record}
-          active={recording}
-          onClick={() => (consent ? (setRecording((r) => !r), say(recording ? t.saved : t.recordConsent)) : say(t.recordNoConsent))}
+          active={live ? call.recording : recording}
+          onClick={live ? toggleMyConsent : () => (consent ? (setRecording((r) => !r), say(recording ? t.saved : t.recordConsent)) : say(t.recordNoConsent))}
         >
-          {recording ? <SquareIcon /> : <CircleDotIcon />}
+          {(live ? call.recording : recording) ? <SquareIcon /> : <CircleDotIcon />}
         </Ctl>
         <button
           onClick={() => setDialog("end")}
@@ -646,4 +828,11 @@ export function TutorRoom({
       )}
     </div>
   );
+}
+
+/** Demo lesson: what the pretend student "answers" — the right answer, or a plausible wrong one. */
+function demoReply(r: Round, right: boolean): Answer {
+  if (r.kind === "pairs") return right ? r.solution : [...r.solution.slice(1), r.solution[0]!];
+  if (isChoice(r)) return right ? r.right : (r.right + 1) % r.options.length;
+  return right ? r.answer : r.pieces;
 }

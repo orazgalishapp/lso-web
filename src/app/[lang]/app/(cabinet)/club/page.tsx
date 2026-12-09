@@ -23,6 +23,7 @@ export default async function ClubPage() {
       t={dict.app.club}
       lang={lang}
       talkHref={href(lang, "/app/talk")}
+      speakHref={href(lang, "/app/speak")}
       face={teacher.face}
       teacherName={teacher.name}
     />

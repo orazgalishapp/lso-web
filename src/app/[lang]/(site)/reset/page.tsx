@@ -11,7 +11,7 @@ export default async function ResetPage() {
   const lang = await getLocale();
   const dict = await getDictionary();
   return (
-    <AuthCard title={dict.auth.resetTitle} subtitle={dict.auth.resetSubtitle} demoNotice={dict.common.demoNotice}>
+    <AuthCard title={dict.auth.resetTitle} subtitle={dict.auth.resetSubtitle}>
       <ResetForm lang={lang} dict={dict} />
     </AuthCard>
   );

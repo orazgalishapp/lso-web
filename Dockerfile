@@ -11,6 +11,9 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Address of lso-api, baked in at build time (next.config.ts rewrites /api/v1/*).
+ARG LSO_API_URL
+ENV LSO_API_URL=$LSO_API_URL
 RUN npm run build
 
 FROM node:24-alpine AS run

@@ -14,17 +14,32 @@ import {
   WifiIcon,
 } from "lucide-react";
 import type { Dictionary } from "@/i18n/ru";
+import type { Locale } from "@/i18n/config";
 import type { LessonView } from "@/lib/live-lessons";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Avatar } from "./my-lessons";
+import { ConsentNote, useRecordingConsent, type Consent } from "./recording";
 import { fmtClock, saveRoomPrefs, useMounted, useNow } from "./helpers";
 
 type T = Dictionary["app"]["check"];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
 /** Before the lesson: camera preview, microphone level, device choice, internet, recording consent. */
-export function DeviceCheck({ lesson, t, roomHref, backHref }: { lesson: LessonView; t: T; roomHref: string; backHref: string }) {
+export function DeviceCheck({
+  lesson,
+  t,
+  roomHref,
+  backHref,
+  live,
+}: {
+  lesson: LessonView;
+  t: T;
+  roomHref: string;
+  backHref: string;
+  /** A real lesson: the yes / no is saved to the API at once (and shown to the other person). */
+  live?: { bookingId: string; recording: Consent; lang: Locale };
+}) {
   const router = useRouter();
   const mounted = useMounted();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -37,7 +52,10 @@ export function DeviceCheck({ lesson, t, roomHref, backHref }: { lesson: LessonV
   const [mics, setMics] = useState<MediaDeviceInfo[]>([]);
   const [camId, setCamId] = useState("");
   const [micId, setMicId] = useState("");
-  const [consent, setConsent] = useState<"yes" | "no" | null>(null);
+  const rec = useRecordingConsent(live?.bookingId ?? null, live?.recording ?? null, live?.lang ?? "ru");
+  const saved = rec.consent?.mine;
+  const [picked, setConsent] = useState<"yes" | "no" | null>(null);
+  const consent = picked ?? (saved === true ? "yes" : saved === false ? "no" : null);
   const [help, setHelp] = useState(false);
 
   // Countdown from the moment the page was opened (demo timing).
@@ -251,7 +269,10 @@ export function DeviceCheck({ lesson, t, roomHref, backHref }: { lesson: LessonV
                     key={v}
                     role="radio"
                     aria-checked={consent === v}
-                    onClick={() => setConsent(v)}
+                    onClick={() => {
+                      setConsent(v);
+                      if (live) void rec.save(v === "yes");
+                    }}
                     className={cn(
                       "rounded-xl border px-3 py-2 text-sm font-medium transition",
                       consent === v ? "border-brand bg-brand-soft text-brand-dark" : "hover:bg-muted",
@@ -261,6 +282,7 @@ export function DeviceCheck({ lesson, t, roomHref, backHref }: { lesson: LessonV
                   </button>
                 ))}
               </div>
+              {live && <ConsentNote consent={rec.consent} other={lesson.tutor.name} lang={live.lang} error={rec.error} />}
             </fieldset>
 
             <div className="grid gap-2">

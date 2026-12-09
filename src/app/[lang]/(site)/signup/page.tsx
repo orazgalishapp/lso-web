@@ -17,7 +17,7 @@ export default async function SignupPage({ searchParams }: PageProps<"/[lang]/si
   return (
     <Suspense
       fallback={
-        <AuthCard title={dict.auth.signupTitle} subtitle={dict.auth.signupSubtitle} demoNotice={dict.common.demoNotice}>
+        <AuthCard title={dict.auth.signupTitle} subtitle={dict.auth.signupSubtitle}>
           <div className="h-[34rem] animate-pulse rounded-3xl bg-muted" />
         </AuthCard>
       }
@@ -42,7 +42,6 @@ async function SignupContent({
     <AuthCard
       title={role === "tutor" ? dict.auth.tutorSignup : dict.auth.signupTitle}
       subtitle={dict.auth.signupSubtitle}
-      demoNotice={dict.common.demoNotice}
     >
       <SignupForm lang={lang} dict={dict} plan={typeof plan === "string" ? plan : undefined} afterTest={next === "test"} />
     </AuthCard>

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { AuthCard } from "@/components/auth/auth-card";
-import { CodeForm } from "@/components/auth/code-form";
+import { CodeForm, CodeHeading } from "@/components/auth/code-form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getDictionary()).auth.codeTitle };
+  // The code may come by SMS or by email: a neutral tab title.
+  return { title: (await getLocale()) === "kk" ? "Растау коды" : "Код подтверждения" };
 }
 
 export default async function CodePage() {
   const lang = await getLocale();
   const dict = await getDictionary();
   return (
-    <AuthCard title={dict.auth.codeTitle} subtitle={dict.auth.codeSubtitle} demoNotice={dict.common.demoNotice}>
+    <AuthCard heading={<CodeHeading lang={lang} dict={dict} />}>
       <CodeForm lang={lang} dict={dict} />
     </AuthCard>
   );

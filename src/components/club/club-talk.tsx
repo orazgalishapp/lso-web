@@ -564,7 +564,7 @@ function CorrectionCard({
   );
 }
 
-function Report({
+export function Report({
   t,
   topic,
   lang,
@@ -577,6 +577,7 @@ function Report({
   onKeep,
   clubHref,
   homeHref,
+  labels,
 }: {
   t: T;
   topic: ClubTopic;
@@ -590,6 +591,8 @@ function Report({
   onKeep: (f: Fix) => void;
   clubHref: string;
   homeHref: string;
+  /** Voice club: «phrases» and «words spoken» instead of messages and words written. */
+  labels?: { messages: string; words: string };
 }) {
   // Same mistake twice → one row with a counter.
   const grouped = new Map<string, { f: Fix; n: number }>();
@@ -616,8 +619,8 @@ function Report({
 
         <div className={cn("mt-6 grid gap-2", stats.args !== null ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3")}>
           <Stat n={stats.minutes} label={t.stats.minutes} />
-          <Stat n={stats.messages} label={t.stats.messages} />
-          <Stat n={stats.words} label={t.stats.words} />
+          <Stat n={stats.messages} label={labels?.messages ?? t.stats.messages} />
+          <Stat n={stats.words} label={labels?.words ?? t.stats.words} />
           {stats.args !== null && <Stat n={stats.args} label={t.stats.args} />}
         </div>
 

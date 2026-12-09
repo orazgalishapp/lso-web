@@ -5,6 +5,8 @@ import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLiveLesson, liveLessons, tutorView } from "@/lib/live-lessons";
 import { TutorRoom } from "@/components/live/tutor-room";
+import { RealTutorRoom } from "@/components/live/real-lesson";
+import { isRealLessonId } from "@/lib/api/client";
 
 export function generateStaticParams() {
   return liveLessons.filter((l) => l.startsInMin !== undefined).map((l) => ({ id: l.id }));
@@ -26,10 +28,22 @@ export default function TutorRoomPage({ params }: PageProps<"/[lang]/tutor/room/
 
 async function Room({ params }: { params: PageProps<"/[lang]/tutor/room/[id]">["params"] }) {
   const { id } = await params;
-  const l = getLiveLesson(id);
-  if (!l) notFound();
   const lang = await getLocale();
   const dict = await getDictionary();
+  if (isRealLessonId(id)) {
+    return (
+      <RealTutorRoom
+        id={id}
+        lang={lang}
+        t={dict.app.tutorRoom}
+        controls={dict.app.room.controls}
+        demoAction={dict.app.lessons.demoAction}
+        langLabel={dict.nav.language}
+      />
+    );
+  }
+  const l = getLiveLesson(id);
+  if (!l) notFound();
 
   return (
     <TutorRoom

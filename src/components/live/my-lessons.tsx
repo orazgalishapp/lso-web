@@ -1,21 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  CalendarDaysIcon,
   CalendarPlusIcon,
   ChevronDownIcon,
   ClockIcon,
+  FileTextIcon,
   PlayCircleIcon,
   StarIcon,
   VideoIcon,
 } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
-import type { LessonView } from "@/lib/live-lessons";
+import { bookingLessonView, type LessonView } from "@/lib/live-lessons";
+import { api, type Booking, type LessonPlanSummary, type Me } from "@/lib/api/client";
+import { errorText } from "@/lib/api/messages";
+import { kzWhen } from "@/lib/kz-time";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { avatarColor, downloadIcs, fmtDate, useNow, useRatings } from "./helpers";
+import { LessonRecordings } from "./recording";
 
 type T = Dictionary["app"]["lessons"];
 type Tab = "upcoming" | "past" | "package";
@@ -38,8 +44,8 @@ export function Avatar({ name, className }: { name: string; className?: string }
 export function MyLessons({
   lang,
   t,
-  upcoming,
-  past,
+  upcoming: demoUpcoming,
+  past: demoPast,
   pkg,
 }: {
   lang: Locale;
@@ -49,6 +55,37 @@ export function MyLessons({
   pkg: { total: number; left: number; validDays: number };
 }) {
   const [tab, setTab] = useState<Tab>("upcoming");
+  // Signed in → real lessons from the API; otherwise (401) the demo lessons stay.
+  const [real, setReal] = useState<{ upcoming: LessonView[]; past: LessonView[] } | null>(null);
+  useEffect(() => {
+    let off = false;
+    Promise.all([api<{ items: Booking[] }>("/bookings?when=upcoming"), api<{ items: Booking[] }>("/bookings?when=past")])
+      .then(([u, p]) => {
+        if (off) return;
+        const now = Date.now();
+        setReal({ upcoming: u.items.map((b) => bookingLessonView(b, lang, now)), past: p.items.map((b) => bookingLessonView(b, lang, now)) });
+      })
+      .catch(() => undefined);
+    return () => {
+      off = true;
+    };
+  }, [lang]);
+  // Tutors: their lesson plans, to pick one for each lesson.
+  const [plans, setPlans] = useState<LessonPlanSummary[] | null>(null);
+  useEffect(() => {
+    let off = false;
+    api<Me>("/me")
+      .then((me) => (me.roles.includes("tutor") ? api<{ items: LessonPlanSummary[] }>("/lesson-plans") : null))
+      .then((r) => !off && r && setPlans(r.items))
+      .catch(() => undefined);
+    return () => {
+      off = true;
+    };
+  }, []);
+  const onBooking = (b: Booking) =>
+    setReal((r) => r && { ...r, upcoming: r.upcoming.map((l) => (l.id === b.id ? bookingLessonView(b, lang) : l)) });
+  const upcoming = real?.upcoming ?? demoUpcoming;
+  const past = real?.past ?? demoPast;
   const [toast, setToast] = useState<string | null>(null);
   const [rule, setRule] = useState(false);
   const now = useNow(1000 * 15);
@@ -60,8 +97,24 @@ export function MyLessons({
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-semibold sm:text-3xl">{t.title}</h1>
-      <p className="mt-1 text-muted-foreground">{t.subtitle}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold sm:text-3xl">{t.title}</h1>
+          <p className="mt-1 text-muted-foreground">{t.subtitle}</p>
+        </div>
+        {plans && (
+          <div className="flex flex-wrap gap-2">
+            <Link href={href(lang, "/app/lessons/schedule")} className={cn(buttonVariants({ variant: "outline" }), "h-10")}>
+              <CalendarDaysIcon className="size-4" />
+              {lang === "kk" ? "Менің кестем" : "Моё расписание"}
+            </Link>
+            <Link href={href(lang, "/app/lessons/plans")} className={cn(buttonVariants({ variant: "outline" }), "h-10")}>
+              <FileTextIcon className="size-4" />
+              {lang === "kk" ? "Менің жоспарларым" : "Мои планы уроков"}
+            </Link>
+          </div>
+        )}
+      </div>
 
       <div role="tablist" className="mt-6 inline-flex rounded-full bg-background p-1 shadow-soft">
         {(["upcoming", "past", "package"] as const).map((k) => (
@@ -84,10 +137,10 @@ export function MyLessons({
       <div className="mt-5 grid gap-3">
         {tab === "upcoming" &&
           upcoming.map((l) => (
-            <Upcoming key={l.id} l={l} lang={lang} t={t} now={now} onRule={() => setRule(true)} onToast={say} />
+            <Upcoming key={l.id} l={l} lang={lang} t={t} now={now} onRule={() => setRule(true)} onToast={say} plans={plans} onBooking={onBooking} />
           ))}
         {tab === "upcoming" && (
-          <Link href={href(lang, "/tutors")} className={cn(buttonVariants({ variant: "outline" }), "h-11 justify-self-start")}>
+          <Link href={href(lang, real ? "/app/tutors" : "/tutors")} className={cn(buttonVariants({ variant: "outline" }), "h-11 justify-self-start")}>
             {t.book}
           </Link>
         )}
@@ -97,7 +150,7 @@ export function MyLessons({
         {tab === "package" && <Package lang={lang} t={t} pkg={pkg} now={now} />}
       </div>
 
-      <p className="mt-6 text-xs text-muted-foreground">{t.demo}</p>
+      {!real && <p className="mt-6 text-xs text-muted-foreground">{t.demo}</p>}
 
       {rule && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 p-4" onClick={() => setRule(false)}>
@@ -134,6 +187,16 @@ function when(startsInMin: number, now: number, lang: Locale, t: T) {
   return { start, label: `${dayLabel}, ${time}`, soon: false };
 }
 
+/** Real lessons: "Идёт сейчас" / "Через 25 мин" / "Завтра, 10:00" — always Kazakhstan time, never rounded. */
+function realWhen(startsAt: string, now: number, lang: Locale, t: T) {
+  const start = new Date(startsAt);
+  const mins = Math.ceil((start.getTime() - now) / 60_000);
+  if (mins <= 0) return { start, label: t.live, soon: true };
+  if (mins < 60) return { start, label: fill(t.startsIn, { min: mins }), soon: mins <= 10 };
+  const label = kzWhen(startsAt, lang, now);
+  return { start, label: label[0]!.toUpperCase() + label.slice(1), soon: false };
+}
+
 function Upcoming({
   l,
   lang,
@@ -141,6 +204,8 @@ function Upcoming({
   now,
   onRule,
   onToast,
+  plans,
+  onBooking,
 }: {
   l: LessonView;
   lang: Locale;
@@ -148,6 +213,8 @@ function Upcoming({
   now: number | null;
   onRule: () => void;
   onToast: (s: string) => void;
+  plans: LessonPlanSummary[] | null;
+  onBooking: (b: Booking) => void;
 }) {
   // Demo: the time is counted from when the page was opened, so the first lesson is always «soon».
   const [opened, setOpened] = useState<number | null>(null);
@@ -155,7 +222,12 @@ function Upcoming({
   const w =
     now === null || opened === null
       ? null
-      : when(Math.max(0, Math.ceil((l.startsInMin ?? 0) - (now - opened) / 60_000)), now, lang, t);
+      : l.startsAt
+        ? // Real lesson: exact time in Kazakhstan time; the room opens 10 minutes before the start.
+          realWhen(l.startsAt, now, lang, t)
+        : when(Math.max(0, Math.ceil((l.startsInMin ?? 0) - (now - opened) / 60_000)), now, lang, t);
+  // A tutor goes straight into the tutor room; a student checks camera and microphone first.
+  const enterHref = l.myRole === "tutor" ? href(lang, `/tutor/room/${l.id}`) : href(lang, `/app/room/${l.id}/check`);
 
   return (
     <article className={cn("rounded-3xl bg-background p-5 shadow-soft", w?.soon && "ring-2 ring-brand/40")}>
@@ -163,7 +235,10 @@ function Upcoming({
         <Avatar name={l.tutor.name} className="size-12 text-lg" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-medium">{l.tutor.name}</span>
+            <span className="font-medium">
+              {l.tutor.name}
+              {l.startsAt && <span className="font-normal text-muted-foreground"> · {l.myRole === "tutor" ? (lang === "kk" ? "оқушы" : "ученик") : lang === "kk" ? "мұғалім" : "преподаватель"}</span>}
+            </span>
             <span
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
@@ -175,13 +250,14 @@ function Upcoming({
             </span>
           </div>
           <h2 className="mt-1 text-lg font-semibold">{l.topic}</h2>
-          <p className="text-sm text-muted-foreground">{l.goal}</p>
+          {l.goal && <p className="text-sm text-muted-foreground">{l.goal}</p>}
+          {plans && l.startsAt && l.myRole === "tutor" && <PlanPicker l={l} lang={lang} plans={plans} onBooking={onBooking} onToast={onToast} />}
         </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {w?.soon ? (
-          <Link href={href(lang, `/app/room/${l.id}/check`)} className={cn(buttonVariants({ size: "lg" }), "h-10 px-5")}>
+          <Link href={enterHref} className={cn(buttonVariants({ size: "lg" }), "h-10 px-5")}>
             <VideoIcon className="size-4" />
             {t.enter}
           </Link>
@@ -198,7 +274,7 @@ function Upcoming({
           className={cn(buttonVariants({ variant: "ghost" }), "ml-auto h-10")}
           onClick={() =>
             w
-              ? downloadIcs(`LSO: ${l.topic} — ${l.tutor.name}`, w.start, l.durationMin, location.origin + href(lang, "/app/lessons"))
+              ? downloadIcs(`UiLearn: ${l.topic} — ${l.tutor.name}`, w.start, l.durationMin, location.origin + href(lang, "/app/lessons"))
               : onToast(t.demoAction)
           }
         >
@@ -207,6 +283,61 @@ function Upcoming({
         </button>
       </div>
     </article>
+  );
+}
+
+/** Tutor: which of my plans this lesson uses. Saved at once. */
+function PlanPicker({
+  l,
+  lang,
+  plans,
+  onBooking,
+  onToast,
+}: {
+  l: LessonView;
+  lang: Locale;
+  plans: LessonPlanSummary[];
+  onBooking: (b: Booking) => void;
+  onToast: (s: string) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const label = lang === "kk" ? "Сабақ жоспары" : "План урока";
+  async function pick(planId: string) {
+    setBusy(true);
+    try {
+      onBooking(await api<Booking>(`/bookings/${l.id}/plan`, { method: "PUT", body: { planId: planId || null } }));
+      onToast(lang === "kk" ? "Жоспар сақталды" : "План прикреплён");
+    } catch (err) {
+      onToast(errorText(err, lang));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+      <FileTextIcon className="size-4 text-muted-foreground" />
+      {plans.length ? (
+        <select
+          aria-label={label}
+          disabled={busy}
+          value={l.plan?.id ?? ""}
+          onChange={(e) => pick(e.target.value)}
+          className="h-9 max-w-full rounded-full border border-input bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+        >
+          <option value="">{lang === "kk" ? "— жоспар таңдалмаған —" : "— план не выбран —"}</option>
+          {plans.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.title}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <span className="text-muted-foreground">{lang === "kk" ? "Әзірге жоспар жоқ." : "Планов пока нет."}</span>
+      )}
+      <Link href={`${href(lang, "/app/lessons/plans/edit")}?${l.plan ? `id=${l.plan.id}` : "from=sample"}`} className="font-medium text-brand hover:underline">
+        {l.plan ? (lang === "kk" ? "Өңдеу" : "Изменить") : lang === "kk" ? "Жоспар құру" : "Создать план"}
+      </Link>
+    </div>
   );
 }
 
@@ -293,8 +424,22 @@ function Past({
               </ul>
             </section>
           )}
+          {/* Real lesson: a recording may exist even if someone said "no" later (it covers the part before). */}
+          {l.myRole && (
+            <div className="sm:col-span-2">
+              <LessonRecordings
+                bookingId={l.id}
+                lang={lang}
+                empty={
+                  <span className="text-xs text-muted-foreground">
+                    {t.recording}: {t.noRecording}
+                  </span>
+                }
+              />
+            </div>
+          )}
           <section className="flex flex-wrap items-center gap-2 sm:col-span-2">
-            {l.recording ? (
+            {l.myRole ? null : l.recording ? (
               <button className={cn(buttonVariants({ variant: "outline" }), "h-9")} onClick={() => onToast(t.demoAction)}>
                 <PlayCircleIcon className="size-4" />
                 {t.recording}: {t.watch}

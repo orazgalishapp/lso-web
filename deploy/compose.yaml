@@ -8,6 +8,11 @@ services:
     restart: unless-stopped
     expose:
       - "3000"
+    environment:
+      # Games: AI content generation. Empty key = demo mode with the built-in games.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
 
   caddy:
     image: caddy:2-alpine

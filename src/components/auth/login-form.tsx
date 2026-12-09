@@ -6,8 +6,10 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
+import { api, savePendingChallenge, type Challenge, type SignedIn } from "@/lib/api/client";
+import { errorText } from "@/lib/api/messages";
 import { Field, FormError, FormSuccess, Segmented } from "./fields";
-import { PHONE_KEY } from "./signup-form";
+import { afterSignIn, welcome } from "./code-form";
 
 export function LoginForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const a = dict.auth;
@@ -15,8 +17,9 @@ export function LoginForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const [method, setMethod] = useState<"phone" | "email">("phone");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const contact = String(data.get(method) ?? "").trim();
@@ -25,13 +28,22 @@ export function LoginForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       return;
     }
     setError(null);
-    if (method === "phone") {
-      sessionStorage.setItem(PHONE_KEY, contact);
-      router.push(href(lang, "/signup/code"));
-    } else {
-      // Demo: no real accounts yet — go straight to the student cabinet.
-      setDone(dict.common.demoNotice);
-      setTimeout(() => router.push(href(lang, "/app")), 900);
+    setBusy(true);
+    try {
+      if (method === "phone") {
+        const challenge = await api<Challenge>("/auth/phone/start", { body: { purpose: "login", phone: contact } });
+        savePendingChallenge({ ...challenge, contact });
+        router.push(href(lang, "/signup/code"));
+      } else {
+        // Email + password: signed in at once (the session cookie comes with the answer).
+        const res = await api<SignedIn>("/auth/email/login", { body: { email: contact, password: String(data.get("password")) } });
+        setDone(welcome(res, lang));
+        router.push(afterSignIn(res, lang));
+      }
+    } catch (err) {
+      setError(errorText(err, lang));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -59,8 +71,8 @@ export function LoginForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       )}
       <FormError message={error} />
       <FormSuccess message={done} />
-      <Button type="submit" size="xl" className="w-full">
-        {method === "phone" ? a.getCode : a.login}
+      <Button type="submit" size="xl" className="w-full" disabled={busy}>
+        {busy ? "…" : method === "phone" ? a.getCode : a.login}
       </Button>
       <p className="text-center text-sm text-muted-foreground">
         {a.noAccount}{" "}

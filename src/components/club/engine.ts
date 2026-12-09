@@ -203,12 +203,22 @@ const isCyrillic = (s: string) => {
 };
 const asksMe = (s: string) => /\?/.test(s) && /\b(you|your|asel|assel)\b/i.test(s);
 
-export function opening(topic: ClubTopic, mode: Mode, side: 0 | 1): Line[] {
-  const hi = L(
-    `Hi! I'm Assel, an AI teacher. Today's topic: “${topic.title.en}”.`,
-    `Привет! Я Асель, ИИ-учитель. Тема сегодня: «${topic.title.ru}».`,
-    `Сәлем! Мен Әсель, ЖИ-мұғаліммін. Бүгінгі тақырып: «${topic.title.kk}».`,
-  );
+/** Who greets: Асель by default, or another AI character in the speaking club. */
+export type Greeter = { en: string; ru: string; kk: string; from: string; teacher: boolean };
+
+export function opening(topic: ClubTopic, mode: Mode, side: 0 | 1, who?: Greeter): Line[] {
+  const hi =
+    !who || who.teacher
+      ? L(
+          `Hi! I'm Assel, an AI teacher. Today's topic: “${topic.title.en}”.`,
+          `Привет! Я Асель, ИИ-учитель. Тема сегодня: «${topic.title.ru}».`,
+          `Сәлем! Мен Әсель, ЖИ-мұғаліммін. Бүгінгі тақырып: «${topic.title.kk}».`,
+        )
+      : L(
+          `Hi! I'm ${who.en} from ${who.from} — an AI conversation partner. Today's topic: “${topic.title.en}”.`,
+          `Привет! Я ${who.ru}, ИИ-собеседник. Тема сегодня: «${topic.title.ru}».`,
+          `Сәлем! Мен ${who.kk}, ЖИ-әңгімелесушімін. Бүгінгі тақырып: «${topic.title.kk}».`,
+        );
   if (mode === "debate" && topic.sides) {
     const me = topic.sides[side].label;
     const her = topic.sides[1 - side].label;
@@ -222,6 +232,21 @@ export function opening(topic: ClubTopic, mode: Mode, side: 0 | 1): Line[] {
     ];
   }
   return [hi, topic.questions[0]];
+}
+
+/** A new partner joins mid-conversation and picks up the current question. */
+export function handover(topic: ClubTopic, mode: Mode, side: 0 | 1, s: EngineState, who: Greeter): Line[] {
+  const hi = who.teacher
+    ? L("Hi, it's Assel again! Let's go on.", "Привет, это снова Асель! Продолжим.", "Сәлем, бұл тағы Әсель! Жалғастырайық.")
+    : L(
+        `Hi! I'm ${who.en} from ${who.from}, an AI conversation partner. Let's go on!`,
+        `Привет! Я ${who.ru}, ИИ-собеседник. Продолжим!`,
+        `Сәлем! Мен ${who.kk}, ЖИ-әңгімелесушімін. Жалғастырайық!`,
+      );
+  if (mode === "debate" && topic.sides) {
+    return [hi, L("Give me your next argument!", "Ваш следующий аргумент!", "Келесі дәлеліңізді айтыңыз!")];
+  }
+  return [hi, topic.questions[Math.min(s.qi, topic.questions.length - 1)]];
 }
 
 export type Reply = { lines: Line[]; state: EngineState; strongArg: boolean; showTr?: boolean };

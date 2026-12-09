@@ -44,7 +44,10 @@ function useActive(lang: Locale) {
   const pathname = usePathname();
   return (path: string) => {
     const full = href(lang, path);
-    return path === "/app" ? pathname === full : pathname === full || pathname.startsWith(`${full}/`);
+    if (path === "/app") return pathname === full;
+    // «Игры и истории» is one menu item for two pages.
+    if (path === "/app/games" && pathname.startsWith(href(lang, "/app/stories"))) return true;
+    return pathname === full || pathname.startsWith(`${full}/`);
   };
 }
 

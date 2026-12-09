@@ -1,26 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { MessageCircleIcon, MicIcon, SparklesIcon, SwordsIcon, XIcon } from "lucide-react";
+import { KeyboardIcon, MessageCircleIcon, MicIcon, SparklesIcon, SwordsIcon, XIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import type { ClubTopic } from "@/lib/club";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { saveClubPrefs, type ClubPrefs } from "./prefs";
+import { partners, type Partner } from "@/lib/partners";
+import { readChannel, saveChannel, saveClubPrefs, type Channel, type ClubPrefs } from "./prefs";
+import { PartnerAvatar } from "./partner-avatar";
+import { speakText, type SpeakText } from "./speak-text";
 import type { Mode, Strictness } from "./engine";
 
 type T = Dictionary["app"]["club"];
 const LEVELS = ["A1", "A2", "B1", "B2"] as const;
+const noSubscribe = () => () => {};
 
-/** Speaking club start: pick a topic, then the format (discussion / debate), strictness, language and length. */
+/**
+ * Club start. Two ways to practise: «Говорить» (voice speaking club, the default) and «Писать в чате»
+ * (the chat club). Pick a topic, then the partner (voice only), format, strictness, language and length.
+ */
 export function ClubPicker({
   topics,
   free,
   t,
   lang,
   talkHref,
+  speakHref,
   face,
   teacherName,
 }: {
@@ -29,9 +37,16 @@ export function ClubPicker({
   t: T;
   lang: Locale;
   talkHref: string;
+  speakHref: string;
   face: string;
   teacherName: string;
 }) {
+  const s = speakText(lang);
+  // Speak or chat: remembered on this device (read after hydration; the server renders «speak»).
+  const stored = useSyncExternalStore(noSubscribe, readChannel, () => "voice" as Channel);
+  const [picked, setChannel] = useState<Channel | null>(null);
+  const channel = picked ?? stored;
+  const voice = channel === "voice";
   const [level, setLevel] = useState<(typeof LEVELS)[number] | "all">("all");
   const [open, setOpen] = useState<ClubTopic | null>(null);
   const shown = topics.filter((x) => level === "all" || x.level === level);
@@ -42,25 +57,50 @@ export function ClubPicker({
       <section className="flex flex-col gap-5 rounded-3xl bg-ai-soft p-5 sm:flex-row sm:items-center sm:p-7">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={face} alt="" className="size-20 shrink-0 rounded-full object-cover ring-4 ring-white sm:size-24" />
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold sm:text-3xl">{t.title}</h1>
-          <p className="mt-1.5 max-w-2xl text-foreground/75">{t.subtitle.replace("{name}", teacherName)}</p>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl font-semibold sm:text-3xl">{voice ? s.titleVoice : s.titleChat}</h1>
+          <p className="mt-1.5 max-w-2xl text-foreground/75">{voice ? s.subtitleVoice : t.subtitle.replace("{name}", teacherName)}</p>
           <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-ai">
             <SparklesIcon className="size-3.5" />
-            {t.aiNotice}
+            {t.aiNotice} · {s.mightErr}
           </p>
         </div>
       </section>
 
+      {/* Speak or chat */}
+      <div role="radiogroup" aria-label={s.titleVoice} className="mt-5 grid grid-cols-2 gap-2 rounded-3xl bg-muted p-1.5 sm:max-w-xl">
+        {(["voice", "chat"] as const).map((c) => (
+          <button
+            key={c}
+            role="radio"
+            aria-checked={channel === c}
+            onClick={() => {
+              setChannel(c);
+              saveChannel(c);
+            }}
+            className={cn(
+              "flex items-center justify-center gap-2 rounded-2xl px-3 py-2.5 text-sm font-semibold transition",
+              channel === c ? "bg-background shadow-soft" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {c === "voice" ? <MicIcon className="size-4" /> : <KeyboardIcon className="size-4" />}
+            {s.channel[c]}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-sm text-muted-foreground">{s.channelHint[channel]}</p>
+
       {/* How it works */}
       <ol className="mt-5 grid gap-3 sm:grid-cols-3">
-        {t.how.map((h, i) => (
+        {(voice ? s.howVoice : t.how).map((h, i) => (
           <li key={h} className="flex items-center gap-3 rounded-2xl bg-background px-4 py-3 text-sm shadow-soft">
             <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft font-semibold text-brand-dark">{i + 1}</span>
             {h}
           </li>
         ))}
       </ol>
+
+      {voice && <PartnerStrip s={s} lang={lang} />}
 
       {/* Level filter */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
@@ -121,13 +161,53 @@ export function ClubPicker({
         ))}
       </div>
 
-      {open && <Setup topic={open} t={t} lang={lang} talkHref={talkHref} onClose={() => setOpen(null)} />}
+      {open && (
+        <Setup topic={open} t={t} s={s} lang={lang} channel={channel} href={voice ? speakHref : talkHref} onClose={() => setOpen(null)} />
+      )}
     </div>
   );
 }
 
-function Setup({ topic, t, lang, talkHref, onClose }: { topic: ClubTopic; t: T; lang: Locale; talkHref: string; onClose: () => void }) {
+function PartnerStrip({ s, lang }: { s: SpeakText; lang: Locale }) {
+  return (
+    <section className="mt-8">
+      <h2 className="text-lg font-semibold">{s.partners}</h2>
+      <p className="text-sm text-muted-foreground">{s.partnersHint}</p>
+      <ul className="-mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pb-2">
+        {partners.map((x) => (
+          <li key={x.id} className="flex w-24 shrink-0 flex-col items-center gap-1 text-center">
+            <span className="relative">
+              <PartnerAvatar partner={x} size={64} />
+              <span className="absolute -right-1 -bottom-1 text-lg leading-none">{x.flag}</span>
+            </span>
+            <span className="text-sm font-medium leading-tight">{x.name[lang]}</span>
+            <span className="text-[11px] leading-tight text-muted-foreground">{x.accent[lang]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Setup({
+  topic,
+  t,
+  s,
+  lang,
+  channel,
+  href,
+  onClose,
+}: {
+  topic: ClubTopic;
+  t: T;
+  s: SpeakText;
+  lang: Locale;
+  channel: Channel;
+  href: string;
+  onClose: () => void;
+}) {
   const router = useRouter();
+  const [partner, setPartner] = useState<Partner>(partners[0]);
   const [mode, setMode] = useState<Mode>("discuss");
   const [side, setSide] = useState<0 | 1>(0);
   const [strict, setStrict] = useState<Strictness>("balanced");
@@ -135,9 +215,17 @@ function Setup({ topic, t, lang, talkHref, onClose }: { topic: ClubTopic; t: T; 
   const [minutes, setMinutes] = useState(15);
 
   function start() {
-    const prefs: ClubPrefs = { topic: topic.id, mode: topic.sides ? mode : "discuss", side, strict, expl, minutes };
+    const prefs: ClubPrefs = {
+      topic: topic.id,
+      mode: topic.sides ? mode : "discuss",
+      side,
+      strict,
+      expl,
+      minutes,
+      partner: channel === "voice" ? partner.id : "assel",
+    };
     saveClubPrefs(prefs);
-    router.push(`${talkHref}/${topic.id}`);
+    router.push(`${href}/${topic.id}`);
   }
 
   return (
@@ -163,6 +251,36 @@ function Setup({ topic, t, lang, talkHref, onClose }: { topic: ClubTopic; t: T; 
             <XIcon className="size-4" />
           </button>
         </div>
+
+        {channel === "voice" && (
+          <Group label={s.partner}>
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+              {partners.map((x) => (
+                <button
+                  key={x.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={partner.id === x.id}
+                  onClick={() => setPartner(x)}
+                  className={cn(
+                    "flex w-20 shrink-0 flex-col items-center gap-1 rounded-2xl border p-2 text-center transition",
+                    partner.id === x.id ? "border-brand bg-brand-soft" : "hover:bg-muted",
+                  )}
+                >
+                  <span className="relative">
+                    <PartnerAvatar partner={x} size={44} />
+                    <span className="absolute -right-1 -bottom-1 text-sm leading-none">{x.flag}</span>
+                  </span>
+                  <span className="text-xs font-medium leading-tight">{x.name[lang]}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              <span className="font-medium text-foreground">{partner.accent[lang]}</span> · {partner.about[lang]}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">{s.partnerHint}</p>
+          </Group>
+        )}
 
         {topic.sides && (
           <Group label={t.format}>
@@ -227,8 +345,8 @@ function Setup({ topic, t, lang, talkHref, onClose }: { topic: ClubTopic; t: T; 
         </div>
 
         <button className={cn(buttonVariants({ size: "xl" }), "mt-6 w-full")} onClick={start}>
-          <MicIcon className="size-4" />
-          {t.start}
+          {channel === "voice" ? <MicIcon className="size-4" /> : <KeyboardIcon className="size-4" />}
+          {channel === "voice" ? s.startVoice : s.startChat}
         </button>
       </div>
     </div>

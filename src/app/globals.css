@@ -160,3 +160,22 @@
     text-wrap: balance;
   }
 }
+/* Games: a short shake on a wrong answer (components/games). */
+@keyframes lso-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+.lso-shake {
+  animation: lso-shake 0.4s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lso-shake { animation: none; }
+}
+
+/* Speaking club: partner avatar animations */
+@keyframes talk-ring { 50% { transform: scale(1.035); } }
+@keyframes nod { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(2px) rotate(-1.5deg); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes mouth { from { transform: scaleY(0.35); } to { transform: scaleY(1.1); } }
+@keyframes mic-wave { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(1.6); opacity: 0; } }

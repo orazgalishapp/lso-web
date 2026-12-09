@@ -11,7 +11,7 @@ export default async function LoginPage() {
   const lang = await getLocale();
   const dict = await getDictionary();
   return (
-    <AuthCard title={dict.auth.loginTitle} subtitle={dict.auth.loginSubtitle} demoNotice={dict.common.demoNotice}>
+    <AuthCard title={dict.auth.loginTitle} subtitle={dict.auth.loginSubtitle}>
       <LoginForm lang={lang} dict={dict} />
     </AuthCard>
   );

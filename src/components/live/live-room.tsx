@@ -28,6 +28,10 @@ import { STAGE_MIN, type LessonView } from "@/lib/live-lessons";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { cn } from "@/lib/utils";
 import { avatarColor, fmtClock, hideContacts, readRoomPrefs, useMounted } from "./helpers";
+import { useLessonCall } from "./use-lesson-call";
+import { LessonGame } from "./lesson-game";
+import type { Answer, Round } from "@/lib/lesson-games";
+import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
 
 type T = Dictionary["app"]["room"];
 type Msg = { id: number; from: "tutor" | "me"; text: string; hidden?: boolean };
@@ -38,6 +42,8 @@ type Props = {
   langLabel: string;
   leaveHref: string;
   checkHref: string;
+  /** A real lesson: connect to its video room (the demo script is off). */
+  live?: { bookingId: string; recording: Consent };
 };
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -53,11 +59,12 @@ export function LiveRoom(props: Props) {
   return <Room {...props} />;
 }
 
-function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
+function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live }: Props) {
   const router = useRouter();
   const tutor = lesson.tutor.name;
   const [prefs] = useState(readRoomPrefs);
-  const recording = prefs.record; // the tutor has agreed in the demo, so the student's answer decides
+  // Demo: the tutor has agreed, so the student's answer decides. Real lessons: LiveKit says if the room is recorded.
+  const rec = useRecordingConsent(live?.bookingId ?? null, live?.recording ?? null, lang);
 
   const [mic, setMic] = useState(prefs.mic);
   const [cam, setCam] = useState(prefs.cam);
@@ -89,6 +96,30 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
   };
   const tutorSays = (text: string) => setChat((c) => [...c, { id: ++msgId.current, from: "tutor", text }]);
 
+  // Real lesson: video room + everything the tutor sends (slides, stage, chat, words, games).
+  const [game, setGame] = useState<{ round: Round; answer: Answer | null } | null>(null);
+  const [sentSlide, setSentSlide] = useState<{ slide: LessonView["slides"][number]; total: number } | null>(null);
+  const call = useLessonCall(live?.bookingId ?? null, { mic: prefs.mic, cam: prefs.cam && !prefs.audioOnly }, (m) => {
+    if (m.type === "slide") {
+      setSlide(m.index);
+      setSentSlide(m.slide ? { slide: m.slide, total: m.total ?? lesson.slides.length } : null);
+    }
+    else if (m.type === "stage") setStage(m.index);
+    else if (m.type === "chat") tutorSays(m.text);
+    else if (m.type === "vocab") setVocab(m.words);
+    else if (m.type === "game:start") setGame({ round: m.round, answer: null });
+    else if (m.type === "game:stop") setGame(null);
+    else if (m.type === "consent") rec.setTheirs(m.granted);
+  });
+  const recording = live ? call.recording : prefs.record;
+  const tutorSpeaking = live ? call.otherSpeaking : speaking;
+  const tutorTrack = live ? call.otherVideo : null;
+  const waiting = !live
+    ? t.tutorVideo
+    : !call.other
+      ? lang === "kk" ? `${tutor} күтілуде…` : `Ждём: ${tutor}…`
+      : lang === "kk" ? `${tutor} · камера өшірулі` : `${tutor} · камера выключена`;
+
   // Lesson clock.
   useEffect(() => {
     const id = setInterval(() => setElapsed((e) => e + 1), 1000);
@@ -97,6 +128,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
 
   // Demo script for the tutor's side.
   useEffect(() => {
+    if (live) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const at = (sec: number, fn: () => void) => timers.push(setTimeout(fn, sec * 1000));
     const talk = (ms: number) => {
@@ -130,12 +162,12 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
     });
     at(75, () => (setSlide(null), talk(6000)));
     return () => timers.forEach(clearTimeout);
-  }, [lesson]);
+  }, [lesson, live]);
 
   // Own camera (real, if the student allowed it).
   const showCam = cam && !audioOnly;
   useEffect(() => {
-    if (!showCam) return;
+    if (!showCam || live) return;
     let stream: MediaStream | null = null;
     let cancelled = false;
     navigator.mediaDevices
@@ -156,13 +188,48 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showCam]);
 
+  // Real lesson: camera, microphone and own picture go through the video room.
+  useEffect(() => {
+    if (!live || call.status !== "connected") return;
+    call.setCam(showCam).then((ok) => {
+      if (!ok && showCam) {
+        setCam(false);
+        say(t.camError);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showCam, call.status]);
+  useEffect(() => {
+    if (live && call.status === "connected") call.setMic(mic);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mic, call.status]);
+  useEffect(() => {
+    const el = selfRef.current;
+    if (!live || !el || !call.localVideo) return;
+    call.localVideo.attach(el);
+    return () => void call.localVideo?.detach(el);
+  }, [live, call.localVideo]);
+
   // Screen sharing.
   useEffect(() => {
-    if (sharing && shareRef.current) shareRef.current.srcObject = shareStream.current;
-  }, [sharing]);
+    if (!sharing || !shareRef.current) return;
+    if (live) call.localScreen?.attach(shareRef.current);
+    else shareRef.current.srcObject = shareStream.current;
+  }, [sharing, live, call.localScreen]);
+  // Stopped from the browser's own "Stop sharing" bar.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- follows the room's state
+    if (live && sharing && !call.localScreen) setSharing(false);
+  }, [live, sharing, call.localScreen]);
   useEffect(() => () => shareStream.current?.getTracks().forEach((tr) => tr.stop()), []);
 
   async function toggleShare() {
+    if (live) {
+      const ok = await call.setScreen(!sharing);
+      if (ok) setSharing(!sharing);
+      else if (!sharing) say(t.shareError);
+      return;
+    }
     if (sharing) {
       shareStream.current?.getTracks().forEach((tr) => tr.stop());
       shareStream.current = null;
@@ -204,6 +271,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
     const res = hideContacts(text);
     setChat((c) => [...c, { id: ++msgId.current, from: "me", text: res.text, hidden: res.hidden }]);
     setDraft("");
+    if (live) return call.send({ type: "chat", text: res.text });
     if (!replied.current) {
       replied.current = true;
       setTimeout(() => tutorSays("Nice! 👍 Let's talk about it."), 2500);
@@ -218,21 +286,23 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
     } else say(t.problemSent);
   }
 
-  const current = slide !== null ? lesson.slides[slide] : undefined;
+  const current = slide !== null ? (sentSlide?.slide ?? lesson.slides[slide]) : undefined;
+  const slideCount = sentSlide?.total ?? lesson.slides.length;
   const total = lesson.durationMin;
+
+  if (live && call.status === "error") return <RoomClosed error={call.error} params={call.errorParams} lang={lang} backHref={leaveHref} />;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-[#121118] text-white">
       {/* Top bar: topic, clock, stage, recording */}
       <header className="flex h-14 shrink-0 items-center gap-3 px-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-sm font-bold">L</span>
           <div className="min-w-0 leading-tight">
             <p className="truncate text-sm font-semibold">{lesson.topic}</p>
             <p className="truncate text-xs text-white/50">
               {tutor} · <span className="tabular-nums md:hidden">{fmtClock(elapsed)}</span>
               <span className="md:hidden"> · {t.stages[stage]}</span>
-              <span className="hidden md:inline">LSO English</span>
+              <span className="hidden md:inline">UiLearn</span>
             </p>
           </div>
         </div>
@@ -258,14 +328,18 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          {recording && (
-            <span className="flex items-center gap-1.5 rounded-full bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-300">
-              <i className="size-2 animate-pulse rounded-full bg-red-500" />
-              <span className="hidden sm:inline">{t.recording}</span>
-            </span>
+          {live ? (
+            <RecordingControl lang={lang} other={tutor} isRecording={call.recording} rec={rec} onChanged={(granted) => call.send({ type: "consent", granted })} />
+          ) : (
+            recording && (
+              <span className="flex items-center gap-1.5 rounded-full bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-300">
+                <i className="size-2 animate-pulse rounded-full bg-red-500" />
+                <span className="hidden sm:inline">{t.recording}</span>
+              </span>
+            )
           )}
           <span title={t.connection} className="hidden sm:block">
-            <WifiIcon className="size-4 text-mint" />
+            <WifiIcon className={cn("size-4", live && call.status !== "connected" ? "animate-pulse text-amber-300" : "text-mint")} />
           </span>
           <Suspense fallback={null}>
             <LangSwitch lang={lang} label={langLabel} />
@@ -286,19 +360,33 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
                 </button>
               </div>
             </>
+          ) : live && call.otherScreen ? (
+            <VideoTrackView track={call.otherScreen} contain className="size-full bg-black" />
           ) : current ? (
             <SlideView
               slide={current}
-              caption={`${fill(t.slide, { i: slide! + 1, n: lesson.slides.length })} · ${fill(t.showsSlides, { name: tutor })}`}
+              caption={`${fill(t.slide, { i: slide! + 1, n: slideCount })} · ${fill(t.showsSlides, { name: tutor })}`}
             />
           ) : (
-            <TutorTile name={tutor} speaking={speaking} big note={t.tutorVideo} />
+            <TutorTile name={tutor} speaking={tutorSpeaking} big note={waiting} track={tutorTrack} />
           )}
 
-          {(current || sharing) && (
+          {(current || sharing || (live && call.otherScreen)) && (
             <div className="absolute top-3 right-3 h-24 w-36 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 sm:h-28 sm:w-44">
-              <TutorTile name={tutor} speaking={speaking} />
+              <TutorTile name={tutor} speaking={tutorSpeaking} track={tutorTrack} />
             </div>
+          )}
+
+          {game && (
+            <LessonGame
+              round={game.round}
+              answer={game.answer}
+              lang={lang}
+              onAnswer={(a) => {
+                setGame((g) => (g && g.answer === null ? { ...g, answer: a } : g));
+                call.send({ type: "game:answer", answer: a });
+              }}
+            />
           )}
 
           {/* Own picture */}
@@ -486,7 +574,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
                   <button onClick={() => setDialog(null)} className="h-11 rounded-full border font-medium hover:bg-muted">
                     {t.stay}
                   </button>
-                  <button onClick={() => router.push(leaveHref)} className="h-11 rounded-full bg-red-500 font-medium text-white hover:bg-red-600">
+                  <button onClick={() => void call.leave().then(() => router.push(leaveHref))} className="h-11 rounded-full bg-red-500 font-medium text-white hover:bg-red-600">
                     {t.leaveCta}
                   </button>
                 </div>
@@ -519,9 +607,37 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref }: Props) {
   );
 }
 
-export function TutorTile({ name, speaking, big, note }: { name: string; speaking: boolean; big?: boolean; note?: string }) {
+type AttachableTrack = { attach(el: HTMLMediaElement): HTMLMediaElement; detach(el: HTMLMediaElement): HTMLMediaElement };
+
+/** Shows a LiveKit video track (the other person's camera or screen). */
+export function VideoTrackView({ track, contain, className }: { track: AttachableTrack; contain?: boolean; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    track.attach(el);
+    return () => void track.detach(el);
+  }, [track]);
+  return <video ref={ref} autoPlay playsInline muted className={cn(contain ? "object-contain" : "object-cover", className)} />;
+}
+
+export function TutorTile({
+  name,
+  speaking,
+  big,
+  note,
+  track,
+}: {
+  name: string;
+  speaking: boolean;
+  big?: boolean;
+  note?: string;
+  /** Real lesson: the person's camera. Without it, the avatar is shown. */
+  track?: AttachableTrack | null;
+}) {
   return (
     <div className="relative grid size-full place-items-center bg-[radial-gradient(circle_at_30%_25%,#34315f,#1C1B24_70%)]">
+      {track && <VideoTrackView track={track} className="absolute inset-0 size-full" />}
       <span className="relative grid place-items-center">
         {speaking && (
           <span
@@ -550,7 +666,35 @@ export function TutorTile({ name, speaking, big, note }: { name: string; speakin
           </span>
         )}
       </span>
-      {note && <span className="absolute top-3 left-3 text-xs text-white/35">{note}</span>}
+      {note && !track && <span className="absolute top-3 left-3 text-xs text-white/35">{note}</span>}
+    </div>
+  );
+}
+
+/** A real lesson whose room cannot be entered (not open yet, cancelled, not signed in, API down). */
+export function RoomClosed({ error, params, lang, backHref }: { error: string | null; params: Record<string, unknown>; lang: Locale; backHref: string }) {
+  const kk = lang === "kk";
+  const at = (v: unknown) => (typeof v === "string" ? new Date(v).toLocaleTimeString(kk ? "kk-KZ" : "ru-RU", { hour: "2-digit", minute: "2-digit" }) : "—");
+  const [now] = useState(() => Date.now());
+  const opensLater = error === "room_not_open" && typeof params.opensAt === "string" && new Date(params.opensAt).getTime() > now;
+  const text =
+    error === "room_not_open"
+      ? opensLater
+        ? kk ? `Бөлме ${at(params.opensAt)}-да ашылады (сабаққа 10 минут қалғанда).` : `Комната откроется в ${at(params.opensAt)} — за 10 минут до начала.`
+        : kk ? "Бұл сабақтың бөлмесі жабық." : "Комната этого урока уже закрыта."
+      : error === "unauthenticated"
+        ? kk ? "Сабаққа кіру үшін аккаунтқа кіріңіз." : "Войдите в аккаунт, чтобы зайти на урок."
+        : error === "not_found"
+          ? kk ? "Сабақ табылмады." : "Урок не найден."
+          : kk ? "Видеобайланысқа қосылу мүмкін болмады. Бетті жаңартып көріңіз." : "Не удалось подключиться к видеосвязи. Обновите страницу.";
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-[#121118] p-6 text-center text-white">
+      <div className="max-w-sm">
+        <p className="text-lg font-semibold">{text}</p>
+        <Link href={error === "unauthenticated" ? `/${lang}/login` : backHref} className="mt-5 inline-flex h-11 items-center rounded-full bg-brand px-5 font-medium">
+          {error === "unauthenticated" ? (kk ? "Кіру" : "Войти") : kk ? "Менің сабақтарым" : "Мои уроки"}
+        </Link>
+      </div>
     </div>
   );
 }

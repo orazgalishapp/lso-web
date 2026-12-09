@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { sampleTutors, type SampleTutor } from "@/lib/tutors";
+import type { Booking, LessonPlan as ApiLessonPlan, LessonPlanContent } from "@/lib/api/client";
 
 /**
  * Lessons with a live (human) tutor — demo data until booking and video exist.
@@ -219,10 +220,82 @@ export function lessonView(l: LiveLesson, lang: Locale) {
     slides: l.slides ?? [],
     vocab: (l.vocab ?? []).map((v) => ({ en: v.en, tr: v.tr[lang] })),
     tutor: { id: l.tutorId, name: tutor?.name ?? "—" },
+    /** Real lessons only (from the API): exact start time and whether I am the student or the tutor. */
+    startsAt: null as string | null,
+    myRole: "student" as "student" | "tutor",
+    /** Real lessons: the plan the tutor picked (null = none yet). */
+    plan: null as { id: string; title: string } | null,
   };
 }
 
 export type LessonView = ReturnType<typeof lessonView>;
+
+/** The demo lesson — also the starting point for "start from an example" in the plan builder. */
+export const SAMPLE_PLAN_LESSON = liveLessons[0];
+
+/** Topic shown for a real lesson whose tutor has not picked a plan yet. */
+const NO_PLAN_TOPIC = { ru: "Урок с преподавателем", kk: "Мұғаліммен сабақ" };
+
+/** A real booking from the API. `tutor` is the other person in the lesson. Slides and words come with the plan. */
+export function bookingLessonView(b: Booking, lang: Locale, now = Date.now()): LessonView {
+  const base = lessonView(SAMPLE_PLAN_LESSON, lang);
+  const start = new Date(b.startsAt).getTime();
+  const ended = !["booked", "in_progress"].includes(b.status) || now > new Date(b.room.closesAt).getTime();
+  return {
+    ...base,
+    id: b.id,
+    topic: b.plan?.title ?? NO_PLAN_TOPIC[lang],
+    goal: "",
+    slides: [],
+    vocab: [],
+    durationMin: Math.round((new Date(b.endsAt).getTime() - start) / 60_000),
+    startsInMin: ended ? null : Math.ceil((start - now) / 60_000),
+    daysAgo: ended ? Math.max(0, Math.floor((now - start) / 86_400_000)) : null,
+    rating: null,
+    note: null,
+    homework: null,
+    mistakes: [],
+    recording: b.recording.allowed,
+    tutor: { id: b.counterpart.id, name: b.counterpart.displayName || "—" },
+    startsAt: b.startsAt,
+    myRole: b.myRole,
+    plan: b.plan,
+  };
+}
+
+/** Puts a plan's title, goal, slides and words into a lesson view. */
+export function withPlan(v: LessonView, plan: ApiLessonPlan | null): LessonView {
+  if (!plan) return v;
+  const c = plan.content;
+  return { ...v, topic: plan.title, goal: c.goal, slides: c.slides, vocab: c.vocab };
+}
+
+/** The demo plan in one language, as plan-builder content ("start from an example"). */
+export function samplePlanContent(lang: Locale): { title: string; content: LessonPlanContent } {
+  const l = SAMPLE_PLAN_LESSON;
+  const p = l.plan!;
+  return {
+    title: l.topic,
+    content: {
+      goal: l.goal[lang],
+      stages: p.stages.map((s) => ({ say: [...s.say], student: s.student[lang], keys: [...s.keys] })),
+      slides: (l.slides ?? []).map((s) => ({ title: s.title, lines: [...s.lines] })),
+      vocab: (l.vocab ?? []).map((v) => ({ en: v.en, tr: v.tr[lang] })),
+      checklist: p.checklist.map((c) => c[lang]),
+      homework: p.homework.map((c) => c[lang]),
+    },
+  };
+}
+
+/** An empty plan body: 5 empty stages. */
+export const emptyPlanContent = (): LessonPlanContent => ({
+  goal: "",
+  stages: Array.from({ length: 5 }, () => ({ say: [], student: "", keys: [] })),
+  slides: [],
+  vocab: [],
+  checklist: [],
+  homework: [],
+});
 
 /** Tutor's view of a lesson: the plan and the student card in the tutor's language. */
 export function tutorView(l: LiveLesson, lang: Locale) {

@@ -8,9 +8,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
-import { Field, FormError, FormSuccess, Segmented } from "./fields";
-
-export const PHONE_KEY = "lso_signup_phone";
+import { api, ApiError, savePendingChallenge, type Challenge } from "@/lib/api/client";
+import { errorText } from "@/lib/api/messages";
+import { Field, FormError, Segmented } from "./fields";
 
 function isAdult(birthDate: string) {
   const birth = new Date(birthDate);
@@ -41,10 +41,10 @@ export function SignupForm({
   const [consentData, setConsentData] = useState(false);
   const [consentOffer, setConsentOffer] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const planName = dict.plans.items.find((p) => p.id === plan)?.name;
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
     const data = new FormData(e.currentTarget);
@@ -59,12 +59,37 @@ export function SignupForm({
       setError(a.under18);
       return;
     }
-    if (method === "phone") {
-      // Keep the number out of the URL; the code screen reads it from this tab only.
-      sessionStorage.setItem(PHONE_KEY, contact);
+    const password = String(data.get("password") ?? "");
+    if (method === "email" && password.length < 8) {
+      setError(errorText(new ApiError(400, "password_weak"), lang));
+      return;
+    }
+    setBusy(true);
+    try {
+      // Current versions of the documents the person agrees to (the server refuses outdated ones).
+      const { items } = await api<{ items: { kind: string; version: string }[] }>("/legal/documents");
+      const accepted = items.filter((d) => ["personal_data", "offer", "rules"].includes(d.kind)).map((d) => ({ kind: d.kind, version: d.version }));
+      const profile = {
+        displayName: String(data.get("name")).trim(),
+        birthDate: birth,
+        explainLang: explain,
+        uiLang: lang,
+        acceptedDocuments: accepted,
+        marketingOptIn: false,
+        intent: { ...(plan ? { planCode: plan } : {}), ...(afterTest ? { next: "test" } : {}) },
+      };
+      // Phone: a code by SMS. Email: a code by email; the account (with this password) appears only after the code.
+      const challenge =
+        method === "phone"
+          ? await api<Challenge>("/auth/phone/start", { body: { purpose: "signup", phone: contact, profile } })
+          : await api<Challenge>("/auth/email/signup", { body: { email: contact, password, profile } });
+      // Keep the contact out of the URL; the code screen reads it from this tab only.
+      savePendingChallenge({ ...challenge, contact });
       router.push(href(lang, "/signup/code"));
-    } else {
-      setDone(a.codeDone);
+    } catch (err) {
+      setError(errorText(err, lang));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -98,6 +123,9 @@ export function SignupForm({
         <>
           <Field id="email" label={a.email} type="email" autoComplete="email" required />
           <Field id="password" label={a.password} type="password" autoComplete="new-password" minLength={8} required />
+          <p className="-mt-3 text-xs text-muted-foreground">
+            {lang === "kk" ? "Кемінде 8 таңба. Email-ге код жібереміз — растаған соң аккаунт ашылады." : "Минимум 8 символов. Пришлём код на email — после подтверждения аккаунт будет создан."}
+          </p>
         </>
       )}
       <Field id="birth" label={a.birthDate} type="date" autoComplete="bday" required />
@@ -132,10 +160,9 @@ export function SignupForm({
       </div>
 
       <FormError message={error} />
-      <FormSuccess message={done} />
 
-      <Button type="submit" size="xl" className="w-full">
-        {method === "phone" ? a.getCode : a.createAccount}
+      <Button type="submit" size="xl" className="w-full" disabled={busy}>
+        {busy ? "…" : method === "phone" ? a.getCode : a.createAccount}
       </Button>
       <p className="text-center text-sm text-muted-foreground">
         {a.haveAccount}{" "}

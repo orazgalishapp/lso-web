@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return {
-    title: { default: dict.meta.title, template: "%s · LSO English" },
+    title: { default: dict.meta.title, template: "%s · UiLearn" },
     description: dict.meta.description,
   };
 }
