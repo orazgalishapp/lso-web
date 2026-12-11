@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeftIcon, CheckIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import { api, ApiError, type AvailabilityRule, type TutorSchedule } from "@/lib/api/client";
+import { TutorPaymentSettings } from "./tutor-payment-settings";
 import { errorText } from "@/lib/api/messages";
 import { addDays, kzDate, kzDay, kzMidnight } from "@/lib/kz-time";
 import { buttonVariants } from "@/components/ui/button";
@@ -191,6 +192,7 @@ export function MySchedule({ lang }: { lang: Locale }) {
       <BackLink lang={lang} text={t.back} />
       <h1 className="mt-3 text-2xl font-semibold sm:text-3xl">{t.title}</h1>
       <p className="mt-1 text-muted-foreground">{t.subtitle}</p>
+      <TutorPaymentSettings lang={lang} />
 
       <section className="mt-6 rounded-3xl bg-background p-5 shadow-soft sm:p-6">
         <h2 className="text-lg font-semibold">{t.week}</h2>

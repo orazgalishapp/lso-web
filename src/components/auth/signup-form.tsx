@@ -28,15 +28,19 @@ export function SignupForm({
   dict,
   plan,
   afterTest,
+  asTutor = false,
 }: {
   lang: Locale;
   dict: Dictionary;
   plan?: string;
   afterTest: boolean;
+  /** Teacher sign-up (from «Преподаватели» → «Стать преподавателем»): the account gets the tutor role. */
+  asTutor?: boolean;
 }) {
   const a = dict.auth;
   const router = useRouter();
-  const [method, setMethod] = useState<"phone" | "email">("phone");
+  // Email only for now (decided 2026-12-11; SMS is switched off on the API: PHONE_AUTH=off).
+  const method = "email" as const;
   const [explain, setExplain] = useState<Locale>(lang);
   const [consentData, setConsentData] = useState(false);
   const [consentOffer, setConsentOffer] = useState(false);
@@ -60,7 +64,7 @@ export function SignupForm({
       return;
     }
     const password = String(data.get("password") ?? "");
-    if (method === "email" && password.length < 8) {
+    if (password.length < 8) {
       setError(errorText(new ApiError(400, "password_weak"), lang));
       return;
     }
@@ -76,13 +80,12 @@ export function SignupForm({
         uiLang: lang,
         acceptedDocuments: accepted,
         marketingOptIn: false,
-        intent: { ...(plan ? { planCode: plan } : {}), ...(afterTest ? { next: "test" } : {}) },
+        intent: asTutor
+          ? { role: "tutor" }
+          : { ...(plan ? { planCode: plan } : {}), ...(afterTest ? { next: "test" } : {}) },
       };
-      // Phone: a code by SMS. Email: a code by email; the account (with this password) appears only after the code.
-      const challenge =
-        method === "phone"
-          ? await api<Challenge>("/auth/phone/start", { body: { purpose: "signup", phone: contact, profile } })
-          : await api<Challenge>("/auth/email/signup", { body: { email: contact, password, profile } });
+      // A code by email; the account (with this password) appears only after the code.
+      const challenge = await api<Challenge>("/auth/email/signup", { body: { email: contact, password, profile } });
       // Keep the contact out of the URL; the code screen reads it from this tab only.
       savePendingChallenge({ ...challenge, contact });
       router.push(href(lang, "/signup/code"));
@@ -95,7 +98,14 @@ export function SignupForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
-      {(planName || afterTest) && (
+      {asTutor && (
+        <div className="rounded-2xl bg-brand-soft p-4 text-sm text-brand-dark">
+          {lang === "kk"
+            ? "Оқытушы аккаунты. Тіркелген соң профильді толтырыңыз: сабақ бағасы, Kaspi нөмірі немесе Kaspi Pay сілтемесі, кесте. Әкімші тексеріп, мақұлдаған соң оқушылар сізді каталогтан көреді."
+            : "Аккаунт преподавателя. После регистрации заполните профиль: цена урока, номер Kaspi или ссылка Kaspi Pay, расписание. После проверки администратором ученики увидят вас в каталоге."}
+        </div>
+      )}
+      {!asTutor && (planName || afterTest) && (
         <div className="flex flex-wrap gap-2 text-sm">
           {planName && (
             <span className="rounded-full bg-brand-soft px-3 py-1 font-medium text-brand-dark">
@@ -106,28 +116,12 @@ export function SignupForm({
         </div>
       )}
 
-      <Segmented
-        label={a.signupTitle}
-        value={method}
-        onChange={setMethod}
-        options={[
-          { value: "phone", label: a.byPhone },
-          { value: "email", label: a.byEmail },
-        ]}
-      />
-
       <Field id="name" label={a.name} autoComplete="given-name" required />
-      {method === "phone" ? (
-        <Field id="phone" label={a.phone} type="tel" inputMode="tel" autoComplete="tel" placeholder="+7 7__ ___ __ __" required />
-      ) : (
-        <>
-          <Field id="email" label={a.email} type="email" autoComplete="email" required />
-          <Field id="password" label={a.password} type="password" autoComplete="new-password" minLength={8} required />
-          <p className="-mt-3 text-xs text-muted-foreground">
-            {lang === "kk" ? "Кемінде 8 таңба. Email-ге код жібереміз — растаған соң аккаунт ашылады." : "Минимум 8 символов. Пришлём код на email — после подтверждения аккаунт будет создан."}
-          </p>
-        </>
-      )}
+      <Field id="email" label={a.email} type="email" autoComplete="email" required />
+      <Field id="password" label={a.password} type="password" autoComplete="new-password" minLength={8} required />
+      <p className="-mt-3 text-xs text-muted-foreground">
+        {lang === "kk" ? "Кемінде 8 таңба. Email-ге код жібереміз — растаған соң аккаунт ашылады." : "Минимум 8 символов. Пришлём код на email — после подтверждения аккаунт будет создан."}
+      </p>
       <Field id="birth" label={a.birthDate} type="date" autoComplete="bday" required />
 
       <div className="space-y-1.5">
@@ -162,7 +156,7 @@ export function SignupForm({
       <FormError message={error} />
 
       <Button type="submit" size="xl" className="w-full" disabled={busy}>
-        {busy ? "…" : method === "phone" ? a.getCode : a.createAccount}
+        {busy ? "…" : a.createAccount}
       </Button>
       <p className="text-center text-sm text-muted-foreground">
         {a.haveAccount}{" "}
@@ -170,6 +164,14 @@ export function SignupForm({
           {a.loginLink}
         </Link>
       </p>
+      {!asTutor && (
+        <p className="text-center text-sm text-muted-foreground">
+          {lang === "kk" ? "Оқытушысыз ба?" : "Вы преподаватель?"}{" "}
+          <Link href={`${href(lang, "/signup")}?role=tutor`} className="font-medium text-brand hover:underline">
+            {lang === "kk" ? "Оқытушы ретінде тіркелу" : "Зарегистрироваться как преподаватель"}
+          </Link>
+        </p>
+      )}
     </form>
   );
 }

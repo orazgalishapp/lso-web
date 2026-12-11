@@ -254,6 +254,7 @@ function Upcoming({
           {plans && l.startsAt && l.myRole === "tutor" && <PlanPicker l={l} lang={lang} plans={plans} onBooking={onBooking} onToast={onToast} />}
         </div>
       </div>
+      {l.payment && l.myRole && <LessonPayment l={l} lang={lang} onBooking={onBooking} onToast={onToast} />}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {w?.soon ? (
@@ -283,6 +284,131 @@ function Upcoming({
         </button>
       </div>
     </article>
+  );
+}
+
+const PAY = {
+  ru: {
+    price: "Цена урока",
+    noPrice: "цену назовёт преподаватель",
+    payTo: "Оплата напрямую преподавателю",
+    transfer: "Перевод Kaspi на номер",
+    payLink: "Оплатить через Kaspi Pay",
+    copy: "Скопировать",
+    copied: "Номер скопирован",
+    iPaid: "Я оплатил(а)",
+    paidMark: "Вы отметили оплату",
+    received: "Оплату получил(а)",
+    receivedMark: "Преподаватель подтвердил оплату",
+    studentPaid: "Ученик отметил: оплатил",
+    studentNotYet: "Ученик ещё не отметил оплату",
+    youConfirmed: "Вы подтвердили получение",
+    note: "UiLearn не принимает деньги за уроки — платёж идёт напрямую преподавателю.",
+  },
+  kk: {
+    price: "Сабақ бағасы",
+    noPrice: "бағаны оқытушы айтады",
+    payTo: "Оқытушыға тікелей төлем",
+    transfer: "Kaspi аударымы, нөмір",
+    payLink: "Kaspi Pay арқылы төлеу",
+    copy: "Көшіру",
+    copied: "Нөмір көшірілді",
+    iPaid: "Төледім",
+    paidMark: "Сіз төлемді белгіледіңіз",
+    received: "Төлемді алдым",
+    receivedMark: "Оқытушы төлемді растады",
+    studentPaid: "Оқушы белгіледі: төледі",
+    studentNotYet: "Оқушы төлемді әлі белгілеген жоқ",
+    youConfirmed: "Сіз алғаныңызды растадыңыз",
+    note: "UiLearn сабақ үшін ақша қабылдамайды — төлем тікелей оқытушыға түседі.",
+  },
+};
+const fmtPhone = (e164: string) => e164.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, "+7 $1 $2 $3 $4");
+
+/** Real lesson: the price and how to pay the tutor directly; "I paid" (student) and "Received" (tutor) marks. */
+function LessonPayment({
+  l,
+  lang,
+  onBooking,
+  onToast,
+}: {
+  l: LessonView;
+  lang: Locale;
+  onBooking: (b: Booking) => void;
+  onToast: (s: string) => void;
+}) {
+  const t = PAY[lang];
+  const [pay, setPay] = useState(l.payment!);
+  const [busy, setBusy] = useState(false);
+  const student = l.myRole === "student";
+
+  async function mark(kind: "sent" | "received") {
+    setBusy(true);
+    try {
+      const b = await api<Booking>(`/bookings/${l.id}/payment/${kind}`, { body: {} });
+      setPay(b.payment);
+      onBooking(b);
+    } catch (err) {
+      onToast(errorText(err, lang));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-4 rounded-2xl bg-page p-4 text-sm">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span className="font-medium">{student ? t.payTo : t.price}</span>
+        <span className="text-base font-semibold">{pay.priceKzt != null ? `${pay.priceKzt.toLocaleString("ru-RU")} ₸` : <span className="text-sm font-normal text-muted-foreground">{t.noPrice}</span>}</span>
+      </div>
+      {student && (pay.kaspiPhone || pay.kaspiPayUrl) && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {pay.kaspiPhone && (
+            <>
+              <span className="text-muted-foreground">{t.transfer}</span>
+              <b className="font-semibold tabular-nums">{fmtPhone(pay.kaspiPhone)}</b>
+              <button
+                className={cn(buttonVariants({ variant: "ghost" }), "h-8 px-2")}
+                onClick={() => navigator.clipboard?.writeText(pay.kaspiPhone!).then(() => onToast(t.copied), () => undefined)}
+              >
+                {t.copy}
+              </button>
+            </>
+          )}
+          {pay.kaspiPayUrl && (
+            <a href={pay.kaspiPayUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "h-9")}>
+              {t.payLink}
+            </a>
+          )}
+        </div>
+      )}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {student ? (
+          pay.studentPaidAt ? (
+            <span className="rounded-full bg-mint-soft px-3 py-1 text-xs font-medium text-success">✓ {t.paidMark}</span>
+          ) : (
+            <button className={cn(buttonVariants(), "h-9")} disabled={busy} onClick={() => mark("sent")}>
+              {t.iPaid}
+            </button>
+          )
+        ) : (
+          <>
+            <span className={cn("rounded-full px-3 py-1 text-xs font-medium", pay.studentPaidAt ? "bg-sun-soft" : "bg-muted text-muted-foreground")}>
+              {pay.studentPaidAt ? t.studentPaid : t.studentNotYet}
+            </span>
+            {pay.tutorReceivedAt ? (
+              <span className="rounded-full bg-mint-soft px-3 py-1 text-xs font-medium text-success">✓ {t.youConfirmed}</span>
+            ) : (
+              <button className={cn(buttonVariants({ variant: "outline" }), "h-9")} disabled={busy} onClick={() => mark("received")}>
+                {t.received}
+              </button>
+            )}
+          </>
+        )}
+        {student && pay.tutorReceivedAt && <span className="rounded-full bg-mint-soft px-3 py-1 text-xs font-medium text-success">✓ {t.receivedMark}</span>}
+      </div>
+      {student && <p className="mt-2 text-xs text-muted-foreground">{t.note}</p>}
+    </div>
   );
 }
 
@@ -423,6 +549,11 @@ function Past({
                 ))}
               </ul>
             </section>
+          )}
+          {l.payment && l.myRole && (
+            <div className="sm:col-span-2">
+              <LessonPayment l={l} lang={lang} onBooking={() => undefined} onToast={onToast} />
+            </div>
           )}
           {/* Real lesson: a recording may exist even if someone said "no" later (it covers the part before). */}
           {l.myRole && (

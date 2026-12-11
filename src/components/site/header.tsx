@@ -15,7 +15,6 @@ export function navLinks(lang: Locale, dict: Dictionary) {
     { href: href(lang, "/pricing"), label: dict.nav.pricing },
     { href: href(lang, "/business"), label: dict.nav.business },
     { href: href(lang, "/faq"), label: dict.nav.faq },
-    { href: href(lang, "/teach"), label: dict.nav.teach },
   ];
 }
 

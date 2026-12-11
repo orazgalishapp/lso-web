@@ -38,9 +38,11 @@ const T = {
   },
 };
 
-/** Where to go after signing in: tutors to their lessons, everyone else to the cabinet. */
+/** Where to go after signing in: admins to the admin area, tutors to their schedule and payment details, everyone else to the cabinet. */
 export function afterSignIn(res: SignedIn, lang: Locale) {
-  return href(lang, res.next.kind === "tutor_home" || res.user.roles.includes("tutor") ? "/app/lessons" : "/app");
+  if (res.user.roles.includes("admin")) return href(lang, "/admin");
+  if (res.next.kind === "tutor_home" || res.next.kind === "tutor_apply" || res.user.roles.includes("tutor")) return href(lang, "/app/lessons/schedule");
+  return href(lang, "/app");
 }
 export const welcome = (res: SignedIn, lang: Locale) => (lang === "kk" ? `Қош келдіңіз, ${res.user.displayName}!` : `Добро пожаловать, ${res.user.displayName}!`);
 

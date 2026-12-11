@@ -86,6 +86,28 @@ export type Booking = {
   plan: { id: string; title: string } | null;
   cancelledAt: string | null;
   lateCancel: boolean;
+  payment: BookingPayment;
+};
+
+/** Students pay the tutor directly (UiLearn never holds this money). Kaspi details only for this lesson's student. */
+export type TutorPaymentMethod = "kaspi_transfer" | "kaspi_pay";
+export type BookingPayment = {
+  priceKzt: number | null;
+  methods: TutorPaymentMethod[];
+  kaspiPhone: string | null;
+  kaspiPayUrl: string | null;
+  studentPaidAt: string | null;
+  tutorReceivedAt: string | null;
+};
+
+/** The tutor's own profile: price, Kaspi details and the UiLearn subscription (14 673 ₸/month). */
+export type MyTutorProfile = {
+  status: "applicant" | "approved" | "suspended" | "disabled";
+  bio: string;
+  lessonPriceKzt: number | null;
+  kaspiPhone: string | null;
+  kaspiPayUrl: string | null;
+  subscription: { status: "active" | "expiring" | "expired" | "none"; paidUntil: string | null; priceKzt: number };
 };
 
 /** A tutor's lesson plan (school template: always 5 stages). The student gets only goal, slides and words. */
@@ -111,7 +133,7 @@ export type LessonPlan = LessonPlanSummary & { content: LessonPlanContent };
 export type LessonPlanInput = { title: string; level: PlanLevel | null; content: LessonPlanContent };
 
 /** A tutor in the catalogue (first name only). */
-export type TutorCard = { id: string; displayName: string; bio: string; nextSlotAt: string | null };
+export type TutorCard = { id: string; displayName: string; bio: string; nextSlotAt: string | null; lessonPriceKzt: number | null; paymentMethods: TutorPaymentMethod[] };
 export type TutorSlots = { timezone: string; from: string; to: string; durationMin: number; slots: string[] };
 /** Week template: 1 = Monday … 7 = Sunday, "HH:MM" Kazakhstan time ("24:00" = end of day). */
 export type AvailabilityRule = { weekday: number; start: string; end: string };

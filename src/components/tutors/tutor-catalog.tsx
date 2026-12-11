@@ -82,6 +82,11 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
                     {t.checked}
                   </p>
                   {tu.bio && <p className="mt-2 text-sm text-muted-foreground">{tu.bio}</p>}
+                  {tu.lessonPriceKzt != null && (
+                    <p className="mt-2 text-sm font-semibold">
+                      {tu.lessonPriceKzt.toLocaleString("ru-RU")} ₸ <span className="font-normal text-muted-foreground">{lang === "kk" ? "/ сабақ · Kaspi арқылы тікелей" : "/ урок · напрямую через Kaspi"}</span>
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-3">
