@@ -69,10 +69,12 @@ export const welcome = (res: SignedIn, lang: Locale) => (lang === "kk" ? `Қош
 
 /** The code page's title: "Код из SMS" or "Код из письма", depending on where the code went (known only in the browser). */
 export function CodeHeading({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const [email, setEmail] = useState(false);
+  // Sign-in is email-only for now, so email is the default until this tab's challenge says otherwise.
+  const [email, setEmail] = useState(true);
   useEffect(() => {
+    const channel = readPendingChallenge()?.channel;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from this tab's storage
-    setEmail(readPendingChallenge()?.channel === "email");
+    if (channel) setEmail(channel === "email");
   }, []);
   const t = T[lang];
   return (

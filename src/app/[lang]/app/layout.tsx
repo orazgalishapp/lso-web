@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { SessionGate } from "@/components/app/session";
+import { AiConsentProvider } from "@/components/app/ai-consent";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -12,7 +13,9 @@ export default async function SignedInLayout({ children }: { children: React.Rea
   return (
     <Suspense fallback={null}>
       <SessionGate lang={lang} text={dict.session}>
-        {children}
+        <AiConsentProvider lang={lang} text={dict.aiConsent}>
+          {children}
+        </AiConsentProvider>
       </SessionGate>
     </Suspense>
   );
