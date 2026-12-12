@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
-import { api, ApiError, type LessonPlan, type LessonPlanContent, type LessonPlanInput, type PlanLevel } from "@/lib/api/client";
+import { api, ApiError, asPlanLevel, type LessonPlan, type LessonPlanContent, type LessonPlanInput, type PlanLevel } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { emptyPlanContent, samplePlanContent, STAGE_MIN } from "@/lib/live-lessons";
 import { buttonVariants } from "@/components/ui/button";
@@ -137,12 +137,12 @@ function toForm(title: string, level: PlanLevel | null, c: LessonPlanContent): F
   return {
     title,
     level,
-    goal: c.goal,
-    stages: c.stages.map((s) => ({ say: s.say.join("\n"), student: s.student, keys: s.keys.join("\n") })),
-    slides: c.slides.map((s) => ({ title: s.title, lines: s.lines.join("\n") })),
-    vocab: c.vocab.map((v) => ({ ...v })),
-    checklist: c.checklist.join("\n"),
-    homework: c.homework.join("\n"),
+    goal: c.goal ?? "",
+    stages: c.stages.map((s) => ({ say: (s.say ?? []).join("\n"), student: s.student ?? "", keys: (s.keys ?? []).join("\n") })),
+    slides: (c.slides ?? []).map((s) => ({ title: s.title, lines: (s.lines ?? []).join("\n") })),
+    vocab: (c.vocab ?? []).map((v) => ({ ...v })),
+    checklist: (c.checklist ?? []).join("\n"),
+    homework: (c.homework ?? []).join("\n"),
   };
 }
 
@@ -241,7 +241,7 @@ export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; 
       api<LessonPlan>(`/lesson-plans/${id}`)
         .then((p) => {
           if (off) return;
-          const f = toForm(p.title, p.level, p.content);
+          const f = toForm(p.title, asPlanLevel(p.level), p.content);
           setForm(f);
           setSavedJson(JSON.stringify(f));
         })
@@ -292,7 +292,7 @@ export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; 
         ? await api<LessonPlan>("/lesson-plans", { body: r.body })
         : await api<LessonPlan>(`/lesson-plans/${id}`, { method: "PUT", body: r.body });
       // Show what the server kept (trimmed, empty lines dropped).
-      const f = toForm(plan.title, plan.level, plan.content);
+      const f = toForm(plan.title, asPlanLevel(plan.level), plan.content);
       setForm(f);
       setSavedJson(JSON.stringify(f));
       setStatus({ kind: "saved" });

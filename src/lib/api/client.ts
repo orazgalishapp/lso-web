@@ -1,3 +1,4 @@
+import type { components } from "./schema";
 /**
  * Browser client for lso-api. Requests go to this site's `/api/v1/*`, which Next rewrites to the API
  * (next.config.ts), so the httpOnly session cookie is first-party. Contract: ~/lso-api/openapi/openapi.yaml.
@@ -51,95 +52,38 @@ function safeJson(text: string): unknown {
 }
 
 // ---------------------------------------------------------------- types used by the site
+// Generated from ~/lso-api/openapi/openapi.yaml (`npm run api:types`). Never edit schema.d.ts by hand.
 
-export type Role = "student" | "tutor" | "methodist" | "admin" | "company_hr";
-
-export type Me = { id: string; displayName: string; roles: Role[] };
-
-export type Challenge = {
-  challengeId: string;
-  /** Where the code went: SMS or email. */
-  channel: "sms" | "email";
-  purpose: "signup" | "login" | "password_reset";
-  destinationMasked: string;
-  codeLength: number;
-  resendAfterSec: number;
-  /** Local testing only (DEV_SHOW_CODES on the API). */
-  devCode?: string;
-};
-
-export type NextStep = { kind: "onboarding" | "test" | "checkout" | "tutor_apply" | "app" | "tutor_home" | "admin_home" | "restore_account" | "accept_terms"; planCode?: string };
-
-export type SignedIn = { result: "signed_in"; user: Me; next: NextStep; accountExisted: boolean };
-
-export type Booking = {
-  id: string;
-  kind: string;
-  status: string;
-  startsAt: string;
-  endsAt: string;
-  myRole: "student" | "tutor";
-  counterpart: { id: string; displayName: string };
-  room: { opensAt: string; closesAt: string };
-  recording: { mine: boolean | null; theirs: boolean | null; allowed: boolean };
-  /** The tutor's plan for this lesson; null until picked. */
-  plan: { id: string; title: string } | null;
-  cancelledAt: string | null;
-  lateCancel: boolean;
-  payment: BookingPayment;
-};
-
+export type Schemas = components["schemas"];
+export type ErrorCode = Schemas["ErrorCode"];
+export type Role = Schemas["Role"];
+export type Me = Schemas["Me"];
+export type Challenge = Schemas["Challenge"];
+export type NextStep = Schemas["NextStep"];
+export type SignedIn = Schemas["SignedIn"];
+export type Booking = Schemas["Booking"];
+export type BookingStatus = Schemas["BookingStatus"];
 /** Students pay the tutor directly (UiLearn never holds this money). Kaspi details only for this lesson's student. */
-export type TutorPaymentMethod = "kaspi_transfer" | "kaspi_pay";
-export type BookingPayment = {
-  priceKzt: number | null;
-  methods: TutorPaymentMethod[];
-  kaspiPhone: string | null;
-  kaspiPayUrl: string | null;
-  studentPaidAt: string | null;
-  tutorReceivedAt: string | null;
-};
-
+export type BookingPayment = Booking["payment"];
+export type TutorPaymentMethod = Schemas["TutorPaymentMethod"];
 /** The tutor's own profile: price, Kaspi details and the UiLearn subscription (14 673 ₸/month). */
-export type MyTutorProfile = {
-  status: "applicant" | "approved" | "suspended" | "disabled";
-  bio: string;
-  lessonPriceKzt: number | null;
-  kaspiPhone: string | null;
-  kaspiPayUrl: string | null;
-  subscription: { status: "active" | "expiring" | "expired" | "none"; paidUntil: string | null; priceKzt: number };
-};
-
+export type MyTutorProfile = Schemas["MyTutorProfile"];
 /** A tutor's lesson plan (school template: always 5 stages). The student gets only goal, slides and words. */
-export type PlanStage = { say: string[]; student: string; keys: string[] };
-export type LessonPlanContent = {
-  goal: string;
-  stages: PlanStage[];
-  slides: { title: string; lines: string[] }[];
-  vocab: { en: string; tr: string }[];
-  checklist: string[];
-  homework: string[];
-};
+export type LessonPlanContent = Schemas["LessonPlanContent"];
+export type PlanStage = LessonPlanContent["stages"][number];
+/** Plan levels the site offers (the API stores any string). */
 export type PlanLevel = "A1" | "A2" | "B1" | "B2" | "C1";
-export type LessonPlanSummary = {
-  id: string;
-  title: string;
-  level: PlanLevel | null;
-  counts: { slides: number; words: number };
-  createdAt: string;
-  updatedAt: string;
-};
-export type LessonPlan = LessonPlanSummary & { content: LessonPlanContent };
-export type LessonPlanInput = { title: string; level: PlanLevel | null; content: LessonPlanContent };
-
+export const asPlanLevel = (v: string | null): PlanLevel | null => (v && ["A1", "A2", "B1", "B2", "C1"].includes(v) ? (v as PlanLevel) : null);
+export type LessonPlanSummary = Schemas["LessonPlanSummary"];
+export type LessonPlan = Schemas["LessonPlan"];
+export type LessonPlanInput = Schemas["LessonPlanInput"];
 /** A tutor in the catalogue (first name only). */
-export type TutorCard = { id: string; displayName: string; bio: string; nextSlotAt: string | null; lessonPriceKzt: number | null; paymentMethods: TutorPaymentMethod[] };
+export type TutorCard = Schemas["TutorCard"];
 export type TutorSlots = { timezone: string; from: string; to: string; durationMin: number; slots: string[] };
 /** Week template: 1 = Monday … 7 = Sunday, "HH:MM" Kazakhstan time ("24:00" = end of day). */
-export type AvailabilityRule = { weekday: number; start: string; end: string };
-export type TutorSchedule = { timezone: string; rules: AvailabilityRule[]; timeOff: { id: string; startsAt: string; endsAt: string }[] };
-
-export type LessonTicket = { serverUrl: string; token: string; roomName: string; expiresAt: string; bookingId: string; role: "student" | "tutor" };
+export type AvailabilityRule = Schemas["AvailabilityRule"];
+export type TutorSchedule = Schemas["TutorSchedule"];
+export type LessonTicket = Schemas["LessonJoinTicket"];
 
 /** Real lesson ids are UUIDs; the demo ones look like "L-1041". */
 export const isRealLessonId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);

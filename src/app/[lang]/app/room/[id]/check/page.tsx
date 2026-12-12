@@ -8,6 +8,9 @@ import { DeviceCheck } from "@/components/live/device-check";
 import { RealDeviceCheck } from "@/components/live/real-lesson";
 import { isRealLessonId } from "@/lib/api/client";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export function generateStaticParams() {
   return liveLessons.map((l) => ({ id: l.id }));
 }

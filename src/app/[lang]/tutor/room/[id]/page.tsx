@@ -8,6 +8,9 @@ import { TutorRoom } from "@/components/live/tutor-room";
 import { RealTutorRoom } from "@/components/live/real-lesson";
 import { isRealLessonId } from "@/lib/api/client";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export function generateStaticParams() {
   return liveLessons.filter((l) => l.startsInMin !== undefined).map((l) => ({ id: l.id }));
 }

@@ -8,6 +8,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { ContinueCard } from "@/components/app/course-progress";
 import { TEACHER_FACE } from "@/lib/teacher";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getDictionary()).app.title };
 }

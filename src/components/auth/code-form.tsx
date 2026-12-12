@@ -9,6 +9,7 @@ import type { Dictionary } from "@/i18n/ru";
 import { api, clearPendingChallenge, readPendingChallenge, savePendingChallenge, type Challenge, type PendingChallenge, type SignedIn } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { FormError, FormSuccess } from "./fields";
+import { takeReturnPath } from "@/components/app/session";
 
 const LENGTH = 6;
 const RESEND_SECONDS = 45;
@@ -38,11 +39,31 @@ const T = {
   },
 };
 
-/** Where to go after signing in: admins to the admin area, tutors to their schedule and payment details, everyone else to the cabinet. */
+/**
+ * Where to go after signing in, following the API's `next.kind`. A cabinet page the person opened while signed out
+ * wins over the default (but never over restore / onboarding / test, which come first).
+ */
 export function afterSignIn(res: SignedIn, lang: Locale) {
-  if (res.user.roles.includes("admin")) return href(lang, "/admin");
-  if (res.next.kind === "tutor_home" || res.next.kind === "tutor_apply" || res.user.roles.includes("tutor")) return href(lang, "/app/lessons/schedule");
-  return href(lang, "/app");
+  const back = takeReturnPath(lang);
+  switch (res.next.kind) {
+    case "restore_account":
+      return href(lang, "/app/restore");
+    case "onboarding":
+      return href(lang, "/app/onboarding");
+    case "test":
+      return href(lang, "/app/test");
+    case "admin_home":
+      return back ?? href(lang, "/admin");
+    case "checkout":
+      return href(lang, "/app/billing");
+    case "tutor_apply":
+    case "tutor_home":
+      return back ?? href(lang, "/app/lessons");
+    default:
+      if (res.user.roles.includes("admin") && !back) return href(lang, "/admin");
+      if (res.user.roles.includes("tutor")) return back ?? href(lang, "/app/lessons");
+      return back ?? href(lang, "/app");
+  }
 }
 export const welcome = (res: SignedIn, lang: Locale) => (lang === "kk" ? `Қош келдіңіз, ${res.user.displayName}!` : `Добро пожаловать, ${res.user.displayName}!`);
 

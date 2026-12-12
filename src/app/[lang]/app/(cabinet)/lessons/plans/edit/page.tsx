@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { getLocale } from "@/i18n/dictionaries";
 import { PlanEditorRoute } from "@/components/plans/plan-editor";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLocale();
   return { title: lang === "kk" ? "Сабақ жоспары" : "План урока" };

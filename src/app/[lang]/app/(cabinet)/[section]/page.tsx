@@ -7,6 +7,9 @@ import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { buttonVariants } from "@/components/ui/button";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 /** Menu sections that are not built yet → «Скоро» page. Slug → key in dict.app.nav. */
 const SECTIONS = {
   "ai-teacher": "aiTeacher",

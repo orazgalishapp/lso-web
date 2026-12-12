@@ -7,6 +7,9 @@ import { getLesson, getLessons } from "@/lib/lessons";
 import { getTeacher } from "@/lib/teacher";
 import { LessonBoard } from "@/components/lesson-board/lesson-board";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 /** One page per lesson file — a new file in src/content/lessons/ gets its page at build time. */
 export async function generateStaticParams() {
   return (await getLessons()).map((l) => ({ id: l.lso_lesson }));

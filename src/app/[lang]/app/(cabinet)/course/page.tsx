@@ -3,6 +3,9 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLessons, summarize } from "@/lib/lessons";
 import { LessonList } from "@/components/app/course-progress";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getDictionary()).app.course.title };
 }

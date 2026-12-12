@@ -6,6 +6,9 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLiveLesson, liveLessons, tutorView } from "@/lib/live-lessons";
 import { TutorAfter } from "@/components/live/tutor-after";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export function generateStaticParams() {
   return liveLessons.map((l) => ({ id: l.id }));
 }

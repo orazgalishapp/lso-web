@@ -3,6 +3,9 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { LESSON_PACKAGE, lessonView, liveLessons } from "@/lib/live-lessons";
 import { MyLessons } from "@/components/live/my-lessons";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return { title: dict.app.lessons.title };

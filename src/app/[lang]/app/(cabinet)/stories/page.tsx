@@ -4,6 +4,9 @@ import { getTeacher } from "@/lib/teacher";
 import { HubTabs } from "@/components/games/hub-tabs";
 import { StoriesHub } from "@/components/stories/stories-hub";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return { title: dict.app.stories.title };

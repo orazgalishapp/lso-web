@@ -7,6 +7,9 @@ import { allClubTopics, getClubTopic } from "@/lib/club";
 import { getTeacher } from "@/lib/teacher";
 import { ClubTalk } from "@/components/club/club-talk";
 
+// Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
+export const instant = false;
+
 export function generateStaticParams() {
   return allClubTopics.map((t) => ({ topic: t.id }));
 }

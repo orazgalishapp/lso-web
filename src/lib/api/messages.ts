@@ -1,13 +1,18 @@
 import type { Locale } from "@/i18n/config";
-import { ApiError } from "./client";
+import { ApiError, type ErrorCode } from "./client";
 
-/** User-facing texts for API error codes. Kept here (not in the dictionaries) until the sign-in flow is final. */
-const TEXTS: Record<string, Record<Locale, string>> = {
+type Text = Record<Locale, string>;
+
+/**
+ * User-facing texts for every API error code. Typed against the contract's ErrorCode list, so after
+ * `npm run api:types` a new code without a ru + kk text fails the type check.
+ */
+const TEXTS: Record<ErrorCode | "network", Text> = {
   network: { ru: "Нет связи с сервером. Проверьте интернет и попробуйте снова.", kk: "Сервермен байланыс жоқ. Интернетті тексеріп, қайталап көріңіз." },
   service_unavailable: { ru: "Сервис временно недоступен. Попробуйте через минуту.", kk: "Қызмет уақытша қолжетімсіз. Бір минуттан кейін көріңіз." },
   phone_invalid: { ru: "Нужен казахстанский мобильный номер: +7 7__ ___ __ __.", kk: "Қазақстандық ұялы нөмір керек: +7 7__ ___ __ __." },
   phone_not_registered: { ru: "Аккаунта с этим номером нет. Зарегистрируйтесь.", kk: "Бұл нөмірмен аккаунт жоқ. Тіркеліңіз." },
-  under_18: { ru: "Регистрация доступна только с 18 лет.", kk: "Тіркелу тек 18 жастан бастап." },
+  under_16: { ru: "Регистрация доступна с 16 лет.", kk: "Тіркелу 16 жастан бастап." },
   consent_required: { ru: "Отметьте обязательные согласия.", kk: "Міндетті келісімдерді белгілеңіз." },
   consent_outdated: { ru: "Документы обновились. Обновите страницу и примите их снова.", kk: "Құжаттар жаңарды. Бетті жаңартып, қайта қабылдаңыз." },
   invalid_credentials: { ru: "Неверный email или пароль.", kk: "Email немесе құпиясөз қате." },
@@ -26,14 +31,27 @@ const TEXTS: Record<string, Record<Locale, string>> = {
   account_blocked: { ru: "Аккаунт заблокирован. Напишите в поддержку.", kk: "Аккаунт бұғатталған. Қолдау қызметіне жазыңыз." },
   challenge_required: { ru: "Подтвердите, что вы не робот, и попробуйте снова.", kk: "Робот емес екеніңізді растап, қайталаңыз." },
   room_not_open: { ru: "Комната урока сейчас закрыта.", kk: "Сабақ бөлмесі қазір жабық." },
-  not_found: { ru: "Урок не найден.", kk: "Сабақ табылмады." },
+  not_found: { ru: "Не найдено. Возможно, это уже удалено.", kk: "Табылмады. Бәлкім, ол өшірілген." },
   unauthenticated: { ru: "Войдите в аккаунт.", kk: "Аккаунтқа кіріңіз." },
   slot_taken: { ru: "Это время только что заняли. Выберите другое.", kk: "Бұл уақытты жаңа ғана алып қойды. Басқасын таңдаңыз." },
   booking_time_invalid: { ru: "На это время записаться нельзя. Выберите другое.", kk: "Бұл уақытқа жазылу мүмкін емес. Басқасын таңдаңыз." },
-  forbidden: { ru: "Это доступно только преподавателям.", kk: "Бұл тек мұғалімдерге қолжетімді." },
-  limit_reached: { ru: "Слишком много планов. Удалите старые.", kk: "Жоспар тым көп. Ескілерін өшіріңіз." },
+  forbidden: { ru: "Это действие вам недоступно.", kk: "Бұл әрекет сізге қолжетімсіз." },
+  limit_reached: { ru: "Достигнут лимит. Попробуйте позже или удалите старое.", kk: "Шекке жеттіңіз. Кейінірек көріңіз немесе ескісін өшіріңіз." },
   lesson_finished: { ru: "Урок уже закончился — план не поменять.", kk: "Сабақ аяқталды — жоспарды өзгерту мүмкін емес." },
+  email_not_verified: { ru: "Подтвердите email кодом из письма.", kk: "Email-ді хаттағы кодпен растаңыз." },
+  reauth_required: { ru: "Для этого действия нужен свежий код. Подтвердите вход ещё раз.", kk: "Бұл әрекет үшін жаңа код керек. Кіруді қайта растаңыз." },
+  idempotency_key_reused: { ru: "Этот запрос уже отправлен. Обновите страницу.", kk: "Бұл сұраныс жіберілген. Бетті жаңартыңыз." },
+  client_header_missing: { ru: "Обновите страницу и попробуйте снова.", kk: "Бетті жаңартып, қайталап көріңіз." },
+  payload_too_large: { ru: "Слишком большой объём. Сократите текст или файл.", kk: "Көлемі тым үлкен. Мәтінді немесе файлды қысқартыңыз." },
+  internal_error: { ru: "Что-то пошло не так. Попробуйте ещё раз.", kk: "Бірдеңе дұрыс болмады. Қайталап көріңіз." },
+  booking_not_cancellable: { ru: "Урок уже начался или отменён.", kk: "Сабақ басталып кеткен немесе болдырылмаған." },
+  complaint_not_allowed: { ru: "Пожаловаться можно в течение 14 дней после урока, один раз.", kk: "Шағымды сабақтан кейін 14 күн ішінде, бір рет қана жіберуге болады." },
+  account_has_future_lessons: { ru: "Сначала отмените будущие уроки с учениками.", kk: "Алдымен оқушылармен болашақ сабақтарды болдырмаңыз." },
+  subscription_required: { ru: "Нужна активная подписка преподавателя.", kk: "Оқытушының белсенді жазылымы қажет." },
+  ai_failed: { ru: "ИИ не ответил, попробуйте ещё раз.", kk: "ЖИ жауап бермеді, қайталап көріңіз." },
 };
+
+const isCode = (c: string): c is keyof typeof TEXTS => c in TEXTS;
 
 export function errorText(err: unknown, lang: Locale): string {
   let code = err instanceof ApiError ? err.code : "network";
@@ -44,7 +62,21 @@ export function errorText(err: unknown, lang: Locale): string {
     else if (/(^| )email/.test(fields)) code = "email_invalid";
     else if (/(^| )phone/.test(fields)) code = "phone_invalid";
   }
-  const t = TEXTS[code] ?? (err instanceof ApiError && err.status === 400 ? TEXTS.validation_failed : TEXTS.service_unavailable);
+  const t = isCode(code) ? TEXTS[code] : err instanceof ApiError && err.status === 400 ? TEXTS.validation_failed : TEXTS.service_unavailable;
+  const p = err instanceof ApiError ? err.params : {};
+  // Texts with numbers from params.
+  if (code === "account_has_future_lessons" && typeof p.lessons === "number") {
+    return lang === "kk" ? `Алдымен ${p.lessons} болашақ сабақты болдырмаңыз.` : `Сначала отмените уроков: ${p.lessons}.`;
+  }
+  if (code === "complaint_not_allowed" && p.reason === "too_early") {
+    return lang === "kk" ? "Сабақ басталған соң ғана шағым жіберуге болады." : "Пожаловаться можно после начала урока.";
+  }
+  if (code === "complaint_not_allowed" && (p.reason === "replied" || p.reason === "closed")) {
+    return lang === "kk" ? "Бұл шағымға жауап берілген немесе ол жабылған." : "На эту жалобу уже ответили или она закрыта.";
+  }
+  if (code === "rate_limited" && typeof p.retryAfterSec === "number" && p.retryAfterSec >= 3600) {
+    return lang === "kk" ? "Бұны күніне бір рет жасауға болады." : "Можно раз в сутки.";
+  }
   if (code === "code_invalid" && err instanceof ApiError && typeof err.params.attemptsLeft === "number") {
     return `${t[lang]} ${lang === "kk" ? "Қалған әрекет" : "Осталось попыток"}: ${err.params.attemptsLeft}`;
   }
