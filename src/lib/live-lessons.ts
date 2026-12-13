@@ -322,6 +322,9 @@ export function tutorView(l: LiveLesson, lang: Locale) {
     checklist: (p?.checklist ?? []).map((c) => c[lang]),
     homework: (p?.homework ?? []).map((c) => c[lang]),
     games: (p?.games ?? []).map((c) => c[lang]),
+    /** From AI-made plans (API 0.18.0): shown to the tutor at «new topic» and «practice». */
+    grammar: null as LessonPlanContent["grammar"] | null,
+    exercises: [] as NonNullable<LessonPlanContent["exercises"]>,
   };
 }
 

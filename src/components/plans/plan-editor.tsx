@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
@@ -62,6 +62,23 @@ const T = {
     errTooMany: "Слишком много пунктов в «{what}» (не больше {max}).",
     errTooLong: "Слишком длинная строка в «{what}» (не больше {max} символов).",
     loading: "Загружаем план…",
+    aiDraft: "Черновик собрал ИИ — проверьте его перед уроком.",
+    duration: "Длительность",
+    grammarTitle: "Грамматика",
+    grammarHint: "Короткое объяснение для ученика на двух языках.",
+    grammarName: "Тема",
+    explainRu: "Объяснение по-русски",
+    explainKk: "Объяснение по-казахски",
+    examples: "Примеры — по одному на строку",
+    addGrammar: "Добавить грамматику",
+    exercisesTitle: "Упражнения",
+    exercisesHint: "Ученик получает их без ответов. Ответы видите только вы.",
+    answer: "ответ",
+    imagesTitle: "Идеи картинок для слайдов",
+    imagesHint: "Подсказки только для вас: какую картинку поставить на слайд.",
+    slideN: "Слайд {n}",
+    example: "Пример",
+    inVideo: "Найти в видео",
   },
   kk: {
     back: "Менің жоспарларым",
@@ -109,6 +126,23 @@ const T = {
     errTooMany: "«{what}» ішінде тармақ тым көп ({max}-дан аспауы керек).",
     errTooLong: "«{what}» ішінде жол тым ұзын ({max} таңбадан аспауы керек).",
     loading: "Жоспар жүктелуде…",
+    aiDraft: "Жобаны ЖИ құрастырды — сабаққа дейін тексеріңіз.",
+    duration: "Ұзақтығы",
+    grammarTitle: "Грамматика",
+    grammarHint: "Оқушыға екі тілде қысқа түсіндірме.",
+    grammarName: "Тақырып",
+    explainRu: "Орысша түсіндірме",
+    explainKk: "Қазақша түсіндірме",
+    examples: "Мысалдар — әрқайсысы жаңа жолдан",
+    addGrammar: "Грамматика қосу",
+    exercisesTitle: "Жаттығулар",
+    exercisesHint: "Оқушы оларды жауапсыз алады. Жауаптарды тек сіз көресіз.",
+    answer: "жауабы",
+    imagesTitle: "Слайдтарға сурет идеялары",
+    imagesHint: "Тек өзіңізге арналған кеңес: слайдқа қандай сурет қою керек.",
+    slideN: "{n}-слайд",
+    example: "Мысал",
+    inVideo: "Видеодан табу",
   },
 };
 type Texts = (typeof T)["ru"];
@@ -122,10 +156,16 @@ type Form = {
   goal: string;
   stages: { say: string; student: string; keys: string }[];
   slides: { title: string; lines: string }[];
-  vocab: { en: string; tr: string }[];
+  vocab: Word[];
   checklist: string;
   homework: string;
+  durationMin: number | null;
+  grammar: { title: string; ru: string; kk: string; examples: string } | null;
+  /** AI-made parts the form shows but does not edit; sent back unchanged. */
+  exercises: NonNullable<LessonPlanContent["exercises"]>;
+  images: NonNullable<LessonPlanContent["images"]>;
 };
+type Word = NonNullable<LessonPlanContent["vocab"]>[number];
 
 const lines = (s: string) =>
   s
@@ -143,6 +183,10 @@ function toForm(title: string, level: PlanLevel | null, c: LessonPlanContent): F
     vocab: (c.vocab ?? []).map((v) => ({ ...v })),
     checklist: (c.checklist ?? []).join("\n"),
     homework: (c.homework ?? []).join("\n"),
+    durationMin: c.durationMin ?? null,
+    grammar: c.grammar ? { title: c.grammar.title, ru: c.grammar.explain?.ru ?? "", kk: c.grammar.explain?.kk ?? "", examples: (c.grammar.examples ?? []).join("\n") } : null,
+    exercises: c.exercises ?? [],
+    images: c.images ?? [],
   };
 }
 
@@ -159,7 +203,8 @@ function fromForm(f: Form, t: Texts): { body: LessonPlanInput } | { error: strin
     .filter((s) => s.title || s.lines.length);
   const missing = slides.findIndex((s) => !s.title);
   if (missing >= 0) return { error: fill(t.errSlideTitle, { n: missing + 1 }) };
-  const vocab = f.vocab.map((v) => ({ en: v.en.trim(), tr: v.tr.trim() })).filter((v) => v.en || v.tr);
+  // Keep the AI extras of each word (kk, ru, example, «find in video» link) when the word itself is unchanged.
+  const vocab = f.vocab.map((v) => ({ ...v, en: v.en.trim(), tr: v.tr.trim() })).filter((v) => v.en || v.tr);
   const half = vocab.findIndex((v) => !v.en || !v.tr);
   if (half >= 0) return { error: fill(t.errWord, { n: half + 1 }) };
   const checklist = lines(f.checklist);
@@ -176,7 +221,20 @@ function fromForm(f: Form, t: Texts): { body: LessonPlanInput } | { error: strin
     tooLong(t.homework, homework, LIMIT.line);
   if (problem) return { error: problem };
 
-  return { body: { title, level: f.level, content: { goal: f.goal.trim(), stages, slides, vocab, checklist, homework } } };
+  const g = f.grammar && f.grammar.title.trim()
+    ? {
+        title: f.grammar.title.trim(),
+        explain: { ...(f.grammar.ru.trim() ? { ru: f.grammar.ru.trim() } : {}), ...(f.grammar.kk.trim() ? { kk: f.grammar.kk.trim() } : {}) },
+        examples: lines(f.grammar.examples),
+      }
+    : null;
+  return {
+    body: {
+      title,
+      level: f.level,
+      content: { goal: f.goal.trim(), stages, slides, vocab, checklist, homework, grammar: g, exercises: f.exercises, images: f.images, durationMin: f.durationMin },
+    },
+  };
 }
 
 const field =
@@ -208,14 +266,14 @@ const rowsFor = (s: string, min = 2) => Math.max(min, s.split("\n").length + 1);
 export function PlanEditorRoute({ lang }: { lang: Locale }) {
   const q = useSearchParams();
   const id = q.get("id") ?? "new";
-  return <PlanEditor id={id} sample={q.get("from") === "sample"} lang={lang} />;
+  return <PlanEditor id={id} sample={q.get("from") === "sample"} lang={lang} ai={q.get("ai") === "1"} />;
 }
 
 /**
  * The lesson plan builder (tutors). `id = "new"` → a new plan, empty or (`sample`) the school example.
  * Saving creates it (then the URL gets `?id=`) or replaces it whole (PUT).
  */
-export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; lang: Locale }) {
+export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sample: boolean; lang: Locale; ai?: boolean }) {
   const t = T[lang];
   const router = useRouter();
   const isNew = id === "new";
@@ -309,6 +367,12 @@ export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; 
   return (
     <div className="mx-auto max-w-3xl pb-28">
       <BackLink lang={lang} t={t} dirty={dirty} />
+      {ai && (
+        <p className="mt-4 flex items-center gap-2 rounded-2xl bg-ai-soft p-3 text-sm">
+          <span className="rounded-md bg-ai px-1.5 py-0.5 text-xs font-semibold text-white">ИИ</span>
+          {t.aiDraft}
+        </p>
+      )}
       <h1 className="mt-3 text-2xl font-semibold sm:text-3xl">{form.title.trim() || t.newTitle}</h1>
 
       <div className="mt-6 grid gap-4">
@@ -337,6 +401,16 @@ export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; 
           </div>
           <Label text={t.goal}>
             <textarea className={field} rows={2} value={form.goal} maxLength={LIMIT.goal} placeholder={t.goalPh} onChange={(e) => set({ goal: e.target.value })} />
+          </Label>
+          <Label text={t.duration}>
+            <select className={cn(field, "h-10 w-40")} value={form.durationMin ?? ""} onChange={(e) => set({ durationMin: e.target.value ? Number(e.target.value) : null })}>
+              <option value="">—</option>
+              {[30, 45, 50, 60, 90].map((d) => (
+                <option key={d} value={d}>
+                  {d} {t.min}
+                </option>
+              ))}
+            </select>
           </Label>
         </Section>
 
@@ -414,7 +488,8 @@ export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; 
           {form.vocab.length > 0 && (
             <div className="grid gap-2">
               {form.vocab.map((v, i) => (
-                <div key={i} className="flex items-center gap-2">
+                <Fragment key={i}>
+                <div className="flex items-center gap-2">
                   <input className={field} value={v.en} maxLength={LIMIT.en} placeholder={t.word} aria-label={t.word} onChange={(e) => setWord(i, { en: e.target.value })} />
                   <span className="text-muted-foreground">—</span>
                   <input className={field} value={v.tr} maxLength={LIMIT.tr} placeholder={t.tr} aria-label={t.tr} onChange={(e) => setWord(i, { tr: e.target.value })} />
@@ -422,6 +497,21 @@ export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; 
                     <XIcon />
                   </IconBtn>
                 </div>
+                {(v.example || v.youglishUrl) && (
+                  <p className="-mt-1 mb-1 flex flex-wrap gap-x-3 pl-1 text-xs text-muted-foreground">
+                    {v.example && (
+                      <span>
+                        {t.example}: <span lang="en">{v.example}</span>
+                      </span>
+                    )}
+                    {v.youglishUrl && (
+                      <a href={v.youglishUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
+                        {t.inVideo} ↗
+                      </a>
+                    )}
+                  </p>
+                )}
+                </Fragment>
               ))}
             </div>
           )}
@@ -432,6 +522,62 @@ export function PlanEditor({ id, sample, lang }: { id: string; sample: boolean; 
             </button>
           )}
         </Section>
+
+        <Section title={t.grammarTitle} hint={t.grammarHint}>
+          {form.grammar ? (
+            <>
+              <Label text={t.grammarName}>
+                <input className={field} maxLength={120} value={form.grammar.title} onChange={(e) => set({ grammar: { ...form.grammar!, title: e.target.value } })} />
+              </Label>
+              <Label text={t.explainRu}>
+                <textarea className={field} rows={rowsFor(form.grammar.ru, 2)} maxLength={600} value={form.grammar.ru} onChange={(e) => set({ grammar: { ...form.grammar!, ru: e.target.value } })} />
+              </Label>
+              <Label text={t.explainKk}>
+                <textarea className={field} rows={rowsFor(form.grammar.kk, 2)} maxLength={600} value={form.grammar.kk} onChange={(e) => set({ grammar: { ...form.grammar!, kk: e.target.value } })} />
+              </Label>
+              <Label text={t.examples}>
+                <textarea className={field} rows={rowsFor(form.grammar.examples, 2)} value={form.grammar.examples} onChange={(e) => set({ grammar: { ...form.grammar!, examples: e.target.value } })} />
+              </Label>
+            </>
+          ) : (
+            <button className={cn(buttonVariants({ variant: "outline" }), "h-10 justify-self-start")} onClick={() => set({ grammar: { title: "", ru: "", kk: "", examples: "" } })}>
+              <PlusIcon className="size-4" />
+              {t.addGrammar}
+            </button>
+          )}
+        </Section>
+
+        {form.exercises.length > 0 && (
+          <Section title={t.exercisesTitle} hint={t.exercisesHint}>
+            <ol className="grid list-decimal gap-3 pl-5 text-sm">
+              {form.exercises.map((ex, i) => (
+                <li key={i}>
+                  <p className="font-medium">{ex.instruction}</p>
+                  <ul className="mt-1 grid gap-1 text-muted-foreground">
+                    {(ex.items ?? []).map((it, j) => (
+                      <li key={j} lang="en">
+                        {it.prompt}
+                        {it.answer && <span className="text-success"> — {t.answer}: {it.answer}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </Section>
+        )}
+
+        {form.images.length > 0 && (
+          <Section title={t.imagesTitle} hint={t.imagesHint}>
+            <ul className="grid gap-1 text-sm">
+              {form.images.map((im, i) => (
+                <li key={i}>
+                  <b>{fill(t.slideN, { n: im.slide + 1 })}:</b> <span lang="en">{im.prompt}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         <Section title={`${t.checklist} · ${t.homework}`}>
           <Label text={t.checklist}>

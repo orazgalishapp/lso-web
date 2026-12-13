@@ -509,6 +509,36 @@ export function TutorRoom({
                     </ul>
                   </section>
                 )}
+                {stage === 1 && lesson.grammar && (
+                  <section className="rounded-xl bg-ai/15 p-3">
+                    <h3 className="text-xs font-semibold tracking-wide text-white/50 uppercase">{lesson.grammar.title}</h3>
+                    {lesson.grammar.explain?.[lang] && <p className="mt-1 text-white/80">{lesson.grammar.explain[lang]}</p>}
+                    {(lesson.grammar.examples ?? []).length > 0 && (
+                      <ul lang="en" className="mt-1.5 grid gap-1 text-white/80">
+                        {lesson.grammar.examples!.map((x) => (
+                          <li key={x}>• {x}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                )}
+                {stage === 2 && lesson.exercises.length > 0 && (
+                  <section className="rounded-xl bg-ai/15 p-3">
+                    {lesson.exercises.map((ex, i) => (
+                      <div key={i} className="mt-1 first:mt-0">
+                        <p className="font-medium text-white/90">{ex.instruction}</p>
+                        <ul lang="en" className="mt-1 grid gap-0.5 text-white/70">
+                          {(ex.items ?? []).map((it, j) => (
+                            <li key={j}>
+                              {it.prompt}
+                              {it.answer && <span className="text-mint"> → {it.answer}</span>}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </section>
+                )}
               </>
             ) : (
               <p className="text-white/50">{t.noPlan}</p>

@@ -8,6 +8,7 @@ import { api, ApiError, type LessonPlanSummary } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { AiLessonBuilder } from "./ai-builder";
 
 const T = {
   ru: {
@@ -94,6 +95,7 @@ export function PlansList({ lang }: { lang: Locale }) {
       ) : (
         <>
           <div className="mt-6 flex flex-wrap gap-2">
+            <AiLessonBuilder lang={lang} />
             <Link href={href(lang, "/app/lessons/plans/edit")} className={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}>
               <PlusIcon className="size-4" />
               {t.create}

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { api, ApiError, type Booking, type LessonPlan, type Me } from "@/lib/api/client";
+import type { LessonPlanContent } from "@/lib/api/client";
 import { bookingLessonView, SAMPLE_PLAN_LESSON, tutorView, withPlan, type LessonView, type TutorLessonView } from "@/lib/live-lessons";
 import { DeviceCheck } from "./device-check";
 import { LiveRoom, RoomClosed } from "./live-room";
@@ -81,6 +82,8 @@ export function RealTutorRoom(props: {
     homework: c?.homework ?? [],
     // The quick games are the same for every lesson for now (they use the lesson's words).
     games: tutorView(SAMPLE_PLAN_LESSON, lang).games,
+    grammar: (c as LessonPlanContent | undefined)?.grammar ?? null,
+    exercises: (c as LessonPlanContent | undefined)?.exercises ?? [],
     tutor: { id: s.me.id, name: s.me.displayName },
     // Student profiles (level, goal, typical mistakes) are not in the API yet: only the name is known.
     student: { name: s.booking.counterpart.displayName, level: "", goal: "", mistakes: [], typical: [] },
