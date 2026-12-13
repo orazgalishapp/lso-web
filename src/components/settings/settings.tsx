@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { LockIcon, Loader2Icon, MonitorSmartphoneIcon } from "lucide-react";
-import type { Locale } from "@/i18n/config";
+import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { api, ApiError, type Challenge, type Schemas } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
@@ -99,7 +99,7 @@ export function Settings({ lang, t, onboardingText }: { lang: Locale; t: Text; o
         className="mt-8"
         onClick={async () => {
           await api("/auth/logout", { body: {} }).catch(() => undefined);
-          window.location.assign(`/${lang}`);
+          location.href = href(lang, "/"); // full reload: drop everything kept for the old session
         }}
       >
         {t.privacy.logout}
@@ -373,7 +373,7 @@ function Privacy({ lang, t }: { lang: Locale; t: Text }) {
       await api(`/me/reauth/${challenge.challengeId}/verify`, { body: { code } });
       await api("/me/deletion", { body: {} });
       // The API ended every session, this one too.
-      window.location.assign(`/${lang}`);
+      location.href = href(lang, "/"); // full reload: drop everything kept for the old session
     } catch (err) {
       setDialogError(errorText(err, lang));
       if (err instanceof ApiError && err.code === "account_has_future_lessons") setChallenge(null);

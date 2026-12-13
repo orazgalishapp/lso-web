@@ -66,7 +66,7 @@ export function RestoreScreen({ lang, t }: { lang: Locale; t: Dictionary["restor
               onClick={() =>
                 run(async () => {
                   await api("/auth/logout", { body: {} }).catch(() => undefined);
-                  window.location.assign(`/${lang}`);
+                  location.href = href(lang, "/"); // full reload: drop everything kept for the old session
                 })
               }
             >
