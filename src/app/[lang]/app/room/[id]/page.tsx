@@ -35,7 +35,7 @@ async function Room({ params }: { params: PageProps<"/[lang]/app/room/[id]">["pa
   const lang = await getLocale();
   const dict = await getDictionary();
   // Real lesson from the API (UUID); demo lessons keep their ids like "L-1041".
-  if (isRealLessonId(id)) return <RealStudentRoom id={id} lang={lang} t={dict.app.room} langLabel={dict.nav.language} />;
+  if (isRealLessonId(id)) return <RealStudentRoom id={id} lang={lang} t={dict.app.room} langLabel={dict.nav.language} complaint={dict.app.lessons.complaint} />;
   const l = getLiveLesson(id);
   if (!l) notFound();
 

@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { sampleTutors, type SampleTutor } from "@/lib/tutors";
-import type { Booking, BookingPayment, LessonPlan as ApiLessonPlan, LessonPlanContent } from "@/lib/api/client";
+import type { Booking, BookingPayment, LessonPlan as ApiLessonPlan, LessonPlanContent, BookingStatus } from "@/lib/api/client";
 
 /**
  * Lessons with a live (human) tutor — demo data until booking and video exist.
@@ -227,6 +227,8 @@ export function lessonView(l: LiveLesson, lang: Locale) {
     plan: null as { id: string; title: string } | null,
     /** Real lessons: price and how the student pays the tutor (directly, via Kaspi). */
     payment: null as BookingPayment | null,
+    status: null as BookingStatus | null,
+    lateCancel: false,
   };
 }
 
@@ -263,6 +265,8 @@ export function bookingLessonView(b: Booking, lang: Locale, now = Date.now()): L
     myRole: b.myRole,
     plan: b.plan,
     payment: b.payment,
+    status: b.status,
+    lateCancel: b.lateCancel,
   };
 }
 

@@ -57,12 +57,14 @@ const T = {
 
 /** Reads `?id=` (the tutor) and shows the booking screen. */
 export function BookLessonRoute({ lang }: { lang: Locale }) {
-  const id = useSearchParams().get("id") ?? "";
-  return <BookLesson key={id} tutorId={id} lang={lang} />;
+  const q = useSearchParams();
+  const id = q.get("id") ?? "";
+  const invite = q.get("invite") ?? undefined;
+  return <BookLesson key={id} tutorId={id} lang={lang} inviteCode={invite} />;
 }
 
 /** Student: pick a day and a free time of one tutor (Kazakhstan time) → book. */
-export function BookLesson({ tutorId, lang }: { tutorId: string; lang: Locale }) {
+export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lang: Locale; inviteCode?: string }) {
   const t = T[lang];
   const [tutor, setTutor] = useState<TutorCard | null>(null);
   const [slots, setSlots] = useState<TutorSlots | null>(null);
@@ -111,7 +113,7 @@ export function BookLesson({ tutorId, lang }: { tutorId: string; lang: Locale })
     setError(null);
     try {
       attempt.current ??= crypto.randomUUID();
-      const b = await api<Booking>("/bookings", { body: { tutorId, startsAt: picked }, headers: { "Idempotency-Key": attempt.current } });
+      const b = await api<Booking>("/bookings", { body: { tutorId, startsAt: picked, ...(inviteCode ? { inviteCode } : {}) }, headers: { "Idempotency-Key": attempt.current } });
       setBooked(b);
     } catch (err) {
       setError(errorText(err, lang));

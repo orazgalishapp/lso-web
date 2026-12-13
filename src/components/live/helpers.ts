@@ -131,7 +131,7 @@ export function downloadIcs(title: string, start: Date, minutes: number, url: st
   ].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  a.download = "lso-lesson.ics";
+  a.download = "uilearn-lesson.ics";
   a.click();
   URL.revokeObjectURL(a.href);
 }

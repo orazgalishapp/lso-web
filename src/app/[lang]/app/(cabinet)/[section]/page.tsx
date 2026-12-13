@@ -14,7 +14,6 @@ export const instant = false;
 const SECTIONS = {
   "ai-teacher": "aiTeacher",
   messages: "messages",
-  billing: "billing",
 } as const;
 
 type Slug = keyof typeof SECTIONS;

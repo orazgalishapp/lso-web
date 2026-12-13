@@ -30,7 +30,7 @@ function useBooking(id: string, lang: Locale) {
 
 const Dark = () => <div className="fixed inset-0 bg-[#121118]" />;
 
-export function RealStudentRoom(props: { id: string; lang: Locale; t: Dictionary["app"]["room"]; langLabel: string }) {
+export function RealStudentRoom(props: { id: string; lang: Locale; t: Dictionary["app"]["room"]; langLabel: string; complaint: Dictionary["app"]["lessons"]["complaint"] }) {
   const { id, lang } = props;
   const router = useRouter();
   const s = useBooking(id, lang);
@@ -50,6 +50,7 @@ export function RealStudentRoom(props: { id: string; lang: Locale; t: Dictionary
       leaveHref={href(lang, "/app/lessons")}
       checkHref={href(lang, `/app/room/${id}/check`)}
       live={{ bookingId: id, recording: s.booking.recording }}
+      complaint={props.complaint}
     />
   );
 }

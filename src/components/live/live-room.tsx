@@ -28,6 +28,7 @@ import { STAGE_MIN, type LessonView } from "@/lib/live-lessons";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { cn } from "@/lib/utils";
 import { AddWordButton } from "@/components/learning/add-word";
+import { ComplaintDialog } from "./complaints";
 import { avatarColor, fmtClock, hideContacts, readRoomPrefs, useMounted } from "./helpers";
 import { useLessonCall } from "./use-lesson-call";
 import { LessonGame } from "./lesson-game";
@@ -45,6 +46,8 @@ type Props = {
   checkHref: string;
   /** A real lesson: connect to its video room (the demo script is off). */
   live?: { bookingId: string; recording: Consent };
+  /** Texts of the complaint form (real lessons): «Пожаловаться на преподавателя» opens it. */
+  complaint?: Dictionary["app"]["lessons"]["complaint"];
 };
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -60,7 +63,8 @@ export function LiveRoom(props: Props) {
   return <Room {...props} />;
 }
 
-function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live }: Props) {
+function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complaint }: Props) {
+  const [complaintOpen, setComplaintOpen] = useState(false);
   const router = useRouter();
   const tutor = lesson.tutor.name;
   const [prefs] = useState(readRoomPrefs);
@@ -281,6 +285,10 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live }: Props)
 
   function problem(i: number) {
     setDialog(null);
+    if (i === 3 && live && complaint) {
+      setComplaintOpen(true);
+      return;
+    }
     if (i === 2) {
       setAudioOnly(true);
       say(t.tryAudio);
@@ -600,6 +608,9 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live }: Props)
         <div className="fixed bottom-24 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 rounded-full bg-white px-4 py-2 text-center text-sm text-[#121118] shadow-lg">
           {toast}
         </div>
+      )}
+    {live && complaint && (
+        <ComplaintDialog bookingId={live.bookingId} lang={lang} t={complaint} open={complaintOpen} onOpenChange={setComplaintOpen} onSent={() => say(complaint.sent)} />
       )}
     </div>
   );

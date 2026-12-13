@@ -5,6 +5,7 @@ import { LangSwitch } from "@/components/site/lang-switch";
 import { AppBottomNav, AppSidebar } from "@/components/app/app-nav";
 import { SidebarUser, TopBarUser } from "@/components/app/top-bar-user";
 import { StreakBadge } from "@/components/app/streak-badge";
+import { SubscriptionBanner } from "@/components/billing/billing";
 
 // The cabinet waits for the session check in the browser (SessionGate), so it is not prerendered for instant navigation.
 export const instant = false;
@@ -38,7 +39,10 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
             <TopBarUser lang={lang} notifications={a.top.notifications} profile={a.top.profile} />
           </div>
         </header>
-        <main className="flex-1 px-4 pt-6 pb-24 sm:px-6 lg:pb-10">{children}</main>
+        <main className="flex-1 px-4 pt-6 pb-24 sm:px-6 lg:pb-10">
+          <SubscriptionBanner lang={lang} t={dict.billing} />
+          {children}
+        </main>
       </div>
 
       <AppBottomNav lang={lang} nav={a.nav} />

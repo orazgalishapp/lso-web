@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   CalendarDaysIcon,
@@ -8,6 +8,7 @@ import {
   ChevronDownIcon,
   ClockIcon,
   FileTextIcon,
+  Loader2Icon,
   PlayCircleIcon,
   StarIcon,
   VideoIcon,
@@ -22,9 +23,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { avatarColor, downloadIcs, fmtDate, useNow, useRatings } from "./helpers";
 import { LessonRecordings } from "./recording";
+import { LessonComplaints } from "./complaints";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { FormError } from "@/components/auth/fields";
 
 type T = Dictionary["app"]["lessons"];
-type Tab = "upcoming" | "past" | "package";
+type Tab = "upcoming" | "past";
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
@@ -40,36 +44,25 @@ export function Avatar({ name, className }: { name: string; className?: string }
   );
 }
 
-/** Student «Мои уроки»: upcoming (enter / reschedule / calendar), past (notes, mistakes, rating), package. */
-export function MyLessons({
-  lang,
-  t,
-  upcoming: demoUpcoming,
-  past: demoPast,
-  pkg,
-}: {
-  lang: Locale;
-  t: T;
-  upcoming: LessonView[];
-  past: LessonView[];
-  pkg: { total: number; left: number; validDays: number };
-}) {
+/** «Мои уроки» for students and tutors: upcoming (enter / cancel / calendar / payment), past (status, recordings, complaints). */
+export function MyLessons({ lang, t }: { lang: Locale; t: T }) {
   const [tab, setTab] = useState<Tab>("upcoming");
-  // Signed in → real lessons from the API; otherwise (401) the demo lessons stay.
   const [real, setReal] = useState<{ upcoming: LessonView[]; past: LessonView[] } | null>(null);
-  useEffect(() => {
-    let off = false;
-    Promise.all([api<{ items: Booking[] }>("/bookings?when=upcoming"), api<{ items: Booking[] }>("/bookings?when=past")])
-      .then(([u, p]) => {
-        if (off) return;
-        const now = Date.now();
-        setReal({ upcoming: u.items.map((b) => bookingLessonView(b, lang, now)), past: p.items.map((b) => bookingLessonView(b, lang, now)) });
-      })
-      .catch(() => undefined);
-    return () => {
-      off = true;
-    };
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    setLoadError(null);
+    try {
+      const [u, p] = await Promise.all([api<{ items: Booking[] }>("/bookings?when=upcoming"), api<{ items: Booking[] }>("/bookings?when=past")]);
+      const now = Date.now();
+      setReal({ upcoming: u.items.map((b) => bookingLessonView(b, lang, now)), past: p.items.map((b) => bookingLessonView(b, lang, now)) });
+    } catch (err) {
+      setLoadError(errorText(err, lang));
+    }
   }, [lang]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- first load
+    void load();
+  }, [load]);
   // Tutors: their lesson plans, to pick one for each lesson.
   const [plans, setPlans] = useState<LessonPlanSummary[] | null>(null);
   useEffect(() => {
@@ -84,8 +77,10 @@ export function MyLessons({
   }, []);
   const onBooking = (b: Booking) =>
     setReal((r) => r && { ...r, upcoming: r.upcoming.map((l) => (l.id === b.id ? bookingLessonView(b, lang) : l)) });
-  const upcoming = real?.upcoming ?? demoUpcoming;
-  const past = real?.past ?? demoPast;
+  const onCancelled = (b: Booking) =>
+    setReal((r) => r && { upcoming: r.upcoming.filter((l) => l.id !== b.id), past: [bookingLessonView(b, lang), ...r.past] });
+  const upcoming = real?.upcoming ?? [];
+  const past = real?.past ?? [];
   const [toast, setToast] = useState<string | null>(null);
   const [rule, setRule] = useState(false);
   const now = useNow(1000 * 15);
@@ -117,7 +112,7 @@ export function MyLessons({
       </div>
 
       <div role="tablist" className="mt-6 inline-flex rounded-full bg-background p-1 shadow-soft">
-        {(["upcoming", "past", "package"] as const).map((k) => (
+        {(["upcoming", "past"] as const).map((k) => (
           <button
             key={k}
             role="tab"
@@ -135,22 +130,33 @@ export function MyLessons({
       </div>
 
       <div className="mt-5 grid gap-3">
+        {!real && !loadError && (
+          <div role="status" className="grid place-items-center py-16 text-muted-foreground">
+            <Loader2Icon className="size-6 animate-spin" />
+          </div>
+        )}
+        {loadError && (
+          <div role="alert" className="rounded-3xl bg-background p-6 text-center shadow-soft">
+            <p className="text-destructive">{loadError}</p>
+            <button className={cn(buttonVariants({ variant: "outline" }), "mt-4 h-10")} onClick={load}>
+              {t.retry}
+            </button>
+          </div>
+        )}
+        {real && tab === "upcoming" && upcoming.length === 0 && <p className="rounded-3xl bg-background p-6 text-muted-foreground shadow-soft">{t.upcomingEmpty}</p>}
+        {real && tab === "past" && past.length === 0 && <p className="rounded-3xl bg-background p-6 text-muted-foreground shadow-soft">{t.pastEmpty}</p>}
         {tab === "upcoming" &&
           upcoming.map((l) => (
-            <Upcoming key={l.id} l={l} lang={lang} t={t} now={now} onRule={() => setRule(true)} onToast={say} plans={plans} onBooking={onBooking} />
+            <Upcoming key={l.id} l={l} lang={lang} t={t} now={now} onRule={() => setRule(true)} onToast={say} plans={plans} onBooking={onBooking} onCancelled={onCancelled} />
           ))}
-        {tab === "upcoming" && (
-          <Link href={href(lang, real ? "/app/tutors" : "/tutors")} className={cn(buttonVariants({ variant: "outline" }), "h-11 justify-self-start")}>
+        {tab === "upcoming" && real && !plans && (
+          <Link href={href(lang, "/app/tutors")} className={cn(buttonVariants({ variant: "outline" }), "h-11 justify-self-start")}>
             {t.book}
           </Link>
         )}
 
         {tab === "past" && past.map((l) => <Past key={l.id} l={l} lang={lang} t={t} now={now} onToast={say} />)}
-
-        {tab === "package" && <Package lang={lang} t={t} pkg={pkg} now={now} />}
       </div>
-
-      {!real && <p className="mt-6 text-xs text-muted-foreground">{t.demo}</p>}
 
       {rule && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 p-4" onClick={() => setRule(false)}>
@@ -206,6 +212,7 @@ function Upcoming({
   onToast,
   plans,
   onBooking,
+  onCancelled,
 }: {
   l: LessonView;
   lang: Locale;
@@ -215,7 +222,9 @@ function Upcoming({
   onToast: (s: string) => void;
   plans: LessonPlanSummary[] | null;
   onBooking: (b: Booking) => void;
+  onCancelled: (b: Booking) => void;
 }) {
+  const [cancelOpen, setCancelOpen] = useState(false);
   // Demo: the time is counted from when the page was opened, so the first lesson is always «soon».
   const [opened, setOpened] = useState<number | null>(null);
   if (opened === null && now !== null) setOpened(now);
@@ -268,9 +277,11 @@ function Upcoming({
         <button className={cn(buttonVariants({ variant: "outline" }), "h-10")} onClick={onRule}>
           {t.reschedule}
         </button>
-        <button className={cn(buttonVariants({ variant: "ghost" }), "h-10 text-muted-foreground")} onClick={onRule}>
-          {t.cancel}
-        </button>
+        {l.status === "booked" && (
+          <button className={cn(buttonVariants({ variant: "ghost" }), "h-10 text-muted-foreground")} onClick={() => setCancelOpen(true)}>
+            {t.cancel}
+          </button>
+        )}
         <button
           className={cn(buttonVariants({ variant: "ghost" }), "ml-auto h-10")}
           onClick={() =>
@@ -283,6 +294,17 @@ function Upcoming({
           {t.calendar}
         </button>
       </div>
+      <CancelDialog
+        l={l}
+        lang={lang}
+        t={t}
+        open={cancelOpen}
+        onOpenChange={setCancelOpen}
+        onCancelled={(b) => {
+          onCancelled(b);
+          onToast(t.cancelled);
+        }}
+      />
     </article>
   );
 }
@@ -490,8 +512,14 @@ function Past({
       <div className="flex items-start gap-4">
         <Avatar name={l.tutor.name} className="size-12 text-lg" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-muted-foreground">
-            {date} · {l.tutor.name}
+          <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            {l.startsAt ? kzWhen(l.startsAt, lang) : date} · {l.tutor.name}
+            {l.status && (
+              <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", l.status === "completed" ? "bg-mint-soft text-success" : "bg-muted")}>
+                {t.statuses[l.status]}
+                {l.lateCancel ? ` · ${t.late}` : ""}
+              </span>
+            )}
           </p>
           <h2 className="mt-0.5 text-lg font-semibold">{l.topic}</h2>
           <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -502,10 +530,10 @@ function Past({
                 ))}
               </span>
             ) : (
-              <Link href={href(lang, `/app/lessons/${l.id}/rate`)} className={cn(buttonVariants({ size: "sm" }), "h-8 px-3")}>
-                <StarIcon className="size-3.5" />
-                {t.rate}
-              </Link>
+              <span className="text-xs text-muted-foreground">
+                <StarIcon className="mr-1 inline size-3.5" />
+                {t.rateSoon}
+              </span>
             )}
             <button
               onClick={() => setOpen((o) => !o)}
@@ -580,46 +608,74 @@ function Past({
                 {t.recording}: {t.noRecording}
               </span>
             )}
-            <Link href={href(lang, "/tutors")} className="ml-auto text-sm text-muted-foreground hover:text-foreground">
-              {t.changeTutor}
-            </Link>
+            {l.myRole === "student" && (
+              <Link href={href(lang, "/app/tutors")} className="ml-auto text-sm text-muted-foreground hover:text-foreground">
+                {t.changeTutor}
+              </Link>
+            )}
           </section>
+          {l.startsAt && <LessonComplaints bookingId={l.id} lang={lang} t={t.complaint} onToast={onToast} />}
         </div>
       )}
     </article>
   );
 }
 
-function Package({
+
+/** Real cancel (POST /bookings/{id}/cancel). Less than 12 hours before → the API marks it late. */
+function CancelDialog({
+  l,
   lang,
   t,
-  pkg,
-  now,
+  open,
+  onOpenChange,
+  onCancelled,
 }: {
+  l: LessonView;
   lang: Locale;
   t: T;
-  pkg: { total: number; left: number; validDays: number };
-  now: number | null;
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  onCancelled: (b: Booking) => void;
 }) {
-  const until = now === null ? "—" : fmtDate(new Date(now + pkg.validDays * 86_400_000), lang, { day: "numeric", month: "long" });
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [late] = useState(() => (l.startsAt ? new Date(l.startsAt).getTime() - Date.now() < 12 * 3_600_000 : false));
+
+  async function cancel() {
+    setBusy(true);
+    setError(null);
+    try {
+      const b = await api<Booking>(`/bookings/${l.id}/cancel`, { body: reason.trim() ? { reason: reason.trim() } : {} });
+      onOpenChange(false);
+      onCancelled(b);
+    } catch (err) {
+      setError(errorText(err, lang));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <div className="rounded-3xl bg-background p-6 shadow-soft">
-      <div className="flex items-end gap-2">
-        <span className="text-5xl font-semibold tabular-nums">{pkg.left}</span>
-        <span className="pb-1.5 text-muted-foreground">
-          {t.left} {fill(t.of, { n: pkg.total })}
-        </span>
-      </div>
-      <div className="mt-4 flex gap-1.5">
-        {Array.from({ length: pkg.total }, (_, i) => (
-          <span key={i} className={cn("h-2.5 flex-1 rounded-full", i < pkg.total - pkg.left ? "bg-muted" : "bg-mint")} />
-        ))}
-      </div>
-      <p className="mt-4 text-sm text-muted-foreground">{fill(t.until, { date: until })}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{t.packageNote}</p>
-      <Link href={href(lang, "/pricing")} className={cn(buttonVariants({ size: "lg" }), "mt-5 h-11 px-5")}>
-        {t.buy}
-      </Link>
-    </div>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <DialogTitle>{t.cancelTitle}</DialogTitle>
+        <DialogDescription>{late ? t.cancelLate : t.rule}</DialogDescription>
+        <label className="grid gap-1 text-sm font-medium">
+          {t.cancelReason}
+          <textarea rows={2} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} className="rounded-xl border bg-background p-3 text-base font-normal" />
+        </label>
+        <FormError message={error} />
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button className={cn(buttonVariants({ variant: "outline" }), "h-10")} onClick={() => onOpenChange(false)} disabled={busy}>
+            {t.cancelKeep}
+          </button>
+          <button className={cn(buttonVariants({ variant: "destructive" }), "h-10")} onClick={cancel} disabled={busy}>
+            {busy ? "…" : t.cancelConfirm}
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
