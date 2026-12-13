@@ -8,6 +8,7 @@ import { href, type Locale } from "@/i18n/config";
 import { api, ApiError } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { cn } from "@/lib/utils";
+import { AT, AuditDetails, CancelLessonButton, ComplaintsTab, ConfirmAction, ConsentHistory, DataRequestsTab, DeleteOnRequest, DocumentCheck, RefundButton, ViewAsBlock, type ATx } from "./admin-more";
 
 // ---------------------------------------------------------------- API shapes (lso-api /v1/admin/*)
 
@@ -21,6 +22,7 @@ type AdminTutor = {
   kaspiPayUrl: string | null;
   subscriptionPaidUntil: string | null;
   subscriptionActive: boolean;
+  documentCheck?: { documentType: "id_card" | "passport" | "residence_permit"; last4: string; checkedAt: string | null } | null;
 };
 type AdminBooking = {
   id: string;
@@ -61,7 +63,7 @@ type Audit = { id: string; action: string; admin: Person | null; target: Person 
 const T = {
   ru: {
     title: "Админ-панель",
-    tabs: { overview: "Обзор", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", payments: "Подписки", log: "Журнал" },
+    tabs: { overview: "Обзор", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Подписки", requests: "Запросы данных", log: "Журнал" },
     notFound: "Страница не найдена.",
     signedOut: "Войдите в аккаунт администратора.",
     reauth: "Для админ-панели нужен свежий вход (сессия администратора — 12 часов). Выйдите и войдите снова.",
@@ -137,7 +139,7 @@ const T = {
   },
   kk: {
     title: "Әкімші панелі",
-    tabs: { overview: "Шолу", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", payments: "Жазылымдар", log: "Журнал" },
+    tabs: { overview: "Шолу", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Жазылымдар", requests: "Деректер сұраулары", log: "Журнал" },
     notFound: "Бет табылмады.",
     signedOut: "Әкімші аккаунтына кіріңіз.",
     reauth: "Әкімші панеліне жаңа кіру керек (әкімші сессиясы — 12 сағат). Шығып, қайта кіріңіз.",
@@ -303,7 +305,9 @@ export function AdminApp({ lang }: { lang: Locale }) {
         {tab === "users" && <UsersTab t={t} lang={lang} onOpen={setOpenUser} />}
         {tab === "tutors" && <TutorsTab t={t} lang={lang} onOpen={setOpenUser} />}
         {tab === "lessons" && <LessonsTab t={t} lang={lang} onOpen={setOpenUser} />}
+        {tab === "complaints" && <ComplaintsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
         {tab === "payments" && <PaymentsTab t={t} lang={lang} onOpen={setOpenUser} />}
+        {tab === "requests" && <DataRequestsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
         {tab === "log" && <LogTab t={t} lang={lang} onOpen={setOpenUser} />}
       </main>
       {openUser && <UserPanel key={openUser} id={openUser} t={t} lang={lang} onClose={() => setOpenUser(null)} />}
@@ -451,9 +455,9 @@ function TutorsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: stri
   );
 }
 
-function LessonRows({ items, t, lang, onOpen }: { items: AdminBooking[]; t: Tx; lang: Locale; onOpen: (id: string) => void }) {
+function LessonRows({ items, t, lang, onOpen, onChanged }: { items: AdminBooking[]; t: Tx; lang: Locale; onOpen: (id: string) => void; onChanged?: () => void }) {
   return (
-    <Table head={[t.when, t.student, t.tutor, t.status, t.paid, t.received]}>
+    <Table head={[t.when, t.student, t.tutor, t.status, t.paid, t.received, ""]}>
       {items.map((b) => (
         <tr key={b.id}>
           <td className={td}>{dt(b.startsAt, lang)}</td>
@@ -469,6 +473,7 @@ function LessonRows({ items, t, lang, onOpen }: { items: AdminBooking[]; t: Tx; 
           </td>
           <td className={td}>{b.studentPaidAt ? `✓ ${dt(b.studentPaidAt, lang)}` : "—"}</td>
           <td className={td}>{b.tutorReceivedAt ? `✓ ${dt(b.tutorReceivedAt, lang)}` : "—"}</td>
+          <td className={td}>{onChanged && (b.status === "booked" || b.status === "in_progress") && <CancelLessonButton bookingId={b.id} t={AT[lang]} lang={lang} onDone={onChanged} />}</td>
         </tr>
       ))}
     </Table>
@@ -477,7 +482,7 @@ function LessonRows({ items, t, lang, onOpen }: { items: AdminBooking[]; t: Tx; 
 
 function LessonsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string) => void }) {
   const [when, setWhen] = useState<"upcoming" | "past">("upcoming");
-  const { data, error } = useLoad<{ items: AdminBooking[] }>(`/admin/bookings?when=${when}`);
+  const { data, error, reload } = useLoad<{ items: AdminBooking[] }>(`/admin/bookings?when=${when}`);
   return (
     <Box>
       <div className="mb-3 flex gap-1">
@@ -488,7 +493,7 @@ function LessonsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: str
         ))}
       </div>
       <Err error={error} lang={lang} />
-      {data && <LessonRows items={data.items} t={t} lang={lang} onOpen={onOpen} />}
+      {data && <LessonRows items={data.items} t={t} lang={lang} onOpen={onOpen} onChanged={reload} />}
       {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.empty}</p>}
     </Box>
   );
@@ -536,7 +541,9 @@ function LogTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string)
             <td className={td}>
               <PersonLink p={a.target} onOpen={onOpen} />
             </td>
-            <td className={cn(td, "max-w-80 truncate font-mono text-xs text-muted-foreground")}>{a.details ? JSON.stringify(a.details) : ""}</td>
+            <td className={td}>
+              <AuditDetails details={a.details} t={AT[lang]} />
+            </td>
           </tr>
         ))}
       </Table>
@@ -557,7 +564,13 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
     api<Detail>(`/admin/users/${id}`).then(setD, setError);
   }, [id]);
 
-  async function run(path: string, body: unknown, after?: (r: unknown) => void) {
+  const at: ATx = AT[lang];
+  const reload = (text: string) => {
+    api<Detail>(`/admin/users/${id}`).then(setD, setError);
+    setMsg(text);
+  };
+
+  async function run(path: string, body: unknown, after?: (r: unknown) => void, rethrow = false) {
     setBusy(true);
     setError(null);
     setMsg(null);
@@ -572,6 +585,7 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
       }
       after?.(r);
     } catch (err) {
+      if (rethrow) throw err;
       setError(err);
     } finally {
       setBusy(false);
@@ -640,18 +654,22 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
                     {t.unblock}
                   </button>
                 ) : (
-                  <button
-                    disabled={busy}
-                    className={cn(buttonVariants({ variant: "outline" }), "h-8 text-xs text-destructive")}
-                    onClick={() => {
-                      if (!confirm(t.confirmBlock)) return;
-                      const reason = prompt(t.blockReason) ?? "";
-                      run(`/admin/users/${id}/block`, reason.trim() ? { reason: reason.trim() } : {});
-                    }}
-                  >
-                    {t.block}
-                  </button>
+                  <ConfirmAction
+                    t={at}
+                    lang={lang}
+                    title={t.block}
+                    text={t.confirmBlock}
+                    reasonLabel={t.blockReason}
+                    minReason={0}
+                    onConfirm={(reason) => run(`/admin/users/${id}/block`, reason ? { reason } : {}, undefined, true)}
+                    trigger={(o) => (
+                      <button disabled={busy} className={cn(buttonVariants({ variant: "outline" }), "h-8 text-xs text-destructive")} onClick={o}>
+                        {t.block}
+                      </button>
+                    )}
+                  />
                 )}
+                {u.status !== "deleting" && <DeleteOnRequest id={id} t={at} lang={lang} onDone={(text) => reload(text)} />}
               </div>
             </Box>
 
@@ -671,6 +689,7 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
                   <dd className={cn(!d.tutor.subscriptionActive && "text-destructive")}>{dt(d.tutor.subscriptionPaidUntil, lang, false)}</dd>
                 </dl>
                 {d.tutor.bio && <p className="mt-2 text-sm text-muted-foreground">{d.tutor.bio}</p>}
+                <DocumentCheck id={id} check={d.tutor.documentCheck} t={at} lang={lang} onDone={(r) => { setD(r as Detail); setMsg(t.saved); }} />
                 <div className="mt-3 flex flex-wrap gap-2">
                   {(
                     [
@@ -733,6 +752,7 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
                         <li key={p.id}>
                           {dt(p.createdAt, lang, false)} · {p.method === "trial" ? t.trial : kzt(p.amountKzt)} · {p.months} · {dt(p.periodFrom, lang, false)} → {dt(p.periodTo, lang, false)}
                           {p.note && <span className="text-muted-foreground"> · {p.note}</span>}
+                          {p.method === "manual" && p.amountKzt > 0 && <RefundButton paymentId={p.id} amountKzt={p.amountKzt} t={at} lang={lang} onDone={reload} />}
                         </li>
                       ))}
                     </ul>
@@ -743,8 +763,10 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
 
             <Box>
               <h3 className="mb-2 font-semibold">{t.lessons}</h3>
-              {d.lessons.length ? <LessonRows items={d.lessons} t={t} lang={lang} onOpen={() => undefined} /> : <p className="text-sm text-muted-foreground">{t.empty}</p>}
+              {d.lessons.length ? <LessonRows items={d.lessons} t={t} lang={lang} onOpen={() => undefined} onChanged={() => reload(t.saved)} /> : <p className="text-sm text-muted-foreground">{t.empty}</p>}
             </Box>
+            <ConsentHistory id={id} t={at} lang={lang} />
+            <ViewAsBlock id={id} t={at} lang={lang} />
           </div>
         )}
       </aside>
