@@ -15,7 +15,6 @@ const SECTIONS = {
   "ai-teacher": "aiTeacher",
   messages: "messages",
   billing: "billing",
-  settings: "settings",
 } as const;
 
 type Slug = keyof typeof SECTIONS;
