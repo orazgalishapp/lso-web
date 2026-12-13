@@ -46,7 +46,7 @@ export function LoginForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <Field id="email" label={a.email} type="email" autoComplete="email" />
       <Field id="password" label={a.password} type="password" autoComplete="current-password" />
-      <Link href={href(lang, "/reset")} className="-mt-2 inline-block text-sm font-medium text-brand hover:underline">
+      <Link href={href(lang, "/reset")} className="-mt-2 inline-flex min-h-11 items-center self-start text-sm font-medium text-brand hover:underline">
         {a.forgot}
       </Link>
       <FormError message={error} />

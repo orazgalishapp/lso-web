@@ -173,7 +173,7 @@ function Cards({ lang, t }: { lang: Locale; t: Text }) {
                 <span lang="en">{w.example}</span>
               </p>
             )}
-            <a href={w.youglishUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
+            <a href={w.youglishUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand hover:underline">
               {t.inVideo} <ExternalLinkIcon className="size-3.5" />
             </a>
           </div>

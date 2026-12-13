@@ -6,7 +6,7 @@ export function Logo({ lang }: { lang: Locale }) {
   return (
     <Link
       href={href(lang)}
-      className="flex items-center font-semibold text-foreground"
+      className="flex min-h-11 items-center font-semibold text-foreground"
       aria-label="UiLearn"
     >
       <span className="text-lg font-bold tracking-tight text-brand">UiLearn</span>

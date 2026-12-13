@@ -128,7 +128,7 @@ export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lan
   }
 
   const back = (
-    <Link href={href(lang, "/app/tutors")} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+    <Link href={href(lang, "/app/tutors")} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
       <ArrowLeftIcon className="size-4" />
       {t.back}
     </Link>

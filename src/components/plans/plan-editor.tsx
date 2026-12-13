@@ -390,7 +390,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
                   aria-checked={form.level === lv}
                   onClick={() => set({ level: lv })}
                   className={cn(
-                    "rounded-full border px-3 py-1 text-sm transition",
+                    "min-h-10 rounded-full border px-3 py-1 text-sm transition",
                     form.level === lv ? "border-brand bg-brand text-white" : "border-input text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -627,7 +627,7 @@ function BackLink({ lang, t, dirty }: { lang: Locale; t: Texts; dirty: boolean }
       onClick={(e) => {
         if (dirty && !confirm(t.leave)) e.preventDefault();
       }}
-      className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
     >
       <ArrowLeftIcon className="size-4" />
       {t.back}

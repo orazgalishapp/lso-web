@@ -110,7 +110,7 @@ export function AiConsentProvider({ lang, text, children }: { lang: Locale; text
             ))}
           </ul>
           {doc && (
-            <a href={doc.url[lang]} target="_blank" rel="noopener" className="text-sm font-medium text-brand hover:underline">
+            <a href={doc.url[lang]} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-sm font-medium text-brand hover:underline">
               {text.readDoc}
             </a>
           )}

@@ -26,7 +26,7 @@ export function MobileMenu({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        render={<Button variant="ghost" size="icon-lg" className="xl:hidden" aria-label={title} />}
+        render={<Button variant="ghost" size="icon-lg" className="relative after:absolute after:-inset-1 after:content-[''] xl:hidden" aria-label={title} />}
       >
         <MenuIcon className="size-5" />
       </SheetTrigger>

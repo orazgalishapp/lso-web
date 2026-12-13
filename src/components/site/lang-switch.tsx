@@ -28,7 +28,7 @@ export function LangSwitch({ lang, label }: { lang: Locale; label: string }) {
             document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
           }}
           className={cn(
-            "rounded-full px-2.5 py-1 transition-colors",
+            "relative rounded-full px-2.5 py-1 transition-colors after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-['']",
             l === lang
               ? "bg-brand text-white"
               : "text-muted-foreground hover:text-foreground",

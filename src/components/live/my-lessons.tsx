@@ -482,7 +482,7 @@ function PlanPicker({
       ) : (
         <span className="text-muted-foreground">{lang === "kk" ? "Әзірге жоспар жоқ." : "Планов пока нет."}</span>
       )}
-      <Link href={`${href(lang, "/app/lessons/plans/edit")}?${l.plan ? `id=${l.plan.id}` : "from=sample"}`} className="font-medium text-brand hover:underline">
+      <Link href={`${href(lang, "/app/lessons/plans/edit")}?${l.plan ? `id=${l.plan.id}` : "from=sample"}`} className="inline-flex min-h-11 items-center font-medium text-brand hover:underline">
         {l.plan ? (lang === "kk" ? "Өңдеу" : "Изменить") : lang === "kk" ? "Жоспар құру" : "Создать план"}
       </Link>
     </div>

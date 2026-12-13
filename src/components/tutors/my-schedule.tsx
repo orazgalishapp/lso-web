@@ -229,7 +229,7 @@ export function MySchedule({ lang }: { lang: Locale }) {
                     </div>
                   ))}
                   <button
-                    className="justify-self-start text-sm font-medium text-brand hover:underline"
+                    className="inline-flex min-h-11 items-center justify-self-start text-sm font-medium text-brand hover:underline"
                     onClick={() => {
                       const last = mine.at(-1)?.r;
                       const start = last ? Math.min(toMin(last.end) + 60, 22 * 60) : 18 * 60;
@@ -299,6 +299,7 @@ export function MySchedule({ lang }: { lang: Locale }) {
         <h2 className="text-lg font-semibold">{t.bio}</h2>
         <p className="mt-0.5 text-sm text-muted-foreground">{t.bioHint}</p>
         <textarea
+          aria-label={t.bio}
           className={cn(field, "mt-3 w-full")}
           rows={3}
           maxLength={600}
@@ -326,7 +327,7 @@ export function MySchedule({ lang }: { lang: Locale }) {
 
 function BackLink({ lang, text }: { lang: Locale; text: string }) {
   return (
-    <Link href={href(lang, "/app/lessons")} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+    <Link href={href(lang, "/app/lessons")} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
       <ArrowLeftIcon className="size-4" />
       {text}
     </Link>

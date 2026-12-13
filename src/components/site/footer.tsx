@@ -34,7 +34,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         />
         <div className="space-y-3 text-sm">
           <h2 className="font-semibold">{dict.footer.contacts}</h2>
-          <p className="text-muted-foreground">hello@lso.kz</p>
+          <p className="text-muted-foreground">hello@uilearn.kz</p>
         </div>
       </div>
       <div className="border-t py-5 text-center text-xs text-muted-foreground">
@@ -48,10 +48,10 @@ function FooterList({ title, links }: { title: string; links: { href: string; la
   return (
     <div className="space-y-3 text-sm">
       <h2 className="font-semibold">{title}</h2>
-      <ul className="space-y-2">
+      <ul className="space-y-0.5">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-muted-foreground hover:text-foreground">
+            <Link href={l.href} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">
               {l.label}
             </Link>
           </li>

@@ -170,7 +170,7 @@ export default async function HomePage() {
       <Section id="pricing">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle title={h.pricingTitle} className="mb-0" />
-          <Link href={href(lang, "/pricing")} className="text-sm font-medium text-brand hover:underline">
+          <Link href={href(lang, "/pricing")} className="inline-flex min-h-11 items-center text-sm font-medium text-brand hover:underline">
             {h.pricingAll} →
           </Link>
         </div>
@@ -184,7 +184,7 @@ export default async function HomePage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div className="space-y-4">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{h.faqTitle}</h2>
-            <Link href={href(lang, "/faq")} className="inline-block text-sm font-medium text-brand hover:underline">
+            <Link href={href(lang, "/faq")} className="inline-flex min-h-11 items-center text-sm font-medium text-brand hover:underline">
               {h.faqAll} →
             </Link>
           </div>

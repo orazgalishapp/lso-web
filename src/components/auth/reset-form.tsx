@@ -192,7 +192,7 @@ export function ResetForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       <Button type="submit" size="xl" className="w-full" disabled={busy}>
         {a.resetSend}
       </Button>
-      <Link href={href(lang, "/login")} className="block text-center text-sm font-medium text-brand hover:underline">
+      <Link href={href(lang, "/login")} className="flex min-h-11 items-center justify-center text-sm font-medium text-brand hover:underline">
         {dict.common.back}
       </Link>
     </form>

@@ -23,7 +23,7 @@ export function TopBarUser({ lang, notifications, profile }: { lang: Locale; not
       <Link
         href={href(lang, "/app/settings")}
         aria-label={`${profile}: ${me.displayName}`}
-        className="grid size-9 place-items-center rounded-full bg-brand text-sm font-semibold text-white"
+        className="relative grid size-9 place-items-center rounded-full bg-brand text-sm font-semibold text-white after:absolute after:-inset-1 after:rounded-full after:content-['']"
       >
         {initial}
       </Link>

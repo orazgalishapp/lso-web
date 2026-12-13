@@ -27,7 +27,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <Logo lang={lang} />
         <nav className="hidden flex-1 items-center gap-5 text-sm whitespace-nowrap text-muted-foreground xl:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="transition-colors hover:text-foreground">
+            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center transition-colors hover:text-foreground">
               {l.label}
             </Link>
           ))}

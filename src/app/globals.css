@@ -71,10 +71,10 @@
   --sun-soft: #FFF1DC;
   --mint: #2FA67A;
   --mint-soft: #E3F6EE;
-  --ai: #9B59D9;
+  --ai: #8A4BCB; /* 4.5:1 on white, page and ai-soft (was #9B59D9) */
   --ai-soft: #F4EAFC;
-  --success: #1F9D55;
-  --warning: #D98200;
+  --success: #157A45; /* 4.5:1 (was #1F9D55) */
+  --warning: #9E5E00; /* 4.5:1 as text (was #D98200) */
   --kaspi: #F14635;
   --page: #F7F5FF;
 

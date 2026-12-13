@@ -60,8 +60,8 @@ export function FaqSearch({ dict }: { dict: Dictionary }) {
             <p className="font-semibold">{f.support}</p>
             <p className="text-sm text-muted-foreground">
               {f.supportText}{" "}
-              <a href="mailto:hello@lso.kz" className="font-medium text-brand hover:underline">
-                hello@lso.kz
+              <a href="mailto:hello@uilearn.kz" className="font-medium text-brand hover:underline">
+                hello@uilearn.kz
               </a>
             </p>
           </div>

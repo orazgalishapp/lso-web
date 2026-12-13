@@ -39,7 +39,7 @@ export default async function PricingPage() {
               <h2 className="text-3xl font-semibold tracking-tight">{dict.business.pricingTeaserTitle}</h2>
               <p className="max-w-2xl text-muted-foreground">{dict.business.pricingTeaserText}</p>
             </div>
-            <Link href={href(lang, "/business")} className="text-sm font-medium text-brand hover:underline">
+            <Link href={href(lang, "/business")} className="inline-flex min-h-11 items-center text-sm font-medium text-brand hover:underline">
               {dict.business.navLabel} →
             </Link>
           </div>
