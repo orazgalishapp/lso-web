@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { PageHero, Section, SectionTitle } from "@/components/site/section";
 import { TutorGrid } from "@/components/site/tutor-grid";
@@ -7,7 +8,8 @@ import { href } from "@/i18n/config";
 import { buttonVariants } from "@/components/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getDictionary()).tutors.title };
+  const d = await getDictionary();
+  return pageMeta("/tutors", d.tutors.title, d.tutors.subtitle);
 }
 
 export default async function TutorsPage() {

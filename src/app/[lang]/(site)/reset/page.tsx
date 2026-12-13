@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { AuthCard } from "@/components/auth/auth-card";
 import { ResetForm } from "@/components/auth/reset-form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getDictionary()).auth.resetTitle };
+  return pageMeta("/reset", (await getDictionary()).auth.resetTitle);
 }
 
 export default async function ResetPage() {

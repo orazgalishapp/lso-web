@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { CalendarClockIcon, CheckIcon, ClipboardListIcon, UsersIcon, WalletIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import { FaqList } from "@/components/site/faq-list";
 const benefitIcons = [ClipboardListIcon, UsersIcon, WalletIcon, CalendarClockIcon];
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getDictionary()).nav.teach };
+  return pageMeta("/teach", (await getDictionary()).nav.teach);
 }
 
 export default async function TeachPage() {

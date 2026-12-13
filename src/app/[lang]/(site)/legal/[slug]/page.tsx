@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, DownloadIcon, FileTextIcon } from "lucide-react";
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/legal/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   if (!isLegalSlug(slug)) return {};
-  return { title: (await getDictionary()).legal.docs[slug].title };
+  return pageMeta(`/legal/${slug}`, (await getDictionary()).legal.docs[slug].title);
 }
 
 export default async function LegalPage({ params }: PageProps<"/[lang]/legal/[slug]">) {

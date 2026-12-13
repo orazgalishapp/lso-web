@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { AuthCard } from "@/components/auth/auth-card";
 import { LoginForm } from "@/components/auth/login-form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getDictionary()).auth.loginTitle };
+  return pageMeta("/login", (await getDictionary()).auth.loginTitle);
 }
 
 export default async function LoginPage() {

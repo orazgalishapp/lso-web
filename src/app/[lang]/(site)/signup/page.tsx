@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -7,7 +8,7 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { SignupForm } from "@/components/auth/signup-form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getDictionary()).auth.signupTitle };
+  return pageMeta("/signup", (await getDictionary()).auth.signupTitle);
 }
 
 export default async function SignupPage({ searchParams }: PageProps<"/[lang]/signup">) {

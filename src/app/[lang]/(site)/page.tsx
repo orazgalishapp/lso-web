@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -30,6 +32,10 @@ const wayStyles = [
   { card: "bg-ai-soft", icon: "text-ai" },
   { card: "bg-sun-soft", icon: "text-warning" },
 ];
+
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMeta("/");
+}
 
 export default async function HomePage() {
   const lang = await getLocale();

@@ -17,6 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return {
+    metadataBase: new URL("https://uilearn.kz"),
     title: { default: dict.meta.title, template: "%s · UiLearn" },
     description: dict.meta.description,
   };

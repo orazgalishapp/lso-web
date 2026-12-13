@@ -24,9 +24,9 @@ export function CompareTable({ dict }: { dict: Dictionary }) {
             <thead>
               <tr className="border-b bg-muted/60 text-left">
                 <th scope="col" className="p-4 font-medium text-muted-foreground" />
-                {dict.plans.items.map((plan) => (
-                  <th key={plan.id} scope="col" className="p-4 font-semibold">
-                    {plan.name}
+                {p.compareCols.map((c) => (
+                  <th key={c} scope="col" className="p-4 font-semibold">
+                    {c}
                   </th>
                 ))}
               </tr>

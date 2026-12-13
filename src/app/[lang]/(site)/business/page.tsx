@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -25,7 +26,7 @@ const benefitStyles = ["bg-mint-soft text-mint", "bg-ai-soft text-ai", "bg-sun-s
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
-  return { title: dict.business.navLabel, description: dict.business.subtitle };
+  return pageMeta("/business", dict.business.navLabel, dict.business.subtitle);
 }
 
 export default async function BusinessPage() {
@@ -144,7 +145,6 @@ export default async function BusinessPage() {
           <div className="space-y-3">
             <h2 className="text-3xl font-semibold tracking-tight">{b.formTitle}</h2>
             <p className="text-muted-foreground">{b.formText}</p>
-            <p className="text-xs text-muted-foreground">{dict.common.demoNotice}</p>
           </div>
           <BusinessForm lang={lang} dict={dict} />
         </div>

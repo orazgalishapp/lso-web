@@ -48,7 +48,6 @@ export function SignupForm({
   const [consentOffer, setConsentOffer] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const planName = dict.plans.items.find((p) => p.id === plan)?.name;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -107,14 +106,9 @@ export function SignupForm({
             : "Аккаунт преподавателя. После регистрации заполните профиль: цена урока, номер Kaspi или ссылка Kaspi Pay, расписание. После проверки администратором ученики увидят вас в каталоге."}
         </div>
       )}
-      {!asTutor && (planName || afterTest) && (
+      {!asTutor && afterTest && (
         <div className="flex flex-wrap gap-2 text-sm">
-          {planName && (
-            <span className="rounded-full bg-brand-soft px-3 py-1 font-medium text-brand-dark">
-              {a.selectedPlan}: {planName}
-            </span>
-          )}
-          {afterTest && <span className="rounded-full bg-sun-soft px-3 py-1 font-medium">{a.afterTest}</span>}
+          <span className="rounded-full bg-sun-soft px-3 py-1 font-medium">{a.afterTest}</span>
         </div>
       )}
 

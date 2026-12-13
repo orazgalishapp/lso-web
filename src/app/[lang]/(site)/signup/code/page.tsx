@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { AuthCard } from "@/components/auth/auth-card";
 import { CodeForm, CodeHeading } from "@/components/auth/code-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   // The code may come by SMS or by email: a neutral tab title.
-  return { title: (await getLocale()) === "kk" ? "Растау коды" : "Код подтверждения" };
+  return pageMeta("/signup/code", (await getLocale()) === "kk" ? "Растау коды" : "Код подтверждения");
 }
 
 export default async function CodePage() {
