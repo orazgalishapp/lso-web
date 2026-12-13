@@ -8,6 +8,7 @@ import type { Story, StoryBlock, StoryResponse } from "@/lib/stories/types";
 import { Button } from "@/components/ui/button";
 import { fmt, Gap, Tile } from "@/components/games/kit";
 import { cn } from "@/lib/utils";
+import { SlowRead } from "./slow-read";
 import { AddWordButton } from "@/components/learning/add-word";
 import type { ST } from "./questionnaire";
 import { Rich, targetIds, unmark, type Find } from "./rich-text";
@@ -153,6 +154,7 @@ export function StoryReader({ data, lang, t, teacher, continuing, continueError,
   const [score, setScore] = useState(0);
   const [nextTopic, setNextTopic] = useState(story.topic);
   const [reported, setReported] = useState(false);
+  const [reading, setReading] = useState<number | null>(null);
 
   // The story is shown up to (and including) the first fork that is not solved yet.
   const firstOpen = story.blocks.findIndex((b, i) => b.type === "choice" && !solvedForks.has(i));
@@ -202,6 +204,13 @@ export function StoryReader({ data, lang, t, teacher, continuing, continueError,
           <SearchIcon />
           {t.reader.find}
         </Button>
+        <SlowRead
+          texts={visible.flatMap((b, i) => (b.type === "p" || b.type === "msg" ? [{ i, text: unmark(b.text) }] : []))}
+          label={t.reader.slow}
+          stopLabel={t.reader.slowStop}
+          quietLabel={t.reader.slowQuiet}
+          onBlock={setReading}
+        />
         {findOn && (
           <span className={cn("text-sm", nFound === allIds.length ? "font-semibold text-success" : "text-muted-foreground")}>
             {nFound === allIds.length ? t.reader.findDone : fmt(t.reader.findHint, { topic: story.topic, f: nFound, n: allIds.length })}
@@ -215,10 +224,14 @@ export function StoryReader({ data, lang, t, teacher, continuing, continueError,
         {visible.map((b, i) => {
           switch (b.type) {
             case "p":
-              return <p key={i}>{rich(`b${i}`, b.text)}</p>;
+              return (
+                <p key={i} className={cn(reading === i && "-mx-2 rounded-xl bg-sun-soft px-2")}>
+                  {rich(`b${i}`, b.text)}
+                </p>
+              );
             case "msg":
               return (
-                <div key={i} className={cn("flex", b.me ? "justify-end" : "justify-start")}>
+                <div key={i} className={cn("flex", b.me ? "justify-end" : "justify-start", reading === i && "rounded-3xl ring-2 ring-sun")}>
                   <div className={cn("max-w-[85%] rounded-3xl px-4 py-2.5 text-base", b.me ? "rounded-br-md bg-brand text-white" : "rounded-bl-md bg-background shadow-soft")}>
                     {!b.me && <p className="text-xs font-semibold text-ai">{b.from}</p>}
                     {rich(`b${i}`, b.text)}

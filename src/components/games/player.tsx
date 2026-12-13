@@ -11,6 +11,7 @@ import {
   TimerIcon,
   TrendingDownIcon,
   TrendingUpIcon,
+  ShuffleIcon,
   TrophyIcon,
   XIcon,
 } from "lucide-react";
@@ -55,6 +56,7 @@ export function GamePlayer({
   teacher,
   onExit,
   onRegenerate,
+  onChangeTemplate,
 }: {
   data: GameResponse;
   lang: Locale;
@@ -63,6 +65,8 @@ export function GamePlayer({
   onExit: () => void;
   /** Present when the game came from the student's own request: a new variation at level −1 / 0 / +1. */
   onRegenerate?: (dir: -1 | 0 | 1) => void;
+  /** «Сменить шаблон»: the same words in another game. */
+  onChangeTemplate?: () => void;
 }) {
   const game = data.game;
   const info = TEMPLATE_BY_ID[game.template];
@@ -276,6 +280,12 @@ export function GamePlayer({
                   {t.easier}
                 </Button>
               </>
+            )}
+            {onChangeTemplate && (
+              <Button size="xl" variant="outline" onClick={onChangeTemplate}>
+                <ShuffleIcon />
+                {t.changeTemplate}
+              </Button>
             )}
             <Button size="xl" variant="ghost" onClick={onExit}>
               {t.other}

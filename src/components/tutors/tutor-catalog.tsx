@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ClockIcon, ShieldCheckIcon } from "lucide-react";
+import { ChevronDownIcon, ClockIcon, ShieldCheckIcon, SlidersHorizontalIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import { api, ApiError, type TutorCard } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
@@ -22,6 +22,15 @@ const T = {
     signIn: "Войдите, чтобы записаться на урок.",
     signInBtn: "Войти",
     checked: "Проверен школой",
+    loading: "Загружаем преподавателей…",
+    more: "Ещё фильтры",
+    soon: "Свободны в ближайшие 3 дня",
+    price: "Цена урока",
+    anyPrice: "Любая",
+    upTo: "до {n} ₸",
+    kaspiPay: "Принимает Kaspi Pay",
+    nothing: "Никто не подходит под фильтры.",
+    reset: "Сбросить фильтры",
   },
   kk: {
     title: "Мұғалімдер",
@@ -33,6 +42,15 @@ const T = {
     signIn: "Сабаққа жазылу үшін кіріңіз.",
     signInBtn: "Кіру",
     checked: "Мектеп тексерген",
+    loading: "Мұғалімдер жүктелуде…",
+    more: "Қосымша сүзгілер",
+    soon: "Алдағы 3 күнде бос",
+    price: "Сабақ бағасы",
+    anyPrice: "Кез келген",
+    upTo: "{n} ₸ дейін",
+    kaspiPay: "Kaspi Pay қабылдайды",
+    nothing: "Сүзгілерге ешкім сай келмейді.",
+    reset: "Сүзгілерді тазалау",
   },
 };
 
@@ -41,11 +59,25 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
   const t = T[lang];
   const [tutors, setTutors] = useState<TutorCard[] | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [open, setOpen] = useState(false);
+  const [loadedAt, setLoadedAt] = useState(0);
+  const [f, setF] = useState({ soon: false, maxPrice: 0, kaspiPay: false });
+  const filtered = (tutors ?? []).filter(
+    (tu) =>
+      (!f.soon || (tu.nextSlotAt && new Date(tu.nextSlotAt).getTime() - loadedAt < 3 * 86_400_000)) &&
+      (!f.maxPrice || (tu.lessonPriceKzt != null && tu.lessonPriceKzt <= f.maxPrice)) &&
+      (!f.kaspiPay || tu.paymentMethods.includes("kaspi_pay")),
+  );
+  const filtering = f.soon || f.maxPrice > 0 || f.kaspiPay;
 
   useEffect(() => {
     let off = false;
     api<{ items: TutorCard[] }>("/tutors")
-      .then((r) => !off && setTutors(r.items))
+      .then((r) => {
+        if (off) return;
+        setLoadedAt(Date.now());
+        setTutors(r.items);
+      })
       .catch((err) => !off && setError(err));
     return () => {
       off = true;
@@ -70,8 +102,50 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
         <p className="mt-6 rounded-2xl bg-muted p-4 text-sm">{errorText(error, lang)}</p>
       ) : (
         <div className="mt-6 grid gap-3">
+          {!tutors && <p role="status" className="text-sm text-muted-foreground">{t.loading}</p>}
+          {tutors && tutors.length > 0 && (
+            <div className="rounded-2xl bg-background p-3 shadow-soft">
+              <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-h-11 w-full items-center gap-2 px-2 text-sm font-medium">
+                <SlidersHorizontalIcon className="size-4" />
+                {t.more}
+                {filtering && <span className="size-2 rounded-full bg-brand" aria-hidden />}
+                <ChevronDownIcon className={cn("ml-auto size-4 transition-transform", open && "rotate-180")} />
+              </button>
+              {open && (
+                <div className="grid gap-3 px-2 pt-2 pb-1 text-sm sm:grid-cols-3 sm:items-end">
+                  <label className="flex min-h-11 items-center gap-2">
+                    <input type="checkbox" className="size-5" checked={f.soon} onChange={(e) => setF({ ...f, soon: e.target.checked })} />
+                    {t.soon}
+                  </label>
+                  <label className="grid gap-1">
+                    {t.price}
+                    <select className="h-11 rounded-xl border bg-background px-3" value={f.maxPrice} onChange={(e) => setF({ ...f, maxPrice: Number(e.target.value) })}>
+                      <option value={0}>{t.anyPrice}</option>
+                      {[5000, 8000, 12000].map((n) => (
+                        <option key={n} value={n}>
+                          {t.upTo.replace("{n}", n.toLocaleString("ru-RU"))}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex min-h-11 items-center gap-2">
+                    <input type="checkbox" className="size-5" checked={f.kaspiPay} onChange={(e) => setF({ ...f, kaspiPay: e.target.checked })} />
+                    {t.kaspiPay}
+                  </label>
+                </div>
+              )}
+            </div>
+          )}
           {tutors?.length === 0 && <p className="rounded-2xl bg-background p-5 text-sm text-muted-foreground shadow-soft">{t.empty}</p>}
-          {tutors?.map((tu) => (
+          {tutors && tutors.length > 0 && filtered.length === 0 && (
+            <div className="rounded-2xl bg-background p-5 text-sm shadow-soft">
+              <p className="text-muted-foreground">{t.nothing}</p>
+              <button className="mt-2 font-medium text-brand hover:underline" onClick={() => setF({ soon: false, maxPrice: 0, kaspiPay: false })}>
+                {t.reset}
+              </button>
+            </div>
+          )}
+          {filtered.map((tu) => (
             <article key={tu.id} className="rounded-3xl bg-background p-5 shadow-soft">
               <div className="flex items-start gap-4">
                 <Avatar name={tu.displayName || "?"} className="size-14 text-xl" />

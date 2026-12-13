@@ -158,6 +158,10 @@
 .lb-legal { font-size: 11px; color: var(--lb-muted); }
 
 /* phones: smaller teacher, chrome tucked in */
+.lb-quiet { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+.lb-quiet button { min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 12px; background: rgba(255,255,255,.85); border: 1px solid #e3e3e3; color: #444; }
+.lb-quiet button.on { background: #2b2b2b; color: #fff; border-color: #2b2b2b; }
+.lb-quiet button:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
 @media (max-width: 760px) {
   .lb-figure { height: 34vh; left: -10px; }
   .lb-figbg { width: 40vh; height: 50vh; }

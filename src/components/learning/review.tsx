@@ -11,6 +11,7 @@ import { kzWhen } from "@/lib/kz-time";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ActivityPing } from "@/components/learning/activity";
 import { cn } from "@/lib/utils";
+import { Learn, Match } from "./practice";
 
 type Text = Dictionary["review"];
 type Word = Schemas["MyWord"];
@@ -46,25 +47,30 @@ const Spinner = () => (
 
 /** /app/review (vault: 02 Ученик/Повторение слов): due cards, then «Мой словарь». */
 export function Review({ lang, t }: { lang: Locale; t: Text }) {
-  const [tab, setTab] = useState<"cards" | "dictionary">("cards");
+  const [tab, setTab] = useState<"cards" | "learn" | "match" | "dictionary">("cards");
   return (
     <div className="mx-auto max-w-2xl">
       <ActivityPing />
       <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
-      <div role="tablist" className="mt-4 inline-flex rounded-full bg-muted p-1">
-        {(["cards", "dictionary"] as const).map((k) => (
+      <div role="tablist" className="mt-4 flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1 sm:inline-flex">
+        {(["cards", "learn", "match", "dictionary"] as const).map((k) => (
           <button
             key={k}
             role="tab"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={cn("min-h-10 rounded-full px-4 text-sm font-medium", tab === k ? "bg-background shadow-soft" : "text-muted-foreground")}
+            className={cn("min-h-10 shrink-0 rounded-full px-4 text-sm font-medium whitespace-nowrap", tab === k ? "bg-background shadow-soft" : "text-muted-foreground")}
           >
             {t.tabs[k]}
           </button>
         ))}
       </div>
-      <div className="mt-6">{tab === "cards" ? <Cards lang={lang} t={t} /> : <MyDictionary lang={lang} t={t} />}</div>
+      <div className="mt-6">
+        {tab === "cards" && <Cards lang={lang} t={t} />}
+        {tab === "learn" && <Learn lang={lang} t={t} />}
+        {tab === "match" && <Match lang={lang} t={t} />}
+        {tab === "dictionary" && <MyDictionary lang={lang} t={t} />}
+      </div>
     </div>
   );
 }

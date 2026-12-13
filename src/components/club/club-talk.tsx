@@ -22,6 +22,7 @@ import type { Dictionary } from "@/i18n/ru";
 import { CLUB_PHRASES, type ClubTopic, type Line } from "@/lib/club";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { isQuiet } from "@/lib/quiet-mode";
 import { fmtClock, hideContacts, useMounted, useNow } from "@/components/live/helpers";
 import { checkText, initialState, opening, reply, suggestions, type Check, type EngineState, type Fix } from "./engine";
 import { readClubPrefs, saveMistake, type ClubPrefs } from "./prefs";
@@ -66,7 +67,7 @@ const getRecognition = () =>
   (window as unknown as { webkitSpeechRecognition?: RecognitionCtor }).webkitSpeechRecognition;
 
 function speak(text: string) {
-  if (!("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window) || isQuiet("listen")) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/…/g, ""));
   u.lang = "en-GB";
@@ -269,7 +270,11 @@ function Talk({ topic, t, lang, clubHref, homeHref, teacher }: Props) {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={teacher.face} alt="" className="size-8 shrink-0 rounded-full object-cover" />
                     <div>
-                      <div className="rounded-2xl rounded-bl-md bg-background px-4 py-2.5 shadow-soft">
+                      {/* Tap the message → translation (same as the «Перевод» button). */}
+                      <div
+                        className={cn("rounded-2xl rounded-bl-md bg-background px-4 py-2.5 shadow-soft", !m.showTr && "cursor-pointer")}
+                        onClick={() => !m.showTr && setShownTr((s) => { const n = new Set(s); if (n.has(m.id)) n.delete(m.id); else n.add(m.id); return n; })}
+                      >
                         <p>{en(m.lines)}</p>
                         {(m.showTr || shownTr.has(m.id)) && <p className="mt-1.5 border-t pt-1.5 text-sm text-muted-foreground">{tr(m.lines, ex)}</p>}
                       </div>

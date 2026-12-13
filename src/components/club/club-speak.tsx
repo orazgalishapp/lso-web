@@ -24,6 +24,7 @@ import type { ClubTopic, Line } from "@/lib/club";
 import { getPartner, partners, type Partner } from "@/lib/partners";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { isQuiet, useQuiet } from "@/lib/quiet-mode";
 import { fmtClock, hideContacts, useMounted, useNow } from "@/components/live/helpers";
 import { Report } from "./club-talk";
 import { checkText, handover, initialState, opening, reply, suggestions, type Check, type EngineState, type Fix, type Greeter } from "./engine";
@@ -122,6 +123,11 @@ function stopVoice() {
 async function say(p: Partner, text: string, slow: boolean, onEnd: () => void) {
   stopVoice();
   const seq = voiceSeq;
+  // «Не могу слушать сейчас»: no sound for 15 minutes; the line shows as text and the talk goes on.
+  if (isQuiet("listen")) {
+    window.setTimeout(onEnd, 400);
+    return;
+  }
   if (!noRealVoice.has(p.id)) {
     try {
       const res = await fetch("/api/club/tts", {
@@ -195,6 +201,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   const [mode, setMode] = useState<"hold" | "free">(() => readTalkMode());
   const [status, setStatus] = useState<Status>("connecting");
   const [subs, setSubs] = useState(true);
+  const quiet = useQuiet();
   const [showLog, setShowLog] = useState(false);
   const [help, setHelp] = useState(false);
   const [switching, setSwitching] = useState(false);
@@ -643,11 +650,11 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
           {/* Subtitles: what the partner said and what you said */}
           <div className="mt-4 flex w-full max-w-xl flex-col gap-3">
             {lastMine && phase === "talk" && mineFirst && <MyLine m={lastMine} s={s} t={t} ex={ex} saved={saved} onKeep={keep} />}
-            {subs && lastPartner && phase === "talk" && (
-              <div className="rounded-2xl bg-background px-4 py-3 shadow-soft">
+            {(subs || quiet.listen) && lastPartner && phase === "talk" && (
+              <div className={cn("rounded-2xl bg-background px-4 py-3 shadow-soft", !lastPartner.showTr && "cursor-pointer")} onClick={() => !lastPartner.showTr && setTrShown((v) => !v)}>
                 <p className="text-[15px]">{en(lastPartner.lines)}</p>
                 {(lastPartner.showTr || trShown) && <p className="mt-1.5 border-t pt-1.5 text-sm text-muted-foreground">{tr(lastPartner.lines, ex)}</p>}
-                <div className="mt-2 flex flex-wrap gap-1 text-xs text-muted-foreground">
+                <div className="mt-2 flex flex-wrap gap-1 text-xs text-muted-foreground" onClick={(e) => e.stopPropagation()}>
                   {!lastPartner.showTr && (
                     <Mini onClick={() => setTrShown((v) => !v)}>
                       <LanguagesIcon className="size-3.5" />

@@ -91,6 +91,19 @@ export function GamesHub({ t, lang, teacher }: { t: GT; lang: Locale; teacher: {
     }
   }
 
+  /** «Сменить шаблон»: the same topic and level in another game of the same kind (grammar / words). */
+  const changeTemplate = () => {
+    if (!data) return;
+    const now = data.game.template;
+    const kind = TEMPLATE_BY_ID[now].kind;
+    const others = TEMPLATES.filter((x) => x.id !== now && x.id !== "scene" && (x.kind === kind || x.kind === "both" || kind === "both"));
+    const next = others[Math.floor(Math.random() * others.length)];
+    if (!next) return;
+    const request = last?.request || data.game.topic;
+    setData(null);
+    void load({ request, level: data.game.level as Cefr, template: next.id });
+  };
+
   const regenerate = (dir: -1 | 0 | 1) => {
     if (!last) return;
     const i = Math.max(0, Math.min(CEFR.length - 1, CEFR.indexOf(last.level) + dir));
@@ -129,6 +142,7 @@ export function GamesHub({ t, lang, teacher }: { t: GT; lang: Locale; teacher: {
         teacher={teacher}
         onExit={() => setData(null)}
         onRegenerate={last ? regenerate : undefined}
+        onChangeTemplate={data.game.template !== "scene" ? changeTemplate : undefined}
       />
     );
   }

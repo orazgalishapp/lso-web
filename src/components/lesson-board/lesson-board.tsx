@@ -10,6 +10,7 @@ import type { Dictionary } from "@/i18n/ru";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { cap, check, esc, fillSample, makeWrong, pickPractice, sayChunk, slotHtml, trapHint } from "./check";
 import { markLessonDone } from "./progress";
+import { useQuiet } from "@/lib/quiet-mode";
 
 type BoardText = Dictionary["app"]["board"];
 export type Teacher = { name: string; figure: string; face: string };
@@ -36,6 +37,7 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
   const startRef = useRef<() => void>(() => {});
   const skipRef = useRef<() => void>(() => {});
   const zoomRef = useRef<(dir: "in" | "out" | "fit") => void>(() => {});
+  const quiet = useQuiet();
 
   useEffect(() => {
     const root = rootRef.current!;
@@ -401,10 +403,19 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
             </div>
             <form className="lb-typer" autoComplete="off">
               <input placeholder={t.placeholder} aria-label={t.placeholder} />
-              <button type="button" className="lb-round lb-mic" title="🎤">🎤</button>
+              {!quiet.speak && <button type="button" className="lb-round lb-mic" title="🎤">🎤</button>}
               <button type="submit" className="lb-round lb-send" aria-label="↑">↑</button>
             </form>
           </div>
+        </div>
+        {/* No voice or audio tasks for 15 minutes (on the bus, in a meeting). The lesson goes on in text. */}
+        <div className="lb-quiet">
+          {(["speak", "listen"] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={quiet[k]} className={quiet[k] ? "on" : ""} onClick={() => quiet.toggle(k)}>
+              {k === "speak" ? "🎙" : "🎧"} {k === "speak" ? t.cantSpeak : t.cantListen}
+              {quiet[k] && <small> · {t.quietOn}</small>}
+            </button>
+          ))}
         </div>
         <div className="lb-legal">{fill(t.legal, { name: teacher.name })}</div>
       </div>
