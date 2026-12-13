@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CalendarClockIcon,
   CheckCheckIcon,
@@ -24,6 +24,7 @@ import type { Locale } from "@/i18n/config";
 import { TEMPLATES, TEMPLATE_BY_ID } from "@/lib/games/catalog";
 import { SCENES, SCENE_IDS, type SceneId } from "@/lib/games/scenes";
 import { QUICK_TOPICS } from "@/lib/games/topics";
+import { useUrlTopic } from "@/lib/url-topic";
 import { CEFR, type Cefr, type GameResponse, type TemplateId } from "@/lib/games/types";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -60,6 +61,11 @@ export function GamesHub({ t, lang, teacher }: { t: GT; lang: Locale; teacher: {
   const [data, setData] = useState<GameResponse | null>(null);
   const [last, setLast] = useState<Ask | null>(null);
   const recent = useRecentResults();
+  const urlTopic = useUrlTopic();
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- prefill from «Игра по ошибке»
+    if (urlTopic) setRequest(urlTopic);
+  }, [urlTopic]);
 
   async function load(ask: Ask, fresh = false) {
     setLoading(true);

@@ -6,6 +6,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLesson, getLessons } from "@/lib/lessons";
 import { getTeacher } from "@/lib/teacher";
 import { LessonBoard } from "@/components/lesson-board/lesson-board";
+import { ActivityPing } from "@/components/learning/activity";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
 export const instant = false;
@@ -37,13 +38,16 @@ async function Lesson({ params }: { params: PageProps<"/[lang]/app/lesson/[id]">
   const dict = await getDictionary();
 
   return (
-    <LessonBoard
-      lesson={lesson}
-      lang={lang}
-      t={dict.app.board}
-      langLabel={dict.nav.language}
-      teacher={getTeacher(lang)}
-      courseHref={href(lang, "/app/course")}
-    />
+    <>
+      <ActivityPing />
+      <LessonBoard
+        lesson={lesson}
+        lang={lang}
+        t={dict.app.board}
+        langLabel={dict.nav.language}
+        teacher={getTeacher(lang)}
+        courseHref={href(lang, "/app/course")}
+      />
+    </>
   );
 }

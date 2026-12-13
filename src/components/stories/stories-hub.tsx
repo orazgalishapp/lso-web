@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useUrlTopic } from "@/lib/url-topic";
 import { BookMarkedIcon, SparklesIcon, WandSparklesIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { FORMAT_INFO, pickFormat } from "@/lib/stories/formats";
@@ -19,6 +20,11 @@ const FORMAT_EMOJI: Record<StoryFormat, string> = { classic: "📖", fairytale: 
 /** /app/stories — 5 questions → the best of 6 formats → a story; every story can grow into a book. */
 export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher: Teacher }) {
   const [view, setView] = useState<View>({ v: "home" });
+  const urlTopic = useUrlTopic();
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- «История по ошибке» opens the questionnaire with that topic
+    if (urlTopic) setView({ v: "quiz" });
+  }, [urlTopic]);
   const [error, setError] = useState<string | null>(null);
   const [continuing, setContinuing] = useState(false);
   const [continueError, setContinueError] = useState<string | null>(null);
@@ -81,7 +87,7 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
     return (
       <>
         {error && <p className="mx-auto mb-4 max-w-xl rounded-2xl bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
-        <Questionnaire t={t} lang={lang} initial={readAnswers()} onDone={(a) => void create(a)} onCancel={() => setView({ v: "home" })} />
+        <Questionnaire t={t} lang={lang} initial={urlTopic ? { ...readAnswers(), topic: urlTopic } : readAnswers()} onDone={(a) => void create(a)} onCancel={() => setView({ v: "home" })} />
       </>
     );
   }

@@ -27,6 +27,7 @@ import type { Dictionary } from "@/i18n/ru";
 import { STAGE_MIN, type LessonView } from "@/lib/live-lessons";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { cn } from "@/lib/utils";
+import { AddWordButton } from "@/components/learning/add-word";
 import { avatarColor, fmtClock, hideContacts, readRoomPrefs, useMounted } from "./helpers";
 import { useLessonCall } from "./use-lesson-call";
 import { LessonGame } from "./lesson-game";
@@ -486,10 +487,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live }: Props)
                           <p className="font-semibold">{w.en}</p>
                           <p className="text-sm text-white/60">{w.tr}</p>
                         </div>
-                        <span className="flex items-center gap-1 text-[11px] text-mint">
-                          <CheckIcon className="size-3.5" />
-                          {t.vocabSaved}
-                        </span>
+                        <AddWordButton en={w.en} tr={w.tr} source="tutor" lang={lang} tone="dark" />
                       </li>
                     ))}
                   </ul>

@@ -8,6 +8,7 @@ import type { Story, StoryBlock, StoryResponse } from "@/lib/stories/types";
 import { Button } from "@/components/ui/button";
 import { fmt, Gap, Tile } from "@/components/games/kit";
 import { cn } from "@/lib/utils";
+import { AddWordButton } from "@/components/learning/add-word";
 import type { ST } from "./questionnaire";
 import { Rich, targetIds, unmark, type Find } from "./rich-text";
 import { reportStory } from "./store";
@@ -250,6 +251,21 @@ export function StoryReader({ data, lang, t, teacher, continuing, continueError,
             }}
           />
         </div>
+      )}
+      {phase === "done" && story.glossary.length > 0 && (
+        <section className="mt-8 rounded-3xl bg-background p-5 shadow-soft">
+          <h2 className="font-semibold">{t.reader.wordsTitle}</h2>
+          <ul className="mt-3 grid gap-2">
+            {story.glossary.map((g) => (
+              <li key={g.word} className="flex items-center justify-between gap-3 rounded-2xl bg-page px-3 py-2">
+                <span>
+                  <b lang="en">{g.word}</b> — {g[lang]}
+                </span>
+                <AddWordButton en={g.word} tr={g[lang]} source="story" lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       {phase === "done" && (
         <section className="mt-8 rounded-3xl bg-ai-soft p-5 text-center sm:p-6">

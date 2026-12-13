@@ -3,6 +3,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getTeacher } from "@/lib/teacher";
 import { HubTabs } from "@/components/games/hub-tabs";
 import { StoriesHub } from "@/components/stories/stories-hub";
+import { ActivityPing } from "@/components/learning/activity";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
 export const instant = false;
@@ -19,6 +20,7 @@ export default async function StoriesPage() {
   const teacher = getTeacher(lang);
   return (
     <>
+      <ActivityPing />
       <HubTabs lang={lang} active="stories" labels={dict.app.stories.tabs} />
       <StoriesHub t={dict.app.stories} lang={lang} teacher={{ name: teacher.name, face: teacher.face }} />
     </>

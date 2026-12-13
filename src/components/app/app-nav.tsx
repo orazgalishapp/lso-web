@@ -18,8 +18,7 @@ import {
   SparklesIcon,
   TrendingUpIcon,
   UsersIcon,
-  type LucideIcon,
-} from "lucide-react";
+  type LucideIcon, RepeatIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { cn } from "@/lib/utils";
@@ -43,6 +42,7 @@ function items(n: NavText, me: Me): Item[] {
     : [
         { path: "/app", label: n.home, icon: HomeIcon },
         { path: "/app/course", label: n.course, icon: BookOpenIcon },
+        { path: "/app/review", label: n.review, icon: RepeatIcon },
         { path: "/app/ai-teacher", label: n.aiTeacher, icon: SparklesIcon, ai: true },
         { path: "/app/club", label: n.club, icon: MessagesSquareIcon, ai: true },
         { path: "/app/games", label: n.games, icon: Gamepad2Icon },
@@ -60,7 +60,7 @@ function items(n: NavText, me: Me): Item[] {
 /** Phone bottom bar: 5 items. Student: Главная · Учиться · Клуб · Уроки · Ещё (settings). Tutor: Уроки · Расписание · Планы · Подписка · Настройки. */
 function fiveFor(all: Item[], n: NavText, me: Me): Item[] {
   if (isTutor(me)) return [all[0], all[1], all[2], all[4], all[5]];
-  return [all[0], all[1], all[3], all[6], { ...all[10], label: n.more }];
+  return [all[0], all[1], all[4], all[7], { ...all[11], label: n.more }];
 }
 
 function useActive(lang: Locale, paths: string[]) {

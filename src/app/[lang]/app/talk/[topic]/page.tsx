@@ -6,6 +6,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { allClubTopics, getClubTopic } from "@/lib/club";
 import { getTeacher } from "@/lib/teacher";
 import { ClubTalk } from "@/components/club/club-talk";
+import { ActivityPing } from "@/components/learning/activity";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
 export const instant = false;
@@ -37,13 +38,16 @@ async function Talk({ params }: { params: PageProps<"/[lang]/app/talk/[topic]">[
   const teacher = getTeacher(lang);
 
   return (
-    <ClubTalk
-      topic={topic}
-      t={dict.app.club}
-      lang={lang}
-      clubHref={href(lang, "/app/club")}
-      homeHref={href(lang, "/app")}
-      teacher={{ name: teacher.name, face: teacher.face }}
-    />
+    <>
+      <ActivityPing />
+      <ClubTalk
+        topic={topic}
+        t={dict.app.club}
+        lang={lang}
+        clubHref={href(lang, "/app/club")}
+        homeHref={href(lang, "/app")}
+        teacher={{ name: teacher.name, face: teacher.face }}
+      />
+    </>
   );
 }
