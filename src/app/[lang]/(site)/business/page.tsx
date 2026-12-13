@@ -145,6 +145,7 @@ export default async function BusinessPage() {
           <div className="space-y-3">
             <h2 className="text-3xl font-semibold tracking-tight">{b.formTitle}</h2>
             <p className="text-muted-foreground">{b.formText}</p>
+            <p className="rounded-2xl bg-sun-soft p-3 text-sm">{b.hrSoon}</p>
           </div>
           <BusinessForm lang={lang} dict={dict} />
         </div>

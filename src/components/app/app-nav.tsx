@@ -26,7 +26,7 @@ import type { Me } from "@/lib/api/client";
 import { isAdmin, isTutor, useSession } from "./session";
 
 type NavText = Dictionary["app"]["nav"];
-type Item = { path: string; label: string; icon: LucideIcon; ai?: boolean };
+type Item = { path: string; label: string; icon: LucideIcon; ai?: boolean; soon?: boolean };
 
 /** Student menu — the order follows 02 Ученик/Обзор ученика in the vault. Tutors get their own work menu. */
 function items(n: NavText, me: Me): Item[] {
@@ -43,13 +43,13 @@ function items(n: NavText, me: Me): Item[] {
         { path: "/app", label: n.home, icon: HomeIcon },
         { path: "/app/course", label: n.course, icon: BookOpenIcon },
         { path: "/app/review", label: n.review, icon: RepeatIcon },
-        { path: "/app/ai-teacher", label: n.aiTeacher, icon: SparklesIcon, ai: true },
+        { path: "/app/ai-teacher", label: n.aiTeacher, icon: SparklesIcon, ai: true, soon: true },
         { path: "/app/club", label: n.club, icon: MessagesSquareIcon, ai: true },
         { path: "/app/games", label: n.games, icon: Gamepad2Icon },
         { path: "/app/tutors", label: n.tutors, icon: UsersIcon },
         { path: "/app/lessons", label: n.lessons, icon: CalendarIcon },
         { path: "/app/progress", label: n.progress, icon: TrendingUpIcon },
-        { path: "/app/messages", label: n.messages, icon: MessageCircleIcon },
+        { path: "/app/messages", label: n.messages, icon: MessageCircleIcon, soon: true },
         { path: "/app/billing", label: n.billing, icon: CreditCardIcon },
         { path: "/app/settings", label: n.settings, icon: SettingsIcon },
       ];
@@ -83,7 +83,7 @@ export function AppSidebar({ lang, nav }: { lang: Locale; nav: NavText }) {
   const isActive = useActive(lang, list.map((i) => i.path));
   return (
     <nav className="flex flex-col gap-1">
-      {list.map(({ path, label, icon: Icon, ai }) => (
+      {list.map(({ path, label, icon: Icon, ai, soon }) => (
         <Link
           key={path}
           href={href(lang, path)}
@@ -97,6 +97,7 @@ export function AppSidebar({ lang, nav }: { lang: Locale; nav: NavText }) {
         >
           <Icon className={cn("size-[18px]", ai && "text-ai")} />
           {label}
+          {soon && <span className="ml-auto rounded-full bg-sun-soft px-1.5 py-0.5 text-[10px] font-semibold text-warning">{nav.soonBadge}</span>}
         </Link>
       ))}
     </nav>

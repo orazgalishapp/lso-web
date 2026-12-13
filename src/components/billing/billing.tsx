@@ -110,6 +110,7 @@ function StudentBilling({ lang, t }: { lang: Locale; t: Text }) {
       <section className="rounded-3xl bg-mint-soft/60 p-6">
         <h2 className="text-lg font-semibold">{t.studentTitle}</h2>
         <p className="mt-2">{t.studentText}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{t.studentSoon}</p>
       </section>
       <section className="rounded-3xl bg-background p-6 shadow-soft">
         <h2 className="font-semibold">{t.plan}</h2>

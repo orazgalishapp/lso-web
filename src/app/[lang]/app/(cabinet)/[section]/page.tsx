@@ -14,6 +14,7 @@ export const instant = false;
 const SECTIONS = {
   "ai-teacher": "aiTeacher",
   messages: "messages",
+  notifications: "notifications",
 } as const;
 
 type Slug = keyof typeof SECTIONS;
@@ -52,11 +53,17 @@ async function Soon({ params }: { params: PageProps<"/[lang]/app/[section]">["pa
       </div>
       <h1 className="mt-5 text-2xl font-semibold">{dict.app.nav[SECTIONS[section]]}</h1>
       <p className="mt-2 text-muted-foreground">
-        <span className="font-medium text-foreground">{s.title}.</span> {s.text}
+        <span className="font-medium text-foreground">{s.title}.</span> {s.sections[SECTIONS[section]]}
       </p>
-      <Link href={href(lang, "/app/course")} className={`${buttonVariants({ size: "xl" })} mt-8`}>
-        {s.cta}
-      </Link>
+      {section === "notifications" ? (
+        <Link href={`${href(lang, "/app/settings")}?tab=notifications`} className={`${buttonVariants({ size: "xl" })} mt-8`}>
+          {s.settings}
+        </Link>
+      ) : (
+        <Link href={href(lang, "/app/course")} className={`${buttonVariants({ size: "xl" })} mt-8`}>
+          {s.cta}
+        </Link>
+      )}
     </div>
   );
 }

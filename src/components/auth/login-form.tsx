@@ -60,6 +60,7 @@ export function LoginForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           {a.signupLink}
         </Link>
       </p>
+      <p className="text-center text-xs text-muted-foreground">{dict.auth.socialSoon}</p>
     </form>
   );
 }

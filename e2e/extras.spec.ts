@@ -27,3 +27,12 @@ test("lesson board: «Не могу говорить сейчас» hides the mi
   await expect(mic).toHaveCount(0);
   await expect(page.getByText("Выключено на 15 минут")).toBeVisible();
 });
+
+test("«Скоро»: bell opens the notifications page with a link to the email settings", async ({ page }) => {
+  await page.goto("/ru/app");
+  await page.getByRole("link", { name: "Уведомления" }).first().click();
+  await expect(page).toHaveURL(/\/ru\/app\/notifications$/);
+  await expect(page.getByText(/Пока мы присылаем их на email/)).toBeVisible();
+  await page.getByRole("link", { name: "Настройки уведомлений" }).click();
+  await expect(page).toHaveURL(/tab=notifications/);
+});

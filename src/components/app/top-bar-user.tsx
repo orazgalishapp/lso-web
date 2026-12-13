@@ -14,7 +14,7 @@ export function TopBarUser({ lang, notifications, profile }: { lang: Locale; not
   return (
     <>
       <Link
-        href={href(lang, "/app/settings?tab=notifications")}
+        href={href(lang, "/app/notifications")}
         aria-label={notifications}
         className="grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
       >
