@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { useSession } from "@/components/app/session";
 import { practiceLinks, tagName } from "@/components/learning/progress";
 import { cn } from "@/lib/utils";
+import { getTeacher } from "@/lib/teacher";
 
 type Text = Dictionary["app"]["home"];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -122,6 +123,18 @@ function HomeCards({ lang, t, d }: { lang: Locale; t: Text; d: Data }) {
           <SparklesIcon className="size-4 text-ai" />
           {t.mistakesTitle}
         </h2>
+        {top.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl bg-background p-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={getTeacher(lang).face} alt="" className="size-10 shrink-0 rounded-full object-cover" />
+            <p className="min-w-0 flex-1 text-sm">
+              {fill(t.suggestGame, { name: getTeacher(lang).name })} <b lang="en">{tagName(top[0].tag)}</b>
+            </p>
+            <Link href={practiceLinks(lang, top[0].tag).game} className={cn(buttonVariants({ variant: "ai", size: "lg" }), "px-4")}>
+              {t.playGame}
+            </Link>
+          </div>
+        )}
         {top.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">{t.mistakesEmpty}</p>
         ) : (

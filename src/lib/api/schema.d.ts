@@ -1585,6 +1585,172 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/games": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A game from the topic I do not understand (saved library → AI → built-in sample)
+         * @description The topic text is the only free text that reaches the AI (phone numbers, emails and links are removed first).
+         *     Order: a saved game for the same topic + level + template (`source: library`, no AI call, not counted);
+         *     then the AI through the gateway (`source: ai`, counts one game of `games_per_day`, `422 limit_reached`);
+         *     the built-in sample (`source: sample`) when the AI is the local fake (`note: demo`), the student has not allowed
+         *     the AI yet (`note: consent_required`; send `askConsent: true` to get `422 consent_required` instead), or the AI
+         *     failed (`note: ai_failed`). `422 off_topic` when the topic is not about English.
+         */
+        post: operations["makeGame"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A story for a grammar topic, or the next chapter of my book
+         * @description New story: same order as games (library → AI → sample; `stories_per_day`). Every new story starts a book in
+         *     «Мои книги». With `bookId` the AI writes the next chapter (not shared, not from the library):
+         *     `503 continue_needs_ai` with the local fake AI, `422 consent_required` without the AI consent.
+         */
+        post: operations["makeStory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/books": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Мои книги: stories with their chapters, latest first (at most 50) */
+        get: operations["getMyBooks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/books/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move books read in this browser before signing in to my account (each chapter checked again) */
+        post: operations["importMyBooks"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/books/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a book */
+        delete: operations["deleteMyBook"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/game-results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A finished game: minutes go to progress, every missed round to «Мои ошибки» (source game) */
+        post: operations["addGameResult"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/content-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** «Сообщить об ошибке» in a game or story → the methodologist queue */
+        post: operations["reportContent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/content-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reported games and stories, newest first */
+        get: operations["adminListContentReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/content-reports/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** hide = take the game/story out of the library for everyone; dismiss = it is fine (logged) */
+        post: operations["adminResolveContentReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1733,7 +1899,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed";
+        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;
@@ -2648,6 +2814,123 @@ export interface components {
                 createdAt: string;
             }[];
         };
+        L10n: {
+            ru: string;
+            kk: string;
+        };
+        /** @description AI uses today for this feature (`max` null = unlimited). Library and sample answers are not counted. */
+        AiRemaining: {
+            used: number;
+            max: number | null;
+        };
+        /** @description One of the 14 game formats (lso-web `src/lib/games/types.ts`); 4 stages of rounds. */
+        Game: {
+            template: string;
+            topic: string;
+            level: string;
+            rule: components["schemas"]["L10n"];
+            stages: {
+                rounds: Record<string, never>[];
+            }[];
+        } & {
+            [key: string]: unknown;
+        };
+        GameResponse: {
+            game: components["schemas"]["Game"];
+            /** @enum {string} */
+            source: "ai" | "library" | "sample";
+            /** @enum {string} */
+            note?: "demo" | "consent_required" | "ai_failed";
+            /**
+             * Format: uuid
+             * @description Saved game id (for results and reports)
+             */
+            contentId?: string;
+            remaining: components["schemas"]["AiRemaining"];
+        };
+        StoryAnswers: {
+            topic: string;
+            /** @enum {string} */
+            learn?: "read" | "explain" | "choose" | "solve";
+            /** @enum {string} */
+            mood?: "real" | "fairy" | "chat" | "mystery" | "scifi";
+            /** @enum {string} */
+            hero?: "me" | "character";
+            /** @enum {string} */
+            city?: "Almaty" | "Astana" | "Shymkent" | "Turkistan" | "London" | "New York" | "any";
+            /** @enum {integer} */
+            minutes?: 1 | 3 | 5;
+            /** @enum {string} */
+            level?: "A1" | "A2" | "B1" | "B2";
+        };
+        /** @description A story in one of 6 formats (lso-web `src/lib/stories/types.ts`). */
+        Story: {
+            format: string;
+            topic: string;
+            level: string;
+            title: string;
+            rule: components["schemas"]["L10n"];
+            chapter: number;
+            passport: Record<string, never>;
+            blocks: Record<string, never>[];
+            glossary: {
+                word: string;
+                ru: string;
+                kk: string;
+            }[];
+            questions: Record<string, never>[];
+        } & {
+            [key: string]: unknown;
+        };
+        Book: {
+            /** Format: uuid */
+            id: string;
+            answers: components["schemas"]["StoryAnswers"];
+            chapters: components["schemas"]["Story"][];
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        MyBooks: {
+            items: components["schemas"]["Book"][];
+        };
+        StoryResponse: {
+            story: components["schemas"]["Story"];
+            /** @enum {string} */
+            source: "ai" | "library" | "sample";
+            /** @enum {string} */
+            note?: "demo" | "consent_required" | "ai_failed";
+            /** Format: uuid */
+            contentId?: string;
+            book: components["schemas"]["Book"];
+            remaining: components["schemas"]["AiRemaining"];
+        };
+        ContentReport: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            kind: "game" | "story";
+            /** Format: uuid */
+            contentId: string | null;
+            /**
+             * @description The saved game/story in the library
+             * @enum {string|null}
+             */
+            contentStatus: "checked" | "approved" | "hidden" | null;
+            topic: string;
+            level: string;
+            template: string;
+            place: string | null;
+            comment: string | null;
+            /** @enum {string} */
+            status: "open" | "hidden" | "dismissed";
+            body: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt: string | null;
+        };
         Progress: {
             today: {
                 /** Format: date */
@@ -2665,6 +2948,7 @@ export interface components {
             lessonsCompleted: number;
             words: number;
             mistakes: number;
+            gamesPlayed: number;
             levelHistory: {
                 level: string;
                 /** Format: date-time */
@@ -5655,6 +5939,328 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+        };
+    };
+    makeGame: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    request?: string;
+                    /** @enum {string} */
+                    level?: "A1" | "A2" | "B1" | "B2";
+                    /** @enum {string} */
+                    template?: "auto" | "builder" | "timeline" | "detective" | "pairs" | "truefalse" | "sort" | "spell" | "machine" | "headline" | "domino" | "where" | "ruler" | "ladder" | "scene";
+                    /** @enum {string} */
+                    scene?: "street" | "kitchen" | "office" | "airport";
+                    fresh?: boolean;
+                    askConsent?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GameResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["Unprocessable"];
+            429: components["responses"]["TooManyRequests"];
+            502: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    makeStory: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    answers: components["schemas"]["StoryAnswers"];
+                    /** Format: uuid */
+                    bookId?: string;
+                    fresh?: boolean;
+                    askConsent?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoryResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+            429: components["responses"]["TooManyRequests"];
+            502: components["responses"]["ServiceUnavailable"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getMyBooks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyBooks"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    importMyBooks: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    books: {
+                        answers: components["schemas"]["StoryAnswers"];
+                        chapters: components["schemas"]["Story"][];
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyBooks"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    deleteMyBook: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    addGameResult: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    template: string;
+                    topic: string;
+                    /** @enum {string} */
+                    level: "A1" | "A2" | "B1" | "B2";
+                    score: number;
+                    maxScore: number;
+                    correct: number;
+                    total: number;
+                    minutes: number;
+                    /** Format: uuid */
+                    contentId?: string;
+                    mistakes?: {
+                        /** @description What was asked */
+                        wrong: string;
+                        /** @description The right answer */
+                        right: string;
+                        tip: components["schemas"]["L10n"];
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK — the progress after this game */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    reportContent: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind: "game" | "story";
+                    /** Format: uuid */
+                    contentId?: string;
+                    /** @description The game or story exactly as shown */
+                    body: {
+                        [key: string]: unknown;
+                    };
+                    place?: string;
+                    comment?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        status: "open";
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    adminListContentReports: {
+        parameters: {
+            query?: {
+                status?: "open" | "hidden" | "dismissed" | "all";
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ContentReport"][];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminResolveContentReport: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "hide" | "dismiss";
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentReport"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
 }

@@ -26,6 +26,11 @@ import { SCENES, SCENE_IDS, type SceneId } from "@/lib/games/scenes";
 import { QUICK_TOPICS } from "@/lib/games/topics";
 import { useUrlTopic } from "@/lib/url-topic";
 import { CEFR, type Cefr, type GameResponse, type TemplateId } from "@/lib/games/types";
+import { SAMPLES, SCENE_SAMPLES } from "@/lib/games/samples";
+import { matchScene } from "@/lib/games/scenes";
+import { matchTemplate } from "@/lib/games/topics";
+import { api, ApiError } from "@/lib/api/client";
+import { AiConsentDeclined, useAiConsent } from "@/components/app/ai-consent";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { fmt, type GT } from "./kit";
@@ -61,31 +66,37 @@ export function GamesHub({ t, lang, teacher }: { t: GT; lang: Locale; teacher: {
   const [data, setData] = useState<GameResponse | null>(null);
   const [last, setLast] = useState<Ask | null>(null);
   const recent = useRecentResults();
+  const { run } = useAiConsent();
   const urlTopic = useUrlTopic();
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- prefill from «Игра по ошибке»
     if (urlTopic) setRequest(urlTopic);
   }, [urlTopic]);
 
-  async function load(ask: Ask, fresh = false) {
+  /**
+   * POST /v1/games (lso-api: saved library → AI through the gateway → built-in sample).
+   * `askConsent`: the student pressed «Разрешить ИИ» — the consent window opens, then the call repeats.
+   * If the API is unreachable, the built-in game opens right here (note: offline).
+   */
+  async function load(ask: Ask, fresh = false, askConsent = false) {
     setLoading(true);
     setError(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
+    const call = () => api<GameResponse>("/games", { body: { ...ask, fresh, ...(askConsent ? { askConsent: true } : {}) } });
     try {
-      const res = await fetch("/api/games", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...ask, fresh }),
-      });
-      const json = await res.json();
-      if (res.status === 422) setError(t.offTopic);
-      else if (!res.ok || !json.game) setError(t.error);
-      else {
-        setData(json as GameResponse);
-        setLast(ask.request ? ask : null);
-      }
-    } catch {
-      setError(t.error);
+      const json = askConsent ? await run(call) : await call();
+      setData(json);
+      setLast(ask.request ? ask : null);
+    } catch (e) {
+      if (e instanceof AiConsentDeclined) setError(t.consentDeclined);
+      else if (e instanceof ApiError && e.code === "off_topic") setError(t.offTopic);
+      else if (e instanceof ApiError && e.code === "limit_reached") setError(fmt(t.limitReached, { max: Number(e.params.max ?? 0) }));
+      else if (e instanceof ApiError && (e.status === 0 || e.code === "service_unavailable")) {
+        const tpl = ask.template !== "auto" ? ask.template : (matchTemplate(ask.request) ?? "truefalse");
+        const game = tpl === "scene" ? SCENE_SAMPLES[ask.scene ?? matchScene(ask.request) ?? "street"] : SAMPLES[tpl];
+        setData({ game, source: "sample", note: ask.request ? "offline" : undefined });
+        setLast(null);
+      } else setError(t.error);
     } finally {
       setLoading(false);
     }
@@ -133,17 +144,29 @@ export function GamesHub({ t, lang, teacher }: { t: GT; lang: Locale; teacher: {
   }
 
   if (data) {
+    const allow = data.note === "consent_required" ? last : null;
     return (
-      <GamePlayer
-        key={JSON.stringify([data.game.topic, data.game.level, data.source])}
-        data={data}
-        lang={lang}
-        t={t}
-        teacher={teacher}
-        onExit={() => setData(null)}
-        onRegenerate={last ? regenerate : undefined}
-        onChangeTemplate={data.game.template !== "scene" ? changeTemplate : undefined}
-      />
+      <>
+        {allow && (
+          <div className="mx-auto mb-4 flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-3xl bg-ai-soft p-4">
+            <p className="flex-1 text-sm">{t.notes.consent_required}</p>
+            <Button variant="ai" size="lg" onClick={() => void load(allow, false, true)}>
+              <SparklesIcon />
+              {t.allowAi}
+            </Button>
+          </div>
+        )}
+        <GamePlayer
+          key={JSON.stringify([data.game.topic, data.game.level, data.source])}
+          data={data}
+          lang={lang}
+          t={t}
+          teacher={teacher}
+          onExit={() => setData(null)}
+          onRegenerate={last ? regenerate : undefined}
+          onChangeTemplate={data.game.template !== "scene" ? changeTemplate : undefined}
+        />
+      </>
     );
   }
 

@@ -326,7 +326,7 @@ export function StoryReader({ data, lang, t, teacher, continuing, continueError,
           size="sm"
           disabled={reported}
           onClick={() => {
-            reportStory(story);
+            void reportStory(story, data.contentId);
             setReported(true);
           }}
           className="text-muted-foreground"

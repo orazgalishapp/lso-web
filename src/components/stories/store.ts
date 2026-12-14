@@ -1,11 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { api } from "@/lib/api/client";
 import type { Answers, Story } from "@/lib/stories/types";
 
 /**
  * The student's books (a story + its next chapters) and the last questionnaire answers.
- * Kept in this browser for now (no accounts yet); moves to the backend with login.
+ * Books live in lso-api («Мои книги», GET /v1/me/books); this browser copy is the fallback when the API is
+ * unreachable, and books read here before are moved to the account once (POST /v1/me/books/import).
  */
 const BOOKS = "lso_story_books";
 const ANSWERS = "lso_story_answers";
@@ -41,6 +43,14 @@ export function saveChapter(bookId: string, answers: Answers, story: Story) {
   write(BOOKS, [{ id: bookId, answers, chapters, at: Date.now() }, ...list.filter((b) => b.id !== bookId)].slice(0, 20));
 }
 
+/** After the books moved to the account. */
+export function clearLocalBooks() {
+  write(BOOKS, []);
+}
+
+/** Books kept in this browser (to move them to the account). */
+export const localBooks = (): Book[] => books();
+
 export function saveAnswers(a: Answers) {
   write(ANSWERS, a);
 }
@@ -53,8 +63,13 @@ export function readAnswers(): Partial<Answers> {
   }
 }
 
-export function reportStory(story: Story) {
-  write(REPORTS, [{ story, at: Date.now() }, ...(JSON.parse(read(REPORTS)) as unknown[])].slice(0, 50));
+/** «Сообщить об ошибке» → the methodologist queue (POST /v1/content-reports); kept here if the API is unreachable. */
+export async function reportStory(story: Story, contentId?: string) {
+  try {
+    await api("/content-reports", { body: { kind: "story", body: story, ...(contentId ? { contentId } : {}) } });
+  } catch {
+    write(REPORTS, [{ story, at: Date.now() }, ...(JSON.parse(read(REPORTS)) as unknown[])].slice(0, 50));
+  }
 }
 
 function subscribe(cb: () => void) {

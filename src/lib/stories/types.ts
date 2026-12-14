@@ -67,4 +67,12 @@ export type Answers = {
   level: Cefr;
 };
 
-export type StoryResponse = { story: Story; source: "ai" | "cache" | "sample"; note?: string };
+export type StoryResponse = {
+  story: Story;
+  source: "ai" | "library" | "sample";
+  note?: string;
+  contentId?: string;
+  /** The book this story is in (lso-api «Мои книги»). */
+  book?: { id: string; answers: Answers; chapters: Story[]; updatedAt: string };
+  remaining?: { used: number; max: number | null };
+};

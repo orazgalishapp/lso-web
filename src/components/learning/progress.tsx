@@ -87,6 +87,7 @@ export function ProgressScreen({ lang, t }: { lang: Locale; t: Text }) {
     { label: t.lessons, value: p.lessonsCompleted },
     { label: t.words, value: p.words },
     { label: t.mistakesCount, value: p.mistakes },
+    { label: t.gamesPlayed, value: p.gamesPlayed },
   ];
   const max = Math.max(30, ...p.weeks.map((w) => w.minutes));
   const level = me.level ?? p.levelHistory.at(-1)?.level ?? null;
@@ -95,7 +96,7 @@ export function ProgressScreen({ lang, t }: { lang: Locale; t: Text }) {
     <div className="mx-auto grid max-w-5xl gap-6">
       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.title}</h1>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {stats.map((s) => (
           <div key={s.label} className="rounded-2xl bg-background p-4 shadow-soft">
             <p className="text-xs text-muted-foreground">{s.label}</p>

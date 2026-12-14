@@ -6,13 +6,20 @@ import { BookMarkedIcon, SparklesIcon, WandSparklesIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { FORMAT_INFO, pickFormat } from "@/lib/stories/formats";
 import { FORMATS, type Answers, type StoryFormat, type StoryResponse } from "@/lib/stories/types";
+import { STORY_SAMPLES } from "@/lib/stories/samples";
+import { api, ApiError } from "@/lib/api/client";
+import { AiConsentDeclined, useAiConsent } from "@/components/app/ai-consent";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/components/games/kit";
 import { Questionnaire, type ST } from "./questionnaire";
 import { StoryReader } from "./reader";
-import { readAnswers, saveAnswers, saveChapter, useBooks, type Book } from "./store";
+import { clearLocalBooks, localBooks, readAnswers, saveAnswers, saveChapter, useBooks, type Book } from "./store";
 
 type Teacher = { name: string; face: string };
+type ApiBook = NonNullable<StoryResponse["book"]>;
+const toBook = (b: ApiBook): Book => ({ id: b.id, answers: b.answers, chapters: b.chapters, at: Date.parse(b.updatedAt) });
+const offline = (e: unknown) => e instanceof ApiError && (e.status === 0 || e.code === "service_unavailable");
+
 type View = { v: "home" } | { v: "quiz" } | { v: "loading"; format: StoryFormat } | { v: "read"; data: StoryResponse; book: string; answers: Answers };
 
 const FORMAT_EMOJI: Record<StoryFormat, string> = { classic: "📖", fairytale: "🧚", metaphor: "⏳", branching: "🔀", messenger: "💬", mystery: "🕵️" };
@@ -28,50 +35,91 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
   const [error, setError] = useState<string | null>(null);
   const [continuing, setContinuing] = useState(false);
   const [continueError, setContinueError] = useState<string | null>(null);
-  const books = useBooks();
+  const local = useBooks();
+  /** «Мои книги» from lso-api; null = not loaded or the API is unreachable (then the books in this browser show). */
+  const [server, setServer] = useState<Book[] | null>(null);
+  const books = server ?? local;
+  const { run } = useAiConsent();
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      let list = await api<{ items: ApiBook[] }>("/me/books");
+      // Books read before signing in move to the account once; the browser copy is cleared only after that worked.
+      const old = localBooks();
+      if (old.length) {
+        list = await api<{ items: ApiBook[] }>("/me/books/import", { body: { books: old.slice(0, 20).map((b) => ({ answers: b.answers, chapters: b.chapters.slice(0, 20) })) } });
+        clearLocalBooks();
+      }
+      if (alive) setServer(list.items.map(toBook));
+    })().catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  /** Show a story the API saved in a book in «Мои книги» right away; without the API, keep it in this browser. */
+  const keep = (data: StoryResponse, answers: Answers, fallbackId: string) => {
+    const b = data.book;
+    if (b && server) {
+      setServer([toBook(b), ...server.filter((x) => x.id !== b.id)]);
+      return b.id;
+    }
+    saveChapter(b?.id ?? fallbackId, answers, data.story);
+    return b?.id ?? fallbackId;
+  };
+
+  const errorText = (e: unknown, declined: string) =>
+    e instanceof AiConsentDeclined
+      ? declined
+      : e instanceof ApiError && e.code === "off_topic"
+        ? t.offTopic
+        : e instanceof ApiError && e.code === "limit_reached"
+          ? fmt(t.limitReached, { max: Number(e.params.max ?? 0) })
+          : e instanceof ApiError && e.code === "continue_needs_ai"
+            ? t.continueNeedsAi
+            : t.error;
 
   const top = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  async function create(answers: Answers) {
+  /** POST /v1/stories (saved library → AI → built-in sample). `askConsent`: the student pressed «Разрешить ИИ». */
+  async function create(answers: Answers, askConsent = false) {
     saveAnswers(answers);
     setError(null);
     setView({ v: "loading", format: pickFormat(answers) });
     top();
+    const call = () => api<StoryResponse>("/stories", { body: { answers, ...(askConsent ? { askConsent: true } : {}) } });
     try {
-      const res = await fetch("/api/stories", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers }) });
-      const json = await res.json();
-      if (res.status === 422) throw new Error(t.offTopic);
-      if (!res.ok || !json.story) throw new Error(t.error);
-      const data = json as StoryResponse;
-      const book = `b${Date.now().toString(36)}`;
-      saveChapter(book, answers, data.story);
+      const data = askConsent ? await run(call) : await call();
+      const book = keep(data, answers, `b${Date.now().toString(36)}`);
       setView({ v: "read", data, book, answers });
     } catch (e) {
-      setError(e instanceof Error ? e.message : t.error);
+      if (offline(e)) {
+        const data: StoryResponse = { story: STORY_SAMPLES[pickFormat(answers)], source: "sample", note: "offline" };
+        const book = `b${Date.now().toString(36)}`;
+        saveChapter(book, answers, data.story);
+        setView({ v: "read", data, book, answers });
+        return;
+      }
+      setError(errorText(e, t.consentDeclined));
       setView({ v: "quiz" });
     }
   }
 
+  /** The next chapter of a book saved in the account (the AI writes it; the consent window opens if needed). */
   async function nextChapter(cur: Extract<View, { v: "read" }>, topic: string) {
     setContinuing(true);
     setContinueError(null);
     const answers = { ...cur.answers, topic };
     try {
-      const res = await fetch("/api/stories", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers, continueFrom: cur.data.story }),
-      });
-      const json = await res.json();
-      if (res.status === 503) throw new Error(t.continueNeedsAi);
-      if (res.status === 422) throw new Error(t.offTopic);
-      if (!res.ok || !json.story) throw new Error(t.error);
-      const data = json as StoryResponse;
-      saveChapter(cur.book, answers, data.story);
+      // A book kept only in this browser (the API was unreachable) cannot be continued yet.
+      if (!/^[0-9a-f-]{36}$/.test(cur.book)) throw new ApiError(503, "continue_needs_ai");
+      const data = await run(() => api<StoryResponse>("/stories", { body: { answers, bookId: cur.book } }));
+      keep(data, answers, cur.book);
       setView({ v: "read", data, book: cur.book, answers });
       top();
     } catch (e) {
-      setContinueError(e instanceof Error ? e.message : t.error);
+      setContinueError(errorText(e, t.continueNeedsConsent));
     } finally {
       setContinuing(false);
     }
@@ -79,7 +127,7 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
 
   const openBook = (b: Book, chapter = b.chapters.length - 1) => {
     setContinueError(null);
-    setView({ v: "read", data: { story: b.chapters[chapter], source: "cache" }, book: b.id, answers: b.answers });
+    setView({ v: "read", data: { story: b.chapters[chapter], source: "library" }, book: b.id, answers: b.answers });
     top();
   };
 
@@ -121,22 +169,34 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
   }
 
   if (view.v === "read") {
+    const answers = view.answers;
     return (
-      <StoryReader
-        key={`${view.book}-${view.data.story.chapter}`}
-        data={view.data}
-        lang={lang}
-        t={t}
-        teacher={teacher}
-        continuing={continuing}
-        continueError={continueError}
-        onNextChapter={(topic) => void nextChapter(view, topic)}
-        onNew={() => setView({ v: "quiz" })}
-        onLibrary={() => {
-          setView({ v: "home" });
-          top();
-        }}
-      />
+      <>
+        {view.data.note === "consent_required" && (
+          <div className="mx-auto mb-4 flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-3xl bg-ai-soft p-4">
+            <p className="flex-1 text-sm">{t.notes.consent_required}</p>
+            <Button variant="ai" size="lg" onClick={() => void create(answers, true)}>
+              <SparklesIcon />
+              {t.allowAi}
+            </Button>
+          </div>
+        )}
+        <StoryReader
+          key={`${view.book}-${view.data.story.chapter}`}
+          data={view.data}
+          lang={lang}
+          t={t}
+          teacher={teacher}
+          continuing={continuing}
+          continueError={continueError}
+          onNextChapter={(topic) => void nextChapter(view, topic)}
+          onNew={() => setView({ v: "quiz" })}
+          onLibrary={() => {
+            setView({ v: "home" });
+            top();
+          }}
+        />
+      </>
     );
   }
 

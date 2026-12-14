@@ -1,11 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { GameCompleteMessage } from "@/lib/games/types";
+import { api } from "@/lib/api/client";
+import type { GameCompleteMessage, L10n } from "@/lib/games/types";
 
 /**
- * Finished games and error reports. Kept in the browser for now (no accounts yet, like lesson progress);
- * moves to the backend with login: results → student's mistake profile, reports → /admin/generated.
+ * Finished games and error reports. Sent to lso-api (results → progress minutes and «Мои ошибки»,
+ * reports → the methodologist queue); the browser keeps the recent list too, and a copy of reports
+ * that could not be sent.
  */
 const RESULTS = "lso_game_results";
 const REPORTS = "lso_game_reports";
@@ -39,8 +41,38 @@ export function reportComplete(msg: GameCompleteMessage) {
   (window as unknown as { ReactNativeWebView?: { postMessage(s: string): void } }).ReactNativeWebView?.postMessage(JSON.stringify(msg));
 }
 
-export function reportProblem(item: { template: string; topic: string; level: string; game: unknown }) {
-  push(REPORTS, { ...item, at: Date.now() }, 50);
+export type MissedRound = { wrong: string; right: string; tip: L10n };
+
+/** POST /v1/me/game-results: minutes → progress, every missed round → «Мои ошибки» (source game). */
+export async function sendResult(msg: GameCompleteMessage, extra: { minutes: number; contentId?: string; missed: MissedRound[] }): Promise<boolean> {
+  try {
+    await api("/me/game-results", {
+      body: {
+        template: msg.template,
+        topic: msg.topic.slice(0, 120),
+        level: msg.level,
+        score: msg.score,
+        maxScore: msg.maxScore,
+        correct: msg.correct,
+        total: msg.totalQuestions,
+        minutes: Math.max(1, Math.min(30, extra.minutes)),
+        ...(extra.contentId ? { contentId: extra.contentId } : {}),
+        mistakes: extra.missed.slice(0, 30),
+      },
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** «Сообщить об ошибке» → POST /v1/content-reports (the methodologist queue); kept here if the API is unreachable. */
+export async function reportProblem(item: { kind: "game" | "story"; contentId?: string; body: unknown; topic: string; level: string }) {
+  try {
+    await api("/content-reports", { body: { kind: item.kind, body: item.body, ...(item.contentId ? { contentId: item.contentId } : {}) } });
+  } catch {
+    push(REPORTS, { ...item, at: Date.now() }, 50);
+  }
 }
 
 function subscribe(cb: () => void) {

@@ -24,7 +24,10 @@ import { fmt, type Ctx, type GT, type RoundProps } from "./kit";
 import { BuilderGame, DetectiveGame, MachineGame, PairsGame, SortGame, SpellGame, TimelineGame, TrueFalseGame } from "./rounds-a";
 import { DominoGame, HeadlineGame, LadderGame, RulerGame, WhereGame } from "./rounds-b";
 import { SceneGame } from "./rounds-c";
-import { reportComplete, reportProblem } from "./store";
+import { api } from "@/lib/api/client";
+import { roundText } from "@/lib/games/round-text";
+import { SCENES } from "@/lib/games/scenes";
+import { reportComplete, reportProblem, sendResult } from "./store";
 
 const SCREENS: { [K in TemplateId]: ComponentType<RoundProps<RoundMap[K]>> } = {
   builder: BuilderGame,
@@ -47,7 +50,11 @@ const SCREENS: { [K in TemplateId]: ComponentType<RoundProps<RoundMap[K]>> } = {
 const BOSS_SECONDS: Partial<Record<TemplateId, number>> = { scene: 45, pairs: 50, sort: 40, detective: 30, timeline: 25, builder: 25, machine: 25, spell: 25 };
 const bossSeconds = (t: TemplateId) => BOSS_SECONDS[t] ?? 15;
 
-type Result = { clean: boolean; tip: L10n };
+type Result = { clean: boolean; tip: L10n; round: RoundMap[TemplateId] };
+
+/** Whole minutes since `t` (at least 1), for the progress page. Outside the component: reading the clock is not render work. */
+const now = () => Date.now();
+const minutesSince = (t: number) => Math.max(1, Math.ceil((now() - (t || now())) / 60_000));
 
 export function GamePlayer({
   data,
@@ -87,7 +94,15 @@ export function GamePlayer({
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [timeUp, setTimeUp] = useState(false);
   const [reported, setReported] = useState(false);
+  /** Result reached «Прогресс» (signed in, API up). */
+  const [saved, setSaved] = useState(false);
+  const startedAt = useRef(0);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const begin = () => {
+    startedAt.current = now();
+    setSaved(false);
+    setPhase("play");
+  };
 
   const cur = flat[Math.min(index, flat.length - 1)];
   const boss = cur.si === 3;
@@ -96,8 +111,8 @@ export function GamePlayer({
     setPhase("done");
     setTimeUp(up);
     setTimeLeft(null);
-    reportComplete({
-      type: "LESSON_GAME_COMPLETE",
+    const msg = {
+      type: "LESSON_GAME_COMPLETE" as const,
       template: game.template,
       topic: game.topic,
       level: game.level,
@@ -106,7 +121,10 @@ export function GamePlayer({
       correct: all.filter((r) => r.clean).length,
       totalQuestions: flat.length,
       mistakes: all.filter((r) => !r.clean).map((r) => r.tip.ru),
-    });
+    };
+    reportComplete(msg);
+    const missed = all.filter((r) => !r.clean).map((r) => ({ ...roundText(game.template, r.round, lang), tip: r.tip }));
+    void sendResult(msg, { minutes: minutesSince(startedAt.current), contentId: data.contentId, missed }).then(setSaved);
   };
 
   const next = () => {
@@ -138,7 +156,7 @@ export function GamePlayer({
     setSolved(true);
     setScore((s) => s + (clean ? 10 * (boss ? Math.min(1 + streak, 3) : 1) : 3));
     setStreak((s) => (clean ? s + 1 : 0));
-    setResults((r) => [...r, { clean, tip: cur.round.tip }]);
+    setResults((r) => [...r, { clean, tip: cur.round.tip, round: cur.round }]);
   };
 
   // Boss stage: auto-advance after a short "Верно!", so the timer feels like a sprint.
@@ -157,7 +175,7 @@ export function GamePlayer({
     const id = setTimeout(() => {
       if (timeLeft > 1) return setTimeLeft(timeLeft - 1);
       // Time is up: rounds that were not reached count as missed.
-      const missed = flat.slice(results.length).map((f) => ({ clean: false, tip: f.round.tip }));
+      const missed = flat.slice(results.length).map((f) => ({ clean: false, tip: f.round.tip, round: f.round }));
       const all = [...results, ...missed];
       setResults(all);
       finish(all, true);
@@ -167,7 +185,7 @@ export function GamePlayer({
   }, [timeLeft, phase, sheet, results, score]);
 
   const restart = () => {
-    setPhase("play");
+    begin();
     setReplay((r) => r + 1);
     setIndex(0);
     setResults([]);
@@ -214,7 +232,7 @@ export function GamePlayer({
               </li>
             ))}
           </ol>
-          <Button size="xl" className="w-full sm:w-auto sm:min-w-56" onClick={() => setPhase("play")}>
+          <Button size="xl" className="w-full sm:w-auto sm:min-w-56" onClick={begin}>
             {t.start}
           </Button>
         </div>
@@ -264,6 +282,8 @@ export function GamePlayer({
               </ul>
             )}
           </div>
+          {saved && <p className="text-sm text-muted-foreground">{t.saved}</p>}
+          {game.template === "scene" && <SceneWords rounds={results.map((r) => r.round as RoundMap["scene"])} t={t} lang={lang} />}
           <div className="flex flex-wrap justify-center gap-2">
             <Button size="xl" onClick={restart}>
               <RotateCcwIcon />
@@ -295,7 +315,7 @@ export function GamePlayer({
             type="button"
             disabled={reported}
             onClick={() => {
-              reportProblem({ template: game.template, topic: game.topic, level: game.level, game });
+              void reportProblem({ kind: "game", contentId: data.contentId, body: game, topic: game.topic, level: game.level });
               setReported(true);
             }}
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground disabled:hover:text-muted-foreground"
@@ -410,6 +430,41 @@ function Shell({ children, top, onExit, t }: { children: React.ReactNode; top?: 
   );
 }
 
+/** «Найди на картинке»: offer the words of this picture for «Мои слова» (source game). */
+function SceneWords({ rounds, t, lang }: { rounds: RoundMap["scene"][]; t: GT; lang: Locale }) {
+  const [state, setState] = useState<"idle" | "busy" | number>("idle");
+  const words = [...new Map(rounds.flatMap((r) => r.find.map((f) => SCENES[r.scene].kinds[f.thing])).filter((k) => !!k).map((k) => [k.word, k])).values()];
+  if (!words.length) return null;
+  const add = async () => {
+    setState("busy");
+    let n = 0;
+    for (const w of words) {
+      try {
+        await api("/me/words", { body: { en: w.word, tr: w[lang], source: "game" } });
+        n++;
+      } catch {
+        /* limit or offline: the rest still try */
+      }
+    }
+    setState(n);
+  };
+  return (
+    <div className="rounded-3xl bg-mint-soft p-4 text-left">
+      <p lang="en" className="text-sm">
+        {words.map((w) => w.word).join(" · ")}
+      </p>
+      {typeof state === "number" ? (
+        <p className="mt-2 text-sm font-semibold text-mint">{fmt(t.wordsAdded, { n: state })}</p>
+      ) : (
+        <Button className="mt-3" variant="secondary" size="lg" disabled={state === "busy"} onClick={() => void add()}>
+          <BookOpenIcon />
+          {fmt(t.addWords, { n: words.length })}
+        </Button>
+      )}
+    </div>
+  );
+}
+
 function Badges({ data, t, lang }: { data: GameResponse; t: GT; lang: Locale }) {
   const kind = TEMPLATE_BY_ID[data.game.template].kind;
   return (
@@ -426,6 +481,9 @@ function Badges({ data, t, lang }: { data: GameResponse; t: GT; lang: Locale }) 
         <p className="rounded-2xl bg-sun-soft px-4 py-2 text-sm" lang={lang}>
           {t.notes[data.note as keyof GT["notes"]]}
         </p>
+      )}
+      {data.source === "ai" && data.remaining && data.remaining.max !== null && (
+        <p className="text-xs text-muted-foreground">{fmt(t.remaining, { used: data.remaining.used, max: data.remaining.max })}</p>
       )}
     </div>
   );

@@ -118,7 +118,16 @@ export type Game<T extends TemplateId = TemplateId> = {
 export type AnyGame = { [T in TemplateId]: Game<T> }[TemplateId];
 
 /** What the generate route returns. `source`: ai = fresh, cache = generated earlier, sample = built-in demo. */
-export type GameResponse = { game: AnyGame; source: "ai" | "cache" | "sample"; note?: string };
+export type GameResponse = {
+  game: AnyGame;
+  /** ai = written now; library = saved earlier for the same topic (no AI call); sample = built-in. */
+  source: "ai" | "library" | "sample";
+  /** Why a sample: demo (local fake AI), consent_required, ai_failed, offline (API unreachable). */
+  note?: string;
+  /** Saved game id in lso-api (results and reports point to it). */
+  contentId?: string;
+  remaining?: { used: number; max: number | null };
+};
 
 /** Sent to the parent page / native app when a game ends, as in the integration prompt. */
 export type GameCompleteMessage = {
