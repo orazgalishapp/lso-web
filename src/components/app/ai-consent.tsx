@@ -20,7 +20,8 @@ export class AiConsentDeclined extends Error {
 }
 
 type Run = <T>(call: () => Promise<T>) => Promise<T>;
-const Ctx = createContext<{ run: Run; declined: string } | null>(null);
+/** `ask`: open the window directly (for features that keep working without AI and only offer it). */
+const Ctx = createContext<{ run: Run; ask: () => Promise<boolean>; declined: string } | null>(null);
 
 /** True when the API refused because the «Использование ИИ» consent is missing (decision 1B, API 0.18.0). */
 export const needsAiConsent = (err: unknown) =>
@@ -92,7 +93,7 @@ export function AiConsentProvider({ lang, text, children }: { lang: Locale; text
   }
 
   return (
-    <Ctx.Provider value={{ run, declined: text.declined }}>
+    <Ctx.Provider value={{ run, ask, declined: text.declined }}>
       {children}
       <Dialog open={open} onOpenChange={(o) => !o && close(false)}>
         <DialogContent className="sm:max-w-md" showCloseButton={false}>

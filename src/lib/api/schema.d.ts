@@ -1610,6 +1610,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/club/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The speaking club partner's next turn (AI through the gateway, or the site's own rules)
+         * @description The student's words (as recognised from speech, contacts removed by the site and again by the gateway) and the
+         *     last 12 turns go to the AI with the topic and the partner's persona — never a name or id; no text is stored.
+         *     Always 200. `source: ai` counts one turn of `club_turns_per_day`. `source: demo` = the site answers with its
+         *     built-in rules this turn: `note: demo` (local fake AI), `consent_required` (AI not allowed yet — nothing sent),
+         *     `limit_reached` (with `remaining`), `ai_failed`.
+         */
+        post: operations["clubReply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/club/tts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The partner's line read aloud (ElevenLabs)
+         * @description Only the partner's English line is sent (contacts removed); the voice is chosen by partner id on the server.
+         *     Same line again → from memory, not counted. 204 with `x-tts-fallback` (`no_key`, `no_voice`, `el_<status>`,
+         *     `el_failed`) → the site uses the browser's own voice.
+         */
+        post: operations["clubVoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/stories": {
         parameters: {
             query?: never;
@@ -2834,6 +2880,30 @@ export interface components {
             }[];
         } & {
             [key: string]: unknown;
+        };
+        ClubReplyResponse: {
+            /** @enum {string} */
+            source: "ai" | "demo";
+            /** @enum {string} */
+            note?: "demo" | "consent_required" | "limit_reached" | "ai_failed";
+            lines?: {
+                en: string;
+                ru: string;
+                kk: string;
+            }[];
+            fixed?: string;
+            fixes?: {
+                wrong: string;
+                right: string;
+                why: {
+                    ru: string;
+                    kk: string;
+                };
+            }[];
+            /** @enum {string} */
+            emotion?: "happy" | "proud" | "thinking" | "surprised" | "laughing" | "encouraging";
+            argument?: boolean;
+            remaining?: components["schemas"]["AiRemaining"];
         };
         GameResponse: {
             game: components["schemas"]["Game"];
@@ -5981,6 +6051,93 @@ export interface operations {
             422: components["responses"]["Unprocessable"];
             429: components["responses"]["TooManyRequests"];
             502: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    clubReply: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    topic: string;
+                    partner: string;
+                    /** @enum {string} */
+                    mode?: "discuss" | "debate";
+                    /** @enum {integer} */
+                    side?: 0 | 1;
+                    /** @enum {string} */
+                    strict?: "soft" | "balanced" | "strict";
+                    history?: {
+                        /** @enum {string} */
+                        who: "student" | "partner";
+                        text: string;
+                    }[];
+                    text: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClubReplyResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    clubVoice: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    partner: string;
+                    text: string;
+                    slow?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description MP3 audio */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "audio/mpeg": string;
+                };
+            };
+            /** @description No real voice — use the browser voice */
+            204: {
+                headers: {
+                    "x-tts-fallback"?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     makeStory: {

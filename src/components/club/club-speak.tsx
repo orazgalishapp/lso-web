@@ -22,6 +22,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import type { ClubTopic, Line } from "@/lib/club";
 import { getPartner, partners, type Partner } from "@/lib/partners";
+import { useAiConsent } from "@/components/app/ai-consent";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { isQuiet, useQuiet } from "@/lib/quiet-mode";
@@ -34,9 +35,9 @@ import { speakText, type SpeakText } from "./speak-text";
 
 /**
  * Voice speaking club: the student talks out loud, the partner answers out loud. No typing.
- * Demo: speech recognition and voices come from the browser (Chrome / Safari); the replies come
- * from the rule-based engine. Later the same screen calls the backend: speech-to-text (in KZ) →
- * AI model → ElevenLabs voice of the chosen partner.
+ * Speech recognition is the browser's (Chrome / Safari). Each phrase goes to lso-api POST /v1/club/reply
+ * (AI gateway: consent, contacts removed, daily limit); without the AI the rule-based engine answers.
+ * The partner's voice comes from POST /v1/club/tts (ElevenLabs on the server), else the browser voice.
  */
 
 type T = Dictionary["app"]["club"];
@@ -45,9 +46,14 @@ type Msg =
   | { id: number; role: "me"; text: string; check: Check };
 type Status = "connecting" | "speaking" | "thinking" | "yourTurn" | "listening";
 type Emotion = "happy" | "proud" | "thinking" | "surprised" | "laughing" | "encouraging";
+type AiRemaining = { used: number; max: number | null };
+/** POST /v1/club/reply (lso-api): the AI partner through the AI gateway, or `demo` + why — then the rules answer. */
 type AiReply =
-  | { source: "ai"; lines: Line[]; fixed: string; fixes: Fix[]; emotion: Emotion; argument: boolean }
-  | { source: "demo" | "ai_failed" };
+  | { source: "ai"; lines: Line[]; fixed: string; fixes: Fix[]; emotion: Emotion; argument: boolean; remaining: AiRemaining }
+  | { source: "demo"; note: "demo" | "consent_required" | "limit_reached" | "ai_failed"; remaining?: AiRemaining };
+/** Shown under the partner when the AI is not answering for a reason the student can act on. */
+type AiNote = { kind: "consent_required" | "declined" | "limit_reached" | "ai_failed"; max?: number | null };
+const API_HEADERS = { "Content-Type": "application/json", "X-LSO-Client": "web" };
 const EMOJI: Record<Emotion, string> = { happy: "😊", proud: "🎉", thinking: "🤔", surprised: "😮", laughing: "😄", encouraging: "💪" };
 
 type Props = {
@@ -103,7 +109,7 @@ function pickVoice(p: Partner): SpeechSynthesisVoice | undefined {
   );
 }
 
-/* The partner's real voice (ElevenLabs via /api/club/tts); the browser voice if it is not available. */
+/* The partner's real voice (ElevenLabs via lso-api /v1/club/tts); the browser voice if it is not available. */
 let audio: HTMLAudioElement | null = null;
 let voiceSeq = 0;
 /** Partners whose real voice failed (no voice picked, plan, removed) — don't ask again this visit. */
@@ -130,9 +136,9 @@ async function say(p: Partner, text: string, slow: boolean, onEnd: () => void) {
   }
   if (!noRealVoice.has(p.id)) {
     try {
-      const res = await fetch("/api/club/tts", {
+      const res = await fetch("/api/v1/club/tts", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: API_HEADERS,
         body: JSON.stringify({ partner: p.id, text, slow }),
       });
       if (seq !== voiceSeq) return; // cancelled while loading
@@ -212,6 +218,8 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   const [emotion, setEmotion] = useState<Emotion | null>(null);
   /** null = not known yet; true = replies come from the AI model; false = built-in rules (demo). */
   const [aiOn, setAiOn] = useState<boolean | null>(null);
+  const [aiNote, setAiNote] = useState<AiNote | null>(null);
+  const { ask: askAiConsent } = useAiConsent();
 
   const nextId = useRef(1);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -346,6 +354,12 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
     [startListening, stopListening, setStat],
   );
 
+  /** «Разрешить ИИ»: the consent window; from the next phrase the AI answers. */
+  async function allowAi() {
+    const ok = await askAiConsent().catch(() => false);
+    setAiNote(ok ? null : { kind: "declined" });
+  }
+
   function sendImpl(raw: string) {
     const text = raw.trim();
     if (!text) {
@@ -377,9 +391,9 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
     const p = partnerRef.current;
     const started = Date.now();
 
-    void fetch("/api/club/reply", {
+    void fetch("/api/v1/club/reply", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: API_HEADERS,
       body: JSON.stringify({ topic: topic.id, partner: p.id, mode: prefs.mode, side: prefs.side, strict: prefs.strict, history, text: safe }),
       signal: AbortSignal.timeout(12_000), // slow AI → answer with the rules, the talk must not hang
     })
@@ -389,6 +403,12 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
         if (statusRef.current !== "thinking" || partnerRef.current.id !== p.id) return; // finished or switched meanwhile
         const useAi = ai?.source === "ai" && !hidden;
         setAiOn(ai?.source === "ai");
+        if (ai?.source === "ai") setAiNote(null);
+        else if (ai?.source === "demo" && ai.note !== "demo") {
+          const note = ai.note;
+          // «Не сейчас» stays until the student allows the AI in settings.
+          setAiNote((cur) => (note === "consent_required" && cur?.kind === "declined" ? cur : { kind: note, max: ai.remaining?.max }));
+        }
         const lines = useAi ? ai.lines : r.lines;
         if (useAi) {
           setMsgs((m) => m.map((x) => (x.id === myId && x.role === "me" ? { ...x, check: { fixed: ai.fixed, fixes: ai.fixes } } : x)));
@@ -634,6 +654,25 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
             <ArrowLeftRightIcon className="size-4" />
             {s.change}
           </button>
+          {aiNote && (
+            <div role="status" className="mt-3 max-w-md rounded-xl bg-ai-soft px-3 py-2 text-center text-sm text-ai">
+              {aiNote.kind === "consent_required" && (
+                <>
+                  <p>{s.aiAsk.replace("{name}", name)}</p>
+                  <button
+                    onClick={() => void allowAi()}
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-ai px-3 py-1.5 text-sm font-medium text-white hover:opacity-90"
+                  >
+                    <SparklesIcon className="size-4" />
+                    {s.aiAllow}
+                  </button>
+                </>
+              )}
+              {aiNote.kind === "declined" && <p>{s.aiDeclined}</p>}
+              {aiNote.kind === "limit_reached" && <p>{s.aiLimit.replace("{max}", String(aiNote.max ?? ""))}</p>}
+              {aiNote.kind === "ai_failed" && <p>{s.aiFailed}</p>}
+            </div>
+          )}
 
           {phase === "talk" && (
             <p
