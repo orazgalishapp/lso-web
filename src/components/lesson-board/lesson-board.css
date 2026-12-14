@@ -91,8 +91,9 @@
 .lb-prog i { display: block; height: 100%; width: 0; background: var(--ai); transition: width .6s; }
 
 /* the teacher: cut-out figure standing at the board */
-.lb-figbg { position: absolute; left: -140px; bottom: -160px; width: min(64vh, 560px); height: min(86vh, 760px); z-index: 24; pointer-events: none;
-  background: radial-gradient(ellipse at 45% 60%, rgba(245,245,245,.97) 45%, rgba(245,245,245,.8) 62%, rgba(245,245,245,0) 72%); opacity: 0; transition: opacity .8s; }
+/* A soft band behind the figure: earlier cards that slide under the teacher fade out instead of being cut by her picture. */
+.lb-figbg { position: absolute; left: 0; top: 0; bottom: 0; width: calc(min(66vh, 560px) * 579 / 760 + 96px); z-index: 24; pointer-events: none;
+  background: linear-gradient(to right, rgba(245,245,245,.98) 0, rgba(245,245,245,.94) 62%, rgba(245,245,245,0) 100%); opacity: 0; transition: opacity .8s; }
 .lb-figbg.in { opacity: 1; }
 .lb-figure { position: absolute; left: 8px; bottom: 0; height: min(66vh, 560px); aspect-ratio: 579 / 760; z-index: 25; pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 78%, transparent 100%); mask-image: linear-gradient(#000 78%, transparent 100%);
@@ -164,7 +165,7 @@
 .lb-quiet button:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
 @media (max-width: 760px) {
   .lb-figure { height: 34vh; left: -10px; }
-  .lb-figbg { width: 40vh; height: 50vh; }
+  .lb-figbg { top: auto; width: 40vh; height: 50vh; }
   .lb-ftag, .lb-presence, .lb-pill.ai, .lb-br { display: none; }
   .lb-dockwrap { width: calc(100% - 20px); bottom: 10px; }
   .lb-meta small { display: none; }

@@ -81,7 +81,8 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
     };
     const fit = (r: Rect, maxS = 1) => {
       const W0 = root.clientWidth, H0 = root.clientHeight;
-      const left = fig.classList.contains("in") && W0 > 760 ? fig.offsetWidth * 0.8 : 0;
+      // The current card is framed to the right of the teacher's figure (its whole width + a gap), never under it.
+      const left = fig.classList.contains("in") && W0 > 760 ? fig.offsetLeft + fig.offsetWidth + 16 : 0;
       const top = 70, bottom = dock.classList.contains("speaking") ? 190 : 150;
       const W = W0 - left, H = H0 - top - bottom, pad = 40;
       cam.s = Math.max(0.25, Math.min(maxS, (W - 2 * pad) / r.w, (H - 2 * pad) / r.h));
