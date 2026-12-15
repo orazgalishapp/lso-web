@@ -9,6 +9,7 @@ import {
   ClockIcon,
   FileTextIcon,
   Loader2Icon,
+  NotebookTextIcon,
   PlayCircleIcon,
   StarIcon,
   VideoIcon,
@@ -535,9 +536,15 @@ function Past({
                 {t.rateSoon}
               </span>
             )}
+            {l.myRole && (
+              <Link href={`${href(lang, "/app/lessons/notes")}?id=${l.id}`} className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
+                <NotebookTextIcon className="size-4" />
+                {lang === "kk" ? "Конспект" : "Конспект урока"}
+              </Link>
+            )}
             <button
               onClick={() => setOpen((o) => !o)}
-              className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-brand"
+              className={cn("inline-flex items-center gap-1 text-sm font-medium text-brand", !l.myRole && "ml-auto")}
               aria-expanded={open}
             >
               {open ? t.hide : t.details}

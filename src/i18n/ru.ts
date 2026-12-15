@@ -461,6 +461,7 @@ const ru = {
       schedule: "Расписание",
       plans: "Планы уроков",
       students: "Ученики",
+      library: "Библиотека уроков",
       subscription: "Подписка",
       admin: "Админ-панель",
       notifications: "Уведомления",
@@ -1257,6 +1258,7 @@ const ru = {
   },
   students: {
     title: "Мои ученики",
+    course: "Курс",
     hint: "Ученики, с которыми у вас были или запланированы уроки в UiLearn.",
     lessons: "уроков: {n}",
     next: "Следующий урок: {when}",

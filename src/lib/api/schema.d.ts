@@ -506,6 +506,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/bookings/together": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * All my lessons with one person, with every word and mistake marked in them
+         * @description «Все уроки с …» — for a student, everything learned with one tutor; for a tutor, everything with one student.
+         *     Words are listed once (newest first). No lessons together → 404.
+         */
+        get: operations["getLessonsTogether"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/bookings/{bookingId}": {
         parameters: {
             query?: never;
@@ -670,6 +691,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/bookings/{bookingId}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * «Конспект урока» — what the tutor marked, each with its moment
+         * @description Words, mistakes, slides shown, stage changes and game rounds, oldest first. `at` minus a recording's
+         *     `startedAt` gives the bookmark in that recording. Student and tutor only; someone else's lesson → 404.
+         */
+        get: operations["listLessonNotes"];
+        put?: never;
+        /**
+         * The tutor marks a word, mistake, slide, stage or game round
+         * @description Only the lesson's tutor (the student → 403). Slides, stages and games only while the room is open; words and
+         *     mistakes also up to `RULES.lessonNotes.editHoursAfter` (24 h) after it closes; otherwise
+         *     `422 lesson_not_editable`. A word is also added to the student's «Мои слова» (source `lesson`), a mistake to
+         *     «Мои ошибки» (marked by the tutor). The same word twice in one lesson returns the first note.
+         *     At most 300 notes per lesson (`422 limit_reached`).
+         */
+        post: operations["addLessonNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/bookings/{bookingId}/notes/{noteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * The tutor takes a note back
+         * @description Also removes its copy from the student's mistakes, and from their words unless they already practised it.
+         *     Tutor only; up to 24 h after the room closes.
+         */
+        delete: operations["deleteLessonNote"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/bookings/{bookingId}/plan": {
         parameters: {
             query?: never;
@@ -680,7 +751,8 @@ export interface paths {
         /**
          * The plan for this lesson, as I may see it
          * @description The tutor gets the whole plan. The student gets only what appears on the shared screen — title, goal, slides
-         *     and words; `stages` keep their 5 places but are empty, and `checklist` / `homework` are empty.
+         *     and words; `stages` keep their 5 places but are empty, and `checklist` / `homework` are empty. Exercise answers
+         *     are empty while the lesson can still run and filled in once the room has closed (to practise on the lesson page).
          *     `plan: null` when the tutor has not picked one.
          */
         get: operations["getBookingPlan"];
@@ -692,6 +764,138 @@ export interface paths {
         put: operations["setBookingPlan"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lessons of the platform course, in order */
+        get: operations["listCourseLessons"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/lessons/{lessonId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        /** One course lesson with the tutor's material (tutors only) */
+        get: operations["getCourseLesson"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/lessons/{lessonId}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy a course lesson into my lesson plans (then edit it like any own plan) */
+        post: operations["courseLessonToPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My way through the course */
+        get: operations["getMyCoursePath"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/students/{studentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * A student's way through the course (tutors who have lessons with the student)
+         * @description Includes steps written by other tutors, so a new tutor picks up where the last one stopped.
+         */
+        get: operations["getStudentCoursePath"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/students/{studentId}/steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record which course lesson was taught and where it stopped */
+        post: operations["addCourseStep"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/steps/{stepId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                stepId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Take back a step I recorded */
+        delete: operations["deleteCourseStep"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1945,7 +2149,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai";
+        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;
@@ -2562,6 +2766,198 @@ export interface components {
             /** Format: date-time */
             deleteAfter: string;
         };
+        /** @description One of five shapes, told apart by `kind`. Unknown fields → 400. */
+        LessonNoteInput: {
+            /** @constant */
+            kind: "word";
+            en: string;
+            tr: string;
+        } | {
+            /** @constant */
+            kind: "mistake";
+            wrong: string;
+            right: string;
+            /** @description Grammar topic code, e.g. `to_be`, `articles` */
+            tag: string;
+        } | {
+            /** @constant */
+            kind: "slide";
+            index: number;
+            title: string;
+        } | {
+            /** @constant */
+            kind: "stage";
+            index: number;
+        } | {
+            /** @constant */
+            kind: "game";
+            /** @enum {string} */
+            game: "translate" | "reverse" | "timed" | "spell" | "sentence" | "pairs";
+            prompt: string;
+            correct: boolean;
+        };
+        /** @description A marked moment of a lesson (one of the `LessonNoteInput` shapes) plus its id and time. */
+        LessonNote: components["schemas"]["LessonNoteInput"] & {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            at: string;
+        };
+        LessonsTogether: {
+            person: {
+                /** Format: uuid */
+                id: string;
+                displayName: string;
+                /**
+                 * @description The other person's role in these lessons
+                 * @enum {string}
+                 */
+                role: "tutor" | "student";
+            };
+            lessons: {
+                /** Format: uuid */
+                id: string;
+                /** Format: date-time */
+                startsAt: string;
+                status: string;
+                /** @description The plan's title */
+                topic: string | null;
+                words: number;
+                mistakes: number;
+            }[];
+            words: {
+                /** Format: uuid */
+                bookingId: string;
+                /** Format: uuid */
+                id: string;
+                /** Format: date-time */
+                at: string;
+                /** @constant */
+                kind: "word";
+                en: string;
+                tr: string;
+            }[];
+            mistakes: {
+                /** Format: uuid */
+                bookingId: string;
+                /** Format: uuid */
+                id: string;
+                /** Format: date-time */
+                at: string;
+                /** @constant */
+                kind: "mistake";
+                wrong: string;
+                right: string;
+                tag: string;
+            }[];
+        };
+        CourseLessonSummary: {
+            /** @example EL-02-04 */
+            id: string;
+            /** @example elementary */
+            course: string;
+            /** @enum {string} */
+            level: "A1" | "A2" | "B1" | "B2" | "C1";
+            /** @example EL-02 */
+            module: string;
+            moduleTitle: components["schemas"]["CourseText"];
+            position: number;
+            title: string;
+            objective: {
+                ru: string;
+                kk: string | null;
+            };
+            phrases: string[];
+        };
+        CourseText: {
+            ru: string;
+            kk: string;
+        };
+        /** @description A CourseLessonSummary plus the tutor's material. */
+        CourseLesson: {
+            id: string;
+            course: string;
+            /** @enum {string} */
+            level: "A1" | "A2" | "B1" | "B2" | "C1";
+            module: string;
+            moduleTitle: components["schemas"]["CourseText"];
+            position: number;
+            title: string;
+            objective: {
+                ru: string;
+                kk: string | null;
+            };
+            phrases: string[];
+            checklist: {
+                phrase: string;
+                /** @description The phrase with its changeable part in [brackets] */
+                pattern: string;
+                options: string[];
+                note: string;
+                mistakes: {
+                    ru: string;
+                    kk: string;
+                };
+            }[];
+            story: {
+                context: string;
+                lines: string[];
+            };
+            ideas: string[];
+            review: string[];
+            situation: string;
+            extraWords: string[];
+            teacherNotes: string;
+            next: string;
+        };
+        CourseStepInput: {
+            lessonId: string;
+            /** Format: uuid */
+            bookingId?: string | null;
+            /** @enum {string} */
+            status: "done" | "partial";
+            stoppedAt?: string;
+            note?: string;
+        };
+        CoursePath: {
+            student: {
+                /** Format: uuid */
+                id: string;
+                displayName: string;
+            };
+            total: number;
+            doneCount: number;
+            next: null | {
+                lesson: components["schemas"]["CourseLessonSummary"];
+                /** @enum {string} */
+                reason: "start" | "continue" | "next";
+            };
+            steps: {
+                /** Format: uuid */
+                id: string;
+                lesson: {
+                    id: string;
+                    title: string;
+                    module: string;
+                    moduleTitle: components["schemas"]["CourseText"];
+                    position: number;
+                };
+                /** @enum {string} */
+                status: "done" | "partial";
+                stoppedAt: string;
+                note: string;
+                /** Format: uuid */
+                bookingId: string | null;
+                by: null | {
+                    /** Format: uuid */
+                    id: string;
+                    displayName: string;
+                };
+                mine: boolean;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+        };
         LessonPlanSummary: {
             /** Format: uuid */
             id: string;
@@ -3073,7 +3469,7 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`) */
+        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`) */
         Unprocessable: {
             headers: {
                 [name: string]: unknown;
@@ -3905,6 +4301,32 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
         };
     };
+    getLessonsTogether: {
+        parameters: {
+            query: {
+                /** @description The other person's user id */
+                with: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The lessons, newest first, and what was marked in them */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonsTogether"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
     getBooking: {
         parameters: {
             query?: never;
@@ -4155,6 +4577,94 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    listLessonNotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: components["parameters"]["BookingId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The notes, oldest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["LessonNote"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    addLessonNote: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                bookingId: components["parameters"]["BookingId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonNoteInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonNote"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    deleteLessonNote: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                bookingId: components["parameters"]["BookingId"];
+                noteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
     getBookingPlan: {
         parameters: {
             query?: never;
@@ -4216,6 +4726,189 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["Unprocessable"];
+        };
+    };
+    listCourseLessons: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The lessons */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CourseLessonSummary"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getCourseLesson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The lesson */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseLesson"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    courseLessonToPlan: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The new plan */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPlan"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getMyCoursePath: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The path */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePath"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getStudentCoursePath: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The path */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePath"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    addCourseStep: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseStepInput"];
+            };
+        };
+        responses: {
+            /** @description The updated path */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePath"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    deleteCourseStep: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                stepId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The updated path */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePath"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
         };
     };
     listLessonPlans: {

@@ -75,6 +75,9 @@ export type PlanStage = LessonPlanContent["stages"][number];
 export type PlanLevel = "A1" | "A2" | "B1" | "B2" | "C1";
 export const asPlanLevel = (v: string | null): PlanLevel | null => (v && ["A1", "A2", "B1", "B2", "C1"].includes(v) ? (v as PlanLevel) : null);
 export type LessonPlanSummary = Schemas["LessonPlanSummary"];
+export type CourseLessonSummary = Schemas["CourseLessonSummary"];
+export type CourseLesson = Schemas["CourseLesson"];
+export type CoursePath = Schemas["CoursePath"];
 export type LessonPlan = Schemas["LessonPlan"];
 export type LessonPlanInput = Schemas["LessonPlanInput"];
 /** A tutor in the catalogue (first name only). */

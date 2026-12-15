@@ -464,6 +464,7 @@ const kk: Dictionary = {
       schedule: "Кесте",
       plans: "Сабақ жоспарлары",
       students: "Оқушылар",
+      library: "Сабақтар кітапханасы",
       subscription: "Жазылым",
       admin: "Әкімші панелі",
       notifications: "Хабарландырулар",
@@ -1260,6 +1261,7 @@ const kk: Dictionary = {
   },
   students: {
     title: "Менің оқушыларым",
+    course: "Курс",
     hint: "UiLearn-де сізбен сабағы болған немесе жоспарланған оқушылар.",
     lessons: "сабақ: {n}",
     next: "Келесі сабақ: {when}",

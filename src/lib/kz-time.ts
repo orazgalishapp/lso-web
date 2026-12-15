@@ -20,8 +20,28 @@ const intl = (lang: Locale) => (lang === "kk" ? "kk-KZ" : "ru-RU");
 export const kzTime = (iso: string | Date, lang: Locale) =>
   new Date(iso).toLocaleTimeString(intl(lang), { timeZone: KZ_TZ, hour: "2-digit", minute: "2-digit" });
 
+// Many browsers have no Kazakh month or weekday names and print "M12 14", so Kazakh dates are built here.
+const KK_MONTHS = ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"];
+const KK_WEEKDAYS = ["жексенбі", "дүйсенбі", "сейсенбі", "сәрсенбі", "бейсенбі", "жұма", "сенбі"];
+const KK_WEEKDAYS_SHORT = ["жс", "дс", "сс", "ср", "бс", "жм", "сб"];
+
+function kkDay(iso: string | Date, opts: Intl.DateTimeFormatOptions) {
+  // The Kazakhstan calendar day of this moment, read as a UTC date.
+  const d = new Date(Date.parse(`${kzDate(iso)}T00:00:00Z`));
+  const parts: string[] = [];
+  if (opts.weekday) parts.push(`${(opts.weekday === "long" ? KK_WEEKDAYS : KK_WEEKDAYS_SHORT)[d.getUTCDay()]},`);
+  if (opts.year) parts.push(`${d.getUTCFullYear()} ж.`);
+  const numeric = opts.month === "numeric" || opts.month === "2-digit";
+  if (numeric) parts.push(`${opts.day ? `${String(d.getUTCDate()).padStart(2, "0")}.` : ""}${String(d.getUTCMonth() + 1).padStart(2, "0")}`);
+  else {
+    if (opts.day) parts.push(String(d.getUTCDate()));
+    if (opts.month) parts.push(KK_MONTHS[d.getUTCMonth()]!);
+  }
+  return parts.join(" ").replace(/,$/, "");
+}
+
 export const kzDay = (iso: string | Date, lang: Locale, opts: Intl.DateTimeFormatOptions = { weekday: "long", day: "numeric", month: "long" }) =>
-  new Date(iso).toLocaleDateString(intl(lang), { timeZone: KZ_TZ, ...opts });
+  lang === "kk" ? kkDay(iso, opts) : new Date(iso).toLocaleDateString(intl(lang), { timeZone: KZ_TZ, ...opts });
 
 /** "сегодня, 18:00" / "завтра, 09:30" / "пт, 5 декабря, 18:00". */
 export function kzWhen(iso: string, lang: Locale, now = Date.now()) {

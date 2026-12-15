@@ -34,6 +34,8 @@ import { useLessonCall } from "./use-lesson-call";
 import { LessonGame } from "./lesson-game";
 import { GAMES, canPlay, isChoice, isCorrect, makeRound, phrasesFrom, roundKey, type Answer, type GameKind, type Round } from "@/lib/lesson-games";
 import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
+import { api } from "@/lib/api/client";
+import { MISTAKE_TAGS, type LessonNote, type LessonNoteInput } from "@/lib/lesson-notes";
 
 type T = Dictionary["app"]["tutorRoom"];
 type Msg = { id: number; from: "student" | "me"; text: string; hidden?: boolean };
@@ -130,7 +132,20 @@ export function TutorRoom({
     const next = { ...g, answer };
     gameRef.current = next;
     setGame(next);
-    setScore((s) => ({ right: s.right + (isCorrect(g.round, answer) ? 1 : 0), total: s.total + 1 }));
+    const ok = isCorrect(g.round, answer);
+    setScore((s) => ({ right: s.right + (ok ? 1 : 0), total: s.total + 1 }));
+    void note({ kind: "game", game: g.round.kind, prompt: roundKey(g.round).slice(0, 300), correct: ok });
+  }
+  // Real lesson: everything the tutor marks is saved with its moment → the student's «Конспект урока».
+  const wordNotes = useRef(new Map<string, string>());
+  async function note(body: LessonNoteInput): Promise<LessonNote | null> {
+    if (!live) return null;
+    try {
+      return await api<LessonNote>(`/bookings/${live.bookingId}/notes`, { body });
+    } catch {
+      say(lang === "kk" ? "Конспектіге сақталмады — интернетті тексеріңіз" : "Не сохранилось в конспект — проверьте интернет");
+      return null;
+    }
   }
   const call = useLessonCall(live?.bookingId ?? null, { mic: true, cam: true }, (m) => {
     if (m.type === "chat") studentSays(m.text);
@@ -212,13 +227,38 @@ export function TutorRoom({
       total: lesson.slides.length,
     }) as const;
   useEffect(() => {
-    if (live) call.send(slideMsg());
+    if (!live) return;
+    call.send(slideMsg());
+    if (shown !== null && lesson.slides[shown]) void note({ kind: "slide", index: shown, title: lesson.slides[shown].title.slice(0, 120) || `${shown + 1}` });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown]);
   useEffect(() => {
-    if (live) call.send({ type: "stage", index: stage });
+    if (!live) return;
+    call.send({ type: "stage", index: stage });
+    if (stage > 0) void note({ kind: "stage", index: stage });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage]);
+  // Real lesson: after a page refresh, the words and mistakes already marked come back from the API.
+  useEffect(() => {
+    if (!live) return;
+    let off = false;
+    api<{ items: LessonNote[] }>(`/bookings/${live.bookingId}/notes`)
+      .then((r) => {
+        if (off) return;
+        const ws = r.items.flatMap((n) => (n.kind === "word" ? [n] : []));
+        ws.forEach((w) => wordNotes.current.set(w.en.toLowerCase(), w.id));
+        setWords((cur) => [...ws.map((w) => ({ en: w.en, tr: w.tr })), ...cur.filter((c) => !wordNotes.current.has(c.en.toLowerCase()))]);
+        setMistakes((cur) => [
+          ...r.items.flatMap((n) => (n.kind === "mistake" ? [{ type: t.mistakeTypes[Math.max(0, MISTAKE_TAGS.indexOf(n.tag as (typeof MISTAKE_TAGS)[number]))] ?? n.tag, said: n.wrong, correct: n.right }] : [])),
+          ...cur,
+        ]);
+      })
+      .catch(() => undefined);
+    return () => {
+      off = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live?.bookingId]);
   useEffect(() => {
     if (live) call.send({ type: "vocab", words });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -296,12 +336,25 @@ export function TutorRoom({
 
   function addWord(en: string, tr: string) {
     if (!en.trim() || words.some((w) => w.en.toLowerCase() === en.trim().toLowerCase())) return;
+    // Real lesson: the student's word list needs a translation.
+    if (live && !tr.trim()) return say(lang === "kk" ? "Аудармасын жазыңыз" : "Впишите перевод");
     setWords((ws) => [...ws, { en: en.trim(), tr: tr.trim() }]);
     say(`+ ${en.trim()}`);
+    void note({ kind: "word", en: en.trim().slice(0, 60), tr: tr.trim().slice(0, 80) }).then((n) => n && wordNotes.current.set(en.trim().toLowerCase(), n.id));
+  }
+  /** Real lesson: take a word back (added by mistake) — also from the student's words. */
+  function removeWord(en: string) {
+    const id = wordNotes.current.get(en.toLowerCase());
+    setWords((ws) => ws.filter((w) => w.en !== en));
+    if (!live || !id) return;
+    wordNotes.current.delete(en.toLowerCase());
+    void api(`/bookings/${live.bookingId}/notes/${id}`, { method: "DELETE" }).catch(() => undefined);
   }
 
   function saveMistake() {
     if (!mSaid.trim()) return;
+    if (live && !mCorrect.trim()) return;
+    void note({ kind: "mistake", wrong: mSaid.trim().slice(0, 300), right: mCorrect.trim().slice(0, 300), tag: MISTAKE_TAGS[mType] ?? "other" });
     setMistakes((m) => [...m, { type: t.mistakeTypes[mType], said: mSaid.trim(), correct: mCorrect.trim() }]);
     setMSaid("");
     setMCorrect("");
@@ -702,9 +755,14 @@ export function TutorRoom({
                 )}
                 <ul className="mt-3 grid gap-1.5">
                   {words.map((w) => (
-                    <li key={w.en} className="flex items-center justify-between rounded-lg bg-white/5 px-2.5 py-1.5 text-sm">
+                    <li key={w.en} className="flex items-center gap-2 rounded-lg bg-white/5 px-2.5 py-1.5 text-sm">
                       <b className="font-medium">{w.en}</b>
-                      <span className="text-white/60">{w.tr}</span>
+                      <span className="ml-auto text-white/60">{w.tr}</span>
+                      {live && (
+                        <button onClick={() => removeWord(w.en)} aria-label={lang === "kk" ? "Өшіру" : "Убрать"} className="-mr-1 rounded px-1 text-white/40 hover:bg-white/10 hover:text-white">
+                          ×
+                        </button>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -828,7 +886,7 @@ export function TutorRoom({
                   <button type="button" onClick={() => setDialog(null)} className="h-11 rounded-full border font-medium hover:bg-muted">
                     {t.cancel}
                   </button>
-                  <button type="submit" disabled={!mSaid.trim()} className="h-11 rounded-full bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-40">
+                  <button type="submit" disabled={!mSaid.trim() || (Boolean(live) && !mCorrect.trim())} className="h-11 rounded-full bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-40">
                     {t.save}
                   </button>
                 </div>
