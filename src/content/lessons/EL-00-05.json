@@ -1,0 +1,184 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_00_05",
+  "lso_module": "EL-00",
+  "lso_lesson": "EL-00-05",
+  "level": "A1",
+  "lesson_number": 5,
+  "title_en": "She Has Got Long Hair",
+  "objective_ru": "Вы научитесь описывать внешность — рост, волосы, глаза — и спрашивать, есть ли у человека брат или сестра: have got / has got.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "He is [tall]",
+      "semantic_note": "Adjectives: tall, short, young, old (careful: about older people say 'not young' only if the student brings it up).",
+      "l1_interference": {
+        "ru": "'He tall' (no 'is'). Repair.",
+        "kk": "'Ол ұзын' -> 'He tall' and he/she mixing. Repair both."
+      },
+      "slot_values": [
+        "tall",
+        "short",
+        "young"
+      ]
+    },
+    {
+      "chunk_en": "I have got [brown] eyes",
+      "semantic_note": "Colours for eyes: brown, blue, green, grey.",
+      "l1_interference": {
+        "ru": "Russian 'У меня…' -> 'By me are brown eyes' / 'I have brown eyes'. 'I have brown eyes' is correct English (accept it), but this lesson targets 'have got'. Colour goes BEFORE the noun.",
+        "kk": "Kazakh 'Менің көзім қоңыр' -> 'My eyes brown' (no verb). Accept 'My eyes are brown' as correct, then elicit 'I have got brown eyes'."
+      },
+      "slot_values": [
+        "brown",
+        "blue",
+        "green",
+        "grey"
+      ]
+    },
+    {
+      "chunk_en": "She has got [long dark] hair",
+      "semantic_note": "Hair words: long, short, dark, fair, black, curly, straight.",
+      "l1_interference": {
+        "ru": "'She have got' (no -s change) and 'hairs' (plural). Repair: she/he -> has; 'hair' is one thing here (no -s). Adjective order: long + dark + hair.",
+        "kk": "he/she 'ол' mix-up and 'hairs'. Repair both."
+      },
+      "slot_values": [
+        "long",
+        "short",
+        "dark",
+        "fair",
+        "black",
+        "grey",
+        "curly",
+        "straight"
+      ]
+    },
+    {
+      "chunk_en": "Have you got a [brother / sister]?",
+      "l1_interference": {
+        "ru": "'Do you have got…?' / 'You have got a sister?'. Model 'Have you got…?' Also missing 'a': 'Have you got brother?'.",
+        "kk": "'Сенің ағаң бар ма?' -> 'You have brother?'. Repair: question starts with 'Have', and 'a' before brother."
+      },
+      "slot_values": [
+        "brother",
+        "sister"
+      ]
+    },
+    {
+      "chunk_en": "Yes, I have",
+      "l1_interference": {
+        "ru": "'Yes, I have got' (acceptable but long) or 'Yes, I do' (that goes with 'Do you have…?'). Target: 'Yes, I have'."
+      }
+    },
+    {
+      "chunk_en": "No, I have not",
+      "l1_interference": {
+        "ru": "'No, I don't have' — wrong for 'have got' questions. Target: 'No, I have not'.",
+        "kk": "'Жоқ' alone is fine in speech, but elicit the full short answer twice."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "eyes"
+    },
+    {
+      "chunk_en": "hair"
+    },
+    {
+      "chunk_en": "glasses"
+    },
+    {
+      "chunk_en": "a beard"
+    },
+    {
+      "chunk_en": "What about you?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name",
+      "siblings"
+    ],
+    "fallback": {
+      "name": "no vocative",
+      "siblings": "if the student does not want to talk about family, describe Dana, Timur or a famous person instead"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Describing people: a friend describes someone you will meet at the airport or station, a guessing game about famous Kazakhstani people, or describing family members from a photo. Never comment on the student's own body weight or attractiveness; keep to height, hair and eyes."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Have you got a sister, Dana?",
+      "Dana: No, I have not. I have got a brother — Timur!",
+      "Sam: And your grandmother? Is she tall?",
+      "Dana: No, she is short. She has got short grey hair and brown eyes.",
+      "Sam: And Timur has got glasses!",
+      "Dana: Yes. He is tall and he has got short dark hair."
+    ],
+    "context_ru": "Бабушка Гүлнар приезжает в Астану, и Сэм поедет с Даной встречать её на вокзале. Дана описывает бабушку, чтобы Сэм её узнал.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "meeting someone at Astana train station",
+    "famous people: Dimash Qudaibergen, Gennady Golovkin"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "This is my [family member]",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "His name is [name]",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "He is from [city]",
+      "from_lesson": "UIL_EL_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use only weak areas about he/she, his/her or 'is' that fit describing people.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — время и даты: «What time is it?», «When is your birthday?» — и поможем Дане устроить сюрприз Тимуру.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "'have got' is the British form used in the course; 'I have brown eyes' is also correct — accept it, then elicit 'have got'. Main repairs: she HAS got, 'hair' without -s, 'a' before brother/sister, Yes I HAVE (not 'Yes I do'). Body-safety rule: no weight, no looks judgements."
+  },
+  "lso_module_title": {
+    "ru": "Привет, я Дана",
+    "kk": "Сәлем, мен Данамын"
+  }
+}

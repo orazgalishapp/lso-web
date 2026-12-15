@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_02_02",
+  "lso_module": "EL-02",
+  "lso_lesson": "EL-02-02",
+  "level": "A1",
+  "lesson_number": 14,
+  "title_en": "Do You Like Football?",
+  "objective_ru": "Вы научитесь задавать вопросы «да/нет» в Present Simple: «Do you like football?», «Does he play chess?» — и коротко отвечать: «Yes, I do», «No, he does not».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Do you [like football]?",
+      "l1_interference": {
+        "ru": "Intonation-only question (Russian habit): 'You like football?'. Accept the meaning, then model the question with Do. Also the be-trap: 'Are you like football?'.",
+        "kk": "Kazakh question particle 'ма/ме' ('Футбол ұнай ма?') -> 'You like football?'. Repair: question starts with Do."
+      },
+      "slot_values": [
+        "like football",
+        "play chess",
+        "go swimming",
+        "do yoga",
+        "watch films",
+        "live in Almaty",
+        "work at the weekend"
+      ]
+    },
+    {
+      "chunk_en": "Yes, I do",
+      "l1_interference": {
+        "ru": "'Yes, I like' / 'Yes, I am' / bare 'Yes'. Target short answer: Yes, I do. ('Yes, I like it' is also fine — accept.)",
+        "kk": "'Иә, ұнайды' -> 'Yes, likes'. Model: Yes, I do."
+      }
+    },
+    {
+      "chunk_en": "No, I do not",
+      "l1_interference": {
+        "ru": "'No, I not' / 'No, I am not'. Target: No, I do not (No, I don't is the passive short form)."
+      }
+    },
+    {
+      "chunk_en": "Does he [play chess]?",
+      "l1_interference": {
+        "ru": "'Does he plays chess?' (double -s again, same as the negative). Also 'Do he play?'. Rule: does takes the -s, verb is plain.",
+        "kk": "'Does he plays' + he/she ('ол') mix."
+      },
+      "slot_values": [
+        "play chess",
+        "like boxing",
+        "speak Kazakh",
+        "go to the gym",
+        "watch TV",
+        "cook"
+      ]
+    },
+    {
+      "chunk_en": "Yes, he does",
+      "l1_interference": {
+        "ru": "'Yes, he do' / 'Yes, he is'. Repair.",
+        "kk": "'Yes, she does' about a man ('ол'). Repair."
+      }
+    },
+    {
+      "chunk_en": "No, she does not"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "don't"
+    },
+    {
+      "chunk_en": "doesn't"
+    },
+    {
+      "chunk_en": "Really?"
+    },
+    {
+      "chunk_en": "Great!"
+    },
+    {
+      "chunk_en": "Me too!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "use Dana's or Sam's hobbies"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Finding out about someone's free time: a 'find someone who' game, choosing a partner for a club, a quiz about Dana's family. The student both asks and answers."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Sam, do you like football?",
+      "Sam: Yes, I do! I play football every Saturday.",
+      "Dana: Does Timur play football?",
+      "Sam: No, he does not. He does boxing.",
+      "Dana: Do you play chess?",
+      "Sam: Yes, I do. I play chess with Timur.",
+      "Dana: Does he like it?",
+      "Sam: Yes, he does!"
+    ],
+    "context_ru": "Дана расспрашивает Сэма о нём и о Тимуре — она хочет найти брату подарок на тему хобби.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a find-someone-who game at a speaking club",
+    "a chess club in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I really like [boxing]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "I play [football]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "He does not [speak Kazakh]",
+      "from_lesson": "UIL_EL_01_04"
+    },
+    {
+      "chunk_en": "Have you got a [brother / sister]?",
+      "from_lesson": "UIL_EL_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -s, does not, or be vs. do.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вопросы со словами where, what, when, who: «Where do you live?», «What do you do at the weekend?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Three traps: intonation-only questions ('You like football?'), be + verb ('Are you like…?'), and double -s ('Does he plays'). Short answers are the second focus; 'Yes, I like it' is correct English — accept, but elicit 'Yes, I do' at least twice. 'Have you got…? — Yes, I have' (from block 0) vs 'Do you…? — Yes, I do': contrast once if the student mixes them."
+  },
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

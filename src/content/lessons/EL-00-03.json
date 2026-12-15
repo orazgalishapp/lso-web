@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_00_03",
+  "lso_module": "EL-00",
+  "lso_lesson": "EL-00-03",
+  "level": "A1",
+  "lesson_number": 3,
+  "title_en": "This Is My Brother",
+  "objective_ru": "Вы научитесь показывать фото и рассказывать о семье: «это мой брат», «его зовут…», «её зовут…», и спрашивать, чья это вещь.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "This is my [family member]",
+      "semantic_note": "Family words come in the slot: mother, father, brother, sister, grandmother, grandfather. Kazakh has separate words for older/younger siblings (аға/іні, әпке/сіңлі); in English it is just brother/sister (older/younger only if needed).",
+      "l1_interference": {
+        "ru": "Usually fine; watch for 'This my brother' (no 'is').",
+        "kk": "Kazakh possessive is a suffix ('ағам', 'әпкем'): expect 'This is brother' (no 'my'). Repair: English needs 'my' as a separate word."
+      },
+      "slot_values": [
+        "mother",
+        "father",
+        "brother",
+        "sister",
+        "grandmother",
+        "grandfather"
+      ]
+    },
+    {
+      "chunk_en": "What is his name?",
+      "l1_interference": {
+        "ru": "'How is his name?' / 'How his name?' (calque of 'Как его зовут?'). Target: 'What is his name?'.",
+        "kk": "'Оның аты кім?' -> 'Who is his name?' and the 'ол' problem: 'What is her name?' about a man."
+      }
+    },
+    {
+      "chunk_en": "His name is [name]",
+      "l1_interference": {
+        "ru": "'His name Timur' (no 'is') and 'He name is…' (he/his confusion). Repair both.",
+        "kk": "'Оның аты Тимур' -> 'His name Timur' or 'He name Timur'. Repair: his + name + is."
+      }
+    },
+    {
+      "chunk_en": "What is her name?",
+      "l1_interference": {
+        "kk": "'ол' again: 'What is his name?' about a woman. Repair every time."
+      }
+    },
+    {
+      "chunk_en": "Her name is [name]",
+      "l1_interference": {
+        "ru": "'She name is…' — repair to 'her'.",
+        "kk": "his/her mix-up for women. Repair every time."
+      }
+    },
+    {
+      "chunk_en": "Is this your [thing]?",
+      "l1_interference": {
+        "ru": "'This is your phone?' (intonation only). Model the inversion.",
+        "kk": "'Бұл сенің телефоның ба?' -> 'This your phone?'. Model the inversion."
+      },
+      "slot_values": [
+        "phone",
+        "bag",
+        "photo"
+      ]
+    },
+    {
+      "chunk_en": "Yes, it is"
+    },
+    {
+      "chunk_en": "No, it is not",
+      "l1_interference": {
+        "ru": "'No, it not' / 'No, this not'. Repair: 'No, it is not'.",
+        "kk": "'Жоқ, емес' -> 'No, not'. Repair: 'No, it is not'."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "photo"
+    },
+    {
+      "chunk_en": "phone"
+    },
+    {
+      "chunk_en": "bag"
+    },
+    {
+      "chunk_en": "family"
+    },
+    {
+      "chunk_en": "Who is this?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name",
+      "family_members"
+    ],
+    "fallback": {
+      "name": "no vocative",
+      "family_members": "if the student does not want to talk about family, practise with Dana's family (Timur, grandmother Gulnar)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Showing photos on a phone to a friend or new colleague and naming the people in them; a lost-and-found moment with 'Is this your…?'. Keep it light: do not ask about difficult family situations."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: This is my family. This is my brother.",
+      "Sam: What is his name?",
+      "Dana: His name is Timur.",
+      "Sam: And who is this?",
+      "Dana: This is my grandmother. Her name is Gulnar.",
+      "Sam: Is this your phone, Dana?",
+      "Dana: No, it is not. This is my phone!"
+    ],
+    "context_ru": "Дана показывает Сэму фото семьи. Бабушка Гүлнар живёт в Шымкенте — она ещё появится в уроках.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "әже (grandmother) Gulnar from Shymkent",
+    "Kaspi on the phone screen"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Where are you from?",
+      "from_lesson": "UIL_EL_00_02"
+    },
+    {
+      "chunk_en": "He is from [city]",
+      "from_lesson": "UIL_EL_00_02"
+    },
+    {
+      "chunk_en": "I am [name]",
+      "from_lesson": "UIL_EL_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use only weak areas about 'to be', he/she or questions with 'is'.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вещи вокруг нас: «What is this?», «It is a laptop», и разница между this и that, these и those.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Do not push the student to share family details: if they hesitate, switch to Dana's family photo. Main repairs: his/her and he/she (especially Kazakh speakers), missing 'my' for Kazakh speakers, missing 'is'. Sensitive: never ask about deceased relatives or divorce."
+  },
+  "lso_module_title": {
+    "ru": "Привет, я Дана",
+    "kk": "Сәлем, мен Данамын"
+  }
+}

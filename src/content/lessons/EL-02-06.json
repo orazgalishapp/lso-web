@@ -1,0 +1,184 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_02_06",
+  "lso_module": "EL-02",
+  "lso_lesson": "EL-02-06",
+  "level": "A1",
+  "lesson_number": 18,
+  "title_en": "Come and Join Us!",
+  "objective_ru": "Вы научитесь приглашать и давать короткие указания: «Come and join us!», «Bring a friend!», «Do not be late!» — и вместе с Асель составите объявление для клуба.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Come to [our club]!",
+      "l1_interference": {
+        "ru": "Learners add 'you' or 'please you': 'You come to our club'. Imperative = just the verb. 'Please' is fine at the start or end."
+      },
+      "slot_values": [
+        "our club",
+        "the park",
+        "the cafe",
+        "our party"
+      ]
+    },
+    {
+      "chunk_en": "Join us!",
+      "l1_interference": {
+        "ru": "'Join to us' (calque of 'присоединяйтесь к нам'). No 'to' after join.",
+        "kk": "'Бізге қосылыңыз' (dative -ге) -> 'Join to us'. Repair: join + us."
+      }
+    },
+    {
+      "chunk_en": "Bring [a friend]!",
+      "slot_values": [
+        "a friend",
+        "a ball",
+        "water",
+        "your family",
+        "a good mood"
+      ]
+    },
+    {
+      "chunk_en": "Do not be [late]!",
+      "l1_interference": {
+        "ru": "'Do not late' / 'Not be late' (calque of 'не опаздывайте'). Negative imperative: Do not + verb; with adjectives the verb is BE: do not be late.",
+        "kk": "Negative suffix ('кешікпеңіз') -> 'No late'. Model: Do not be late."
+      },
+      "slot_values": [
+        "late",
+        "shy",
+        "afraid"
+      ]
+    },
+    {
+      "chunk_en": "Do not forget [your water]!",
+      "slot_values": [
+        "your water",
+        "your ball",
+        "your book"
+      ]
+    },
+    {
+      "chunk_en": "We meet every [Saturday] at [ten]",
+      "semantic_note": "In text mode the student writes a 3–4 line club announcement at the end of teacher mode and Assel corrects it (only the chunks of this lesson).",
+      "l1_interference": {
+        "ru": "'We meet in every Saturday' / 'every Saturdays'. 'every' + singular, no preposition.",
+        "kk": "'Әр сенбі сайын' -> 'every Saturdays'. Repair: every + singular day."
+      },
+      "slot_values": [
+        "Saturday",
+        "Sunday",
+        "Monday evening",
+        "day"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "club"
+    },
+    {
+      "chunk_en": "speaking club"
+    },
+    {
+      "chunk_en": "free"
+    },
+    {
+      "chunk_en": "Welcome!"
+    },
+    {
+      "chunk_en": "Please"
+    },
+    {
+      "chunk_en": "Don't"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "make a club about anything the student likes; or use Sam's football / English club"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Inviting people to a club or event: a poster or chat message for a football team, a speaking club, a chess club, a running group. In text mode the student writes a short announcement; in voice mode they say the invitation. No phone numbers or real contact details in announcements."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur, here is our English club!",
+      "Timur: OK. 'Come to our club! Join us!'",
+      "Sam: 'We meet every Saturday at five. Bring a friend!'",
+      "Timur: 'Do not be shy!'",
+      "Sam: Great! And football: 'Do not forget your water!'",
+      "Timur: Do not be late, Sam!"
+    ],
+    "context_ru": "Сэм и Тимур открывают английский разговорный клуб в кафе в Астане и пишут объявление для соцсетей.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a speaking club in a cafe in Astana",
+    "a running group in Almaty",
+    "a football team in a park"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We do not [live in Astana]",
+      "from_lesson": "UIL_EL_01_04"
+    },
+    {
+      "chunk_en": "How often do you [go to the gym]?",
+      "from_lesson": "UIL_EL_02_04"
+    },
+    {
+      "chunk_en": "Who is your favourite [singer]?",
+      "from_lesson": "UIL_EL_02_05"
+    },
+    {
+      "chunk_en": "I play [football]",
+      "from_lesson": "UIL_EL_02_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use any weak areas from this block if they fit an invitation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Свободное время» закончен! Дальше — «Учёба и общага»: «There is a desk in my room», «The book is on the table», «I have to study».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Two repairs: 'Join to us' and 'Do not late' (missing be). Imperatives sound rude to some RU/KZ learners — explain that with 'please' and a friendly tone they are normal in English ads. Text-mode writing task: 3–4 lines max; correct only today's chunks. Never let the student post a real phone number. Last lesson of the block — close warmly."
+  },
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

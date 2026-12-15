@@ -1,0 +1,206 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_01_04",
+  "lso_module": "EL-01",
+  "lso_lesson": "EL-01-04",
+  "level": "A1",
+  "lesson_number": 10,
+  "title_en": "Sam Does Not Speak Kazakh",
+  "objective_ru": "Вы научитесь говорить, чего человек не делает: «I do not cook», «Sam does not speak Kazakh», и поймёте, когда «not» идёт с am/is, а когда с do/does.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I do not [cook]",
+      "semantic_note": "Short forms don't / doesn't are passive in this lesson (form_policy).",
+      "l1_interference": {
+        "ru": "Calque of 'Я не готовлю': 'I not cook'. Repair: do + not + verb. Also the be-trap: 'I am not cook'.",
+        "kk": "Kazakh negation is a suffix ('пісірмеймін') -> 'I not cook' / 'I cook not'. Repair: do not BEFORE the verb."
+      },
+      "slot_values": [
+        "cook",
+        "like coffee",
+        "watch TV",
+        "speak Kazakh",
+        "work at the weekend",
+        "get up early",
+        "play football",
+        "play computer games",
+        "drink coffee"
+      ]
+    },
+    {
+      "chunk_en": "He does not [speak Kazakh]",
+      "l1_interference": {
+        "ru": "'He does not speaks' (double -s) — the most frequent error. Rule: the -s moves to does; the verb is plain. Also 'He don't'.",
+        "kk": "Same 'does not speaks' + he/she mix."
+      },
+      "slot_values": [
+        "speak Kazakh",
+        "cook",
+        "like football",
+        "live in Almaty",
+        "work in a bank"
+      ]
+    },
+    {
+      "chunk_en": "She does not [speak English]",
+      "l1_interference": {
+        "ru": "Same double -s: 'She does not works'. Repair."
+      },
+      "slot_values": [
+        "speak English",
+        "cook",
+        "drink coffee",
+        "work at the weekend"
+      ],
+      "semantic_note": "Canon examples: Gulnar does not speak English; Dana does not cook."
+    },
+    {
+      "chunk_en": "We do not [live in Astana]",
+      "l1_interference": {
+        "ru": "'We does not' (over-applying does). Repair: I / you / we / they -> do."
+      },
+      "slot_values": [
+        "live in Astana",
+        "speak English at home",
+        "work at the weekend"
+      ]
+    },
+    {
+      "chunk_en": "[He likes football], but he does not [speak Kazakh]",
+      "semantic_note": "Contrast sentence: positive + but + negative about the same person. Canon examples: Sam likes football, but he does not speak Kazakh; Timur likes coffee, but he does not like football.",
+      "l1_interference": {
+        "ru": "'but' is easy; the challenge is switching likes -> does not like in one sentence. Expect 'but he does not likes coffee'."
+      }
+    },
+    {
+      "chunk_en": "I am not [from Astana]",
+      "l1_interference": {
+        "ru": "Contrast with 'be': 'I do not from Astana' / 'I do not a student'. Rule: am/is/are -> just add not; action verbs -> do/does not. Teach as a pair: 'I am not from Astana. I do not live in Astana.'",
+        "kk": "Same confusion. Show the two shapes side by side."
+      },
+      "slot_values": [
+        "from Astana",
+        "a teacher",
+        "tired",
+        "at home"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "don't"
+    },
+    {
+      "chunk_en": "doesn't"
+    },
+    {
+      "chunk_en": "but"
+    },
+    {
+      "chunk_en": "a little"
+    },
+    {
+      "chunk_en": "at all"
+    },
+    {
+      "chunk_en": "Russian"
+    },
+    {
+      "chunk_en": "food"
+    },
+    {
+      "chunk_en": "buy"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "languages",
+      "habits"
+    ],
+    "fallback": {
+      "languages": "use Russian and Kazakh",
+      "habits": "use Sam's and Timur's facts"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "True or false game about people (the student guesses facts about Dana's family or a famous Kazakhstani person), or comparing what two people do and do not do. Keep it light; no negative judgements about the student's habits."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Sam, you do not speak Kazakh, right?",
+      "Sam: No. I do not speak Kazakh. I speak a little Russian.",
+      "Dana: Timur does not cook. He buys food!",
+      "Sam: And he does not like football. But I like football a lot.",
+      "Dana: My grandmother does not speak English. But she cooks plov!",
+      "Sam: I am not from London. I am from Manchester."
+    ],
+    "context_ru": "Игра «правда или нет»: Дана и Сэм проверяют, что они знают друг о друге и о семье Даны.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Kazakh and Russian at home",
+    "plov and beshbarmak",
+    "football in Astana"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "He likes [coffee]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "I get up at [seven]",
+      "from_lesson": "UIL_EL_01_03"
+    },
+    {
+      "chunk_en": "She works in [a school]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "I am from [city]",
+      "from_lesson": "UIL_EL_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -s, 'I am + verb', or be vs. action verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз научимся знакомить людей друг с другом: «Mum, this is Sam» — и вести короткий разговор при встрече.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Two repairs dominate: 'does not speaks' (double -s) and mixing be with do ('I do not from…', 'I am not cook'). Teach the pair 'I am not … / I do not …' explicitly once. Short forms don't/doesn't: the student may use them — accept; but model the full form."
+  },
+  "lso_module_title": {
+    "ru": "Мои люди",
+    "kk": "Менің адамдарым"
+  }
+}

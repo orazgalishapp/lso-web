@@ -1,0 +1,250 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_02_01",
+  "lso_module": "EL-02",
+  "lso_lesson": "EL-02-01",
+  "level": "A1",
+  "lesson_number": 13,
+  "title_en": "I Really Like Boxing",
+  "objective_ru": "Вы научитесь рассказывать о хобби и спорте: что вы очень любите, что так себе, а что терпеть не можете, — и правильно выбирать play, go или do.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I really like [boxing]",
+      "l1_interference": {
+        "ru": "'I very like' (calque of 'очень люблю') — the most frequent repair. Target: 'I really like' / 'I like … very much'.",
+        "kk": "'Маған бокс өте ұнайды' -> 'Boxing very likes me' / 'I very like boxing'. Model: I + really + like + hobby."
+      },
+      "slot_values": [
+        "football",
+        "boxing",
+        "chess",
+        "music",
+        "films",
+        "books",
+        "swimming",
+        "running",
+        "yoga",
+        "computer games",
+        "cooking",
+        "dancing",
+        "fishing",
+        "shopping"
+      ]
+    },
+    {
+      "chunk_en": "I quite like [chess]",
+      "l1_interference": {
+        "ru": "'Quite' (довольно) is unfamiliar; RU learners say 'I normal like'. Accept 'It is OK', then model 'I quite like'."
+      },
+      "slot_values": [
+        "football",
+        "boxing",
+        "chess",
+        "music",
+        "films",
+        "books",
+        "swimming",
+        "running",
+        "yoga",
+        "computer games",
+        "cooking",
+        "dancing",
+        "fishing",
+        "shopping"
+      ]
+    },
+    {
+      "chunk_en": "I do not like [running]",
+      "semantic_note": "Recycles the negative from the previous block.",
+      "slot_values": [
+        "football",
+        "boxing",
+        "chess",
+        "music",
+        "films",
+        "books",
+        "swimming",
+        "running",
+        "yoga",
+        "computer games",
+        "cooking",
+        "dancing",
+        "fishing",
+        "shopping"
+      ]
+    },
+    {
+      "chunk_en": "I hate [shopping]",
+      "l1_interference": {
+        "ru": "Strong for Russian ear ('ненавижу') — explain it is normal and light in English: 'I hate shopping' is just 'терпеть не могу'."
+      },
+      "slot_values": [
+        "football",
+        "boxing",
+        "chess",
+        "music",
+        "films",
+        "books",
+        "swimming",
+        "running",
+        "yoga",
+        "computer games",
+        "cooking",
+        "dancing",
+        "fishing",
+        "shopping"
+      ]
+    },
+    {
+      "chunk_en": "I play [football]",
+      "l1_interference": {
+        "ru": "'I play swimming' / 'I do football' / 'I go football'. Rule of thumb: play + game with a ball or board/instrument (football, chess, the dombra).",
+        "kk": "'Футбол ойнаймын' -> 'play' fits; but 'шахмат ойнаймын', 'домбыра тартамын' -> 'play the dombra' (with 'the' for instruments)."
+      },
+      "slot_values": [
+        "football",
+        "basketball",
+        "volleyball",
+        "chess",
+        "computer games",
+        "tennis",
+        "the dombra",
+        "the guitar"
+      ]
+    },
+    {
+      "chunk_en": "I go [swimming]",
+      "l1_interference": {
+        "ru": "'I go to swimming' / 'I go on swimming' (calque of 'хожу на плавание'). Rule: go + -ing activity, no 'to'. Exception: go to the gym.",
+        "kk": "'Жүзуге барамын' -> 'I go to swim' / 'I go swim'. Model: go + swimming."
+      },
+      "slot_values": [
+        "swimming",
+        "running",
+        "fishing",
+        "shopping",
+        "dancing",
+        "cycling",
+        "to the gym"
+      ]
+    },
+    {
+      "chunk_en": "I do [yoga]",
+      "l1_interference": {
+        "ru": "'I make yoga', 'I play yoga'. Rule: do + individual exercise/fighting sport (yoga, karate, boxing)."
+      },
+      "slot_values": [
+        "yoga",
+        "karate",
+        "boxing",
+        "sport",
+        "my homework"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "sport"
+    },
+    {
+      "chunk_en": "a hobby"
+    },
+    {
+      "chunk_en": "free time"
+    },
+    {
+      "chunk_en": "a lot"
+    },
+    {
+      "chunk_en": "very much"
+    },
+    {
+      "chunk_en": "Me too!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "if the student says they have no hobbies, talk about what they do in free time (TV, phone, walking) — every answer is fine"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about hobbies and sport with someone new: a chat at a speaking club, finding a sports partner, filling in a profile for a club. The student uses real hobbies; if they have few, they may borrow Dana's or Timur's."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: What sport do you like, Timur?",
+      "Timur: I really like boxing. I do boxing at the gym.",
+      "Sam: I play football every Saturday. And you, Dana?",
+      "Dana: I go swimming. And I really like music.",
+      "Timur: Do you like shopping, Sam?",
+      "Sam: No! I hate shopping."
+    ],
+    "context_ru": "Сэм, Тимур и Дана в кафе в Астане обсуждают, кто чем занимается в свободное время.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "football in a park in Astana",
+    "boxing — very popular in Kazakhstan (Gennady Golovkin)",
+    "the dombra"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "He likes [coffee]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "I do not [cook]",
+      "from_lesson": "UIL_EL_01_04"
+    },
+    {
+      "chunk_en": "In the evening I [cook dinner]",
+      "from_lesson": "UIL_EL_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -s, do not / does not or 'I am + verb'.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз научимся задавать вопросы: «Do you like football?» — «Yes, I do» — и не путать do с are.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs in order: 'I very like', play/go/do mix-ups ('I play swimming', 'I go to swimming'), 'I am like'. Collocations: teach only the ones the student needs for their real hobbies; the three rules of thumb are enough. Note: 'Do you like shopping?' in the episode is passive input for next lesson."
+  },
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

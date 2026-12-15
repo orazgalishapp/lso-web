@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_01_05",
+  "lso_module": "EL-01",
+  "lso_lesson": "EL-01-05",
+  "level": "A1",
+  "lesson_number": 11,
+  "title_en": "Mum, This Is Sam",
+  "objective_ru": "Вы научитесь знакомить людей друг с другом, спрашивать «как дела?», отвечать и прощаться до следующей встречи.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Name], this is [Name]",
+      "l1_interference": {
+        "ru": "Calque of 'Знакомьтесь, это…': 'Meet, this is…' / 'Get acquainted'. Target: '[Name], this is [Name].' Also 'It is Sam' — use 'this is' for people.",
+        "kk": "'Танысыңыз, бұл…' -> 'Meet, this…'. Model the full pattern with two names."
+      }
+    },
+    {
+      "chunk_en": "How are you?",
+      "l1_interference": {
+        "ru": "Calque of 'Как дела?': 'How are your deals?' / 'How are you doing?' (fine, but not today's target).",
+        "kk": "'Қалайсыз?' maps well; watch 'How you?' (no are)."
+      }
+    },
+    {
+      "chunk_en": "Fine, thanks. And you?",
+      "l1_interference": {
+        "ru": "'Normal' (calque of 'нормально' — means 'not strange' in English). Steer to 'Fine, thanks' / 'Not bad'.",
+        "kk": "'Жақсы' -> 'Good' alone is fine in speech; elicit the full chunk with 'And you?'."
+      }
+    },
+    {
+      "chunk_en": "Nice to meet you too",
+      "l1_interference": {
+        "ru": "Students drop 'too' or say 'Me too'. 'Me too' is understandable; model 'Nice to meet you too'."
+      }
+    },
+    {
+      "chunk_en": "He is my [colleague]",
+      "semantic_note": "Relationship words.",
+      "l1_interference": {
+        "kk": "'ол' he/she mix."
+      },
+      "slot_values": [
+        "friend",
+        "colleague",
+        "neighbour",
+        "classmate",
+        "teacher",
+        "boss"
+      ]
+    },
+    {
+      "chunk_en": "See you later",
+      "l1_interference": {
+        "ru": "'Goodbye' is fine but formal; 'Bye, see you later' is the everyday target. Watch 'See you late'."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Not bad"
+    },
+    {
+      "chunk_en": "Hello"
+    },
+    {
+      "chunk_en": "a party"
+    },
+    {
+      "chunk_en": "Welcome!"
+    },
+    {
+      "chunk_en": "Thank you"
+    },
+    {
+      "chunk_en": "Good!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name"
+    ],
+    "fallback": {
+      "name": "no vocative"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Introducing two people who do not know each other: bringing a friend home, introducing a new colleague to the team, meeting someone's family. The student must introduce someone (two names), greet, answer 'How are you?', and say goodbye."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Hi, Mum! How are you?",
+      "Saule: Fine, thanks. And you?",
+      "Timur: Good! Mum, this is Sam. He is my colleague.",
+      "Saule: Hello, Sam. Nice to meet you.",
+      "Sam: Nice to meet you too.",
+      "Sam: Thank you! See you later!"
+    ],
+    "context_ru": "Тимур приехал к родителям в Алматы и привёл с собой коллегу Сэма. Он знакомит его с мамой — Сауле.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a family visit in Almaty",
+    "a new colleague at a Kaspi office",
+    "a neighbour in the lift"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Nice to meet you",
+      "from_lesson": "UIL_EL_00_01"
+    },
+    {
+      "chunk_en": "Have you got a [brother / sister]?",
+      "from_lesson": "UIL_EL_00_05"
+    },
+    {
+      "chunk_en": "She works in [a school]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "He does not [speak Kazakh]",
+      "from_lesson": "UIL_EL_01_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use any weak areas from this block if they fit a meeting conversation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — числа по порядку и даты: «My birthday is on the fifteenth of September».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "A functional lesson: the grammar is light, the focus is the social routine. In the simulation the student introduces two people (they can use Timur, Sam and Saule). 'Normal' as an answer to 'How are you?' is the classic RU repair."
+  },
+  "lso_module_title": {
+    "ru": "Мои люди",
+    "kk": "Менің адамдарым"
+  }
+}

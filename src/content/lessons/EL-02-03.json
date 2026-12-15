@@ -1,0 +1,196 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_02_03",
+  "lso_module": "EL-02",
+  "lso_lesson": "EL-02-03",
+  "level": "A1",
+  "lesson_number": 15,
+  "title_en": "What Do You Do at the Weekend?",
+  "objective_ru": "Вы научитесь задавать вопросы со словами where, what, when, who: «Where do you live?», «Who do you live with?», «What do you do at the weekend?», «When does he go to the gym?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where do you [live]?",
+      "l1_interference": {
+        "ru": "'Where you live?' (no do) and 'Where are you live?' (be-trap). Order: question word + do + you + verb.",
+        "kk": "Kazakh word order ('Қайда тұрасыз?' — verb last) -> 'Where you live?'. Repair: Where + do + you + live."
+      },
+      "slot_values": [
+        "live",
+        "work",
+        "study",
+        "go swimming",
+        "play football"
+      ]
+    },
+    {
+      "chunk_en": "Who do you live with?",
+      "semantic_note": "Sensitive: the student may live alone — 'I live alone' is a fine answer; never push.",
+      "l1_interference": {
+        "ru": "Calque of 'С кем ты живёшь?': 'With who you live?' / 'With whom do you live?'. In English 'with' goes to the END.",
+        "kk": "'Кіммен тұрасыз?' (-мен suffix) -> 'Who with you live?'. Model: preposition at the end."
+      }
+    },
+    {
+      "chunk_en": "I live with [my parents]",
+      "l1_interference": {
+        "kk": "'I live my parents with' (postposition order). Repair: with + people."
+      },
+      "slot_values": [
+        "my parents",
+        "my family",
+        "my husband",
+        "my wife",
+        "my friends",
+        "my sister",
+        "alone (no 'with': I live alone)"
+      ]
+    },
+    {
+      "chunk_en": "What do you do at the weekend?",
+      "semantic_note": "Main chunk of the lesson.",
+      "l1_interference": {
+        "ru": "Two 'do' in one question confuse learners: 'What you do…?' / 'What do you at the weekend?'. Explain: first do = question helper, second do = the action. 'On the weekend' (US) is fine — accept.",
+        "kk": "'Демалыста не істейсіз?' -> 'What you do weekend?'. Model the full question."
+      }
+    },
+    {
+      "chunk_en": "When does he [go to the gym]?",
+      "l1_interference": {
+        "ru": "'When he goes…?' / 'When does he goes?'. Same double -s rule as yes/no questions.",
+        "kk": "'Ол спортзалға қашан барады?' -> 'He when goes to gym?'. Model order."
+      },
+      "slot_values": [
+        "go to the gym",
+        "play football",
+        "get up",
+        "go swimming",
+        "come home"
+      ]
+    },
+    {
+      "chunk_en": "He goes [to the gym] on [Mondays]",
+      "l1_interference": {
+        "ru": "'in Monday' / 'at Monday'. Days -> on. Plural 'on Mondays' = every Monday.",
+        "kk": "'Дүйсенбіде' (locative) -> 'He goes Monday'. Repair: on + day."
+      },
+      "slot_values": [
+        "Mondays",
+        "Saturdays",
+        "Sundays",
+        "Friday evening"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "at the weekend"
+    },
+    {
+      "chunk_en": "on Saturday"
+    },
+    {
+      "chunk_en": "every day"
+    },
+    {
+      "chunk_en": "alone"
+    },
+    {
+      "chunk_en": "with"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city",
+      "lives_with",
+      "weekend"
+    ],
+    "fallback": {
+      "city": "use Almaty",
+      "lives_with": "if the student does not want to say, practise with Dana (she lives in a dormitory with two girls)",
+      "weekend": "use Sam's weekend"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "An interview: a new member of a speaking club, a flatmate interview, a short 'get to know you' survey. The student must ASK at least three different wh-questions, not only answer them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Where do you live, Sam?",
+      "Sam: I live in Astana.",
+      "Dana: Who do you live with?",
+      "Sam: I live alone. Timur lives with a friend.",
+      "Dana: What do you do at the weekend?",
+      "Sam: I play football on Saturdays.",
+      "Dana: When does Timur go to the gym?",
+      "Sam: He goes to the gym on Mondays, Wednesdays and Fridays."
+    ],
+    "context_ru": "Дана берёт у Сэма «интервью» для студенческого английского клуба.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a student English club in Almaty",
+    "a gym in Astana",
+    "a dormitory room for three"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Do you [like football]?",
+      "from_lesson": "UIL_EL_02_02"
+    },
+    {
+      "chunk_en": "I go [swimming]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "I get up at [seven]",
+      "from_lesson": "UIL_EL_01_03"
+    },
+    {
+      "chunk_en": "She works in [a school]",
+      "from_lesson": "UIL_EL_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about question order or -s.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — как часто: «I always drink coffee», «I never get up early», «How often do you go to the gym?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Word order is the whole lesson: question word + do/does + person + verb. 'Who do you live with?' — preposition at the end is new for both RU and KZ; drill it twice. The student must ask, not only answer. Sensitive: living arrangements — accept 'I live alone' without comment."
+  },
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

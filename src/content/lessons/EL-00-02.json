@@ -1,0 +1,155 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_00_02",
+  "lso_module": "EL-00",
+  "lso_lesson": "EL-00-02",
+  "level": "A1",
+  "lesson_number": 2,
+  "title_en": "Where Are You From?",
+  "objective_ru": "Вы научитесь спрашивать и говорить, кто откуда, отвечать «да» и «нет» на вопросы с be и рассказывать о другом человеке: he is, she is.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where are you from?",
+      "l1_interference": {
+        "ru": "Word-order calque of 'Откуда ты?': 'From where you are?', 'Where you are from?'. Target keeps 'are' before 'you' and 'from' at the end.",
+        "kk": "Calque of 'Қайдансың?' (one word): 'Where from you?'. Repair: question word + are + you + from."
+      }
+    },
+    {
+      "chunk_en": "I am from [city]",
+      "l1_interference": {
+        "ru": "Missing 'am': 'I from Almaty'. Repair every time.",
+        "kk": "Ablative suffix 'Алматыданмын' -> 'I Almaty from' or 'I from Almaty'. Model the order: I + am + from + city."
+      }
+    },
+    {
+      "chunk_en": "Are you from [city]?",
+      "l1_interference": {
+        "ru": "Intonation-only question: 'You are from Almaty?' (Russian makes questions with voice only). Accept the meaning, then model the inversion: 'Are you…?'.",
+        "kk": "Kazakh question particle 'ма/ме' ('Алматыдансың ба?') has no English equivalent; expect 'You from Almaty?'. Repair: the question starts with 'Are'."
+      }
+    },
+    {
+      "chunk_en": "Yes, I am",
+      "l1_interference": {
+        "ru": "Bare 'Yes' is fine in speech, but elicit the short answer at least twice. Never 'Yes, I'm' (contraction is not used at the end)."
+      }
+    },
+    {
+      "chunk_en": "No, I am not",
+      "l1_interference": {
+        "ru": "'No, I not' / 'No, I don't' (wrong auxiliary). Repair: the answer repeats 'am' + 'not'.",
+        "kk": "'Жоқ, мен…емеспін' -> 'No, I not'. Repair: 'am not'."
+      }
+    },
+    {
+      "chunk_en": "This is [name]",
+      "l1_interference": {
+        "ru": "'It is Timur' when introducing a person is understandable but unnatural; model 'This is Timur'."
+      }
+    },
+    {
+      "chunk_en": "He is from [city]",
+      "l1_interference": {
+        "ru": "Gender: Russian speakers usually get he/she right, but drop 'is': 'He from Astana'.",
+        "kk": "Kazakh has one pronoun 'ол' for he/she/it. Expect he/she mix-ups ('Timur… she is from…'). Repair gently every time: he = man, she = woman."
+      }
+    },
+    {
+      "chunk_en": "She is from [city]",
+      "l1_interference": {
+        "kk": "Same 'ол' problem: 'He is from Shymkent' about a woman. Repair every time."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "too"
+    },
+    {
+      "chunk_en": "Really?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name",
+      "city"
+    ],
+    "fallback": {
+      "name": "no vocative",
+      "city": "ask the student's city; if they do not want to say, use Almaty"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A friendly first conversation where people say where they are from: a new colleague or classmate, a group video call, a party with guests from different cities. Third-person sentences (he/she) describe other people at the same event."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Where are you from, Dana?",
+      "Dana: I am from Almaty. Are you from London?",
+      "Sam: No, I am not. I am from Manchester.",
+      "Dana: This is Timur. He is from Almaty too.",
+      "Sam: And this is Aigerim. She is from Shymkent.",
+      "Dana: Really? Nice to meet you, Aigerim!"
+    ],
+    "context_ru": "Тимур знакомит Дану с коллегами в офисе в Астане. Сэм спрашивает, кто откуда.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Almaty, Astana, Shymkent, Karaganda, Aktobe, Turkistan",
+    "Manchester (Sam's city)"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am [name]",
+      "from_lesson": "UIL_EL_00_01"
+    },
+    {
+      "chunk_en": "Nice to meet you",
+      "from_lesson": "UIL_EL_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use only weak areas about 'to be' or greetings from lesson 1.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз заговорим о семье: «This is my brother», «His name is Timur» — и разберёмся, когда his, а когда her.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Top repairs: dropped 'is/am', intonation-only questions ('You are from…?'), and he/she mixing for Kazakh speakers (one pronoun 'ол'). City names stay in their usual Latin spelling."
+  },
+  "lso_module_title": {
+    "ru": "Привет, я Дана",
+    "kk": "Сәлем, мен Данамын"
+  }
+}

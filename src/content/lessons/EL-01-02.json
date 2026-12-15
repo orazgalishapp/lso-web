@@ -1,0 +1,210 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_01_02",
+  "lso_module": "EL-01",
+  "lso_lesson": "EL-01-02",
+  "level": "A1",
+  "lesson_number": 8,
+  "title_en": "Timur Works in Astana",
+  "objective_ru": "Вы научитесь рассказывать, кто где живёт и работает и что любит: «I live in Almaty», «He works in an office». Главное правило урока: у he и she глагол получает -s.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I live in [city]",
+      "semantic_note": "Cities of Kazakhstan; also 'in a flat', 'in a dormitory' as passive.",
+      "l1_interference": {
+        "ru": "BIGGEST TRAP for RU/KZ: 'I am live in Almaty' (am + verb, because 'I am' was learned first). Repair every time: with an action verb there is no 'am'.",
+        "kk": "Same trap: 'I am live'. Also 'I live Almaty' (no 'in' — Kazakh uses the locative ending -да/-та). Repair both."
+      }
+    },
+    {
+      "chunk_en": "He lives in [city]",
+      "l1_interference": {
+        "ru": "Russian has verb endings, but learners expect English to have none: 'He live'. Repair every time: he/she -> verb + s.",
+        "kk": "'He live' and the 'ол' he/she mix. Repair both."
+      }
+    },
+    {
+      "chunk_en": "I work in [an office]",
+      "l1_interference": {
+        "ru": "'I am work' (same trap) and 'I work in office' (no article). Repair both.",
+        "kk": "'I am work', 'I work office' (locative ending instead of 'in'), missing 'a/an'."
+      },
+      "slot_values": [
+        "an office",
+        "a school",
+        "a bank",
+        "a hospital",
+        "a shop",
+        "a cafe"
+      ],
+      "semantic_note": "Workplaces in the slot. Students who do not work can say 'I study at university' instead (accept it as the same pattern)."
+    },
+    {
+      "chunk_en": "She works in [a school]",
+      "l1_interference": {
+        "ru": "'She work' / 'She is work'. Repair: she + works.",
+        "kk": "'She work' + he/she mix."
+      },
+      "slot_values": [
+        "an office",
+        "a school",
+        "a bank",
+        "a hospital",
+        "a shop",
+        "a cafe"
+      ]
+    },
+    {
+      "chunk_en": "He likes [coffee]",
+      "l1_interference": {
+        "ru": "'He like' and 'He is like'. Repair. 'He likes coffee' (no 'the').",
+        "kk": "'He like'. Kazakh 'ұнайды' structure ('кофе оған ұнайды') may give 'Coffee likes him'. Model the English order: person + likes + thing."
+      },
+      "slot_values": [
+        "coffee",
+        "tea",
+        "football",
+        "boxing",
+        "music",
+        "plov",
+        "books"
+      ]
+    },
+    {
+      "chunk_en": "She watches [TV]",
+      "semantic_note": "Also teach as part of the -s family: goes, does, watches. Only 2-3 examples, no full spelling lecture. Canon: Saule (Dana's mother) watches TV series in the evening; Erlan watches football on TV.",
+      "l1_interference": {
+        "ru": "Spelling and sound: after -ch, -sh, -s add -es ('watches' /iz/). Also 'goes', 'does'. Expect 'watchs', 'gos'. In speech check the extra syllable."
+      },
+      "slot_values": [
+        "TV",
+        "football",
+        "films"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "every day"
+    },
+    {
+      "chunk_en": "at the weekend"
+    },
+    {
+      "chunk_en": "a flat"
+    },
+    {
+      "chunk_en": "a dormitory"
+    },
+    {
+      "chunk_en": "a lot"
+    },
+    {
+      "chunk_en": "right?"
+    },
+    {
+      "chunk_en": "with me"
+    },
+    {
+      "chunk_en": "with"
+    },
+    {
+      "chunk_en": "goes"
+    },
+    {
+      "chunk_en": "does"
+    },
+    {
+      "chunk_en": "I study at university"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city",
+      "profession",
+      "workplace"
+    ],
+    "fallback": {
+      "city": "use Almaty",
+      "profession": "your job",
+      "workplace": "your workplace"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Telling someone about the people in your life and what they do: describing your family or friends to a new colleague, comparing what people in two cities do, a short message about a relative. The student must say sentences about themselves (I) AND about other people (he/she)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Your family lives in Almaty, right?",
+      "Dana: Yes. My mother works in a school. My father works in an office.",
+      "Sam: And Timur works with me! He lives in Astana.",
+      "Dana: He likes coffee a lot.",
+      "Sam: Yes! And he watches boxing every day.",
+      "Dana: I live in a dormitory. I study at university."
+    ],
+    "context_ru": "Сэм рассказывает Дане, как Тимур живёт в Астане, а Дана — о родителях в Алматы.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Kaspi office in Almaty",
+    "a school in Astana",
+    "a cafe in Shymkent"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She is my [aunt]",
+      "from_lesson": "UIL_EL_01_01"
+    },
+    {
+      "chunk_en": "He is from [city]",
+      "from_lesson": "UIL_EL_00_02"
+    },
+    {
+      "chunk_en": "[Dana] is [Timur]'s sister",
+      "from_lesson": "UIL_EL_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about he/she, articles or the missing 'is/am' — but note the opposite trap today: no 'am' before an action verb.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — мой день: во сколько вы встаёте, когда идёте на работу и что делаете вечером.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Two traps pull in opposite directions: in EL-00 the student learned to ADD 'am'; now they must NOT add it before action verbs ('I am live'). Explain once with a contrast: 'I am a student' / 'I study'. Then repair every 'I am + verb'. Third most frequent: dropped -s for he/she."
+  },
+  "lso_module_title": {
+    "ru": "Мои люди",
+    "kk": "Менің адамдарым"
+  }
+}

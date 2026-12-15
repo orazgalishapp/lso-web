@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_01_06",
+  "lso_module": "EL-01",
+  "lso_lesson": "EL-01-06",
+  "level": "A1",
+  "lesson_number": 12,
+  "title_en": "My Birthday Is on the Fifteenth",
+  "objective_ru": "Вы научитесь называть даты: «первое», «пятнадцатое», «двадцать второе марта», спрашивать, какое сегодня число, и говорить, когда праздники.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What is the date today?",
+      "l1_interference": {
+        "ru": "BIG TRAP: calque of 'Какое сегодня число?': 'What number is today?' / 'What number today?'. Target: 'What is the date today?'.",
+        "kk": "'Бүгін нешесі?' -> 'Today how many?'. Target: 'What is the date today?'."
+      }
+    },
+    {
+      "chunk_en": "It is the [fifth] of [May]",
+      "semantic_note": "Spoken form 'the fifth of May'. In text mode also show the written form '5 May' or '5th May' once.",
+      "l1_interference": {
+        "ru": "Russian speakers use cardinal numbers: 'It is five May'. Repair: dates use 'first, second, fifth…' (the order words). Most common ordinal mistakes: 'twoth', 'threeth', 'fiveth', 'twelveth'.",
+        "kk": "Kazakh also uses ordinals for dates ('бесінші мамыр' / '5 мамыр') — point out the match. Typical spelling/sound slips: 'fiveth', 'twelveth'."
+      },
+      "slot_values": [
+        "first",
+        "second",
+        "third",
+        "fourth",
+        "fifth",
+        "eighth",
+        "ninth",
+        "twelfth",
+        "fifteenth",
+        "twentieth",
+        "twenty-first",
+        "twenty-second",
+        "thirtieth",
+        "thirty-first"
+      ]
+    },
+    {
+      "chunk_en": "My birthday is on the [fifteenth] of [September]",
+      "l1_interference": {
+        "ru": "Preposition switch: last block taught 'in May' (month). With a date it is 'on': 'on the fifteenth of September'. Expect 'in the fifteenth'. Show: month -> in; day/date -> on.",
+        "kk": "Locative ending instead of a preposition: 'My birthday fifteenth September'. Repair: on + the + date."
+      }
+    },
+    {
+      "chunk_en": "When is [Nauryz]?",
+      "semantic_note": "Holidays of Kazakhstan.",
+      "slot_values": [
+        "Nauryz",
+        "New Year",
+        "your birthday",
+        "Independence Day"
+      ]
+    },
+    {
+      "chunk_en": "It is on the [twenty-second] of [March]",
+      "semantic_note": "Nauryz: 21–23 March (main day 22 March). New Year: 1 January. Independence Day of Kazakhstan: 16 December.",
+      "l1_interference": {
+        "ru": "Same 'on' vs 'in'. Also 'twenty-two' instead of 'twenty-second'."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "date"
+    },
+    {
+      "chunk_en": "today"
+    },
+    {
+      "chunk_en": "holiday"
+    },
+    {
+      "chunk_en": "January … December (months)"
+    },
+    {
+      "chunk_en": "Happy Nauryz!"
+    },
+    {
+      "chunk_en": "soon"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "birthday"
+    ],
+    "fallback": {
+      "birthday": "if the student does not want to give their birthday, use Dana's (15 September)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about dates and holidays: explaining Kazakhstani holidays to a foreigner, planning a birthday, filling in a date when booking something. Keep holidays factual; no politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: What is the date today?",
+      "Dana: It is the twentieth of March. Nauryz is soon!",
+      "Sam: When is Nauryz?",
+      "Dana: It is on the twenty-second of March. And Timur's birthday is on the eighth of March.",
+      "Sam: When is your birthday?",
+      "Dana: My birthday is on the fifteenth of September.",
+      "Sam: Happy Nauryz, Dana!"
+    ],
+    "context_ru": "Сэм впервые встречает Наурыз в Казахстане. Дана объясняет ему праздники и даты.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Nauryz (22 March)",
+    "Independence Day (16 December)",
+    "New Year (1 January)"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "When is your birthday?",
+      "from_lesson": "UIL_EL_00_06"
+    },
+    {
+      "chunk_en": "It is in [May]",
+      "from_lesson": "UIL_EL_00_06"
+    },
+    {
+      "chunk_en": "What day is it today?",
+      "from_lesson": "UIL_EL_00_06"
+    },
+    {
+      "chunk_en": "[Name], this is [Name]",
+      "from_lesson": "UIL_EL_01_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about in/on/at or numbers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Мои люди» закончен! Дальше — «Свободное время»: как задавать вопросы — «Do you like football?», «What do you do at the weekend?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Ordinals are the core: drill only the ones the student needs (their birthday, today's date, Nauryz) — never recite 1st–31st. Contrast with the previous block: in May (month) / on the 5th of May (date). Last lesson of the block: close warmly."
+  },
+  "lso_module_title": {
+    "ru": "Мои люди",
+    "kk": "Менің адамдарым"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_00_04",
+  "lso_module": "EL-00",
+  "lso_lesson": "EL-00-04",
+  "level": "A1",
+  "lesson_number": 4,
+  "title_en": "What Is This?",
+  "objective_ru": "Вы научитесь называть вещи вокруг себя: «что это?», «это ноутбук», и узнаете разницу между this и that, these и those, a и an.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What is this?",
+      "l1_interference": {
+        "ru": "Usually fine; watch for 'What this?'.",
+        "kk": "'Бұл не?' -> 'This what?'. Model the order."
+      }
+    },
+    {
+      "chunk_en": "It is a [thing]",
+      "semantic_note": "Things in a student room: a bed, a desk, a laptop, a lamp, a bag, a book, a cup, a window, an umbrella.",
+      "l1_interference": {
+        "ru": "No articles in Russian: 'It is book', 'It is laptop'. Repair every time: one thing -> 'a'. Before a vowel sound -> 'an' (an apple, an umbrella).",
+        "kk": "No articles in Kazakh either: same 'It is book'. Repair every time; 'a/an' = 'one' (бір) is a helpful bridge."
+      },
+      "slot_values": [
+        "bed",
+        "desk",
+        "laptop",
+        "lamp",
+        "bag",
+        "book",
+        "cup",
+        "window"
+      ]
+    },
+    {
+      "chunk_en": "What is that?",
+      "l1_interference": {
+        "ru": "'This' and 'that' are both 'это' in Russian: expect 'this' for things far away. Repair with gesture words: this = here, near; that = there, far.",
+        "kk": "Kazakh has 'бұл' (this) and 'анау/ол' (that) — the idea is familiar; usually easy."
+      }
+    },
+    {
+      "chunk_en": "These are my [things]",
+      "l1_interference": {
+        "ru": "'This are my keys' / 'These is…'. Repair: many things -> these + are. Plural -s often dropped: 'These are my book'.",
+        "kk": "Kazakh does not use the plural ending after numbers and often drops it in general; expect 'These are my book'. Repair the -s."
+      },
+      "slot_values": [
+        "keys",
+        "books",
+        "shoes",
+        "pens"
+      ]
+    },
+    {
+      "chunk_en": "Those are [things]",
+      "l1_interference": {
+        "ru": "'That are…' — repair: far + many = those + are."
+      },
+      "slot_values": [
+        "books",
+        "windows",
+        "bags"
+      ]
+    },
+    {
+      "chunk_en": "an [thing]",
+      "semantic_note": "Taught inside 'It is an…'; not a separate grammar lecture.",
+      "l1_interference": {
+        "ru": "Learners say 'a apple', 'a umbrella'. Rule: 'an' before a vowel SOUND. Keep to 2–3 examples only."
+      },
+      "slot_values": [
+        "an umbrella",
+        "an apple",
+        "an orange"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "room"
+    },
+    {
+      "chunk_en": "keys"
+    },
+    {
+      "chunk_en": "books"
+    },
+    {
+      "chunk_en": "here"
+    },
+    {
+      "chunk_en": "there"
+    },
+    {
+      "chunk_en": "Cool!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name"
+    ],
+    "fallback": {
+      "name": "no vocative"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Showing a room or a desk on a video call, unpacking a bag, a new flat or dormitory room tour. Things must be ordinary objects the student can see around them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Is this your room, Dana?",
+      "Dana: Yes, it is. This is my desk. And this is my laptop.",
+      "Sam: What is that?",
+      "Dana: That is an umbrella.",
+      "Sam: And what are those?",
+      "Dana: Those are my books. And these are my keys!",
+      "Sam: Cool!"
+    ],
+    "context_ru": "Дана вернулась в Алматы и по видеосвязи показывает Сэму свою комнату в общежитии.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dormitory room in Almaty",
+    "a flat in Astana",
+    "a cup of tea on the desk"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Is this your [thing]?",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "Yes, it is",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "This is my [family member]",
+      "from_lesson": "UIL_EL_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use only weak areas about 'is/are', articles or this/that.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз научимся описывать людей: «He is tall», «She has got long hair», «Have you got a sister?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Articles are the main battle for both RU and KZ: repair 'It is book' every single time, but keep each repair one line. The student may use real objects around them — ask them to look around the room. Plural -s after these/those is the second repair."
+  },
+  "lso_module_title": {
+    "ru": "Привет, я Дана",
+    "kk": "Сәлем, мен Данамын"
+  }
+}

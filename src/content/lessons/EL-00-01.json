@@ -1,0 +1,134 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_00_01",
+  "lso_module": "EL-00",
+  "lso_lesson": "EL-00-01",
+  "level": "A1",
+  "lesson_number": 1,
+  "title_en": "Hi, I Am Dana",
+  "objective_ru": "Вы научитесь знакомиться: поздороваться, назвать себя, спросить имя, продиктовать его по буквам, сказать, сколько вам лет, и попрощаться.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Hi"
+    },
+    {
+      "chunk_en": "What is your name?",
+      "l1_interference": {
+        "ru": "Calque of 'Как тебя зовут?': 'How you call?', 'How are you called?'. Also 'What your name?' (no 'is'). Target: 'What is your name?'.",
+        "kk": "From 'Атың кім?' (literally 'your name who?'): 'Who is your name?'. Repair: for names English asks 'what', not 'who'."
+      }
+    },
+    {
+      "chunk_en": "I am [name]",
+      "l1_interference": {
+        "ru": "Russian has no present-tense 'to be' ('Я Дана'). Expect 'I Dana'. Repair every time: 'am' is not optional.",
+        "kk": "Kazakh puts 'to be' into a suffix ('Мен Данамын'), so there is no separate word to translate. Expect 'I Dana'. Repair: 'am' is a separate word right after 'I'."
+      }
+    },
+    {
+      "chunk_en": "Nice to meet you",
+      "l1_interference": {
+        "ru": "Calque of 'Очень приятно': 'Very nice' / 'Very pleasant'. Accept the meaning, then model 'Nice to meet you'.",
+        "kk": "'Танысқаныма қуаныштымын' may come out as 'I am glad to meet you' — correct English; accept it, then also elicit the short 'Nice to meet you'."
+      }
+    },
+    {
+      "chunk_en": "How do you spell [your name]?",
+      "semantic_note": "Introduce the English alphabet only as needed for the student's own name and the characters' names. Letters whose English names clash with Russian/Kazakh reading: A (ei), E (ii), I (ai), G (dzhii), J (dzhei), H (eich), R (aa), Y (wai). TEXT MODE: letter names cannot be heard, so check only that the student writes Latin letters (not Cyrillic) in the right order; give letter names as a short Cyrillic hint once (A = эй, I = ай, R = ар) and do not drill pronunciation.",
+      "l1_interference": {
+        "ru": "Learners read letters the Russian way: 'E' as 'э', 'I' as 'и', 'A' as 'а', 'H' as 'аш'. Drill only the letters in the student's name, not the whole alphabet.",
+        "kk": "Same as Russian: letter names read the Cyrillic way. Kazakh-specific letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) have no single English letter — show the usual Latin spelling the student uses in a passport or Instagram (e.g. Әсел -> Assel, Нұрлан -> Nurlan)."
+      }
+    },
+    {
+      "chunk_en": "How old are you?",
+      "l1_interference": {
+        "ru": "Calque of 'Сколько тебе лет?': 'How many years you have?' / 'How many you years?'. Target: 'How old are you?'.",
+        "kk": "Calque of 'Нешедесің?' / 'Жасың нешеде?': 'How many age you?'. Target: 'How old are you?'."
+      }
+    },
+    {
+      "chunk_en": "I am [age]",
+      "semantic_note": "Numbers are taught only as the student's own age and the characters' ages (19, 26, 30). The student may give any age; if they prefer not to, they can use a character's age.",
+      "l1_interference": {
+        "ru": "Calques: 'I have 19 years', 'I am 19 years' (incomplete), 'Me 19'. Target: 'I am 19' (optionally 'I am 19 years old'). 'I have…' for age is the most important repair.",
+        "kk": "Calque of 'Мен он тоғыздамын': 'I nineteen' (no 'am'). Target: 'I am 19'."
+      }
+    },
+    {
+      "chunk_en": "Bye"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "years old"
+    },
+    {
+      "chunk_en": "And you?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name",
+      "age"
+    ],
+    "fallback": {
+      "name": "no vocative",
+      "age": "if the student does not want to say their age, practise with Dana's age (19)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A casual first meeting between two young people who do not know each other: a party, a coworking space, a student club, an online video call with a new English-speaking friend. Avoid formal job contexts and romantic framing."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Hi! What is your name?",
+      "Sam: Hi. I am Sam.",
+      "Dana: Nice to meet you, Sam. I am Dana.",
+      "Sam: Nice to meet you. How do you spell Dana?",
+      "Dana: D-A-N-A.",
+      "Sam: How old are you, Dana?",
+      "Dana: I am 19. And you?",
+      "Sam: I am 30.",
+      "Dana: Bye, Sam!"
+    ],
+    "context_ru": "Дана приехала к брату Тимуру в Астану и в первый раз встречает его коллегу Сэма — британца.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a coworking space in Astana",
+    "a student club in Almaty",
+    "Assel, Nurlan, Aigerim, Daniyar (common names to spell)"
+  ],
+  "scheduled_review": [],
+  "adaptive_review": {
+    "enabled": false,
+    "max_minutes": 0,
+    "max_items": 0,
+    "allowed_sources": [],
+    "modes": [],
+    "placement": [],
+    "relevance_rule": "First lesson of the course: no adaptive review.",
+    "notes": "Keep the first lesson about confidence: name, spelling, age."
+  },
+  "preview_next_ru": "В следующий раз узнаем, кто откуда: «Where are you from?» — и научимся рассказывать о других людях: he is, she is.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Highest-priority repairs: missing 'am' ('I Dana', 'I 19') and 'I have 19 years'. Spelling: drill only the letters of the student's own name, never recite the whole alphabet. Students may answer 'My name is…' — correct; accept it, but still get 'I am [name]' produced twice."
+  },
+  "lso_module_title": {
+    "ru": "Привет, я Дана",
+    "kk": "Сәлем, мен Данамын"
+  }
+}

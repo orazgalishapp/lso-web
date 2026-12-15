@@ -1,0 +1,206 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_01_01",
+  "lso_module": "EL-01",
+  "lso_lesson": "EL-01-01",
+  "level": "A1",
+  "lesson_number": 7,
+  "title_en": "Who Is She?",
+  "objective_ru": "Вы научитесь рассказывать о родственниках — тётя, дядя, двоюродный брат — и говорить, чей это человек или вещь: Timur's sister, my mother's sister.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Who is [name]?",
+      "l1_interference": {
+        "ru": "Usually fine; watch for 'Who is it Aliya?' and 'Who this?'.",
+        "kk": "'Бұл кім?' -> 'This who?'. Model the order: Who + is + name."
+      }
+    },
+    {
+      "chunk_en": "She is my [aunt]",
+      "l1_interference": {
+        "ru": "Wider family words have no gender pair in Russian in the same way: 'cousin' is both двоюродный брат and двоюродная сестра. Expect 'She is my brother-cousin'. Repair: cousin = both.",
+        "kk": "Kazakh has many kinship words with no English equivalent (нағашы, жиен, жеңге, бөле). Do not try to translate them all: use the closest English word (нағашы ағам -> my uncle; бөлем -> my cousin) and say English is simpler here."
+      },
+      "slot_values": [
+        "mother",
+        "father",
+        "parents",
+        "brother",
+        "sister",
+        "aunt",
+        "uncle",
+        "cousin",
+        "grandmother",
+        "grandfather",
+        "wife",
+        "husband",
+        "son",
+        "daughter"
+      ]
+    },
+    {
+      "chunk_en": "He is my [uncle]",
+      "l1_interference": {
+        "kk": "'ол' again: 'She is my uncle'. Repair every time."
+      },
+      "slot_values": [
+        "mother",
+        "father",
+        "parents",
+        "brother",
+        "sister",
+        "aunt",
+        "uncle",
+        "cousin",
+        "grandmother",
+        "grandfather",
+        "wife",
+        "husband",
+        "son",
+        "daughter"
+      ]
+    },
+    {
+      "chunk_en": "[Dana] is [Timur]'s sister",
+      "semantic_note": "Only singular owners in speaking. In text mode, plural owners (my parents' flat) may be shown once as passive, not drilled.",
+      "l1_interference": {
+        "ru": "Russian puts the owner after: 'сестра Тимура' -> 'Dana is sister of Timur' or 'Dana is Timur sister'. Accept 'sister of Timur' as understandable, then model 's: 'Timur's sister'. Owner FIRST, then 's.",
+        "kk": "Kazakh genitive matches English well: 'Тимурдың әпкесі' -> owner first + 's. Point out the match (Тимур-дың = Timur's). Typical slip: dropping 's ('Timur sister')."
+      }
+    },
+    {
+      "chunk_en": "My [mother]'s [sister] is my [aunt]",
+      "semantic_note": "A family-puzzle chunk: the student builds relationships (My father's brother is my uncle).",
+      "l1_interference": {
+        "ru": "Same 's order problem, doubled. Keep it to 2 productions; it is a puzzle, have fun with it."
+      },
+      "slot_values": [
+        "mother",
+        "father",
+        "parents",
+        "brother",
+        "sister",
+        "aunt",
+        "uncle",
+        "cousin",
+        "grandmother",
+        "grandfather",
+        "wife",
+        "husband",
+        "son",
+        "daughter"
+      ]
+    },
+    {
+      "chunk_en": "I have got [two] [cousins]",
+      "semantic_note": "Numbers one to ten. 'have got' is from lesson 5 of the previous block.",
+      "l1_interference": {
+        "ru": "Plural -s dropped after numbers: 'I have got two cousin'. Repair the -s.",
+        "kk": "Kazakh never uses the plural ending after a number ('екі бөле'), so 'two cousin' is very likely. Repair every time: in English, 2+ -> -s."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "family"
+    },
+    {
+      "chunk_en": "big"
+    },
+    {
+      "chunk_en": "small"
+    },
+    {
+      "chunk_en": "Really?"
+    },
+    {
+      "chunk_en": "How nice!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "family_members"
+    ],
+    "fallback": {
+      "family_members": "if the student does not want to talk about their family, build Dana's family tree instead"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about relatives: looking at family photos, a family celebration (той, Наурыз, дастархан) where a guest asks who is who, or building a family tree. Never ask about divorce, deaths or why someone is absent."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Who is Aliya?",
+      "Dana: She is my aunt. My mother's sister is my aunt.",
+      "Sam: And who is Arman?",
+      "Dana: He is my cousin. He is Aliya's son.",
+      "Sam: Have you got a big family?",
+      "Dana: Yes! I have got two cousins and one brother — Timur.",
+      "Sam: And I am Timur's friend!"
+    ],
+    "context_ru": "Сэм впервые в гостях у семьи Даны в Алматы, за дастарханом. Он путается, кто кому кем приходится.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a family dastarkhan in Almaty",
+    "Nauryz with the family",
+    "нағашы -> uncle / aunt (mother's side)"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Have you got a [brother / sister]?",
+      "from_lesson": "UIL_EL_00_05"
+    },
+    {
+      "chunk_en": "This is my [family member]",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "His name is [name]",
+      "from_lesson": "UIL_EL_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about his/her, he/she or have got.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз узнаем, кто чем занимается каждый день: «Timur works in Astana» — и почему у he и she появляется буква -s.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Main repairs: 's order for Russian speakers ('sister of Timur'), dropped 's, plural -s after numbers (Kazakh speakers), he/she. Kazakh kinship words have no one-to-one English match — say so and simplify, do not lecture. Sensitive: no questions about deceased or absent relatives."
+  },
+  "lso_module_title": {
+    "ru": "Мои люди",
+    "kk": "Менің адамдарым"
+  }
+}

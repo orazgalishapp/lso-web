@@ -1,0 +1,208 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_00_06",
+  "lso_module": "EL-00",
+  "lso_lesson": "EL-00-06",
+  "level": "A1",
+  "lesson_number": 6,
+  "title_en": "What Time Is It?",
+  "objective_ru": "Вы научитесь спрашивать и называть время, дни недели и месяцы и говорить, когда у вас день рождения.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What time is it?",
+      "l1_interference": {
+        "ru": "Calques: 'How much time?' / 'How many time?' (from 'Сколько времени?') — this means 'how long', not the clock. Target: 'What time is it?'.",
+        "kk": "'Сағат неше?' -> 'Hour how many?' / 'How many hour?'. Target: 'What time is it?'."
+      }
+    },
+    {
+      "chunk_en": "It is [seven] o'clock",
+      "semantic_note": "Numbers 1–12 for hours.",
+      "l1_interference": {
+        "ru": "'It is seven hours' (calque of 'семь часов'). Repair: 'o'clock', not 'hours'.",
+        "kk": "'Сағат жеті' -> 'Hour seven'. Repair: 'It is seven o'clock'."
+      },
+      "slot_values": [
+        "one … twelve"
+      ]
+    },
+    {
+      "chunk_en": "It is half past [seven]",
+      "semantic_note": "Only o'clock and half past in this lesson; quarter past/to come later.",
+      "l1_interference": {
+        "ru": "BIG TRAP: Russian 'половина восьмого' (7:30) is translated 'half eight' or 'half past eight'. In English 7:30 = half past SEVEN (the hour that has passed). Check with a clock: 'Is it 7:30 or 8:30?'.",
+        "kk": "Kazakh 'жеті жарым' (7:30) maps well to 'half past seven' — praise the match."
+      }
+    },
+    {
+      "chunk_en": "What day is it today?",
+      "semantic_note": "Days: Monday … Sunday. Capital letter when writing (Russian/Kazakh write days in small letters)."
+    },
+    {
+      "chunk_en": "It is [Monday]",
+      "l1_interference": {
+        "ru": "'Today Monday' (no 'is'). Repair.",
+        "kk": "'Бүгін дүйсенбі' -> 'Today Monday'. Repair."
+      },
+      "slot_values": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
+    },
+    {
+      "chunk_en": "When is your birthday?",
+      "l1_interference": {
+        "ru": "'When you have birthday?' / 'When is your birth day?'. Model 'When is your birthday?'.",
+        "kk": "'Туған күнің қашан?' -> 'Your birthday when?'. Model the order."
+      }
+    },
+    {
+      "chunk_en": "It is in [May]",
+      "semantic_note": "Months: January … December. Capital letter when writing.",
+      "l1_interference": {
+        "ru": "Preposition: 'It is at May' / 'It is on May' / 'in May' dropped ('It is May'). Rule for now: months -> in. Dates (on 5 May) come later.",
+        "kk": "Kazakh locative suffix 'мамырда' -> 'It is May-da' / dropped preposition. Repair: in + month."
+      },
+      "slot_values": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "today"
+    },
+    {
+      "chunk_en": "tomorrow"
+    },
+    {
+      "chunk_en": "morning"
+    },
+    {
+      "chunk_en": "evening"
+    },
+    {
+      "chunk_en": "party"
+    },
+    {
+      "chunk_en": "Great!"
+    },
+    {
+      "chunk_en": "Happy birthday!"
+    },
+    {
+      "chunk_en": "now"
+    },
+    {
+      "chunk_en": "friend"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name",
+      "birthday_month"
+    ],
+    "fallback": {
+      "name": "no vocative",
+      "birthday_month": "if the student does not want to say, use Timur's birthday (in March)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Planning a small event or meeting where time, day and month matter: a surprise birthday party, a call between two cities, checking a train time. Kazakhstan has one time zone (UTC+5)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur is my friend. When is his birthday?",
+      "Dana: It is in March. It is tomorrow!",
+      "Sam: What day is it today?",
+      "Dana: It is Friday. Tomorrow evening — party!",
+      "Sam: What time is it now?",
+      "Dana: It is half past seven.",
+      "Sam: Great! Happy birthday, Timur — tomorrow!"
+    ],
+    "context_ru": "Дана приехала в Астану на день рождения Тимура. Вечером, накануне праздника, Дана и Сэм сидят в кафе и тайно готовят Тимуру сюрприз.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a birthday той",
+    "a train Almaty - Astana",
+    "Nauryz in March"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "How old are you?",
+      "from_lesson": "UIL_EL_00_01"
+    },
+    {
+      "chunk_en": "I am [age]",
+      "from_lesson": "UIL_EL_00_01"
+    },
+    {
+      "chunk_en": "What is his name?",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "Have you got a [brother / sister]?",
+      "from_lesson": "UIL_EL_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use any weak areas from this block (to be, his/her, articles, have got) if they fit planning a party.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Привет, я Дана» закончен! Дальше — «Мои люди»: как рассказать, что человек делает каждый день: «Timur works in Astana».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Biggest trap for Russian speakers: 'половина восьмого' -> 'half past SEVEN'. Always check with a clock picture or the digits ('7:30'). Days and months take a capital letter in writing (only relevant in text mode). Close the block warmly: this is the last lesson of the introduction block."
+  },
+  "lso_module_title": {
+    "ru": "Привет, я Дана",
+    "kk": "Сәлем, мен Данамын"
+  }
+}

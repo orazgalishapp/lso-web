@@ -2,9 +2,9 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 /**
- * AI-teacher lessons. Each lesson is one JSON file in src/content/lessons/
- * (adapted from fluidoai, Apache-2.0 — keep LICENSE and NOTICE next to them).
- * To add a lesson, drop a new file of the same shape into that folder.
+ * The platform course (UiLearn's own lessons) for the self-study lesson screen. Each lesson is one JSON file in
+ * src/content/lessons/, written by `lso-api/scripts/import-course.ts` from the methodology vault — the same lessons
+ * the API serves as the tutors' library. The file format comes from fluidoai (Apache-2.0 — keep LICENSE and NOTICE).
  */
 
 export type ChecklistItem = {
@@ -16,6 +16,7 @@ export type ChecklistItem = {
 export type Lesson = {
   lesson_id: string;
   lso_module: string;
+  lso_module_title?: { ru: string; kk: string };
   lso_lesson: string;
   level: string;
   lesson_number: number;
@@ -32,7 +33,7 @@ export type Lesson = {
 /** The few fields the course list and home page need. */
 export type LessonSummary = Pick<
   Lesson,
-  "lso_lesson" | "lso_module" | "level" | "lesson_number" | "title_en" | "objective_ru"
+  "lso_lesson" | "lso_module" | "lso_module_title" | "level" | "lesson_number" | "title_en" | "objective_ru" | "objective_kk"
 > & { duration_min: number };
 
 const LESSON_DIR = path.join(process.cwd(), "src", "content", "lessons");
@@ -54,10 +55,12 @@ export function summarize(l: Lesson): LessonSummary {
   return {
     lso_lesson: l.lso_lesson,
     lso_module: l.lso_module,
+    lso_module_title: l.lso_module_title,
     level: l.level,
     lesson_number: l.lesson_number,
     title_en: l.title_en,
     objective_ru: l.objective_ru,
+    objective_kk: l.objective_kk,
     duration_min: l.metadata?.duration_min ?? 10,
   };
 }

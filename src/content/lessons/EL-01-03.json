@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_01_03",
+  "lso_module": "EL-01",
+  "lso_lesson": "EL-01-03",
+  "level": "A1",
+  "lesson_number": 9,
+  "title_en": "My Day",
+  "objective_ru": "Вы научитесь рассказывать о своём дне: во сколько встаёте, завтракаете, идёте на работу или учёбу, приходите домой и что делаете вечером.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I get up at [seven]",
+      "semantic_note": "Times from the previous block: o'clock, half past.",
+      "l1_interference": {
+        "ru": "'I wake up' is also correct — accept it. Watch the preposition: 'I get up in seven' / 'I get up seven o'clock'. Target: at + time.",
+        "kk": "'Мен жетіде тұрамын' -> 'I get up seven' (locative ending, no preposition). Repair: at + time."
+      },
+      "slot_values": [
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+      ]
+    },
+    {
+      "chunk_en": "I have breakfast",
+      "l1_interference": {
+        "ru": "'I eat breakfast' is understandable; prefer 'have'. Typical: 'I have a breakfast' / 'I make breakfast' (= cook it). No article with meals.",
+        "kk": "'Таңғы ас ішемін' (drink/eat) -> 'I drink breakfast'. Model 'have breakfast'."
+      }
+    },
+    {
+      "chunk_en": "I go to [work]",
+      "l1_interference": {
+        "ru": "'I go to the work', 'I go on work' (на работу). Target: go to work, go to university. 'Go home' has NO 'to': 'I go to home' is a key repair.",
+        "kk": "'Жұмысқа барамын' -> 'I go work' (no 'to'). Repair."
+      },
+      "slot_values": [
+        "work",
+        "university",
+        "school",
+        "the gym"
+      ]
+    },
+    {
+      "chunk_en": "I come home at [six]",
+      "l1_interference": {
+        "ru": "'I come to home', 'I come home in six'. Two repairs: no 'to' before home; at + time.",
+        "kk": "'Үйге келемін' -> 'I come to home'. Repair: home without 'to'."
+      },
+      "slot_values": [
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+      ]
+    },
+    {
+      "chunk_en": "In the evening I [cook dinner]",
+      "semantic_note": "Everyday activities in the slot.",
+      "l1_interference": {
+        "ru": "'In evening' (no 'the'), 'At the evening'. Target: in the evening."
+      },
+      "slot_values": [
+        "cook dinner",
+        "watch TV",
+        "do my homework",
+        "go to the gym",
+        "read",
+        "clean the flat",
+        "go to the supermarket"
+      ]
+    },
+    {
+      "chunk_en": "She gets up at [six]",
+      "semantic_note": "Recycles lesson 2's -s with routine verbs; include one 'has' and one 'goes'.",
+      "l1_interference": {
+        "ru": "Third-person -s from the last lesson with new verbs: 'She get up', 'He have breakfast' — 'has' is irregular! Repair: he/she has breakfast, goes, does.",
+        "kk": "-s and the he/she mix-up."
+      },
+      "slot_values": [
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in the morning"
+    },
+    {
+      "chunk_en": "every day"
+    },
+    {
+      "chunk_en": "then"
+    },
+    {
+      "chunk_en": "late"
+    },
+    {
+      "chunk_en": "early"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "profession",
+      "daily_routine"
+    ],
+    "fallback": {
+      "profession": "your job",
+      "daily_routine": "if the student does not want to describe their day, describe Timur's or Saule's day"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Describing a normal weekday: comparing your day with a friend's, telling a new flatmate your routine, a 'day in my life' message. Use real times the student gives."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur gets up at seven. He goes to work at nine.",
+      "Dana: My mother gets up at six! She has breakfast and goes to school.",
+      "Sam: And you?",
+      "Dana: I get up at eight. I go to university. In the evening I do my homework.",
+      "Sam: I come home at seven. In the evening I watch football."
+    ],
+    "context_ru": "Дана и Сэм переписываются вечером и сравнивают, у кого какой день.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the metro in Almaty",
+    "a bus in Astana",
+    "a university in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "He lives in [city]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "I work in [an office]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "It is [seven] o'clock",
+      "from_lesson": "UIL_EL_00_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -s for he/she, 'I am + verb', or at + time.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз научимся говорить «нет»: «Sam does not speak Kazakh», «I do not cook» — и не путать do not с am not.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 11,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs in order: 'go to home / come to home', at + time, he/she -s (with the irregular 'has'), 'I am get up'. Keep the student's real times; if they work nights, follow their real routine."
+  },
+  "lso_module_title": {
+    "ru": "Мои люди",
+    "kk": "Менің адамдарым"
+  }
+}

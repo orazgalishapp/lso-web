@@ -136,7 +136,7 @@ export const liveLessons: LiveLesson[] = [
         { ru: "Продержал разговор 2 минуты и больше", kk: "Әңгімені 2 минут және одан да көп жүргізді" },
       ],
       homework: [
-        { ru: "Урок A1-01-06 «How Are You?» с ИИ-учителем", kk: "ЖИ-мұғаліммен A1-01-06 «How Are You?» сабағы" },
+        { ru: "Урок 6 «What Time Is It?» с ИИ-учителем", kk: "ЖИ-мұғаліммен 6-сабақ «What Time Is It?»" },
         { ru: "Игра «Small talk: собери вопрос»", kk: "«Small talk: сұрақ құрастыр» ойыны" },
         { ru: "История «Monday at the office»", kk: "«Monday at the office» әңгімесі" },
       ],
@@ -169,7 +169,7 @@ export const liveLessons: LiveLesson[] = [
       ru: "Хорошо держите разговор! Следите за am / is / are — часто пропускаете. В следующий раз — small talk.",
       kk: "Әңгімені жақсы жүргізесіз! am / is / are-ға назар аударыңыз — жиі түсіріп кетесіз. Келесі жолы — small talk.",
     },
-    homework: { ru: "Пройти урок A1-01-04 «What Do You Do?» с ИИ-учителем.", kk: "ЖИ-мұғаліммен A1-01-04 «What Do You Do?» сабағын өту." },
+    homework: { ru: "Пройти урок 4 «What Is This?» с ИИ-учителем.", kk: "ЖИ-мұғаліммен 4-сабақ «What Is This?» өту." },
     mistakes: [
       { wrong: "I work in bank.", right: "I work in a bank." },
       { wrong: "I from Almaty.", right: "I am from Almaty." },

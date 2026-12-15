@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_02_04",
+  "lso_module": "EL-02",
+  "lso_lesson": "EL-02-04",
+  "level": "A1",
+  "lesson_number": 16,
+  "title_en": "I Always Drink Tea",
+  "objective_ru": "Вы научитесь говорить, как часто что-то делаете: always, usually, often, sometimes, never — и спрашивать «How often do you…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I always [drink tea in the morning]",
+      "l1_interference": {
+        "ru": "Word order: 'I drink always tea' / 'Always I drink tea'. Rule: always/usually/often/sometimes/never go BEFORE the action verb.",
+        "kk": "Kazakh adverb before the verb ('Мен әрқашан шай ішемін') maps well — praise it; watch 'I always tea drink' (verb last)."
+      },
+      "slot_values": [
+        "drink tea in the morning",
+        "get up at seven",
+        "have breakfast",
+        "go to work by bus"
+      ]
+    },
+    {
+      "chunk_en": "I usually [go to work at nine]",
+      "slot_values": [
+        "go to work at nine",
+        "watch TV in the evening",
+        "cook dinner",
+        "go to the gym on Mondays"
+      ]
+    },
+    {
+      "chunk_en": "I sometimes [play chess]",
+      "l1_interference": {
+        "ru": "'Sometimes' can also start the sentence — accept 'Sometimes I play chess'."
+      },
+      "slot_values": [
+        "play chess",
+        "go swimming",
+        "watch films",
+        "cook"
+      ]
+    },
+    {
+      "chunk_en": "I never [get up early]",
+      "l1_interference": {
+        "ru": "BIG TRAP: Russian double negative 'я никогда не встаю' -> 'I never don't get up' / 'I don't never'. Rule: never already means 'не' — no second not. Before correcting, ask what the student means (never or always?) — see R3a.",
+        "kk": "Kazakh also uses a negative verb with 'ешқашан' ('ешқашан тұрмаймын') -> 'I never don't get up'. Same repair: one 'never' is enough. Before correcting, check the meaning (never or always?) — see R3a."
+      },
+      "slot_values": [
+        "get up early",
+        "watch TV",
+        "play computer games",
+        "cook"
+      ]
+    },
+    {
+      "chunk_en": "I am often [tired]",
+      "semantic_note": "Only 2 productions; contrast once with 'I often go…'.",
+      "l1_interference": {
+        "ru": "With be the order flips: 'I often am tired'. Rule: am/is/are + always/often/never ('I am never late')."
+      },
+      "slot_values": [
+        "tired",
+        "late",
+        "busy",
+        "at home"
+      ]
+    },
+    {
+      "chunk_en": "How often do you [go to the gym]?",
+      "l1_interference": {
+        "ru": "Calque of 'Как часто…?' maps well; watch 'How often you go?' (no do) and 'How many times you go?' (accept the meaning, model How often).",
+        "kk": "'Қаншалықты жиі…?' -> 'How often you go?'. Model: How often + do + you."
+      },
+      "slot_values": [
+        "go to the gym",
+        "go swimming",
+        "cook",
+        "watch films",
+        "visit your parents"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "every day"
+    },
+    {
+      "chunk_en": "once a week"
+    },
+    {
+      "chunk_en": "twice a week"
+    },
+    {
+      "chunk_en": "three times a week"
+    },
+    {
+      "chunk_en": "usually"
+    },
+    {
+      "chunk_en": "often"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "routine"
+    ],
+    "fallback": {
+      "routine": "use Timur's or Gulnar's habits"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Comparing habits: a 'healthy life' quiz, comparing your week with a friend's, a survey for a sports club. Never judge the student's habits (sleep, food, screen time)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: How often do you go to the gym, Timur?",
+      "Timur: Three times a week. I always go on Mondays.",
+      "Sam: I never go to the gym. I play football.",
+      "Timur: My grandmother always gets up at five!",
+      "Sam: Really? I am often late on Mondays.",
+      "Timur: And Dana usually goes swimming on Sundays."
+    ],
+    "context_ru": "Тимур и Сэм на работе сравнивают свои привычки — коллега принёс анкету «здоровый образ жизни».",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "tea in the morning — very Kazakh",
+    "a gym in Astana",
+    "an office survey"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What do you do at the weekend?",
+      "from_lesson": "UIL_EL_02_03"
+    },
+    {
+      "chunk_en": "He goes [to the gym] on [Mondays]",
+      "from_lesson": "UIL_EL_02_03"
+    },
+    {
+      "chunk_en": "I do not [cook]",
+      "from_lesson": "UIL_EL_01_04"
+    },
+    {
+      "chunk_en": "I get up at [seven]",
+      "from_lesson": "UIL_EL_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about word order or 'never + not'.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — мнения: «I love him», «I cannot stand it», «What do you think of…?» — и местоимения me, him, her, them.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Two repairs dominate: double negative with never ('I never don't…') and position (before action verbs, after am/is/are). Keep the scale simple (always > usually > often > sometimes > never); 'hardly ever' is not taught. Do not comment on the student's health habits."
+  },
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}
