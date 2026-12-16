@@ -1,0 +1,217 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_04_03",
+  "lso_module": "EL-04",
+  "lso_lesson": "EL-04-03",
+  "level": "A1",
+  "lesson_number": 27,
+  "title_en": "We Are Meeting on Saturday",
+  "objective_ru": "Вы научитесь говорить о планах на выходные: «What are you doing on Saturday?» — «We are going to Shymkent», «I am not working on Sunday».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What are you doing [on Saturday]?",
+      "slot_values": [
+        "on Saturday",
+        "on Sunday",
+        "this weekend",
+        "tonight",
+        "tomorrow",
+        "next week",
+        "on Friday evening"
+      ],
+      "l1_interference": {
+        "ru": "'What will you do on Saturday?' is fine but not today's form; 'What you do on Saturday?' — missing are. For fixed plans: What are you doing on Saturday?",
+        "kk": "'Сенбіде не істейсіз?' -> 'On Saturday what you do?'. Model: What are you doing + on Saturday? (time at the end)."
+      }
+    },
+    {
+      "chunk_en": "I am [going to Shymkent] [on Saturday]",
+      "slot_values": [
+        "going to Shymkent",
+        "meeting my friends",
+        "visiting my grandmother",
+        "working",
+        "playing football",
+        "going to a concert",
+        "staying at home",
+        "having a той",
+        "on Saturday",
+        "on Sunday",
+        "this weekend",
+        "tonight",
+        "tomorrow",
+        "next week",
+        "on Friday evening"
+      ],
+      "l1_interference": {
+        "ru": "'I go to Shymkent on Saturday' — understood, but for a plan we use am + -ing. 'In Saturday' / 'at Saturday' -> on Saturday.",
+        "kk": "'Сенбіде' -> 'in Saturday'. Days take on: on Saturday, on Sunday."
+      },
+      "semantic_note": "For people, not places: 'I am going to my grandmother' (calque of 'еду к бабушке') sounds odd — model 'I am visiting my grandmother' or 'going to my grandmother's house'."
+    },
+    {
+      "chunk_en": "We are [having a той] [this weekend]",
+      "slot_values": [
+        "going to Shymkent",
+        "meeting my friends",
+        "visiting my grandmother",
+        "working",
+        "playing football",
+        "going to a concert",
+        "staying at home",
+        "having a той",
+        "on Saturday",
+        "on Sunday",
+        "this weekend",
+        "tonight",
+        "tomorrow",
+        "next week",
+        "on Friday evening"
+      ],
+      "semantic_note": "'this weekend', 'tonight', 'tomorrow', 'next week' take no preposition: not 'on this weekend', not 'in next week'."
+    },
+    {
+      "chunk_en": "I am not [working] [on Sunday]",
+      "slot_values": [
+        "going to Shymkent",
+        "meeting my friends",
+        "visiting my grandmother",
+        "working",
+        "playing football",
+        "going to a concert",
+        "staying at home",
+        "having a той",
+        "on Saturday",
+        "on Sunday",
+        "this weekend",
+        "tonight",
+        "tomorrow",
+        "next week",
+        "on Friday evening"
+      ],
+      "l1_interference": {
+        "ru": "'I don't work on Sunday' — fine for habits, but for this Sunday's plan: I am not working on Sunday."
+      }
+    },
+    {
+      "chunk_en": "Are you [free] [on Friday evening]?",
+      "slot_values": [
+        "free",
+        "busy",
+        "on Saturday",
+        "on Sunday",
+        "this weekend",
+        "tonight",
+        "tomorrow",
+        "next week",
+        "on Friday evening"
+      ],
+      "semantic_note": "Recycles 'Are you…?' from block 0; answers: Yes, I am / No, I am not."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "plans"
+    },
+    {
+      "chunk_en": "the weekend"
+    },
+    {
+      "chunk_en": "free"
+    },
+    {
+      "chunk_en": "busy"
+    },
+    {
+      "chunk_en": "Sounds great!"
+    },
+    {
+      "chunk_en": "an invitation"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "weekend"
+    ],
+    "fallback": {
+      "weekend": "if the student has no plans, they can say 'I am staying at home' — every answer is fine"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about plans for the weekend or a holiday: colleagues on Friday, friends arranging to meet, a family planning a trip or a той. The student talks about their real plans for this or next weekend."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: What are you doing on Saturday, Timur?",
+      "Timur: We are having a той! It is my grandmother's birthday. We are going to Shymkent on Friday evening.",
+      "Sam: Wow! Are you working on Monday?",
+      "Timur: No, I am not working on Monday. And you? Are you free on Saturday?",
+      "Sam: Yes, I am. I am not playing football this weekend.",
+      "Timur: Then come with us!"
+    ],
+    "context_ru": "Пятница в офисе в Астане: Сэм спрашивает Тимура о планах, и Тимур приглашает его на той.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a той for grandmother's birthday",
+    "the train from Astana to Shymkent",
+    "Nauryz holidays"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What do you do at the weekend?",
+      "from_lesson": "UIL_EL_02_03"
+    },
+    {
+      "chunk_en": "We meet every [Saturday] at [ten]",
+      "from_lesson": "UIL_EL_02_06"
+    },
+    {
+      "chunk_en": "Are you from [city]?",
+      "from_lesson": "UIL_EL_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about prepositions of time (on/in/at) or 'are'.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — что вы умеете: «Can you dance?» — «Yes, I can. I can dance a little».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Present Continuous for arranged plans only; do not teach 'going to' or 'will' (block 10). Repairs: 'in Saturday', 'on this weekend', 'What you do on Saturday?'. Accept 'I go…' for meaning but model the -ing form. Contrast 'What do you do at the weekend?' (habit, lesson 15) vs 'What are you doing this weekend?' (plan) in ONE sentence only if the student asks."
+  },
+  "lso_module_title": {
+    "ru": "Той и выходные",
+    "kk": "Той және демалыс"
+  }
+}

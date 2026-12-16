@@ -1,0 +1,200 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_04_01",
+  "lso_module": "EL-04",
+  "lso_lesson": "EL-04-01",
+  "level": "A1",
+  "lesson_number": 25,
+  "title_en": "I Am Wearing a Blue Dress",
+  "objective_ru": "Вы научитесь говорить, кто во что одет прямо сейчас: «I am wearing a blue dress», «He is wearing a black suit», — и называть цвета и одежду.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I am wearing [a blue dress]",
+      "slot_values": [
+        "a blue dress",
+        "a black suit",
+        "a white shirt",
+        "jeans",
+        "a red jumper",
+        "a T-shirt",
+        "a skirt",
+        "trainers",
+        "a jacket",
+        "a coat",
+        "a hat",
+        "a tie",
+        "shoes",
+        "a national costume"
+      ],
+      "l1_interference": {
+        "ru": "'I wear a blue dress' (now) — Russian has one present tense. Also 'I wearing' (no am). Target: am + verb-ing for what is happening now.",
+        "kk": "'Мен көк көйлек киіп жүрмін' -> 'I wearing blue dress' — am dropped. Model: I am + wearing + a + colour + thing."
+      }
+    },
+    {
+      "chunk_en": "He is wearing [a black suit]",
+      "slot_values": [
+        "a blue dress",
+        "a black suit",
+        "a white shirt",
+        "jeans",
+        "a red jumper",
+        "a T-shirt",
+        "a skirt",
+        "trainers",
+        "a jacket",
+        "a coat",
+        "a hat",
+        "a tie",
+        "shoes",
+        "a national costume"
+      ],
+      "l1_interference": {
+        "ru": "'He wearing' / 'He is wear'. Both parts are needed: is + -ing."
+      }
+    },
+    {
+      "chunk_en": "They are wearing [national costumes]",
+      "slot_values": [
+        "national costumes",
+        "jeans",
+        "suits",
+        "white shirts",
+        "hats"
+      ],
+      "semantic_note": "Plural people -> are. Plural clothes: jeans and trousers are always plural ('my jeans are blue', not 'a jeans')."
+    },
+    {
+      "chunk_en": "What are you wearing?",
+      "l1_interference": {
+        "ru": "'What you wearing?' / 'What do you wear?' (that is about habits). Target for now: What are you wearing?"
+      }
+    },
+    {
+      "chunk_en": "It is [blue]",
+      "slot_values": [
+        "blue",
+        "black",
+        "white",
+        "red",
+        "green",
+        "yellow",
+        "grey",
+        "brown",
+        "pink"
+      ],
+      "l1_interference": {
+        "ru": "Colour before the noun: 'a dress blue' -> 'a blue dress'. In a sentence: The dress is blue.",
+        "kk": "Kazakh also puts the colour first (көк көйлек) — usually easy; watch 'a' before the colour: a blue dress."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "clothes"
+    },
+    {
+      "chunk_en": "a colour"
+    },
+    {
+      "chunk_en": "beautiful"
+    },
+    {
+      "chunk_en": "today"
+    },
+    {
+      "chunk_en": "now"
+    },
+    {
+      "chunk_en": "at the moment"
+    },
+    {
+      "chunk_en": "a той (a big celebration)"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "if the student does not want to describe their clothes, describe Dana, Timur or Sam at the той"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Describing what people are wearing now: a video call before a celebration, describing a photo from a той or a wedding, finding someone in a crowd by their clothes. The student describes their real clothes now or people in a photo they know."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Hi, Mum! I am wearing my long blue dress for Grandma's той.",
+      "Saule: Beautiful! And Timur?",
+      "Dana: He is wearing a black suit and a white shirt.",
+      "Saule: And what is Sam wearing?",
+      "Dana: He is wearing a grey suit and a blue tie. He is very nervous!",
+      "Saule: Ha! Grandma is wearing her white dress and her kimeshek."
+    ],
+    "context_ru": "Дана по видеосвязи с мамой перед тоем в честь 70-летия бабушки Гульнар в Шымкенте: кто во что одет.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a той for a 70th birthday in Shymkent",
+    "a kimeshek — a traditional Kazakh women's hat",
+    "a restaurant for a той"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She has got [long dark] hair",
+      "from_lesson": "UIL_EL_00_05"
+    },
+    {
+      "chunk_en": "This is my [family member]",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "He is [tall]",
+      "from_lesson": "UIL_EL_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about 'to be' (am/is/are) or a/an.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — что люди делают прямо сейчас: «What are you doing?» — «I am cooking», «I am not watching TV».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "First lesson of Present Continuous: only 'wearing' + clothes and colours, so the -ing form is one verb only. Repairs: 'I wearing', 'I wear now', 'a dress blue', 'a jeans'. Do not explain spelling rules of -ing yet."
+  },
+  "lso_module_title": {
+    "ru": "Той и выходные",
+    "kk": "Той және демалыс"
+  }
+}

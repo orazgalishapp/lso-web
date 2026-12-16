@@ -1,0 +1,207 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_04_02",
+  "lso_module": "EL-04",
+  "lso_lesson": "EL-04-02",
+  "level": "A1",
+  "lesson_number": 26,
+  "title_en": "What Are You Doing?",
+  "objective_ru": "Вы научитесь спрашивать и говорить, что люди делают прямо сейчас: «What are you doing?» — «I am cooking», «I am not watching TV», «Is he dancing?» — «Yes, he is».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What are you doing?",
+      "l1_interference": {
+        "ru": "'What you do now?' / 'What do you do?' — that asks about the job. Now = What are you doing?",
+        "kk": "'Не істеп жатырсыз?' -> 'What you doing?' — are dropped. Model: What + are + you + doing?"
+      }
+    },
+    {
+      "chunk_en": "I am [cooking]",
+      "slot_values": [
+        "cooking",
+        "watching TV",
+        "working",
+        "studying",
+        "reading a book",
+        "listening to music",
+        "driving",
+        "dancing",
+        "talking on the phone",
+        "eating",
+        "sleeping",
+        "waiting for the bus"
+      ],
+      "l1_interference": {
+        "ru": "'I cook now' / 'I am cook'. Target: am + -ing. Spelling only when needed: dance -> dancing, sit -> sitting.",
+        "kk": "'Тамақ пісіріп жатырмын' -> 'I cooking'. 'жатыр' ≈ am/is/are + -ing."
+      }
+    },
+    {
+      "chunk_en": "I am not [watching TV]",
+      "slot_values": [
+        "cooking",
+        "watching TV",
+        "working",
+        "studying",
+        "reading a book",
+        "listening to music",
+        "driving",
+        "dancing",
+        "talking on the phone",
+        "eating",
+        "sleeping",
+        "waiting for the bus"
+      ],
+      "l1_interference": {
+        "ru": "'I not watching' / 'I don't watching' (mixing with Present Simple). Target: am not + -ing."
+      }
+    },
+    {
+      "chunk_en": "He is [working]",
+      "slot_values": [
+        "cooking",
+        "watching TV",
+        "working",
+        "studying",
+        "reading a book",
+        "listening to music",
+        "driving",
+        "dancing",
+        "talking on the phone",
+        "eating",
+        "sleeping",
+        "waiting for the bus"
+      ],
+      "semantic_note": "Third person; recycles is."
+    },
+    {
+      "chunk_en": "Is she [dancing]?",
+      "slot_values": [
+        "cooking",
+        "watching TV",
+        "working",
+        "studying",
+        "reading a book",
+        "listening to music",
+        "driving",
+        "dancing",
+        "talking on the phone",
+        "eating",
+        "sleeping",
+        "waiting for the bus"
+      ],
+      "l1_interference": {
+        "ru": "'She is dancing?' (intonation only) / 'Does she dancing?'. Target: Is she dancing?"
+      }
+    },
+    {
+      "chunk_en": "Yes, she is. / No, she is not.",
+      "l1_interference": {
+        "ru": "'Yes, she does' — copied from block 2. With is-questions the answer uses is."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "right now"
+    },
+    {
+      "chunk_en": "at the moment"
+    },
+    {
+      "chunk_en": "busy"
+    },
+    {
+      "chunk_en": "Sorry, I am busy."
+    },
+    {
+      "chunk_en": "Call me later!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "daily_routine"
+    ],
+    "fallback": {
+      "daily_routine": "if the student does not want to talk about what they do, talk about Dana's family getting ready for the той"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A phone call or chat: what are people doing right now? Calling a family member during preparations, a friend asks why you do not answer, describing a picture of a busy place. The student says what they and their family are really doing now (or at a typical moment)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Hi, Timur! What are you doing?",
+      "Timur: I am driving to Shymkent. Sam is sleeping!",
+      "Dana: Ha! Is Sam dancing in the car?",
+      "Timur: No, he is not. He is sleeping. And you?",
+      "Dana: I am helping Grandma. Mum is cooking and Dad is talking on the phone.",
+      "Timur: And Grandma?",
+      "Dana: She is not working. She is watching us!"
+    ],
+    "context_ru": "Утро тоя: Дана звонит Тимуру, который едет с Сэмом в Шымкент. Все заняты подготовкой.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "driving from Almaty to Shymkent",
+    "cooking for a той",
+    "a big family at grandmother's house"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am wearing [a blue dress]",
+      "from_lesson": "UIL_EL_04_01"
+    },
+    {
+      "chunk_en": "Does he [play chess]?",
+      "from_lesson": "UIL_EL_02_02"
+    },
+    {
+      "chunk_en": "I do not [cook]",
+      "from_lesson": "UIL_EL_01_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about do/does vs am/is/are.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — планы: «What are you doing on Saturday?» — «We are going to Shymkent».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'I cook now', 'I not watching', 'Does she dancing?', 'Yes, she does' for an is-question. Contrast with Present Simple only in one sentence if the student mixes them ('every day' vs 'now')."
+  },
+  "lso_module_title": {
+    "ru": "Той и выходные",
+    "kk": "Той және демалыс"
+  }
+}

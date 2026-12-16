@@ -1,0 +1,217 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_04_06",
+  "lso_module": "EL-04",
+  "lso_lesson": "EL-04-06",
+  "level": "A1",
+  "lesson_number": 30,
+  "title_en": "See You at the Той!",
+  "objective_ru": "Повторение блока: вы договоритесь о встрече на празднике и найдёте человека по телефону — во что он одет, что он делает, где стоит — и расскажете, что умеете.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where are you? I am standing [next to the door]",
+      "slot_values": [
+        "next to the door",
+        "in front of the restaurant",
+        "near the stage",
+        "behind the big table",
+        "opposite the entrance"
+      ],
+      "semantic_note": "Review: -ing now + prepositions of place (block 3). 'standing' / 'sitting' are new verbs, both regular -ing."
+    },
+    {
+      "chunk_en": "I am wearing [a grey suit]",
+      "slot_values": [
+        "a blue dress",
+        "a black suit",
+        "a white shirt",
+        "jeans",
+        "a red jumper",
+        "a T-shirt",
+        "a skirt",
+        "trainers",
+        "a jacket",
+        "a coat",
+        "a hat",
+        "a tie",
+        "shoes",
+        "a national costume"
+      ],
+      "semantic_note": "Review of lesson 25."
+    },
+    {
+      "chunk_en": "What is [Timur] doing? He is [dancing]",
+      "slot_values": [
+        "Timur",
+        "Dana",
+        "your grandmother",
+        "Madina",
+        "cooking",
+        "watching TV",
+        "working",
+        "studying",
+        "reading a book",
+        "listening to music",
+        "driving",
+        "dancing",
+        "talking on the phone",
+        "eating",
+        "sleeping",
+        "waiting for the bus"
+      ],
+      "semantic_note": "Review of lesson 26."
+    },
+    {
+      "chunk_en": "Can you [dance the kara zhorga]? Yes, I can. / No, I cannot.",
+      "slot_values": [
+        "dance the kara zhorga",
+        "sing",
+        "play the dombra",
+        "cook beshbarmak"
+      ],
+      "semantic_note": "Review of lesson 28."
+    },
+    {
+      "chunk_en": "Let's [dance]! / That is a good idea!",
+      "slot_values": [
+        "go to the cinema",
+        "go to a concert",
+        "have coffee",
+        "go to the park",
+        "watch a film",
+        "go to the mountains",
+        "play football",
+        "cook plov",
+        "dance",
+        "sing a song",
+        "take a photo"
+      ],
+      "semantic_note": "Review of lesson 29."
+    },
+    {
+      "chunk_en": "What are you doing [tomorrow]?",
+      "slot_values": [
+        "on Saturday",
+        "on Sunday",
+        "this weekend",
+        "tonight",
+        "tomorrow",
+        "next week",
+        "on Friday evening"
+      ],
+      "semantic_note": "Review of lesson 27 (plans)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Happy birthday!"
+    },
+    {
+      "chunk_en": "Congratulations!"
+    },
+    {
+      "chunk_en": "the stage"
+    },
+    {
+      "chunk_en": "the entrance"
+    },
+    {
+      "chunk_en": "Over here!"
+    },
+    {
+      "chunk_en": "I can see you!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "family_members",
+      "interests"
+    ],
+    "fallback": {
+      "family_members": "if the student does not want to talk about family, play Sam at the той",
+      "interests": "use everyday skills"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "At a celebration (a той, a wedding, a birthday party, a corporate party): finding each other by phone (where are you, what are you wearing), talking about who is doing what, what you can do, and making a plan for later. Asel plays a guest; then the student may play Sam."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur, I am here! Where are you?",
+      "Timur: I am standing next to the stage. I am wearing a black suit.",
+      "Sam: I can see you! What is your grandmother doing?",
+      "Timur: She is talking to her friends. Look, Madina is playing the dombra!",
+      "Sam: Can you dance the kara zhorga now?",
+      "Timur: No, I cannot! Let's take a photo with Grandma!",
+      "Sam: That is a good idea! Happy birthday, Gulnar apa!"
+    ],
+    "context_ru": "Той в честь 70-летия бабушки Гульнар в ресторане в Шымкенте. Сэм приходит и ищет Тимура по телефону.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a той in a restaurant in Shymkent",
+    "Gulnar apa — 'apa' is a polite word for an older woman",
+    "the kara zhorga and the dombra at a той"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It is next to [the lamp]",
+      "from_lesson": "UIL_EL_03_03"
+    },
+    {
+      "chunk_en": "Nice to meet you",
+      "from_lesson": "UIL_EL_00_01"
+    },
+    {
+      "chunk_en": "This is my [family member]",
+      "from_lesson": "UIL_EL_00_03"
+    },
+    {
+      "chunk_en": "When is your birthday?",
+      "from_lesson": "UIL_EL_00_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from blocks 2–4.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Той и выходные» закончен! Дальше — «Казахстан: природа»: «Almaty is bigger than Shymkent», «the highest mountain», «I would like to go to Burabay».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar except 'standing/sitting' as -ing verbs. Two parts: phone call to find each other, then the той itself. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_module_title": {
+    "ru": "Той и выходные",
+    "kk": "Той және демалыс"
+  }
+}

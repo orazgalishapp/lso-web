@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_04_05",
+  "lso_module": "EL-04",
+  "lso_lesson": "EL-04-05",
+  "level": "A1",
+  "lesson_number": 29,
+  "title_en": "Let's Go to the Concert!",
+  "objective_ru": "Вы научитесь предлагать и договариваться: «Let's go to the concert!», «What about Saturday?», — соглашаться и вежливо отказываться: «That is a good idea!», «Sorry, I cannot. I am working».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Let's [go to a concert]!",
+      "slot_values": [
+        "go to the cinema",
+        "go to a concert",
+        "have coffee",
+        "go to the park",
+        "watch a film",
+        "go to the mountains",
+        "play football",
+        "cook plov"
+      ],
+      "l1_interference": {
+        "ru": "'Let's to go', 'Let's going', 'Let us go to concert' (missing a/the). Target: Let's + verb.",
+        "kk": "'Концертке барайық' -> 'Let's go concert' — 'to' dropped. Model: Let's go to a concert."
+      },
+      "semantic_note": "Let's is the one contraction we teach as a fixed chunk; do not expand it to 'let us'."
+    },
+    {
+      "chunk_en": "What about [Saturday]?",
+      "slot_values": [
+        "Saturday",
+        "Sunday",
+        "tonight",
+        "tomorrow",
+        "seven o'clock",
+        "the cinema",
+        "pizza"
+      ],
+      "l1_interference": {
+        "ru": "'What about to go?' / 'How about Saturday?' (fine, passive). Keep a noun or a time after 'What about'."
+      }
+    },
+    {
+      "chunk_en": "That is a good idea!",
+      "l1_interference": {
+        "ru": "'It is good idea' — missing a; 'Good idea!' is fine as a short form."
+      }
+    },
+    {
+      "chunk_en": "Sorry, I cannot. I am [working]",
+      "slot_values": [
+        "cooking",
+        "watching TV",
+        "working",
+        "studying",
+        "reading a book",
+        "listening to music",
+        "driving",
+        "dancing",
+        "talking on the phone",
+        "eating",
+        "sleeping",
+        "waiting for the bus",
+        "going to Shymkent",
+        "visiting my grandmother"
+      ],
+      "semantic_note": "Recycles cannot (lesson 28) and the -ing for plans (lesson 27). A polite refusal always gives a reason."
+    },
+    {
+      "chunk_en": "Where shall we meet? / Let's meet [at the cafe] at [seven]",
+      "slot_values": [
+        "at the cafe",
+        "at the bus stop",
+        "in front of the cinema",
+        "next to the metro",
+        "at my place",
+        "seven",
+        "half past six",
+        "eight"
+      ],
+      "semantic_note": "Only as a fixed question; do not teach 'shall' in other uses. Recycles prepositions of place from block 3."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a ticket"
+    },
+    {
+      "chunk_en": "a concert"
+    },
+    {
+      "chunk_en": "tonight"
+    },
+    {
+      "chunk_en": "OK!"
+    },
+    {
+      "chunk_en": "See you there!"
+    },
+    {
+      "chunk_en": "Maybe next time."
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "if the student has no ideas, suggest the cinema, a cafe or a walk",
+      "city": "use Almaty or the student's city only by name, never an address"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Arranging to meet: friends choose what to do at the weekend, colleagues plan an evening out, a couple plans a free day. The student suggests real things they like and refuses politely with a real reason at least once."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Dana! Dimash has a concert in Almaty on Saturday. Let's go!",
+      "Dana: That is a good idea! But I am working on Saturday.",
+      "Madina: What about Sunday? There is a concert on Sunday too.",
+      "Dana: Sunday is great! Where shall we meet?",
+      "Madina: Let's meet in front of the concert hall at seven.",
+      "Dana: OK! See you there!"
+    ],
+    "context_ru": "Мадина хочет пойти с Даной на концерт Димаша в Алматы; подруги выбирают день и место встречи.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a Dimash concert in Almaty",
+    "meeting next to the metro in Almaty",
+    "going to the mountains (Medeu, Shymbulak)"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What do you think of [Dimash]?",
+      "from_lesson": "UIL_EL_02_05"
+    },
+    {
+      "chunk_en": "It is in front of [the door]",
+      "from_lesson": "UIL_EL_03_03"
+    },
+    {
+      "chunk_en": "I can [swim]",
+      "from_lesson": "UIL_EL_04_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about 'to' after verbs, articles or prepositions of place.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока: Сэм приезжает на той — кто во что одет, кто что делает, кто что умеет. Всё вместе.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'Let's to go', 'Let's going', 'Let's go concert', 'It is good idea', refusal without a reason. Dimash is allowed as a topic of taste (singer); talk only about his music."
+  },
+  "lso_module_title": {
+    "ru": "Той и выходные",
+    "kk": "Той және демалыс"
+  }
+}

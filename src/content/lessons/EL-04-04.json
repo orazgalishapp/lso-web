@@ -1,0 +1,213 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_04_04",
+  "lso_module": "EL-04",
+  "lso_lesson": "EL-04-04",
+  "level": "A1",
+  "lesson_number": 28,
+  "title_en": "Can You Dance?",
+  "objective_ru": "Вы научитесь говорить, что вы умеете и не умеете: «I can swim very well», «I cannot sing», «Can you dance?» — «Yes, I can. A little».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I can [swim]",
+      "slot_values": [
+        "dance",
+        "sing",
+        "swim",
+        "cook",
+        "drive",
+        "play the dombra",
+        "play chess",
+        "speak Kazakh",
+        "speak English",
+        "ride a horse"
+      ],
+      "l1_interference": {
+        "ru": "'I can to swim' / 'I can swimming'. After can — the bare verb.",
+        "kk": "'Жүзе аламын' -> 'I can to swim' / 'I can swimming'. Model: I can + verb (no to, no -ing)."
+      }
+    },
+    {
+      "chunk_en": "I cannot [sing]",
+      "slot_values": [
+        "dance",
+        "sing",
+        "swim",
+        "cook",
+        "drive",
+        "play the dombra",
+        "play chess",
+        "speak Kazakh",
+        "speak English",
+        "ride a horse"
+      ],
+      "l1_interference": {
+        "ru": "'I not can' / 'I don't can'. Target: cannot (one word). Contraction can't comes later."
+      }
+    },
+    {
+      "chunk_en": "She can [play the dombra] very well",
+      "slot_values": [
+        "dance",
+        "sing",
+        "swim",
+        "cook",
+        "drive",
+        "play the dombra",
+        "play chess",
+        "speak Kazakh",
+        "speak English",
+        "ride a horse"
+      ],
+      "l1_interference": {
+        "ru": "'She cans' / 'She can plays' — can never takes -s, and the verb after it neither. 'very good' -> very well (how you do it).",
+        "kk": "'Ол домбыраны өте жақсы тартады' -> 'She plays very good'. Model: She can play the dombra very well."
+      }
+    },
+    {
+      "chunk_en": "Can you [dance]?",
+      "slot_values": [
+        "dance",
+        "sing",
+        "swim",
+        "cook",
+        "drive",
+        "play the dombra",
+        "play chess",
+        "speak Kazakh",
+        "speak English",
+        "ride a horse"
+      ],
+      "l1_interference": {
+        "ru": "'Do you can dance?' / 'You can dance?'. Target: Can you dance?"
+      }
+    },
+    {
+      "chunk_en": "Yes, I can. / No, I cannot.",
+      "l1_interference": {
+        "ru": "'Yes, I do' (block 2 habit). With can-questions: Yes, I can / No, I cannot."
+      }
+    },
+    {
+      "chunk_en": "I can [dance] a little",
+      "slot_values": [
+        "dance",
+        "sing",
+        "swim",
+        "cook",
+        "drive",
+        "play the dombra",
+        "play chess",
+        "speak Kazakh",
+        "speak English",
+        "ride a horse"
+      ],
+      "semantic_note": "a little = немного; scale: very well — well — a little — cannot."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "well"
+    },
+    {
+      "chunk_en": "very well"
+    },
+    {
+      "chunk_en": "a little"
+    },
+    {
+      "chunk_en": "Really?"
+    },
+    {
+      "chunk_en": "Show me!"
+    },
+    {
+      "chunk_en": "to learn"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "if the student says they cannot do anything special, use everyday skills: cook, drive, swim, speak languages — every answer counts"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about abilities: getting ready for a той or a party (who can dance, sing, play music), a friendly talent questionnaire, a job interview for a summer job. The student talks about their real skills and languages."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur, can you dance the kara zhorga?",
+      "Timur: No, I cannot. I cannot dance very well!",
+      "Sam: Oh no! Can Dana dance?",
+      "Timur: She can dance a little. But she can sing.",
+      "Sam: And Madina?",
+      "Timur: Madina can play the dombra very well. Do not worry, Sam!"
+    ],
+    "context_ru": "Перед тоем Сэм волнуется: на тое все танцуют кара жорга. Он спрашивает Тимура, кто что умеет.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the kara zhorga — a Kazakh dance",
+    "playing the dombra at a той",
+    "speaking three languages: Kazakh, Russian, English"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I play [football]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "Yes, I do",
+      "from_lesson": "UIL_EL_02_02"
+    },
+    {
+      "chunk_en": "I am not [watching TV]",
+      "from_lesson": "UIL_EL_04_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about 'to' after verbs or -s on verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — как предложить и договориться: «Let's go to the concert!» — «That is a good idea!»",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'I can to swim', 'I can swimming', 'She cans/She can plays', 'Do you can…?', 'very good' for 'very well', 'Yes, I do' for a can-question. Pronunciation note for voice: can (weak) vs cannot (strong) — model, do not explain."
+  },
+  "lso_module_title": {
+    "ru": "Той и выходные",
+    "kk": "Той және демалыс"
+  }
+}
