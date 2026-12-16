@@ -930,6 +930,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/course/students/{studentId}/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * «Профиль ученика» for a tutor — lessons, self-study totals and weak spots with lessons that teach them
+         * @description Only for a tutor who has (or had) lessons with the student (otherwise 404). Weak spots are the student's
+         *     mistake topics, recent ones first, with up to 3 examples and the platform lessons that teach the topic
+         *     (`done` = the student already finished it, so it is a repeat). If the student turned off sharing their
+         *     mistakes with tutors (`sharesMistakes: false`), only mistakes marked in lessons with this tutor count.
+         */
+        get: operations["getStudentProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/course/students/{studentId}/steps": {
         parameters: {
             query?: never;
@@ -3010,6 +3035,58 @@ export interface components {
             stoppedAt?: string;
             note?: string;
         };
+        StudentProfile: {
+            student: {
+                /** Format: uuid */
+                id: string;
+                firstName: string;
+                level: string | null;
+                goals: string[];
+                sharesMistakes: boolean;
+            };
+            lessons: {
+                /** @description Completed lessons with this tutor */
+                withYou: number;
+                /** @description Completed lessons with any tutor */
+                total: number;
+                studentNoShows: number;
+                /** Format: date-time */
+                lastWithYouAt: string | null;
+                /** Format: date-time */
+                nextWithYouAt: string | null;
+            };
+            selfStudy: {
+                minutesLast4Weeks: number;
+                words: number;
+                gamesLast4Weeks: number;
+            };
+            weakSpots: {
+                tag: string;
+                total: number;
+                last30Days: number;
+                /** Format: date-time */
+                lastAt: string;
+                examples: {
+                    wrong: string;
+                    right: string;
+                }[];
+                lessons: {
+                    id: string;
+                    position: number;
+                    title: string;
+                    done: boolean;
+                }[];
+            }[];
+            course: {
+                doneCount: number;
+                total: number;
+                next: null | {
+                    lesson: components["schemas"]["CourseLessonSummary"];
+                    /** @enum {string} */
+                    reason: "start" | "continue" | "next";
+                };
+            };
+        };
         CoursePath: {
             student: {
                 /** Format: uuid */
@@ -5041,6 +5118,30 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CoursePath"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getStudentProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The profile */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfile"];
                 };
             };
             401: components["responses"]["Unauthorized"];

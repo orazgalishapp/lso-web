@@ -12,6 +12,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Avatar } from "@/components/live/my-lessons";
 import { cn } from "@/lib/utils";
 import { StudentPath } from "@/components/course/student-path";
+import { StudentProfileCard } from "@/components/course/student-profile";
 
 type Text = Dictionary["students"];
 type Row = {
@@ -160,7 +161,8 @@ export function MyStudents({ lang, t }: { lang: Locale; t: Text }) {
                   </Button>
                 </div>
                 {open === r.id && (
-                  <div className="mt-4 border-t pt-4">
+                  <div className="mt-4 grid gap-4 border-t pt-4">
+                    <StudentProfileCard lang={lang} studentId={r.id} />
                     <StudentPath
                       lang={lang}
                       studentId={r.id}

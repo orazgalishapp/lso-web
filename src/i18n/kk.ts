@@ -1272,7 +1272,7 @@ const kk: Dictionary = {
   },
   students: {
     title: "Менің оқушыларым",
-    course: "Курс",
+    course: "Профиль және курс",
     hint: "UiLearn-де сізбен сабағы болған немесе жоспарланған оқушылар.",
     lessons: "сабақ: {n}",
     next: "Келесі сабақ: {when}",
