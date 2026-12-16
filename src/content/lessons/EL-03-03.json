@@ -64,7 +64,7 @@
       "semantic_note": "For plural things (keys, glasses, headphones): They are… 'glasses' and 'headphones' are always plural."
     },
     {
-      "chunk_en": "next to [the lamp]",
+      "chunk_en": "It is next to [the lamp]",
       "slot_values": [
         "the lamp",
         "the window",
@@ -77,26 +77,40 @@
       }
     },
     {
-      "chunk_en": "between [the books]",
+      "chunk_en": "It is between [the desk and the window]",
       "slot_values": [
-        "the books",
-        "the beds",
         "the desk and the window",
-        "the fridge and the door"
+        "the fridge and the door",
+        "the two beds",
+        "the books"
       ],
-      "semantic_note": "between = между двумя вещами; 'between the desk and the window'."
+      "l1_interference": {
+        "ru": "'It is between the desk' — only one object. between always needs two things: 'the desk AND the window' (or a plural: the books)."
+      },
+      "semantic_note": "between = между двумя вещами."
     },
     {
-      "chunk_en": "behind / in front of [the door]",
+      "chunk_en": "It is behind [the door]",
       "slot_values": [
         "the door",
         "the sofa",
         "the TV",
-        "the window",
+        "the curtain",
         "the wardrobe"
       ],
+      "semantic_note": "behind = за, сзади."
+    },
+    {
+      "chunk_en": "It is in front of [the door]",
+      "slot_values": [
+        "the door",
+        "the house",
+        "the TV",
+        "the window",
+        "the building"
+      ],
       "l1_interference": {
-        "ru": "'in front the door', 'before the door' (from 'перед'). Target: in front of. 'behind' = за, сзади."
+        "ru": "'in front the door', 'before the door' (from 'перед'). Target: in front of."
       }
     }
   ],
@@ -198,7 +212,7 @@
     "duration_min": 15,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Repairs: missing 'is' in 'Where my phone?', missing 'the', preposition after the noun (KZ), 'in front the door', 'next the'. Use the student's real desk/room or a quick 'find it' game; 6 prepositions are enough."
+    "notes": "Repairs: missing 'is' in 'Where my phone?', missing 'the', preposition after the noun (KZ), 'in front the door', 'next the'. Use the student's real desk/room or a quick 'find it' game; 6 prepositions are enough. Test run 2026-12-16: every item is a full sentence (It is …) so the student never answers with a fragment; 'between' with one object is common."
   },
   "lso_module_title": {
     "ru": "Учёба и общага",
