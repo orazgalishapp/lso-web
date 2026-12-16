@@ -1,0 +1,194 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_00_03",
+  "lso_module": "PI-00",
+  "lso_lesson": "PI-00-03",
+  "level": "A2",
+  "lesson_number": 69,
+  "title_en": "I Can't Stand Horror Films",
+  "objective_ru": "Вы научитесь говорить, насколько вам что-то нравится: «I'm really keen on hiking», «I don't mind cooking», «I can't stand horror films».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm really keen on [hiking]",
+      "slot_values": [
+        "hiking",
+        "swimming",
+        "playing chess",
+        "watching series",
+        "cooking",
+        "playing the dombra",
+        "drawing",
+        "playing board games",
+        "going to the gym",
+        "reading"
+      ],
+      "l1_interference": {
+        "ru": "'I am keen of', 'I'm keen on to hike', 'I'm keen on hike'. keen on + -ing / noun.",
+        "kk": "'Жаяу жүруге құмармын' -> 'I am keen to walking'. Model: I'm really keen on hiking."
+      }
+    },
+    {
+      "chunk_en": "I don't mind [cooking]",
+      "slot_values": [
+        "hiking",
+        "swimming",
+        "playing chess",
+        "watching series",
+        "cooking",
+        "playing the dombra",
+        "drawing",
+        "playing board games",
+        "going to the gym",
+        "reading",
+        "washing up",
+        "getting up early"
+      ],
+      "l1_interference": {
+        "ru": "'I don't mind to cook' — after mind: -ing. 'I don't mind' = мне нормально, не против."
+      }
+    },
+    {
+      "chunk_en": "I can't stand [horror films]",
+      "slot_values": [
+        "horror films",
+        "getting up early",
+        "traffic",
+        "waiting",
+        "cold weather",
+        "loud music"
+      ],
+      "l1_interference": {
+        "ru": "'I can't stand to wait' — -ing or a noun: I can't stand waiting. Strong — use about things, not people."
+      }
+    },
+    {
+      "chunk_en": "I'm not very keen on [maths]",
+      "slot_values": [
+        "maths",
+        "physics",
+        "PE",
+        "chemistry",
+        "history",
+        "running"
+      ],
+      "semantic_note": "School subjects and polite dislike; softer than can't stand."
+    },
+    {
+      "chunk_en": "What do you think of [board games]?",
+      "slot_values": [
+        "board games",
+        "horror films",
+        "hiking",
+        "online lessons",
+        "K-pop"
+      ],
+      "semantic_note": "Recycles Elementary lesson 17; answer with the new scale."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a scale"
+    },
+    {
+      "chunk_en": "love"
+    },
+    {
+      "chunk_en": "hate"
+    },
+    {
+      "chunk_en": "board games"
+    },
+    {
+      "chunk_en": "a horror film"
+    },
+    {
+      "chunk_en": "Me too! / Me neither."
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "talk about Dana, Erik and Madina's tastes"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Comparing tastes: new colleagues getting to know each other, choosing a weekend activity, a questionnaire for a club. The student gives a real scale of likes and dislikes (hobbies, school subjects, films) and reacts with Me too / Me neither."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: So, Dana, are you keen on hiking?",
+      "Dana: I don't mind hiking, but I'm really keen on swimming.",
+      "Erik: And films? There's a horror film tonight.",
+      "Dana: Oh no, I can't stand horror films! What do you think of comedies?",
+      "Erik: I'm not very keen on comedies… OK — board games?",
+      "Dana: Deal!"
+    ],
+    "context_ru": "Дана и её новый коллега Ерік, горный гид из Усть-Каменогорска, выясняют, что им обоим нравится.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "hiking in the Altai",
+    "a board game evening in Almaty",
+    "school subjects in a Kazakh school"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I really like [boxing]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "I do not like [running]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "I [know] what you mean",
+      "from_lesson": "UIL_PI_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -ing after verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — описываем людей: «She's got long wavy hair», «What does he look like?» и «What's he like?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'keen of', 'keen on to', 'don't mind to', 'can't stand to'. 'can't stand' about a person — accept the grammar, suggest a softer phrase once."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Год спустя",
+    "kk": "Бір жылдан кейін"
+  }
+}

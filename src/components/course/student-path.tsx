@@ -180,6 +180,8 @@ export function StudentPath({
     <div className="grid gap-4 text-sm">
       <div>
         <p className="font-medium">
+          {path.courses.find((c) => c.id === path.course.id)?.title[lang] ?? ""}
+          {" · "}
           {fill(t.progress, { done: path.doneCount, total: path.total })}
         </p>
         <div

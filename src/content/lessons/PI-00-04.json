@@ -1,0 +1,198 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_00_04",
+  "lso_module": "PI-00",
+  "lso_lesson": "PI-00-04",
+  "level": "A2",
+  "lesson_number": 70,
+  "title_en": "What Does She Look Like?",
+  "objective_ru": "Вы научитесь описывать внешность и характер — «She's got long wavy dark hair», «He's tall and slim» — и различать «What does he look like?» и «What's he like?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "She's got [long] [wavy] [dark] hair",
+      "slot_values": [
+        "long",
+        "short",
+        "shoulder-length",
+        "wavy",
+        "straight",
+        "curly",
+        "dark",
+        "fair",
+        "red",
+        "grey"
+      ],
+      "l1_interference": {
+        "ru": "'She has got long hairs' — hair is uncountable. Order: length, then type, then colour: long wavy dark hair.",
+        "kk": "'Ұзын қара толқынды шашы бар' -> 'dark long wavy hair'. Model: long wavy dark hair: length, type, colour."
+      }
+    },
+    {
+      "chunk_en": "He's [tall] and [slim]",
+      "slot_values": [
+        "tall",
+        "short",
+        "medium height",
+        "slim",
+        "well-built",
+        "thin"
+      ],
+      "semantic_note": "'fat' is rude — use 'a bit overweight' only if needed; better avoid body comments about real people."
+    },
+    {
+      "chunk_en": "He's got [a beard] and [glasses]",
+      "slot_values": [
+        "a beard",
+        "a moustache",
+        "glasses",
+        "a fringe",
+        "freckles",
+        "a cap"
+      ]
+    },
+    {
+      "chunk_en": "What does [she] look like?",
+      "slot_values": [
+        "she",
+        "he",
+        "your brother",
+        "your teacher"
+      ],
+      "l1_interference": {
+        "ru": "'How does she look like?' (из «как она выглядит») — What does she look like? (no 'how')."
+      }
+    },
+    {
+      "chunk_en": "He's [friendly] but [a bit chaotic]",
+      "slot_values": [
+        "friendly",
+        "funny",
+        "calm",
+        "kind",
+        "a bit chaotic",
+        "a bit shy",
+        "a bit lazy"
+      ],
+      "semantic_note": "Answer to 'What's he like?' — character."
+    },
+    {
+      "chunk_en": "What's [he] like?",
+      "slot_values": [
+        "he",
+        "she",
+        "Erik",
+        "your boss",
+        "your new colleague"
+      ],
+      "l1_interference": {
+        "ru": "'What's he like?' = какой он (характер), not 'что ему нравится' (= What does he like?)."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "appearance"
+    },
+    {
+      "chunk_en": "character"
+    },
+    {
+      "chunk_en": "a fringe"
+    },
+    {
+      "chunk_en": "freckles"
+    },
+    {
+      "chunk_en": "well-built"
+    },
+    {
+      "chunk_en": "in his twenties"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family"
+    ],
+    "fallback": {
+      "family": "describe the characters: Erik, Timur, Sam"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing people: meeting someone at the airport or station you haven't seen, a friend asking about a new colleague, finding a person in a crowd. The student describes real people they know (appearance and character) — no names of real public figures, no rude comments about bodies."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: My parents are arriving on Friday. Can you meet them at the airport, Dana? I'm at work.",
+      "Dana: Sure! What do they look like?",
+      "Sam: My mum's short, she's got short curly grey hair and glasses. My dad's tall and thin, with a beard.",
+      "Dana: And what are they like?",
+      "Sam: Mum's very friendly — she talks a lot. Dad's a bit shy.",
+      "Dana: OK. I'll find them!"
+    ],
+    "context_ru": "Родители Сэма (британец, живёт в Астане) впервые прилетают в Казахстан; Сэм просит Дану встретить их в аэропорту.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "meeting guests at Almaty airport",
+    "a British family visiting Kazakhstan",
+    "a sign with a name at arrivals"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She has got [long dark] hair",
+      "from_lesson": "UIL_EL_00_05"
+    },
+    {
+      "chunk_en": "I'm really keen on [hiking]",
+      "from_lesson": "UIL_PI_00_03"
+    },
+    {
+      "chunk_en": "What do you think of [board games]?",
+      "from_lesson": "UIL_PI_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about have got or word order of adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — a, an, the или ничего: маленькие слова, без которых английский звучит не по-английски.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'long hairs', adjective order, 'How does she look like?', 'What's he like?' vs 'What does he like?' — check the meaning first (R3a). Never comment on the student's own appearance."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Год спустя",
+    "kk": "Бір жылдан кейін"
+  }
+}

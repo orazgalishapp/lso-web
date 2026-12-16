@@ -150,7 +150,7 @@ export function CourseLibrary({ lang }: { lang: Locale }) {
                 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-muted-foreground"
               >
                 <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-dark">
-                  {ls[0].level}
+                  {ls[0].course === "pre-intermediate" ? "Pre-Intermediate" : "Elementary"} · {ls[0].level}
                 </span>
                 {t.topic} {Number(m.slice(-2))} ·{" "}
                 <span className="text-foreground">

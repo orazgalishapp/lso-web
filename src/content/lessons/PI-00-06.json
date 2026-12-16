@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_00_06",
+  "lso_module": "PI-00",
+  "lso_lesson": "PI-00-06",
+  "level": "A2",
+  "lesson_number": 72,
+  "title_en": "A Year Later: The Party",
+  "objective_ru": "Повторение блока: на вечеринке вы встречаете старых друзей — что обычно и что нового, что нравится, как люди выглядят и какие они.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "These days I'm [working at a tour company]",
+      "slot_values": [
+        "working at a tour company",
+        "studying for exams",
+        "looking for a job",
+        "learning to drive"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "I usually [go hiking] at weekends, but this month I'm [working]",
+      "slot_values": [
+        "go hiking",
+        "visit my parents",
+        "sleep late",
+        "working",
+        "studying",
+        "travelling"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "I'm thinking about [going abroad]",
+      "slot_values": [
+        "going abroad",
+        "changing my job",
+        "learning Korean",
+        "moving to Astana"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "I can't stand [waiting], but I don't mind [cooking]",
+      "slot_values": [
+        "waiting",
+        "traffic",
+        "horror films",
+        "cooking",
+        "washing up",
+        "getting up early"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "He's the tall guy with [a beard]",
+      "slot_values": [
+        "a beard",
+        "glasses",
+        "a cap",
+        "curly hair"
+      ],
+      "semantic_note": "Review of lessons 4–5 (the tall guy = the one we're looking at)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Long time no see!"
+    },
+    {
+      "chunk_en": "a reunion"
+    },
+    {
+      "chunk_en": "catch up"
+    },
+    {
+      "chunk_en": "Congratulations!"
+    },
+    {
+      "chunk_en": "That's great news!"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests",
+      "family"
+    ],
+    "fallback": {
+      "work": "play Dana at the party",
+      "interests": "use the characters' tastes",
+      "family": "describe the people at the party"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A reunion party a year later: catching up with old friends — usual life and what's new, plans being considered, likes and dislikes, pointing out and describing other guests. The student plays themselves; Assel plays an old friend."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Sam! Long time no see! What are you doing these days?",
+      "Sam: I'm learning Kazakh! Қалайсыз? And my parents are here this week.",
+      "Dana: Great! Who's that — the tall guy with a cap?",
+      "Sam: That's Erik, your colleague! You know him!",
+      "Dana: Ha — I can't stand this light, I can't see anything!",
+      "Erik: Hi! I'm thinking about a trip to the Altai in summer. Who's in?",
+      "Timur: Me! I'm really keen on hiking now."
+    ],
+    "context_ru": "Вечеринка «год спустя» у Даны: Сэм с родителями, Тимур, Мадина и новый друг — гид Ерік.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a party in a flat in Almaty",
+    "Sam speaking a little Kazakh",
+    "planning a summer trip to the Altai"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What's [he] like?",
+      "from_lesson": "UIL_PI_00_04"
+    },
+    {
+      "chunk_en": "There's a new [café] near the [station]",
+      "from_lesson": "UIL_PI_00_05"
+    },
+    {
+      "chunk_en": "I have already [bought the tickets]",
+      "from_lesson": "UIL_EL_09_03"
+    },
+    {
+      "chunk_en": "I am going to be [a doctor]",
+      "from_lesson": "UIL_EL_10_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block and from Elementary.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Год спустя» закончен! Дальше — «Что случилось?»: истории в прошедшем времени, чувства, «I'm bored» и «It's boring».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Год спустя",
+    "kk": "Бір жылдан кейін"
+  }
+}

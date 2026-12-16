@@ -224,6 +224,7 @@
     "authored_by": "UiLearn",
     "notes": "Repairs: missing 'the', 'the most high', 'the most beautifulest', 'the most good', 'of Kazakhstan'. Facts must be true: if the student asks for numbers (heights, lengths) and Assel is not sure, she says 'about' or 'I am not sure' — never invents."
   },
+  "lso_course": "elementary",
   "lso_module_title": {
     "ru": "Казахстан: природа",
     "kk": "Қазақстан: табиғат"

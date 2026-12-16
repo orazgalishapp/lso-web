@@ -199,6 +199,7 @@
     "authored_by": "UiLearn",
     "notes": "Main repairs: 's order for Russian speakers ('sister of Timur'), dropped 's, plural -s after numbers (Kazakh speakers), he/she. Kazakh kinship words have no one-to-one English match — say so and simplify, do not lecture. Sensitive: no questions about deceased or absent relatives."
   },
+  "lso_course": "elementary",
   "lso_module_title": {
     "ru": "Мои люди",
     "kk": "Менің адамдарым"

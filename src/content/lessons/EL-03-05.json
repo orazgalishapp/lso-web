@@ -206,6 +206,7 @@
     "authored_by": "UiLearn",
     "notes": "Repairs: 'I must to', 'She have to', 'I have not to', confusion do-not-have-to vs must-not (meaning check first, rule R3a). 'must' is passive only; do not teach 'mustn't' — that comes later. Teach in checklist order (statements first, then questions); R12 question-first grouping does not apply here. Test run 2026-12-16: short answers 'Yes, I do' were missing — now a checklist item."
   },
+  "lso_course": "elementary",
   "lso_module_title": {
     "ru": "Учёба и общага",
     "kk": "Оқу және жатақхана"

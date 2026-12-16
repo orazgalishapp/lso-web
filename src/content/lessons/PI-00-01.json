@@ -1,0 +1,174 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_00_01",
+  "lso_module": "PI-00",
+  "lso_lesson": "PI-00-01",
+  "level": "A2",
+  "lesson_number": 67,
+  "title_en": "What Are You Doing These Days?",
+  "objective_ru": "Вы научитесь рассказывать, как живёте обычно и что изменилось сейчас: «I usually work in the office, but this month I'm working from home».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I usually [work in the office]",
+      "slot_values": [
+        "work in the office",
+        "get up at seven",
+        "go to university by bus",
+        "cook at home",
+        "go swimming on Sundays"
+      ],
+      "l1_interference": {
+        "ru": "'I am usually work' / 'I usually working'. Habits: present simple. usually goes before the main verb.",
+        "kk": "'Әдетте кеңседе жұмыс істеймін' -> 'Usually I am working in office'. Model: I usually work in the office."
+      }
+    },
+    {
+      "chunk_en": "But this month I'm [working from home]",
+      "slot_values": [
+        "working from home",
+        "studying for exams",
+        "learning to drive",
+        "living with my parents",
+        "going to the gym every day"
+      ],
+      "l1_interference": {
+        "ru": "'This month I work from home' — a temporary situation now: present continuous. Russian has one present tense for both."
+      }
+    },
+    {
+      "chunk_en": "What are you doing these days?",
+      "l1_interference": {
+        "ru": "'What do you do these days?' asks about your job. 'What are you doing these days?' — what's new in your life now."
+      }
+    },
+    {
+      "chunk_en": "At the moment she's [learning English]",
+      "slot_values": [
+        "learning English",
+        "looking for a job",
+        "writing her diploma",
+        "training for a race"
+      ],
+      "semantic_note": "at the moment / these days / this year = temporary now -> present continuous."
+    },
+    {
+      "chunk_en": "He doesn't usually [cook], but today he's [making plov]",
+      "slot_values": [
+        "cook",
+        "wear a suit",
+        "get up early",
+        "making plov",
+        "wearing a suit",
+        "getting up at six"
+      ],
+      "l1_interference": {
+        "ru": "'He isn't usually cook' / 'today he makes'. Contrast in one sentence: doesn't usually + verb / is + -ing."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "temporary"
+    },
+    {
+      "chunk_en": "a routine"
+    },
+    {
+      "chunk_en": "these days"
+    },
+    {
+      "chunk_en": "nowadays"
+    },
+    {
+      "chunk_en": "for now"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "daily_routine"
+    ],
+    "fallback": {
+      "work": "talk about Dana's new job",
+      "daily_routine": "compare a usual week and this week"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Catching up after a long time: old friends meeting a year later, a colleague back from holiday, a video call with a relative. The student compares their usual life with what is different now (a new job, exams, a project, a season)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Dana! I haven't seen you for months! What are you doing these days?",
+      "Dana: I'm working at a tour company — part-time. I usually go to university in the morning, but this month I'm working every day.",
+      "Sam: Every day? Why?",
+      "Dana: It's tourist season. And at the moment I'm learning a lot about the Altai from my colleague, Erik.",
+      "Sam: And Timur? He doesn't usually walk anywhere…",
+      "Dana: But these days he's going hiking every weekend!"
+    ],
+    "context_ru": "Дана, сестра Тимура, студентка из Алматы, встречает Сэма — британского коллегу Тимура — через год после того, как они познакомились.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "tourist season in Almaty",
+    "hiking near Astana and Almaty",
+    "a part-time job at a tour company"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am [cooking]",
+      "from_lesson": "UIL_EL_04_02"
+    },
+    {
+      "chunk_en": "How often do you [go to the gym]?",
+      "from_lesson": "UIL_EL_02_04"
+    },
+    {
+      "chunk_en": "I have just [arrived]",
+      "from_lesson": "UIL_EL_09_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present simple vs continuous.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — глаголы без -ing: «I know», «I want», и «I'm thinking about…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main contrast: habits/permanent (present simple) vs temporary/now (present continuous). Repairs: 'I am usually work', 'this month I work', 'He isn't usually cook'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Год спустя",
+    "kk": "Бір жылдан кейін"
+  }
+}

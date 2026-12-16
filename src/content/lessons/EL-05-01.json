@@ -239,6 +239,7 @@
     "authored_by": "UiLearn",
     "notes": "Only short adjectives (one syllable, plus 'quieter'). Repairs: 'big than', 'more big', 'then' for 'than', 'Almaty Shymkent bigger' (KZ order), 'biger'. Do not teach long adjectives yet; if the student asks for 'beautiful', say it is next lesson and model it once."
   },
+  "lso_course": "elementary",
   "lso_module_title": {
     "ru": "Казахстан: природа",
     "kk": "Қазақстан: табиғат"

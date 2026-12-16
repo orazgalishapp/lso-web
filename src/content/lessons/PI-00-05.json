@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_00_05",
+  "lso_module": "PI-00",
+  "lso_lesson": "PI-00-05",
+  "level": "A2",
+  "lesson_number": 71,
+  "title_en": "A, An, The — or Nothing?",
+  "objective_ru": "Вы научитесь выбирать a, an, the или ничего: «There's a new café near the station», «I love coffee», «She's a doctor».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "There's a new [café] near the [station]",
+      "slot_values": [
+        "café",
+        "gym",
+        "shop",
+        "park",
+        "station",
+        "university",
+        "office",
+        "bus stop"
+      ],
+      "l1_interference": {
+        "ru": "'There is new café near station' — a for something new, the for the one we both know.",
+        "kk": "Kazakh has no articles. Model: There's a new café (new to you) near the station (we both know it)."
+      }
+    },
+    {
+      "chunk_en": "The [coffee] there is [great]",
+      "slot_values": [
+        "coffee",
+        "food",
+        "music",
+        "staff",
+        "great",
+        "too expensive",
+        "really good"
+      ],
+      "semantic_note": "Specific — this café's coffee -> the."
+    },
+    {
+      "chunk_en": "I love [coffee], but I can't stand [instant coffee]",
+      "slot_values": [
+        "coffee",
+        "tea",
+        "music",
+        "dogs",
+        "instant coffee",
+        "green tea",
+        "loud music",
+        "small dogs"
+      ],
+      "l1_interference": {
+        "ru": "'I love the coffee' about coffee in general — general = no article."
+      }
+    },
+    {
+      "chunk_en": "She's [a doctor] and he's [an engineer]",
+      "slot_values": [
+        "a doctor",
+        "a teacher",
+        "a guide",
+        "an engineer",
+        "an architect",
+        "an IT specialist"
+      ],
+      "l1_interference": {
+        "ru": "'She is doctor' — jobs take a/an. 'a engineer' -> an before a vowel sound."
+      }
+    },
+    {
+      "chunk_en": "I go to [work] by [bus]",
+      "slot_values": [
+        "work",
+        "university",
+        "school",
+        "bed",
+        "bus",
+        "car",
+        "metro"
+      ],
+      "semantic_note": "Fixed phrases with no article: go to work / school / bed, by bus / car (Elementary block 9)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "specific"
+    },
+    {
+      "chunk_en": "in general"
+    },
+    {
+      "chunk_en": "the same"
+    },
+    {
+      "chunk_en": "unique"
+    },
+    {
+      "chunk_en": "the sun"
+    },
+    {
+      "chunk_en": "the internet"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "daily_routine"
+    ],
+    "fallback": {
+      "city": "talk about Dana's street in Almaty",
+      "daily_routine": "talk about a usual morning"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a friend about your area and your tastes: a new café, a gym, a shop; what you love in general and what is good at a specific place; what people you know do. The student describes their real neighbourhood and habits; Assel listens for a/an/the/zero."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: There's a new café near the station!",
+      "Dana: Is it good?",
+      "Madina: The coffee there is great. And the music isn't too loud.",
+      "Dana: I love coffee, but I can't stand loud music. Who works there?",
+      "Madina: The manager's a student — she's an architect at weekends… I mean, she's studying to be an architect!"
+    ],
+    "context_ru": "Мадина, соседка Даны по общежитию, нашла новое кафе возле вокзала.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a new café near Almaty-2 station",
+    "coffee culture in Almaty",
+    "students working part-time"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I bought a [melon]. The [melon] was [sweet].",
+      "from_lesson": "UIL_EL_08_04"
+    },
+    {
+      "chunk_en": "I like [apples]",
+      "from_lesson": "UIL_EL_08_04"
+    },
+    {
+      "chunk_en": "She's got [long] [wavy] [dark] hair",
+      "from_lesson": "UIL_PI_00_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about articles.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — последний урок блока: вечеринка «год спустя», всё вместе.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Articles: correct at most 2 per turn; prioritise a/an with jobs and zero article for things in general. Repairs: 'She is doctor', 'a engineer', 'I love the coffee' (general), 'near station'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Год спустя",
+    "kk": "Бір жылдан кейін"
+  }
+}

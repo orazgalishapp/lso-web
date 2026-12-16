@@ -192,6 +192,7 @@
     "authored_by": "UiLearn",
     "notes": "Repairs in order: 'In my room is…', 'There is two beds', 'In my room have…', missing article. Do not teach 'some/any' yet beyond 'some books' as a fixed chunk — that is the next lesson."
   },
+  "lso_course": "elementary",
   "lso_module_title": {
     "ru": "Учёба и общага",
     "kk": "Оқу және жатақхана"

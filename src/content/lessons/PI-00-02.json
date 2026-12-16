@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_00_02",
+  "lso_module": "PI-00",
+  "lso_lesson": "PI-00-02",
+  "level": "A2",
+  "lesson_number": 68,
+  "title_en": "I Know — Not I'm Knowing!",
+  "objective_ru": "Вы научитесь правильно говорить с глаголами, которые почти не бывают с -ing (know, want, need, understand, believe), и различать «I think…» и «I'm thinking about…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I [know] what you mean",
+      "slot_values": [
+        "know",
+        "understand",
+        "don't know",
+        "don't understand"
+      ],
+      "l1_interference": {
+        "ru": "'I am knowing', 'I am understanding you' — state verbs don't take -ing even 'now'.",
+        "kk": "'Түсініп тұрмын' -> 'I am understanding'. Model: I understand: state verbs — no -ing."
+      }
+    },
+    {
+      "chunk_en": "I [want] a new [phone]",
+      "slot_values": [
+        "want",
+        "need",
+        "like",
+        "love",
+        "phone",
+        "job",
+        "laptop",
+        "bike"
+      ],
+      "l1_interference": {
+        "ru": "'I am wanting', 'I am needing'. Also 'I am loving it' — only in ads, not the target."
+      }
+    },
+    {
+      "chunk_en": "I think [it's a good idea]",
+      "slot_values": [
+        "it's a good idea",
+        "she's right",
+        "it's too expensive",
+        "he's busy"
+      ],
+      "l1_interference": {
+        "ru": "'I am thinking it's a good idea' — opinion: I think (no -ing)."
+      }
+    },
+    {
+      "chunk_en": "I'm thinking about [changing my job]",
+      "slot_values": [
+        "changing my job",
+        "going abroad",
+        "buying a car",
+        "learning Korean"
+      ],
+      "semantic_note": "think about + -ing = considering a plan (activity) -> -ing is fine. Contrast with 'I think…' (opinion)."
+    },
+    {
+      "chunk_en": "Do you [believe] him?",
+      "slot_values": [
+        "believe",
+        "remember",
+        "like",
+        "understand"
+      ],
+      "l1_interference": {
+        "ru": "'Are you believing him?'. State verbs in questions: Do you…?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a state"
+    },
+    {
+      "chunk_en": "an opinion"
+    },
+    {
+      "chunk_en": "mean"
+    },
+    {
+      "chunk_en": "seem"
+    },
+    {
+      "chunk_en": "belong"
+    },
+    {
+      "chunk_en": "I'm loving it (ads)"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "work"
+    ],
+    "fallback": {
+      "interests": "talk about plans and opinions of the characters",
+      "work": "talk about Timur's new plans"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Opinions, wants and plans: friends discussing a new phone, a job change or a trip; a family conversation about plans. The student gives real opinions (I think…) and talks about plans they are considering (I'm thinking about…)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: I'm thinking about buying a new laptop.",
+      "Sam: Why? I think your laptop is fine.",
+      "Timur: It's three years old! I want a faster one. I need it for work.",
+      "Sam: Do you know how much it costs?",
+      "Timur: I know, I know… It's very expensive.",
+      "Sam: I understand. But I think you need a holiday more!"
+    ],
+    "context_ru": "Тимур (брат Даны, программист в Астане) обсуждает с британским коллегой Сэмом, не купить ли новый ноутбук.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a team lead at an IT company in Astana",
+    "prices for laptops in tenge",
+    "talking with a British colleague"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What do you think of [Dimash]?",
+      "from_lesson": "UIL_EL_02_05"
+    },
+    {
+      "chunk_en": "I would like to [go to Burabay]",
+      "from_lesson": "UIL_EL_05_04"
+    },
+    {
+      "chunk_en": "What are you doing these days?",
+      "from_lesson": "UIL_PI_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -ing forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — что вы любите и что терпеть не можете: «I'm really keen on hiking», «I can't stand horror films».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. State verbs taught: know, understand, want, need, like, love, believe, remember, think (opinion). Do not teach the full list or exceptions (I'm seeing a friend = meeting) — passive only. Repairs: 'I am knowing', 'I am wanting', 'I am thinking it's…', 'Are you believing…?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Год спустя",
+    "kk": "Бір жылдан кейін"
+  }
+}

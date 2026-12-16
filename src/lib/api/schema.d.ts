@@ -931,6 +931,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/course/me/course": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Student — choose the level of the course to study (null → by level test and progress) */
+        put: operations["chooseMyCourse"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/course/me": {
         parameters: {
             query?: never;
@@ -3224,8 +3241,8 @@ export interface components {
         CourseLessonSummary: {
             /** @example EL-02-04 */
             id: string;
-            /** @example elementary */
-            course: string;
+            /** @enum {string} */
+            course: "elementary" | "pre-intermediate";
             /** @enum {string} */
             level: "A1" | "A2" | "B1" | "B2" | "C1";
             /** @example EL-02 */
@@ -3494,12 +3511,30 @@ export interface components {
                 };
             };
         };
+        /**
+         * @description The level shown: the one the student chose; otherwise the level of their latest course lesson (the next level
+         *     once it is all done); otherwise by their level (A1 → elementary, A2/B1 → pre-intermediate). `total`,
+         *     `doneCount` and `next` are for that level; `steps` are all levels.
+         */
         CoursePath: {
             student: {
                 /** Format: uuid */
                 id: string;
                 displayName: string;
             };
+            course: {
+                /** @enum {string} */
+                id: "elementary" | "pre-intermediate";
+                /** @description The student picked it (otherwise picked by level and progress). */
+                chosen: boolean;
+            };
+            courses: {
+                /** @enum {string} */
+                id: "elementary" | "pre-intermediate";
+                title: components["schemas"]["CourseText"];
+                total: number;
+                doneCount: number;
+            }[];
             total: number;
             doneCount: number;
             next: null | {
@@ -5564,6 +5599,40 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    chooseMyCourse: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string|null} */
+                    course: "elementary" | "pre-intermediate" | null;
+                };
+            };
+        };
+        responses: {
+            /** @description My course path now */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePath"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
         };
     };

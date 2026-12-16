@@ -127,6 +127,7 @@
     "authored_by": "UiLearn",
     "notes": "Highest-priority repairs: missing 'am' ('I Dana', 'I 19') and 'I have 19 years'. Spelling: drill only the letters of the student's own name, never recite the whole alphabet. Students may answer 'My name is…' — correct; accept it, but still get 'I am [name]' produced twice."
   },
+  "lso_course": "elementary",
   "lso_module_title": {
     "ru": "Привет, я Дана",
     "kk": "Сәлем, мен Данамын"

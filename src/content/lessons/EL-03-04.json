@@ -187,6 +187,7 @@
     "authored_by": "UiLearn",
     "notes": "Repairs: 'Turn to left', 'Go forward', missing 'is/the', 'opposite to'. Map is described by Assel in short words (voice) or shown as a simple list in chat; never ask the student to look at a real map app."
   },
+  "lso_course": "elementary",
   "lso_module_title": {
     "ru": "Учёба и общага",
     "kk": "Оқу және жатақхана"

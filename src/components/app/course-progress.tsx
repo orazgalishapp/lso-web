@@ -23,26 +23,31 @@ const lessonHref = (lang: Locale, id: string) =>
 /** The student's course path from the account (with tutors and alone); null while loading or when signed out. */
 function useCoursePath() {
   const [path, setPath] = useState<CoursePath | null>(null);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let off = false;
     moveLocalToAccount()
       .then((moved) => moved ?? api<CoursePath>("/course/me"))
       .then((p) => !off && setPath(p))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => !off && setLoaded(true));
     return () => {
       off = true;
     };
   }, []);
-  return path;
+  return { path, setPath, loaded };
 }
 
 /**
  * Where the student is: lessons done with a tutor (account) or alone on this device, the one left half-way,
  * and the next lesson — the tutor's suggestion when there is one, otherwise the first lesson not done.
  */
-function useCourse(lessons: LessonSummary[]) {
+function useCourse(all: LessonSummary[]) {
   const local = useDoneLessons();
-  const path = useCoursePath();
+  const { path, setPath, loaded } = useCoursePath();
+  // The level the account picked (by the student's choice, level test or progress); Elementary when signed out.
+  const course = path?.course.id ?? "elementary";
+  const lessons = all.filter((l) => l.lso_course === course);
   const steps = path?.steps ?? [];
   const done = new Set([
     ...local,
@@ -59,13 +64,13 @@ function useCourse(lessons: LessonSummary[]) {
       : null;
   const nextId =
     suggested ?? lessons.find((l) => !done.has(l.lso_lesson))?.lso_lesson;
-  return { done, partial, nextId, path };
+  return { done, partial, nextId, path, setPath, lessons, loaded };
 }
 
 /** Home: «Продолжить обучение» — the next lesson of the course. */
 export function ContinueCard({
   lang,
-  lessons,
+  lessons: all,
   text,
   face,
 }: {
@@ -74,7 +79,7 @@ export function ContinueCard({
   text: Dictionary["app"]["home"];
   face: string;
 }) {
-  const { done, nextId } = useCourse(lessons);
+  const { done, nextId, lessons, loaded } = useCourse(all);
   const next = lessons.find((l) => l.lso_lesson === nextId);
   const count = lessons.filter((l) => done.has(l.lso_lesson)).length;
   const pct = Math.round((count / Math.max(lessons.length, 1)) * 100);
@@ -90,7 +95,9 @@ export function ContinueCard({
         <p className="text-sm font-medium text-muted-foreground">
           {text.continueTitle}
         </p>
-        {next ? (
+        {!loaded ? (
+          <div className="mt-2 h-7 w-2/3 animate-pulse rounded-lg bg-muted" />
+        ) : next ? (
           <>
             <h2 className="mt-1 text-xl font-semibold">
               {next.lesson_number}. {next.title_en}
@@ -114,7 +121,7 @@ export function ContinueCard({
           </span>
         </div>
       </div>
-      {next && (
+      {loaded && next && (
         <Link
           href={lessonHref(lang, next.lso_lesson)}
           className={buttonVariants({ size: "xl" })}
@@ -130,20 +137,84 @@ export function ContinueCard({
 /** Programme: topics with their lessons — ✓ finished, «Не закончили» half-way, «Следующий» next — and the last lesson with a tutor. */
 export function CourseProgramme({
   lang,
-  lessons,
+  lessons: all,
   text,
 }: {
   lang: Locale;
   lessons: LessonSummary[];
   text: Dictionary["app"]["course"];
 }) {
-  const { done, partial, nextId, path } = useCourse(lessons);
+  const { done, partial, nextId, path, setPath, lessons, loaded } = useCourse(all);
+  const [saving, setSaving] = useState(false);
+  const choose = (id: string | null) => {
+    setSaving(true);
+    api<CoursePath>("/course/me/course", { method: "PUT", body: { course: id } })
+      .then(setPath)
+      .catch(() => {})
+      .finally(() => setSaving(false));
+  };
+  if (!loaded)
+    return (
+      <div className="grid gap-3" aria-busy>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-20 animate-pulse rounded-2xl bg-muted" />
+        ))}
+      </div>
+    );
   const last = path?.steps[0];
   const modules = [...new Set(lessons.map((l) => l.lso_module))];
   const count = lessons.filter((l) => done.has(l.lso_lesson)).length;
 
   return (
     <div className="grid gap-8">
+      {path && path.courses.length > 1 && (
+        <div className="grid gap-2">
+          <p className="text-sm font-medium text-muted-foreground">{text.levels}</p>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={text.levels}>
+            {path.courses.map((c) => {
+              const on = c.id === path.course.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  disabled={saving}
+                  onClick={() => !on && choose(c.id)}
+                  className={cn(
+                    "rounded-2xl px-4 py-2.5 text-left text-sm ring-1 transition disabled:opacity-60",
+                    on
+                      ? "bg-brand text-white ring-brand"
+                      : "bg-background ring-border hover:ring-brand/40",
+                  )}
+                >
+                  <span className="block font-semibold">{c.title[lang] || c.title.ru}</span>
+                  <span className={cn("text-xs", on ? "text-white/80" : "text-muted-foreground")}>
+                    {c.doneCount}/{c.total}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {path.course.chosen ? (
+              <>
+                {text.chosen}{" "}
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => choose(null)}
+                  className="font-medium text-brand underline-offset-2 hover:underline"
+                >
+                  {text.auto}
+                </button>
+              </>
+            ) : (
+              text.autoNote
+            )}
+          </p>
+        </div>
+      )}
       <div className="grid gap-3 rounded-3xl bg-background p-5 shadow-soft">
         <p className="text-sm font-medium">
           {text.progress

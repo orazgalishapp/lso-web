@@ -15,6 +15,8 @@ export type ChecklistItem = {
 
 export type Lesson = {
   lesson_id: string;
+  /** The level this lesson belongs to: `elementary`, `pre-intermediate` … */
+  lso_course: string;
   lso_module: string;
   lso_module_title?: { ru: string; kk: string };
   lso_lesson: string;
@@ -33,7 +35,7 @@ export type Lesson = {
 /** The few fields the course list and home page need. */
 export type LessonSummary = Pick<
   Lesson,
-  "lso_lesson" | "lso_module" | "lso_module_title" | "level" | "lesson_number" | "title_en" | "objective_ru" | "objective_kk"
+  "lso_lesson" | "lso_course" | "lso_module" | "lso_module_title" | "level" | "lesson_number" | "title_en" | "objective_ru" | "objective_kk"
 > & { duration_min: number };
 
 const LESSON_DIR = path.join(process.cwd(), "src", "content", "lessons");
@@ -44,7 +46,7 @@ export async function getLessons(): Promise<Lesson[]> {
   const lessons = await Promise.all(
     files.map(async (f) => JSON.parse(await readFile(path.join(LESSON_DIR, f), "utf8")) as Lesson),
   );
-  return lessons.sort((a, b) => a.lso_lesson.localeCompare(b.lso_lesson));
+  return lessons.sort((a, b) => a.lesson_number - b.lesson_number);
 }
 
 export async function getLesson(id: string): Promise<Lesson | undefined> {
@@ -54,6 +56,7 @@ export async function getLesson(id: string): Promise<Lesson | undefined> {
 export function summarize(l: Lesson): LessonSummary {
   return {
     lso_lesson: l.lso_lesson,
+    lso_course: l.lso_course,
     lso_module: l.lso_module,
     lso_module_title: l.lso_module_title,
     level: l.level,
