@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_09_04",
+  "lso_module": "EL-09",
+  "lso_lesson": "EL-09-04",
+  "level": "A1",
+  "lesson_number": 58,
+  "title_en": "Get On the Train — It Is Snowing!",
+  "objective_ru": "Вы научитесь говорить о дороге и погоде: «Get on the train», «We got off in Almaty», «on the train / by train», «It is snowing», «It is minus twenty».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Get on the [train]!",
+      "slot_values": [
+        "train",
+        "bus",
+        "plane"
+      ],
+      "l1_interference": {
+        "ru": "'Sit on the train' / 'Go in the bus' (из «садись в поезд»). Target: get on (поезд, автобус, самолёт); get in (машина, такси) — passive."
+      }
+    },
+    {
+      "chunk_en": "We got off [the train] in [Almaty]",
+      "slot_values": [
+        "the train",
+        "the bus",
+        "Almaty",
+        "Karaganda",
+        "the city centre"
+      ],
+      "l1_interference": {
+        "ru": "'We went out from the train' -> got off. got = past of get."
+      }
+    },
+    {
+      "chunk_en": "I am on the [train] now",
+      "slot_values": [
+        "train",
+        "bus",
+        "plane"
+      ],
+      "l1_interference": {
+        "ru": "'I am in the train' — on the train/bus/plane; but in a car / in a taxi. 'by train' = how; 'on the train' = where you are now."
+      }
+    },
+    {
+      "chunk_en": "It is [snowing]",
+      "slot_values": [
+        "snowing",
+        "raining",
+        "windy",
+        "sunny",
+        "cold",
+        "warm",
+        "foggy"
+      ],
+      "l1_interference": {
+        "ru": "'Is snowing' / 'It snows now' — It is + -ing for weather now. 'It is snow' -> It is snowing.",
+        "kk": "'Қар жауып тұр' -> 'Snow is falling' (OK but rare). Model: It is snowing."
+      }
+    },
+    {
+      "chunk_en": "It is minus [twenty] in [Astana]",
+      "slot_values": [
+        "twenty",
+        "five",
+        "thirty",
+        "Astana",
+        "Almaty",
+        "my city"
+      ],
+      "semantic_note": "Temperatures: minus twenty, plus five, zero. 'It is twenty degrees' is fine too."
+    },
+    {
+      "chunk_en": "What is the weather like in [Almaty]?",
+      "slot_values": [
+        "Almaty",
+        "Astana",
+        "your city",
+        "London"
+      ],
+      "l1_interference": {
+        "ru": "'How is the weather?' (OK, passive) / 'What weather is in Almaty?'. Target: What is the weather like…?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "degrees"
+    },
+    {
+      "chunk_en": "snow"
+    },
+    {
+      "chunk_en": "ice"
+    },
+    {
+      "chunk_en": "a coat"
+    },
+    {
+      "chunk_en": "warm"
+    },
+    {
+      "chunk_en": "freezing"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city"
+    ],
+    "fallback": {
+      "city": "compare Astana and Almaty in winter"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "On the way: calls and messages from a train or a bus — where you are, where you got off, what the weather is like in two cities. The student describes the real weather in their city today and a real trip."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Sam, get on the train — quick! It is snowing!",
+      "Sam: I am on the train now. It is minus twenty-five!",
+      "Saule (on the phone): What is the weather like in Astana?",
+      "Timur: It is very cold and windy.",
+      "Saule: In Almaty it is minus five. And sunny!",
+      "Timur: Morning, Mum! We have just got off the train. It is warm here!"
+    ],
+    "context_ru": "Ночной поезд: в Астане метель и −25, а утром в Алматы −5 и солнце.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a snowstorm in Astana",
+    "a sunny winter morning in Almaty",
+    "the night train"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I have already [bought the tickets]",
+      "from_lesson": "UIL_EL_09_03"
+    },
+    {
+      "chunk_en": "[Astana] is [colder] than [Almaty] in winter",
+      "from_lesson": "UIL_EL_05_01"
+    },
+    {
+      "chunk_en": "I go to [Almaty] by [train]",
+      "from_lesson": "UIL_EL_09_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about prepositions or comparatives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — купить билет на поезд: «A ticket to Almaty, please», «What time does the train leave?», «Which platform?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Phrasal verbs only get on / get off (get in / get out of — passive). Repairs: 'sit on the train', 'in the train', 'It snows now', 'What weather is…?'."
+  },
+  "lso_module_title": {
+    "ru": "Поездка Тимура",
+    "kk": "Тимурдың сапары"
+  }
+}

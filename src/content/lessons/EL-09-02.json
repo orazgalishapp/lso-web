@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_09_02",
+  "lso_module": "EL-09",
+  "lso_lesson": "EL-09-02",
+  "level": "A1",
+  "lesson_number": 56,
+  "title_en": "Have You Packed Yet?",
+  "objective_ru": "Вы научитесь спрашивать, сделано ли уже: «Have you packed yet?» — «Yes, I have / No, I have not», «Has he bought the tickets yet?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Have you [packed your bag] yet?",
+      "slot_values": [
+        "packed your bag",
+        "bought the tickets",
+        "called your mother",
+        "had dinner",
+        "finished your work",
+        "done your homework"
+      ],
+      "l1_interference": {
+        "ru": "'Did you pack yet?' (US) / 'You have packed?' / 'Have you yet packed?'. yet goes at the END of the question.",
+        "kk": "'Сөмкеңді жинадың ба?' -> 'You packed bag?'. Model: Have you packed your bag yet? — yet at the end."
+      }
+    },
+    {
+      "chunk_en": "Yes, I have. / No, I have not.",
+      "l1_interference": {
+        "ru": "'Yes, I did' / 'Yes, I packed' after Have you…? Short answer repeats have."
+      }
+    },
+    {
+      "chunk_en": "Has [he] [bought the tickets] yet?",
+      "slot_values": [
+        "he",
+        "she",
+        "Timur",
+        "your sister",
+        "bought the tickets",
+        "called",
+        "arrived",
+        "had breakfast"
+      ],
+      "l1_interference": {
+        "ru": "'Have he bought…?' — he/she: Has."
+      }
+    },
+    {
+      "chunk_en": "Yes, he has. / No, he has not.",
+      "semantic_note": "Third person short answers."
+    },
+    {
+      "chunk_en": "Have you [done] your [homework] yet?",
+      "slot_values": [
+        "done",
+        "made",
+        "seen",
+        "homework",
+        "shopping",
+        "breakfast",
+        "the new film"
+      ],
+      "semantic_note": "Irregular participles: done, made, seen. 'done your homework' recycles do/make (lesson 47)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a suitcase"
+    },
+    {
+      "chunk_en": "a bag"
+    },
+    {
+      "chunk_en": "yet"
+    },
+    {
+      "chunk_en": "Not yet."
+    },
+    {
+      "chunk_en": "Hurry up!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "daily_routine"
+    ],
+    "fallback": {
+      "daily_routine": "use Sam and Timur before the trip"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Checking things before a trip or an event: a friend asking what is ready, a parent checking a child's homework, flatmates before guests arrive. The student asks AND answers about their real day (Have you had lunch yet?)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur, have you packed your bag yet?",
+      "Timur: No, I have not. The train is at ten — it is only seven!",
+      "Sam: Have you bought the tickets yet?",
+      "Timur: Yes, I have. On my phone.",
+      "Sam: Has your mother called yet?",
+      "Timur: Yes, she has. Three times!",
+      "Sam: I packed three days ago…"
+    ],
+    "context_ru": "За три часа до поезда: Сэм давно собрался, Тимур ещё нет.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "buying train tickets on your phone",
+    "a mother who calls three times",
+    "packing at the last minute"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I have just [arrived]",
+      "from_lesson": "UIL_EL_09_01"
+    },
+    {
+      "chunk_en": "Did you [see the match]?",
+      "from_lesson": "UIL_EL_07_04"
+    },
+    {
+      "chunk_en": "Yes, I did. / No, I did not.",
+      "from_lesson": "UIL_EL_07_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about Did/Were questions or short answers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I have already bought the tickets» и «I have not packed yet».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Group by role (R12): questions first, then answers. 'Did you pack yet?' (US) — accept, model the target once. Repairs: 'You have packed?', 'Have you yet…?', 'Yes, I did' after Have you, 'Have he…?'."
+  },
+  "lso_module_title": {
+    "ru": "Поездка Тимура",
+    "kk": "Тимурдың сапары"
+  }
+}

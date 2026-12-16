@@ -1,0 +1,186 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_09_06",
+  "lso_module": "EL-09",
+  "lso_lesson": "EL-09-06",
+  "level": "A1",
+  "lesson_number": 60,
+  "title_en": "We Have Arrived!",
+  "objective_ru": "Повторение блока: вы рассказываете о поездке — что только что случилось, что уже сделано и что ещё нет, когда это было, как вы ехали и какая погода.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We have just [arrived] in [Almaty]",
+      "slot_values": [
+        "arrived",
+        "booked the tickets",
+        "packed my bag",
+        "bought some food",
+        "called my mother",
+        "finished my work",
+        "got a message",
+        "had lunch",
+        "made some tea",
+        "missed the bus",
+        "Almaty",
+        "Astana",
+        "the hotel"
+      ],
+      "semantic_note": "Review of lesson 55."
+    },
+    {
+      "chunk_en": "Have you [had breakfast] yet?",
+      "slot_values": [
+        "had breakfast",
+        "called Dad",
+        "seen the mountains",
+        "unpacked"
+      ],
+      "semantic_note": "Review of lesson 56; the student asks."
+    },
+    {
+      "chunk_en": "I have already [seen the mountains]",
+      "slot_values": [
+        "seen the mountains",
+        "had some baursaks",
+        "met my cousins",
+        "bought the presents"
+      ],
+      "semantic_note": "Review of lesson 57."
+    },
+    {
+      "chunk_en": "We [left Astana] [last night]",
+      "slot_values": [
+        "left Astana",
+        "got on the train",
+        "had dinner",
+        "last night",
+        "at ten",
+        "yesterday"
+      ],
+      "l1_interference": {
+        "ru": "'We have left Astana last night' — the main trap of the block: a finished time -> Past Simple."
+      }
+    },
+    {
+      "chunk_en": "We came by [train]. It is [sunny] here!",
+      "slot_values": [
+        "train",
+        "plane",
+        "bus",
+        "sunny",
+        "cold",
+        "snowing",
+        "warm"
+      ],
+      "semantic_note": "Review of lessons 55 and 58."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a trip"
+    },
+    {
+      "chunk_en": "a journey"
+    },
+    {
+      "chunk_en": "unpack"
+    },
+    {
+      "chunk_en": "Welcome home!"
+    },
+    {
+      "chunk_en": "It was a long night."
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city",
+      "daily_routine"
+    ],
+    "fallback": {
+      "city": "tell Timur and Sam's trip",
+      "daily_routine": "tell the student's real day so far"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Arriving after a trip: a call or a voice message to family or friends — what has just happened, what is done and not done yet, when you left, how you came, the weather. The student tells about a real trip (any time) or about their day so far."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule: Welcome home! How was the train?",
+      "Timur: Long! We left Astana at ten last night. We have just arrived.",
+      "Saule: Have you had breakfast yet?",
+      "Sam: No, we have not. But I have already seen the mountains — wow!",
+      "Saule: I have already made baursaks. Come in!",
+      "Timur: It is sunny here! In Astana it was minus twenty-five."
+    ],
+    "context_ru": "Утро, Алматы: Сауле встречает Тимура и Сэма с поезда.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "arriving in Almaty in the morning",
+    "the mountains from the train window",
+    "baursaks for guests"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I bought them [yesterday]",
+      "from_lesson": "UIL_EL_09_03"
+    },
+    {
+      "chunk_en": "I bought a [melon]. The [melon] was [sweet].",
+      "from_lesson": "UIL_EL_08_04"
+    },
+    {
+      "chunk_en": "What did you do [at the weekend]?",
+      "from_lesson": "UIL_EL_07_05"
+    },
+    {
+      "chunk_en": "Is there any [milk]?",
+      "from_lesson": "UIL_EL_08_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from blocks 7–9.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Поездка Тимура» закончен! Последний блок Elementary — «Первая работа»: «I am going to…», «I will…», «You should…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Collect 2–3 repeated errors (especially Present Perfect + finished time) for closing_memory."
+  },
+  "lso_module_title": {
+    "ru": "Поездка Тимура",
+    "kk": "Тимурдың сапары"
+  }
+}
