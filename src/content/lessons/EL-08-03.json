@@ -1,0 +1,196 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_08_03",
+  "lso_module": "EL-08",
+  "lso_lesson": "EL-08-03",
+  "level": "A1",
+  "lesson_number": 51,
+  "title_en": "How Much Meat Do We Need?",
+  "objective_ru": "Вы научитесь спрашивать о количестве: «How much meat do we need?» — «Two kilos», «How many onions?» — «Three», — и понимать рецепт.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "How much [meat] do we need?",
+      "slot_values": [
+        "bread",
+        "meat",
+        "rice",
+        "milk",
+        "tea",
+        "kumys",
+        "water",
+        "cheese",
+        "sugar",
+        "butter",
+        "kazy",
+        "soup"
+      ],
+      "l1_interference": {
+        "ru": "'How many meat?' — сколько + неисчисляемое = how much.",
+        "kk": "'Қанша' = both how much and how many. Model: How much meat (no -s) / How many onions (-s)."
+      }
+    },
+    {
+      "chunk_en": "How many [onions] do we need?",
+      "slot_values": [
+        "baursaks",
+        "apples",
+        "eggs",
+        "potatoes",
+        "onions",
+        "carrots",
+        "tomatoes",
+        "manty",
+        "biscuits"
+      ],
+      "l1_interference": {
+        "ru": "'How much apples?' — исчисляемые во множественном: how many + -s. 'How many onion?' -> onions."
+      }
+    },
+    {
+      "chunk_en": "We need [two kilos] of [meat]",
+      "slot_values": [
+        "two kilos",
+        "one kilo",
+        "half a kilo",
+        "a litre",
+        "a packet",
+        "meat",
+        "flour",
+        "rice",
+        "milk"
+      ],
+      "l1_interference": {
+        "ru": "'two kilo meat' / 'two kilos meat' — of is needed: two kilos of meat."
+      }
+    },
+    {
+      "chunk_en": "Not much. / Not many.",
+      "semantic_note": "Short answers: not much salt, not many onions."
+    },
+    {
+      "chunk_en": "First, [cook the meat] for [two hours]",
+      "slot_values": [
+        "cook the meat",
+        "cut the onions",
+        "make the noodles",
+        "add some salt",
+        "two hours",
+        "ten minutes",
+        "an hour"
+      ],
+      "semantic_note": "Recipe steps; recycles First / Then / After that (lesson 41) as instructions."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a recipe"
+    },
+    {
+      "chunk_en": "flour"
+    },
+    {
+      "chunk_en": "salt"
+    },
+    {
+      "chunk_en": "a kilo"
+    },
+    {
+      "chunk_en": "a pot"
+    },
+    {
+      "chunk_en": "noodles"
+    },
+    {
+      "chunk_en": "Cut…"
+    },
+    {
+      "chunk_en": "Add…"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "use Saule's beshbarmak recipe"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Cooking together and following a recipe: a mother teaching a guest a family dish, buying ingredients, a cooking video. The student asks how much / how many and tells a simple recipe of a dish they know."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: How much meat do we need?",
+      "Saule: Two kilos of meat. Horse meat or lamb.",
+      "Sam: And how many onions?",
+      "Saule: Not many — three.",
+      "Sam: How much salt?",
+      "Saule: Not much! First, cook the meat for two hours. Then make the noodles.",
+      "Sam: Two hours?! OK…"
+    ],
+    "context_ru": "Суббота: Сауле учит Сэма готовить бешбармак, Сэм записывает рецепт.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "beshbarmak — two kilos of meat for a family",
+    "making noodles by hand",
+    "a Saturday cooking lesson with mum"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Is there any [milk]?",
+      "from_lesson": "UIL_EL_08_02"
+    },
+    {
+      "chunk_en": "First, we [walked in the park]",
+      "from_lesson": "UIL_EL_06_05"
+    },
+    {
+      "chunk_en": "How often do you [go to the gym]?",
+      "from_lesson": "UIL_EL_02_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about plurals or question word order.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «a» или «the»: «I bought a melon. The melon was sweet» — на Зелёном базаре.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Repairs: 'How many meat', 'How much apples', 'two kilos meat', 'How many onion'. Do not teach 'a few / a little' (passive at most)."
+  },
+  "lso_module_title": {
+    "ru": "Казахская кухня и кафе",
+    "kk": "Қазақ асханасы және кафе"
+  }
+}

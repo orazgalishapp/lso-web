@@ -1,0 +1,186 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_08_04",
+  "lso_module": "EL-08",
+  "lso_lesson": "EL-08-04",
+  "level": "A1",
+  "lesson_number": 52,
+  "title_en": "I Bought a Melon. The Melon Was Sweet!",
+  "objective_ru": "Вы научитесь выбирать a/an или the: «I bought a melon. The melon was very sweet», «an apple», «the Green Bazaar», — и рассказывать о покупках.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I bought a [melon]. The [melon] was [sweet].",
+      "slot_values": [
+        "melon",
+        "watermelon",
+        "cake",
+        "chicken",
+        "sweet",
+        "very good",
+        "too big",
+        "expensive"
+      ],
+      "l1_interference": {
+        "ru": "Russian has no articles: 'I bought melon. Melon was sweet.' First time: a; the second time — the same thing: the.",
+        "kk": "Kazakh 'бір' only sometimes. Model: I bought a melon (new). The melon was sweet (the same one)."
+      }
+    },
+    {
+      "chunk_en": "an [apple] / an [egg] / a [banana]",
+      "slot_values": [
+        "apple",
+        "egg",
+        "onion",
+        "orange",
+        "banana",
+        "melon",
+        "lemon"
+      ],
+      "l1_interference": {
+        "ru": "'a apple', 'a egg', 'a orange' -> an before a vowel sound."
+      }
+    },
+    {
+      "chunk_en": "I went to the [Green Bazaar]",
+      "slot_values": [
+        "Green Bazaar",
+        "shop near my house",
+        "supermarket",
+        "market"
+      ],
+      "semantic_note": "the = the one we both know (the Green Bazaar, the shop near my house)."
+    },
+    {
+      "chunk_en": "I like [apples]",
+      "slot_values": [
+        "apples",
+        "melons",
+        "tomatoes",
+        "bread",
+        "honey",
+        "cheese",
+        "baursaks"
+      ],
+      "l1_interference": {
+        "ru": "'I like the apples' for apples in general — no the for things in general: I like apples."
+      },
+      "semantic_note": "Things in general take no article. 'The apples here are good' (this market's apples) is passive input in the episode only."
+    },
+    {
+      "chunk_en": "How much is the [melon]? It is [two thousand] tenge.",
+      "slot_values": [
+        "melon",
+        "cheese",
+        "honey",
+        "two thousand",
+        "one thousand five hundred",
+        "three thousand"
+      ],
+      "semantic_note": "Recycles How much is…? (lesson 35); the = this one here."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a stall"
+    },
+    {
+      "chunk_en": "fresh"
+    },
+    {
+      "chunk_en": "cheap"
+    },
+    {
+      "chunk_en": "a bag"
+    },
+    {
+      "chunk_en": "honey"
+    },
+    {
+      "chunk_en": "dried fruit"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "daily_routine"
+    ],
+    "fallback": {
+      "daily_routine": "use Dana's trip to the Green Bazaar"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Shopping at a market and telling about it afterwards: buying fruit at a bazaar, telling a friend what you bought and how it was, a seller and a buyer. The student tells about real shopping; Assel listens for a/an/the."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Yesterday I went to the Green Bazaar with Madina.",
+      "Madina: Dana bought a melon and an apple cake.",
+      "Dana: The melon was very sweet!",
+      "Madina: And the cake? It was… OK.",
+      "Dana: I like melons. The melons are very good at the bazaar."
+    ],
+    "context_ru": "Дана и Мадина рассказывают Сэму про Зелёный базар в Алматы.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the Green Bazaar (Зелёный базар / Көк базар) in Almaty",
+    "melons in autumn",
+    "dried fruit and honey at the bazaar"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "How much [meat] do we need?",
+      "from_lesson": "UIL_EL_08_03"
+    },
+    {
+      "chunk_en": "How much is [a ticket]?",
+      "from_lesson": "UIL_EL_05_05"
+    },
+    {
+      "chunk_en": "I went to [Turkey] [last year]",
+      "from_lesson": "UIL_EL_07_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about articles or past forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — кафе: «Can I have a bowl of soup, please?», «Can we have the bill?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Articles are the hardest point for RU/KZ speakers: correct only a/an vs zero and the clear second-mention the; do not correct every article — max 2 article repairs per turn (R3). Repairs: 'a apple', 'I bought melon', 'I like the apples' (general)."
+  },
+  "lso_module_title": {
+    "ru": "Казахская кухня и кафе",
+    "kk": "Қазақ асханасы және кафе"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_08_01",
+  "lso_module": "EL-08",
+  "lso_lesson": "EL-08-01",
+  "level": "A1",
+  "lesson_number": 49,
+  "title_en": "There Is Some Kumys",
+  "objective_ru": "Вы научитесь говорить о еде на столе: «There are some baursaks», «There is some kumys», «a baursak — some bread», — и различать, что можно посчитать, а что нет.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "There are some [baursaks] on the table",
+      "slot_values": [
+        "baursaks",
+        "apples",
+        "eggs",
+        "potatoes",
+        "onions",
+        "carrots",
+        "tomatoes",
+        "manty",
+        "biscuits"
+      ],
+      "semantic_note": "Countable nouns: one baursak, two baursaks."
+    },
+    {
+      "chunk_en": "There is some [kumys]",
+      "slot_values": [
+        "bread",
+        "meat",
+        "rice",
+        "milk",
+        "tea",
+        "kumys",
+        "water",
+        "cheese",
+        "sugar",
+        "butter",
+        "kazy",
+        "soup"
+      ],
+      "l1_interference": {
+        "ru": "'There are some breads / milks / meats' — these words have no plural. 'some bread', 'some milk'.",
+        "kk": "Kazakh can say 'нандар' -> 'breads'. Model: There is some bread: bread has no -s."
+      }
+    },
+    {
+      "chunk_en": "a [baursak] / some [bread]",
+      "slot_values": [
+        "baursak",
+        "apple",
+        "egg",
+        "bread",
+        "rice",
+        "meat",
+        "cheese"
+      ],
+      "l1_interference": {
+        "ru": "'a bread', 'a meat', 'a rice' — no a/an with uncountable nouns. 'a apple' -> an apple (before a vowel sound)."
+      }
+    },
+    {
+      "chunk_en": "There is [a lot of] [meat] in beshbarmak",
+      "slot_values": [
+        "a lot of",
+        "some",
+        "meat",
+        "onion",
+        "salt",
+        "noodles"
+      ],
+      "semantic_note": "'a lot of' works for both kinds: a lot of meat, a lot of baursaks."
+    },
+    {
+      "chunk_en": "I like [kazy], but I do not like [kurt]",
+      "slot_values": [
+        "kazy",
+        "kurt",
+        "baursaks",
+        "kumys",
+        "shubat",
+        "manty",
+        "plov",
+        "lagman",
+        "fish"
+      ],
+      "semantic_note": "Recycles like / do not like (block 2) with food words; uncountable food takes no a."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a dastarkhan"
+    },
+    {
+      "chunk_en": "a guest"
+    },
+    {
+      "chunk_en": "delicious"
+    },
+    {
+      "chunk_en": "salty"
+    },
+    {
+      "chunk_en": "sweet"
+    },
+    {
+      "chunk_en": "Help yourself!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "talk about the food on Saule's table"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A dastarkhan for guests, a family lunch, a photo of a table of food: what there is on the table, what people like and do not like. The student describes a real family meal or a festive table. "
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule: Come in, Sam! Sit down, please.",
+      "Sam: Wow! There are some baursaks… and what is this?",
+      "Saule: This is kazy. And there is some kumys — try it!",
+      "Sam: Mm, I like kazy. And this?",
+      "Timur: That is kurt. It is very salty!",
+      "Sam: Oh… I like kazy, but I do not like kurt."
+    ],
+    "context_ru": "Сэм впервые в гостях у Сауле в Алматы — на столе баурсаки, казы, курт и кумыс.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dastarkhan with baursaks and kazy",
+    "kumys and shubat",
+    "kurt — very salty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "There are some [cafes]",
+      "from_lesson": "UIL_EL_03_02"
+    },
+    {
+      "chunk_en": "I really like [boxing]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "Would you like [some tea]?",
+      "from_lesson": "UIL_EL_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about plural -s or there is / there are.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Is there any milk?» — «No, there is not any milk»: что есть и чего нет в холодильнике.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Repairs: 'a bread', 'breads', 'some milks', 'There are some meat', 'a apple'. 'manty' is used as plural (some manty) — accept 'mantys' without correcting."
+  },
+  "lso_module_title": {
+    "ru": "Казахская кухня и кафе",
+    "kk": "Қазақ асханасы және кафе"
+  }
+}

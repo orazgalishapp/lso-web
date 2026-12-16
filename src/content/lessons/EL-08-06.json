@@ -1,0 +1,207 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_08_06",
+  "lso_module": "EL-08",
+  "lso_lesson": "EL-08-06",
+  "level": "A1",
+  "lesson_number": 54,
+  "title_en": "Sam's First Dastarkhan",
+  "objective_ru": "Повторение блока: вы готовите угощение для гостей — что есть и чего нет, сколько нужно купить, что вы купили, и угощаете гостей.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Are there any [baursaks]? There is not any [tea]!",
+      "slot_values": [
+        "baursaks",
+        "apples",
+        "eggs",
+        "potatoes",
+        "onions",
+        "carrots",
+        "tomatoes",
+        "manty",
+        "biscuits",
+        "bread",
+        "meat",
+        "rice",
+        "milk",
+        "tea",
+        "kumys",
+        "water",
+        "cheese",
+        "sugar",
+        "butter",
+        "kazy",
+        "soup"
+      ],
+      "semantic_note": "Review of lesson 50."
+    },
+    {
+      "chunk_en": "How many [guests] are there? How much [tea] do we need?",
+      "slot_values": [
+        "guests",
+        "cups",
+        "plates",
+        "tea",
+        "milk",
+        "meat"
+      ],
+      "semantic_note": "Review of lesson 51."
+    },
+    {
+      "chunk_en": "I bought a [cake]. The [cake] is [very sweet].",
+      "slot_values": [
+        "cake",
+        "melon",
+        "chicken",
+        "very sweet",
+        "too big",
+        "great"
+      ],
+      "semantic_note": "Review of lesson 52."
+    },
+    {
+      "chunk_en": "Would you like some [tea]? Yes, please. / No, thank you.",
+      "slot_values": [
+        "bread",
+        "meat",
+        "rice",
+        "milk",
+        "tea",
+        "kumys",
+        "water",
+        "cheese",
+        "sugar",
+        "butter",
+        "kazy",
+        "soup",
+        "baursaks",
+        "manty"
+      ],
+      "semantic_note": "Review of lesson 34 with food."
+    },
+    {
+      "chunk_en": "Can I have [a cup of tea], please?",
+      "slot_values": [
+        "a cup of tea",
+        "some bread",
+        "a piece of cake",
+        "some salt"
+      ],
+      "semantic_note": "Review of lesson 53 at home."
+    },
+    {
+      "chunk_en": "It is delicious! Thank you!",
+      "semantic_note": "Compliment to the cook; 'delicious' was passive in lesson 49 and is now active."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a host"
+    },
+    {
+      "chunk_en": "a guest"
+    },
+    {
+      "chunk_en": "Help yourself!"
+    },
+    {
+      "chunk_en": "Enjoy!"
+    },
+    {
+      "chunk_en": "the recipe"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "daily_routine"
+    ],
+    "fallback": {
+      "interests": "plan Sam's dinner",
+      "daily_routine": "plan a family dinner"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Hosting guests: planning a dinner, checking what there is, deciding how much to buy, then the dinner itself — offering food and asking for things at the table. The student plans a real dinner for their family or friends, or helps Sam."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Dana, Madina, Timur — dinner at my flat on Saturday!",
+      "Timur: Are there any baursaks?",
+      "Sam: Yes! I made them. But there is not any kumys.",
+      "Dana: How many guests are there?",
+      "Sam: Four. I bought a big chicken and a cake. The cake is very sweet!",
+      "Madina: Can I have a cup of tea, please?",
+      "Sam: Of course! Would you like some baursaks?",
+      "Madina: Yes, please. Mm — it is delicious!"
+    ],
+    "context_ru": "Сэм первый раз сам принимает гостей: баурсаки по рецепту Сауле, курица и торт.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "baursaks made by a British guest",
+    "tea with milk for guests",
+    "a dinner at a flat in Astana"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What did you do [at the weekend]?",
+      "from_lesson": "UIL_EL_07_05"
+    },
+    {
+      "chunk_en": "Did you [see the match]?",
+      "from_lesson": "UIL_EL_07_04"
+    },
+    {
+      "chunk_en": "Would you like [some tea]?",
+      "from_lesson": "UIL_EL_05_04"
+    },
+    {
+      "chunk_en": "We need [two kilos] of [meat]",
+      "from_lesson": "UIL_EL_08_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from blocks 6–8.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Казахская кухня и кафе» закончен! Дальше — «Поездка Тимура»: «I have just arrived», «Have you ever been to…?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_module_title": {
+    "ru": "Казахская кухня и кафе",
+    "kk": "Қазақ асханасы және кафе"
+  }
+}

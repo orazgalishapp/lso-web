@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_08_05",
+  "lso_module": "EL-08",
+  "lso_lesson": "EL-08-05",
+  "level": "A1",
+  "lesson_number": 53,
+  "title_en": "A Bowl of Soup, Please",
+  "objective_ru": "Вы научитесь заказывать в кафе: «Can I have a bowl of soup, please?», «I would like a cup of tea», «Is there any meat in it?», «Can we have the bill, please?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Can I have [a bowl of soup], please?",
+      "slot_values": [
+        "a bowl of soup",
+        "a cup of tea",
+        "a glass of water",
+        "a piece of cake",
+        "a plate of manty",
+        "a bottle of water"
+      ],
+      "l1_interference": {
+        "ru": "'Give me soup' (из «дайте суп») — too direct in English. Target: Can I have…, please?",
+        "kk": "'Маған сорпа беріңізші' -> 'Give me soup'. Model: Can I have a bowl of soup, please?"
+      }
+    },
+    {
+      "chunk_en": "I would like [a cup of tea] with [milk]",
+      "slot_values": [
+        "a cup of tea",
+        "a cup of coffee",
+        "a glass of juice",
+        "milk",
+        "lemon",
+        "sugar"
+      ],
+      "semantic_note": "Recycles I would like (lesson 34) with containers."
+    },
+    {
+      "chunk_en": "Is there any [meat] in it?",
+      "slot_values": [
+        "meat",
+        "sugar",
+        "milk",
+        "cheese",
+        "onion"
+      ],
+      "semantic_note": "For food preferences or allergies; recycles any from lesson 50."
+    },
+    {
+      "chunk_en": "Anything else? / No, thank you. That is all.",
+      "l1_interference": {
+        "ru": "'No, that is everything' / 'It is all'. Target: That is all."
+      }
+    },
+    {
+      "chunk_en": "Can we have the bill, please?",
+      "l1_interference": {
+        "ru": "'Give us the check' / 'Can we have a bill?' — the bill (our bill)."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the menu"
+    },
+    {
+      "chunk_en": "a waiter"
+    },
+    {
+      "chunk_en": "a table for two"
+    },
+    {
+      "chunk_en": "Are you ready to order?"
+    },
+    {
+      "chunk_en": "Enjoy your meal!"
+    },
+    {
+      "chunk_en": "the bill"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "order Kazakh dishes from a simple cafe menu"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Ordering in a cafe or a canteen: Assel is the waiter, the student orders for one or two people, asks what is in a dish, and asks for the bill. Use a short invented menu with prices in tenge (examples only). The student never gives card details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Waiter: Are you ready to order?",
+      "Madina: Can I have a bowl of soup and a salad, please? Is there any meat in the soup?",
+      "Waiter: No, there is not.",
+      "Sam: I would like a plate of manty and a cup of tea with milk.",
+      "Waiter: Anything else?",
+      "Sam: No, thank you. That is all.",
+      "Madina: …Can we have the bill, please?"
+    ],
+    "context_ru": "Сэм и Мадина обедают в кафе возле университета; Мадина спрашивает, есть ли в супе мясо.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a cafe near the university",
+    "manty and tea with milk",
+    "prices in tenge"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I would like [a cup of tea]",
+      "from_lesson": "UIL_EL_05_04"
+    },
+    {
+      "chunk_en": "There is not any [bread]",
+      "from_lesson": "UIL_EL_08_02"
+    },
+    {
+      "chunk_en": "Thank you for your help!",
+      "from_lesson": "UIL_EL_05_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite requests or some/any.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока: Сэм зовёт друзей на свой первый дастархан — покупки, рецепт, «Would you like some…?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Polite requests: 'Can I have…?' and 'I would like…' are both correct — do not 'correct' one into the other. Repairs: 'Give me…', 'It is all', 'a bill'. PRIVACY: no card numbers; 'Cash or card?' is passive."
+  },
+  "lso_module_title": {
+    "ru": "Казахская кухня и кафе",
+    "kk": "Қазақ асханасы және кафе"
+  }
+}
