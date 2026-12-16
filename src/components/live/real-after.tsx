@@ -33,6 +33,8 @@ const T = {
     receivedDone: "Вы подтвердили получение",
     rating: "Оценка ученика",
     noRating: "Ученик ещё не оценил урок.",
+    quiz: "Квиз по уроку: лучший результат {score} из {total} (попыток: {n}).",
+    noQuiz: "Квиз по словам урока ученик получит на почту — результат появится здесь.",
     lessons: "К моим урокам",
     students: "Мои ученики",
   },
@@ -54,6 +56,8 @@ const T = {
     receivedDone: "Сіз алғаныңызды растадыңыз",
     rating: "Оқушының бағасы",
     noRating: "Оқушы сабақты әлі бағаламады.",
+    quiz: "Сабақ квизі: ең жақсы нәтиже {total} ішінен {score} (әрекет: {n}).",
+    noQuiz: "Сабақ сөздері бойынша квизді оқушы поштаға алады — нәтиже осында шығады.",
     lessons: "Менің сабақтарыма",
     students: "Менің оқушыларым",
   },
@@ -224,6 +228,9 @@ export function RealTutorAfter({ id, lang }: { id: string; lang: Locale }) {
             ) : (
               <p className="mt-2 text-sm text-muted-foreground">{t.noRating}</p>
             )}
+            <p className="mt-3 text-sm text-muted-foreground">
+              {b.quiz ? fill(t.quiz, { score: b.quiz.bestScore, total: b.quiz.total, n: b.quiz.attempts }) : t.noQuiz}
+            </p>
           </section>
         )}
 

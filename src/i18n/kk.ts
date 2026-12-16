@@ -572,6 +572,8 @@ const kk: Dictionary = {
       late: "кеш болдырмау",
       statuses: { booked: "Жоспарланған", in_progress: "Жүріп жатыр", completed: "Өтті", cancelled_by_student: "Оқушы болдырмады", cancelled_by_tutor: "Оқытушы болдырмады", cancelled_by_admin: "UiLearn болдырмады", no_show_student: "Оқушы келмеді", no_show_tutor: "Оқытушы келмеді", missed: "Ешкім келмеді", disputed: "Дау" },
       rateSoon: "Сабақты бағалау жақында қосылады",
+      practice: "Сөздер мен квиз",
+      quizScore: "Оқушы квизі: {score}/{total}",
       rateNow: "Сабақты бағалау",
       rateEdit: "Өзгерту",
       notRated: "Оқушы сабақты әлі бағаламады",

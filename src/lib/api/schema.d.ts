@@ -673,6 +673,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/bookings/{bookingId}/quiz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Student — the result of the lesson's practice quiz
+         * @description The website builds the quiz from the lesson's words (marked in class and the plan's vocabulary) and the
+         *     mistakes marked in it. Only the student, only a `completed` lesson (`422 lesson_not_completed`). Keeps the
+         *     last and the best score. On the first try, the sentences answered wrong are added to the student's mistakes
+         *     (source `exercise`), so they count in the weak spots.
+         */
+        put: operations["saveLessonQuiz"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/bookings/{bookingId}/recording-consent": {
         parameters: {
             query?: never;
@@ -2241,7 +2264,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed";
+        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;
@@ -2765,6 +2788,15 @@ export interface components {
             } | null;
             /** @description This student may rate (or change the rating) now */
             canRate: boolean;
+            /** @description The student's practice quiz of this lesson (last and best score); both people see it */
+            quiz: null | {
+                score: number;
+                total: number;
+                bestScore: number;
+                attempts: number;
+                /** Format: date-time */
+                updatedAt: string;
+            };
             /** Format: date-time */
             cancelledAt: string | null;
             lateCancel: boolean;
@@ -3637,7 +3669,7 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`) */
+        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`, `lesson_not_completed`) */
         Unprocessable: {
             headers: {
                 [name: string]: unknown;
@@ -4699,6 +4731,55 @@ export interface operations {
                     stars: number;
                     tags?: components["schemas"]["RatingTag"][];
                     comment?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Booking"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    saveLessonQuiz: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                bookingId: components["parameters"]["BookingId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    score: number;
+                    total: number;
+                    missed?: ({
+                        /** @constant */
+                        kind: "word";
+                        en: string;
+                        tr: string;
+                    } | {
+                        /** @constant */
+                        kind: "mistake";
+                        tag: string;
+                        wrong: string;
+                        right: string;
+                    })[];
                 };
             };
         };

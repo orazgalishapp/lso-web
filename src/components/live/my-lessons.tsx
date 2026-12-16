@@ -554,6 +554,15 @@ function Past({
             ) : l.myRole === "tutor" && l.status === "completed" ? (
               <span className="text-xs text-muted-foreground">{t.notRated}</span>
             ) : null}
+            {l.myRole === "student" && l.status === "completed" && (
+              <Link href={`${href(lang, "/app/lessons/practice")}?id=${l.id}`} className="text-sm font-medium text-brand hover:underline">
+                {t.practice}
+                {l.quiz ? ` · ${l.quiz.bestScore}/${l.quiz.total}` : ""}
+              </Link>
+            )}
+            {l.myRole === "tutor" && l.quiz && (
+              <span className="text-xs text-muted-foreground">{fill(t.quizScore, { score: l.quiz.bestScore, total: l.quiz.total })}</span>
+            )}
             {l.myRole === "tutor" && l.status === "completed" && (
               <Link href={href(lang, `/tutor/lessons/${l.id}/after`)} className="text-sm font-medium text-brand hover:underline">
                 {t.summary}

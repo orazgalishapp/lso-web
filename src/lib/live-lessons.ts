@@ -232,6 +232,7 @@ export function lessonView(l: LiveLesson, lang: Locale) {
     /** Real lessons: the student's rating (both see it) and whether the student may still rate. */
     ratingFull: null as Booking["rating"] | null,
     canRate: false,
+    quiz: null as Booking["quiz"] | null,
   };
 }
 
@@ -272,6 +273,7 @@ export function bookingLessonView(b: Booking, lang: Locale, now = Date.now()): L
     lateCancel: b.lateCancel,
     ratingFull: b.rating,
     canRate: b.canRate,
+    quiz: b.quiz,
   };
 }
 

@@ -569,6 +569,8 @@ const ru = {
       late: "поздняя отмена",
       statuses: { booked: "Запланирован", in_progress: "Идёт", completed: "Состоялся", cancelled_by_student: "Отменён учеником", cancelled_by_tutor: "Отменён преподавателем", cancelled_by_admin: "Отменён UiLearn", no_show_student: "Ученик не пришёл", no_show_tutor: "Преподаватель не пришёл", missed: "Никто не пришёл", disputed: "Спор" },
       rateSoon: "Оценка уроков появится скоро",
+      practice: "Слова и квиз",
+      quizScore: "Квиз ученика: {score}/{total}",
       rateNow: "Оценить урок",
       rateEdit: "Изменить",
       notRated: "Ученик ещё не оценил урок",

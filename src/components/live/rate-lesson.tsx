@@ -162,8 +162,8 @@ export const RATING_TAGS: Record<string, { ru: string; kk: string }> = {
 };
 
 const R = {
-  ru: { closed: "Оценить урок можно в течение 7 дней после него.", notes: "Конспект урока", edit: "Изменить оценку", yours: "Ваша оценка" },
-  kk: { closed: "Сабақты одан кейін 7 күн ішінде бағалауға болады.", notes: "Сабақ конспектісі", edit: "Бағаны өзгерту", yours: "Сіздің бағаңыз" },
+  ru: { closed: "Оценить урок можно в течение 7 дней после него.", practice: "Слова и квиз урока", notes: "Конспект урока", edit: "Изменить оценку", yours: "Ваша оценка" },
+  kk: { closed: "Сабақты одан кейін 7 күн ішінде бағалауға болады.", practice: "Сабақтың сөздері мен квизі", notes: "Сабақ конспектісі", edit: "Бағаны өзгерту", yours: "Сіздің бағаңыз" },
 };
 
 /**
@@ -231,8 +231,11 @@ export function RealRateLesson({ id, lang, t, complaint }: { id: string; lang: L
         <CheckCircle2Icon className="mx-auto size-14 text-mint" />
         <p className="mt-4 text-lg font-semibold">{t.thanks}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <Link href={`${href(lang, "/app/lessons/practice")}?id=${id}`} className={buttonVariants({ size: "lg" })}>
+            {r.practice}
+          </Link>
           {notesLink}
-          <Link href={href(lang, "/app/lessons")} className={buttonVariants({ size: "lg" })}>
+          <Link href={href(lang, "/app/lessons")} className={buttonVariants({ variant: "outline", size: "lg" })}>
             {t.myLessons}
           </Link>
         </div>
