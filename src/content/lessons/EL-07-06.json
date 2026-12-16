@@ -1,0 +1,196 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_07_06",
+  "lso_module": "EL-07",
+  "lso_lesson": "EL-07-06",
+  "level": "A1",
+  "lesson_number": 48,
+  "title_en": "Quiz Night: Famous Kazakhstanis",
+  "objective_ru": "Повторение блока: вечер квиза — вы задаёте и отвечаете на вопросы о прошлом: «Who wrote…?», «When did he fly to space?», «He did not… — he…», — и рассказываете о своём прошлом.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Who [wrote the Book of Words]?",
+      "slot_values": [
+        "wrote the Book of Words",
+        "flew to space in 1991",
+        "won gold in London",
+        "sang in China",
+        "wrote the kui Saryarka"
+      ],
+      "l1_interference": {
+        "ru": "'Who did write…?' — when who is the subject, no did: Who wrote…?"
+      },
+      "semantic_note": "Answers: Abai; Tokhtar Aubakirov; Olga Rypakova; Dimash; Kurmangazy."
+    },
+    {
+      "chunk_en": "When did [he] [fly to space]?",
+      "slot_values": [
+        "he",
+        "she",
+        "Dimash",
+        "fly to space",
+        "go to China",
+        "win the medal",
+        "begin to sing"
+      ],
+      "semantic_note": "Review of lesson 47 order: When + did + person + base verb."
+    },
+    {
+      "chunk_en": "[Abai] was born in [1845]",
+      "slot_values": [
+        "Abai",
+        "Golovkin",
+        "Dimash",
+        "1845",
+        "1982",
+        "1994"
+      ],
+      "semantic_note": "Review of lesson 44."
+    },
+    {
+      "chunk_en": "He did not [fly in 1961]. He flew in [1991].",
+      "slot_values": [
+        "fly in 1961",
+        "win gold",
+        "go to Russia",
+        "1991",
+        "silver"
+      ],
+      "semantic_note": "Review of lesson 45."
+    },
+    {
+      "chunk_en": "Did you [know that]? Yes, I did. / No, I did not.",
+      "slot_values": [
+        "know that",
+        "read Abai at school",
+        "see the show"
+      ],
+      "semantic_note": "Review of lesson 46."
+    },
+    {
+      "chunk_en": "I [went to school] in [Almaty]",
+      "slot_values": [
+        "went to school",
+        "grew up",
+        "began to work",
+        "learned to swim",
+        "Almaty",
+        "a village",
+        "Taraz"
+      ],
+      "semantic_note": "The student's own past: life events, never the year of birth."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a team"
+    },
+    {
+      "chunk_en": "points"
+    },
+    {
+      "chunk_en": "the winner"
+    },
+    {
+      "chunk_en": "the right answer"
+    },
+    {
+      "chunk_en": "Well done!"
+    },
+    {
+      "chunk_en": "the Book of Words"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "use the characters' life stories",
+      "interests": "use the quiz facts"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A quiz night at the English club: two teams ask and answer questions about famous Kazakhstanis (only the FACTS), correct false statements, then each player tells two true facts and one false fact about their own past for the others to guess."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Last question! Who wrote the Book of Words?",
+      "Dana: Abai! He was born in 1845.",
+      "Sam: Correct! And when did Tokhtar Aubakirov fly to space?",
+      "Timur: In 1961!",
+      "Dana: No! He did not fly in 1961 — that was Gagarin. He flew in 1991.",
+      "Sam: Dana's team wins!",
+      "Timur: I did not know that…"
+    ],
+    "context_ru": "Вечер квиза в английском клубе: команда Даны против команды Тимура.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the Book of Words (Қара сөздер) by Abai",
+    "Kurmangazy's kui Saryarka",
+    "Baikonur"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What did you do [at the weekend]?",
+      "from_lesson": "UIL_EL_07_05"
+    },
+    {
+      "chunk_en": "We were [at a cafe] [on Saturday]",
+      "from_lesson": "UIL_EL_06_01"
+    },
+    {
+      "chunk_en": "Can I leave a message?",
+      "from_lesson": "UIL_EL_06_06"
+    },
+    {
+      "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+      "from_lesson": "UIL_EL_05_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from blocks 5–7.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Известные люди Казахстана» закончен! Дальше — «Казахская кухня и кафе»: «some / any», «How much / How many», заказ в кафе.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar except 'Who wrote…?' (subject question, no did). FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). In the 'two truths and a lie' game the student's facts stay general (school, city, hobbies) — never addresses, workplaces by name or years of birth."
+  },
+  "lso_module_title": {
+    "ru": "Известные люди Казахстана",
+    "kk": "Қазақстанның танымал адамдары"
+  }
+}

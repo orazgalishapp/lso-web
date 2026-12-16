@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_07_05",
+  "lso_module": "EL-07",
+  "lso_lesson": "EL-07-05",
+  "level": "A1",
+  "lesson_number": 47,
+  "title_en": "What Did You Do at the Weekend?",
+  "objective_ru": "Вы научитесь спрашивать и рассказывать о выходных — «What did you do at the weekend?», «Where did you go?» — реагировать «Lucky you!» / «Oh no! That is a shame» и говорить make/do: «I made dinner», «I did my homework».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What did you do [at the weekend]?",
+      "slot_values": [
+        "at the weekend",
+        "yesterday",
+        "last night",
+        "on Saturday",
+        "after work"
+      ],
+      "l1_interference": {
+        "ru": "'What you did?' / 'What did you did?'. Target: What + did + you + do?",
+        "kk": "'Демалыста не істедің?' -> 'Weekend what you did?'. Model: What did you do at the weekend?"
+      }
+    },
+    {
+      "chunk_en": "Where did you [go]?",
+      "slot_values": [
+        "go",
+        "have dinner",
+        "meet your friends",
+        "buy it",
+        "see the film"
+      ],
+      "l1_interference": {
+        "ru": "'Where you went?' / 'Where did you went?'."
+      }
+    },
+    {
+      "chunk_en": "I made [dinner] and did [my homework]",
+      "slot_values": [
+        "dinner",
+        "a cake",
+        "plov",
+        "breakfast",
+        "my homework",
+        "the shopping",
+        "the cleaning",
+        "some sport"
+      ],
+      "l1_interference": {
+        "ru": "'I did dinner', 'I made my homework' — both are «делать». make = cook/create (dinner, a cake, tea); do = tasks and activities (homework, the shopping, sport).",
+        "kk": "'жасадым / істедім' both -> 'did'. Model: made dinner, did homework."
+      }
+    },
+    {
+      "chunk_en": "Lucky you! / That sounds great!",
+      "semantic_note": "Reaction to good news."
+    },
+    {
+      "chunk_en": "Oh no! That is a shame. / I am sorry to hear that.",
+      "l1_interference": {
+        "ru": "'It is pity' / 'What a pity!' (OK, passive). Target: That is a shame / I am sorry to hear that — for small bad news (rain, a cancelled concert, a cold)."
+      },
+      "semantic_note": "Only for small everyday problems. If the student shares serious bad news (illness, a death), Assel answers kindly in L1 in one sentence and does not drill phrases on it."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "How was your weekend?"
+    },
+    {
+      "chunk_en": "a cold"
+    },
+    {
+      "chunk_en": "It rained."
+    },
+    {
+      "chunk_en": "What a pity!"
+    },
+    {
+      "chunk_en": "a shame"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "weekend"
+    ],
+    "fallback": {
+      "weekend": "if the student does not want to talk about their weekend, use Sam's and Madina's weekends"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Monday small talk about the weekend: colleagues, classmates, a phone call with a friend. Good and bad small news; the student asks Wh- questions, tells their real weekend and reacts to the other person's news."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Hi, Sam! What did you do at the weekend?",
+      "Sam: I went to Burabay with Timur! We made plov by the lake.",
+      "Madina: Lucky you! I did my homework all weekend. And I had a cold.",
+      "Sam: Oh no! That is a shame. Where did you get the cold?",
+      "Madina: At the concert, I think. We walked home at midnight!"
+    ],
+    "context_ru": "Мадина и Сэм пересекаются в английском клубе: у Сэма были прекрасные выходные, у Мадины — простуда и учёба.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "plov by a lake in Burabay",
+    "homework all weekend",
+    "a cold in December"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Did you [see the match]?",
+      "from_lesson": "UIL_EL_07_04"
+    },
+    {
+      "chunk_en": "First, we [walked in the park]",
+      "from_lesson": "UIL_EL_06_05"
+    },
+    {
+      "chunk_en": "How was [the concert]?",
+      "from_lesson": "UIL_EL_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about Wh- question order or -ed.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока: вечер квиза «Известные казахстанцы» — вопросы, факты, «Who wrote…?», «When did he…?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Wh- questions with did; make/do collocations only as listed. Sympathy phrases only for small news (see semantic_note). Repairs: 'What you did?', 'Where did you went?', 'I did dinner', 'I made my homework', 'It is pity'."
+  },
+  "lso_module_title": {
+    "ru": "Известные люди Казахстана",
+    "kk": "Қазақстанның танымал адамдары"
+  }
+}

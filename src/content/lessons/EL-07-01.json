@@ -1,0 +1,225 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_07_01",
+  "lso_module": "EL-07",
+  "lso_lesson": "EL-07-01",
+  "level": "A1",
+  "lesson_number": 43,
+  "title_en": "Dimash Went to China",
+  "objective_ru": "Вы научитесь говорить о прошлом с неправильными глаголами — «went», «sang», «became», «won» — и о странах и национальностях: «He went to China. Chinese people love him».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Dimash] went to [China] in [2017]",
+      "slot_values": [
+        "Dimash",
+        "Golovkin",
+        "Abai",
+        "Tokhtar Aubakirov",
+        "Olga Rypakova",
+        "my grandmother",
+        "my father",
+        "my friend",
+        "China",
+        "Russia",
+        "Turkey",
+        "the USA",
+        "Britain",
+        "Germany",
+        "Korea",
+        "Japan",
+        "2017",
+        "1991",
+        "2012",
+        "last year"
+      ],
+      "l1_interference": {
+        "ru": "'Dimash goed to China' / 'Dimash go to China in 2017' — go is special: went. 'in 2017' — years take in.",
+        "kk": "'Димаш 2017 жылы Қытайға барды' -> 'Dimash 2017 China went'. Model: Dimash went to China in 2017 — who, went, where, when."
+      }
+    },
+    {
+      "chunk_en": "He [sang] on [a TV show]",
+      "slot_values": [
+        "sang",
+        "won",
+        "became famous",
+        "had a concert",
+        "met his fans",
+        "a TV show",
+        "a big stage"
+      ],
+      "semantic_note": "Key irregular forms of the block: go-went, sing-sang, become-became, win-won, have-had, meet-met, see-saw, write-wrote, fly-flew, make-made."
+    },
+    {
+      "chunk_en": "[Chinese] people love [his songs]",
+      "slot_values": [
+        "Chinese",
+        "Russian",
+        "Turkish",
+        "American",
+        "British",
+        "German",
+        "Korean",
+        "Japanese",
+        "Kazakh",
+        "his songs",
+        "her music",
+        "Kazakh food",
+        "the dombra"
+      ],
+      "l1_interference": {
+        "ru": "'chinese', 'kazakh' — nationalities take a capital letter in English. 'Chinas people' / 'China people' -> Chinese people.",
+        "kk": "'Қытай халқы' -> 'China people'. Model: Chinese people: the nationality word."
+      }
+    },
+    {
+      "chunk_en": "I went to [Turkey] [last year]",
+      "slot_values": [
+        "China",
+        "Russia",
+        "Turkey",
+        "the USA",
+        "Britain",
+        "Germany",
+        "Korea",
+        "Japan",
+        "Almaty",
+        "Astana",
+        "the mountains",
+        "my grandmother's house",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last year",
+        "in 2017",
+        "in 1991",
+        "two years ago"
+      ],
+      "semantic_note": "The student's own past: trips, visits. Recycles 'last year', 'two years ago'."
+    },
+    {
+      "chunk_en": "I saw [Dimash] on TV",
+      "slot_values": [
+        "Dimash",
+        "Golovkin",
+        "Abai",
+        "Tokhtar Aubakirov",
+        "Olga Rypakova",
+        "my grandmother",
+        "my father",
+        "my friend",
+        "a good film",
+        "the match",
+        "the concert"
+      ],
+      "l1_interference": {
+        "ru": "'I seed' / 'I see him yesterday'. see -> saw."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "famous"
+    },
+    {
+      "chunk_en": "a fan"
+    },
+    {
+      "chunk_en": "a TV show"
+    },
+    {
+      "chunk_en": "a stage"
+    },
+    {
+      "chunk_en": "abroad"
+    },
+    {
+      "chunk_en": "the world"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "talk about famous Kazakhstanis and the characters' trips"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about famous Kazakhstanis abroad and about the student's own trips: a fan talking about a singer, a quiz, a chat about travelling. Only athletes, artists, writers and the cosmonaut from the FACTS — never politicians. The student says what they did and saw."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Dana, why do Chinese people love Dimash?",
+      "Dana: He went to China in 2017. He sang on a TV show, and he became very famous!",
+      "Sam: Wow. Did he win?",
+      "Dana: He did not win — but everybody loved him! I saw the show on YouTube ten times.",
+      "Sam: Ten times?!",
+      "Dana: OK… twenty."
+    ],
+    "context_ru": "Сэм готовит квиз «Известные казахстанцы» для английского клуба и спрашивает Дану про Димаша.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Dimash in China in 2017",
+    "Kazakh singers abroad",
+    "a trip to Turkey or China"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Yesterday I [watched a film]",
+      "from_lesson": "UIL_EL_06_04"
+    },
+    {
+      "chunk_en": "I was [at home] [last night]",
+      "from_lesson": "UIL_EL_06_01"
+    },
+    {
+      "chunk_en": "I really like [boxing]",
+      "from_lesson": "UIL_EL_02_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -ed or was/were.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — история жизни: «He was born in Karaganda», «He became a boxer», «She won a gold medal».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Teach about 8 irregular forms by use, not a list: went, saw, sang, became, won, had, met, made. 'Did' appears in the episode as passive input (lessons 45–46). FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). Repairs: 'goed', 'I seed', 'chinese people', 'China people', '2017 in'."
+  },
+  "lso_module_title": {
+    "ru": "Известные люди Казахстана",
+    "kk": "Қазақстанның танымал адамдары"
+  }
+}

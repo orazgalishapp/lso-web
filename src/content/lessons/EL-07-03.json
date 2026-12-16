@@ -1,0 +1,190 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_07_03",
+  "lso_module": "EL-07",
+  "lso_lesson": "EL-07-03",
+  "level": "A1",
+  "lesson_number": 45,
+  "title_en": "He Did Not Win Gold",
+  "objective_ru": "Вы научитесь говорить, чего не было: «He did not win gold — he won silver», «I did not go to the party», — и исправлять неверные факты.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "He did not [win gold]",
+      "slot_values": [
+        "win gold",
+        "go to China",
+        "sing in English",
+        "fly to space",
+        "write a novel"
+      ],
+      "l1_interference": {
+        "ru": "'He did not won' / 'He didn't saw' — after did not: the base verb (win, go, see). The past is already in 'did'.",
+        "kk": "'Ол алтын алмады' -> 'He not won gold'. Model: He did not win gold: did not + win."
+      }
+    },
+    {
+      "chunk_en": "He did not [win gold]. He won [silver].",
+      "slot_values": [
+        "win gold",
+        "go to Russia",
+        "fly in 1961",
+        "gold",
+        "silver",
+        "China",
+        "1991"
+      ],
+      "semantic_note": "Correcting a wrong fact: negative + the right fact in the past."
+    },
+    {
+      "chunk_en": "I did not [go to the party] [last night]",
+      "slot_values": [
+        "go to the party",
+        "see the match",
+        "have breakfast",
+        "meet my friends",
+        "watch the news",
+        "make dinner",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last year",
+        "in 2017",
+        "in 1991",
+        "two years ago"
+      ],
+      "l1_interference": {
+        "ru": "'I not went' / 'I was not go'. Target: I did not go."
+      }
+    },
+    {
+      "chunk_en": "I did not [have time], so I [stayed at home]",
+      "slot_values": [
+        "have time",
+        "have money",
+        "feel well",
+        "stayed at home",
+        "watched TV",
+        "went to bed early"
+      ],
+      "semantic_note": "Recycles 'so' from lesson 39."
+    },
+    {
+      "chunk_en": "[My grandmother] did not [speak English]",
+      "slot_values": [
+        "My grandmother",
+        "My father",
+        "Abai",
+        "My teacher",
+        "speak English",
+        "have a phone",
+        "go abroad"
+      ],
+      "l1_interference": {
+        "ru": "'She did not spoke', 'She didn't speaks'. did not never takes -s or -ed after it."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "That is not true."
+    },
+    {
+      "chunk_en": "Actually,…"
+    },
+    {
+      "chunk_en": "a mistake"
+    },
+    {
+      "chunk_en": "didn't"
+    },
+    {
+      "chunk_en": "a silver medal"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "use the characters' weekends",
+      "interests": "use the quiz facts"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Correcting false facts and talking about what did not happen: a 'true or false' quiz with mistakes, a friend who got the story wrong, a weekend when plans failed. Assel says a false fact, the student corrects it with did not; the student also says what they did not do last week."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Question three: Golovkin won a gold medal in 2004. True or false?",
+      "Timur: False! He did not win gold. He won silver.",
+      "Sam: Question four: Gagarin flew to space from Baikonur in 1991.",
+      "Dana: False! He did not fly in 1991. He flew in 1961.",
+      "Gulnar: In 1991 Tokhtar Aubakirov flew to space. I saw it on TV!"
+    ],
+    "context_ru": "Сэм проверяет квиз «правда или ложь» на семье — даже бабушка Гульнар звонит по видео.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Golovkin's silver medal, 2004",
+    "Gagarin and Baikonur, 1961",
+    "Tokhtar Aubakirov, 1991"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Golovkin] was born in [Karaganda] in [1982]",
+      "from_lesson": "UIL_EL_07_02"
+    },
+    {
+      "chunk_en": "I could not [find a taxi]",
+      "from_lesson": "UIL_EL_06_03"
+    },
+    {
+      "chunk_en": "I was not [at work] [on Monday]",
+      "from_lesson": "UIL_EL_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about base verb after can/could or past forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вопросы: «Did you see the match?» — «Yes, I did / No, I did not».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). The contraction didn't is passive only (uncontracted first). Repairs: 'did not won', 'I not went', 'I was not go', 'She did not spoke'."
+  },
+  "lso_module_title": {
+    "ru": "Известные люди Казахстана",
+    "kk": "Қазақстанның танымал адамдары"
+  }
+}

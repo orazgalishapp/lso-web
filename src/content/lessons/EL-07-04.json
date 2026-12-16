@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_07_04",
+  "lso_module": "EL-07",
+  "lso_lesson": "EL-07-04",
+  "level": "A1",
+  "lesson_number": 46,
+  "title_en": "Did You See the Match?",
+  "objective_ru": "Вы научитесь спрашивать о прошлом: «Did you see the match?» — «Yes, I did / No, I did not», «Did he win?», — и отличать «Did you…?» от «Were you…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Did you [see the match]?",
+      "slot_values": [
+        "see the match",
+        "go to the concert",
+        "watch the news",
+        "have a good weekend",
+        "meet Sam",
+        "make dinner"
+      ],
+      "l1_interference": {
+        "ru": "'Did you saw…?' / 'Did you went…?' — after Did: the base verb. 'You saw the match?' — intonation only.",
+        "kk": "'Матчты көрдің бе?' -> 'You saw match?'. Model: Did you see the match? — Did first, then see."
+      }
+    },
+    {
+      "chunk_en": "Yes, I did. / No, I did not.",
+      "l1_interference": {
+        "ru": "'Yes, I saw' (OK but not the short answer) / 'Yes, I was' after Did. Did → did; Were → was."
+      }
+    },
+    {
+      "chunk_en": "Did [he] [win]?",
+      "slot_values": [
+        "he",
+        "she",
+        "they",
+        "Golovkin",
+        "Dimash",
+        "win",
+        "sing",
+        "go to China",
+        "come back"
+      ],
+      "l1_interference": {
+        "ru": "'Did he won?' / 'Does he win?' for the past."
+      }
+    },
+    {
+      "chunk_en": "Were you [at home]? / Did you [stay at home]?",
+      "slot_values": [
+        "at home",
+        "at the concert",
+        "tired",
+        "stay at home",
+        "go to the concert",
+        "feel tired"
+      ],
+      "semantic_note": "Contrast: was/were with places and adjectives; did with other verbs. 'Did you be…?' and 'Were you go…?' are the typical mix-ups."
+    },
+    {
+      "chunk_en": "Did you [have] a good [weekend]?",
+      "slot_values": [
+        "have",
+        "weekend",
+        "holiday",
+        "day",
+        "time"
+      ],
+      "semantic_note": "A friendly question; prepares lesson 47."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a match"
+    },
+    {
+      "chunk_en": "a fight"
+    },
+    {
+      "chunk_en": "the news"
+    },
+    {
+      "chunk_en": "a round"
+    },
+    {
+      "chunk_en": "Really?"
+    },
+    {
+      "chunk_en": "Lucky you!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "use Timur's boxing night and Dana's concert",
+      "interests": "use sport and music"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Asking about the past: friends on Monday asking about a match or a concert, an interview with a fan, a quiz where the student asks yes/no questions to guess a famous person. The student asks AND answers; real weekend answers welcome."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Did you see the fight last night?",
+      "Sam: No, I did not. Did Golovkin fight?",
+      "Timur: No — it was an old fight. My dad and I watched it on YouTube.",
+      "Sam: Did he win?",
+      "Timur: Yes, he did! In the third round.",
+      "Sam: Were you at home?",
+      "Timur: Yes, I was. Dad came to Astana for a week."
+    ],
+    "context_ru": "Понедельник, офис: Тимур полвечера смотрел с отцом старые бои Головкина.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "watching boxing with your father",
+    "a fight on YouTube",
+    "Monday morning at the office"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "He did not [win gold]",
+      "from_lesson": "UIL_EL_07_03"
+    },
+    {
+      "chunk_en": "Were you [at the concert]?",
+      "from_lesson": "UIL_EL_06_02"
+    },
+    {
+      "chunk_en": "Yes, I was. / No, I was not.",
+      "from_lesson": "UIL_EL_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about was/were or question word order.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «What did you do at the weekend?» и как посочувствовать: «Oh no! That is a shame».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Group by role (R12): questions first, then answers. Main contrast: Were you…? vs Did you…? — check the meaning before correcting (R3a). FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). Repairs: 'Did you saw', 'You saw…?', 'Yes, I was' after Did, 'Were you go…?', 'Did you be…?'."
+  },
+  "lso_module_title": {
+    "ru": "Известные люди Казахстана",
+    "kk": "Қазақстанның танымал адамдары"
+  }
+}

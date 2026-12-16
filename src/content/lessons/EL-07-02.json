@@ -1,0 +1,193 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_07_02",
+  "lso_module": "EL-07",
+  "lso_lesson": "EL-07-02",
+  "level": "A1",
+  "lesson_number": 44,
+  "title_en": "He Was Born in Karaganda",
+  "objective_ru": "Вы научитесь рассказывать историю жизни: «He was born in Karaganda in 1982», «He went to school…», «He became a boxer», «She won a gold medal», — и называть годы по-английски.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Golovkin] was born in [Karaganda] in [1982]",
+      "slot_values": [
+        "Golovkin",
+        "Dimash",
+        "Abai",
+        "Karaganda",
+        "Aktobe",
+        "Semey",
+        "1982",
+        "1994",
+        "1845"
+      ],
+      "l1_interference": {
+        "ru": "'He born in Karaganda' / 'He is born in…' (из «родился»). Target: was born. Years: 1982 = nineteen eighty-two, not 'one thousand nine hundred…'.",
+        "kk": "'Ол Қарағандыда туған' -> 'He born Karaganda'. Model: He was born in Karaganda: was born + in."
+      }
+    },
+    {
+      "chunk_en": "I was born in [Shymkent]",
+      "slot_values": [
+        "Almaty",
+        "Astana",
+        "Shymkent",
+        "Karaganda",
+        "Aktobe",
+        "a village",
+        "a small town"
+      ],
+      "semantic_note": "The student's own birthplace — city or 'a village' only. Do NOT ask for the student's year of birth (rule 6: no personal data beyond what is needed); years are only for famous people."
+    },
+    {
+      "chunk_en": "He [became a boxer] when he was [ten]",
+      "slot_values": [
+        "became a boxer",
+        "began boxing",
+        "began to sing",
+        "wrote his first poem",
+        "began to play the dombra",
+        "a boy",
+        "a girl",
+        "ten",
+        "a student"
+      ],
+      "l1_interference": {
+        "ru": "'He became boxer' — a/an before a job: became a boxer. 'He begun' -> began."
+      }
+    },
+    {
+      "chunk_en": "She won a [gold] medal in [2012]",
+      "slot_values": [
+        "gold",
+        "silver",
+        "bronze",
+        "2004",
+        "2012"
+      ],
+      "semantic_note": "Olga Rypakova: gold, London 2012. Golovkin: silver, Athens 2004."
+    },
+    {
+      "chunk_en": "[Nineteen eighty-two] / [two thousand and twelve]",
+      "slot_values": [
+        "nineteen eighty-two",
+        "nineteen ninety-one",
+        "nineteen ninety-four",
+        "two thousand and four",
+        "two thousand and twelve",
+        "two thousand and seventeen"
+      ],
+      "l1_interference": {
+        "ru": "'one thousand nine hundred eighty two' — too long; years before 2000 are said in pairs: nineteen eighty-two. 2012: two thousand and twelve (or twenty twelve)."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a medal"
+    },
+    {
+      "chunk_en": "the Olympic Games"
+    },
+    {
+      "chunk_en": "a champion"
+    },
+    {
+      "chunk_en": "a boxer"
+    },
+    {
+      "chunk_en": "a poet"
+    },
+    {
+      "chunk_en": "life"
+    },
+    {
+      "chunk_en": "grew up"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city"
+    ],
+    "fallback": {
+      "city": "if the student does not want to say where they were born, tell the life stories of Golovkin, Dimash and Abai"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Life stories: a quiz card about a famous Kazakhstani, a short biography for a school project, telling a new friend where you were born and what you did. Only the people in the FACTS. The student also tells a few facts about their own life (birthplace, school, first job) — never the year of birth."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Question one: this boxer was born in Karaganda in 1982.",
+      "Timur: GGG! Gennady Golovkin!",
+      "Sam: Yes! He began boxing when he was a boy.",
+      "Timur: And he won a silver medal at the Olympic Games in 2004.",
+      "Sam: Question two: she won a gold medal in London in 2012.",
+      "Dana: Olga Rypakova!"
+    ],
+    "context_ru": "Первая репетиция квиза: Сэм читает вопросы, Тимур отвечает про Головкина быстрее всех.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Gennady Golovkin from Karaganda",
+    "Olga Rypakova, London 2012",
+    "Abai, born near Semey"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Dimash] went to [China] in [2017]",
+      "from_lesson": "UIL_EL_07_01"
+    },
+    {
+      "chunk_en": "When I was [five], I could [swim]",
+      "from_lesson": "UIL_EL_06_03"
+    },
+    {
+      "chunk_en": "My birthday is on the [fifteenth] of [September]",
+      "from_lesson": "UIL_EL_01_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about irregular verbs or numbers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — что НЕ было: «He did not win gold — he won silver», «I did not go».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). Repairs: 'He born', 'He is born', 'became boxer', 'begun', long-form years. PRIVACY: the student's own year of birth is never asked; if the student offers it, accept the sentence and do not repeat it."
+  },
+  "lso_module_title": {
+    "ru": "Известные люди Казахстана",
+    "kk": "Қазақстанның танымал адамдары"
+  }
+}
