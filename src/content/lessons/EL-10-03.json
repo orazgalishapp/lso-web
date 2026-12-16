@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_10_03",
+  "lso_module": "EL-10",
+  "lso_lesson": "EL-10-03",
+  "level": "A1",
+  "lesson_number": 63,
+  "title_en": "It Will Be Great!",
+  "objective_ru": "Вы научитесь делать прогнозы и говорить мнение о будущем: «I think it will be great», «You will get the job», «It will not be easy», «Will it be difficult?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I think it will be [great]",
+      "slot_values": [
+        "great",
+        "difficult",
+        "interesting",
+        "fun",
+        "busy",
+        "cold",
+        "expensive"
+      ],
+      "l1_interference": {
+        "ru": "'I think it will great' (be is needed) / 'It will to be'. Target: will + be.",
+        "kk": "'Керемет болады деп ойлаймын' -> 'Great will be I think'. Model: I think it will be great."
+      }
+    },
+    {
+      "chunk_en": "You will [get the job]",
+      "slot_values": [
+        "get the job",
+        "love it",
+        "learn a lot",
+        "meet interesting people",
+        "be fine"
+      ],
+      "l1_interference": {
+        "ru": "'You will going to get' / 'You will gets' / 'You will getting' — after will: the base verb only."
+      }
+    },
+    {
+      "chunk_en": "It will not be [easy]",
+      "slot_values": [
+        "easy",
+        "boring",
+        "cheap",
+        "a problem"
+      ],
+      "semantic_note": "will not; won't is passive (uncontracted first)."
+    },
+    {
+      "chunk_en": "Will it be [difficult]?",
+      "slot_values": [
+        "difficult",
+        "cold tomorrow",
+        "busy",
+        "expensive",
+        "fun"
+      ],
+      "l1_interference": {
+        "ru": "'It will be difficult?' / 'Does it will be…?'. Target: Will it be…? — Yes, it will / No, it will not."
+      }
+    },
+    {
+      "chunk_en": "OK, I will [take it]!",
+      "slot_values": [
+        "take it",
+        "call them",
+        "try",
+        "send my CV tonight",
+        "go"
+      ],
+      "semantic_note": "will for a decision made now (contrast: going to = decided before). Recycles offers/promises from lesson 42."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "tomorrow"
+    },
+    {
+      "chunk_en": "in the future"
+    },
+    {
+      "chunk_en": "probably"
+    },
+    {
+      "chunk_en": "won't"
+    },
+    {
+      "chunk_en": "Don't worry!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "predict Dana's first job",
+      "interests": "predict the weather and the weekend"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Predictions and encouragement: a friend is nervous about a new job or an exam, a weather forecast for a trip, guessing what life will be like in ten years. The student makes real predictions and decides things on the spot."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: I am going to send my CV… but it will not be easy. Other people speak English very well.",
+      "Sam: Don't worry! You will get the job.",
+      "Dana: Will it be difficult?",
+      "Sam: A little. But I think it will be great — you will meet people from all over the world.",
+      "Dana: OK… I will send it now!"
+    ],
+    "context_ru": "Дана нервничает перед отправкой резюме; Сэм её подбадривает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "tourists from all over the world in Almaty",
+    "a first CV in English",
+    "a nervous evening before sending a CV"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Are you going to [apply for the job]?",
+      "from_lesson": "UIL_EL_10_02"
+    },
+    {
+      "chunk_en": "I will [tell him]",
+      "from_lesson": "UIL_EL_06_06"
+    },
+    {
+      "chunk_en": "I think [the mountains] are [more beautiful]",
+      "from_lesson": "UIL_EL_05_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about base verbs after modal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — советы: «You should be on time», «You should not talk too much», «What should I do?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. The main trap: 'I will going', 'You will gets', 'it will great'. If the student uses going to for a prediction with evidence ('It is going to snow'), accept it."
+  },
+  "lso_module_title": {
+    "ru": "Первая работа",
+    "kk": "Алғашқы жұмыс"
+  }
+}

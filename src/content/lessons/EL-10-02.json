@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_10_02",
+  "lso_module": "EL-10",
+  "lso_lesson": "EL-10-02",
+  "level": "A1",
+  "lesson_number": 62,
+  "title_en": "Are You Going to Apply?",
+  "objective_ru": "Вы научитесь спрашивать о планах: «Are you going to apply?» — «Yes, I am / No, I am not», «Where is she going to work?», «When are you going to start?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Are you going to [apply for the job]?",
+      "slot_values": [
+        "apply for the job",
+        "look for a job",
+        "work this summer",
+        "study abroad",
+        "take the job"
+      ],
+      "l1_interference": {
+        "ru": "'You are going to apply?' (intonation only) / 'Do you going to…?'. Target: Are you going to…?",
+        "kk": "'Жұмысқа өтініш бересің бе?' -> 'You apply job?'. Model: Are you going to apply for the job?"
+      }
+    },
+    {
+      "chunk_en": "Yes, I am. / No, I am not.",
+      "l1_interference": {
+        "ru": "'Yes, I going' / 'Yes, I do'. Short answer: Yes, I am."
+      }
+    },
+    {
+      "chunk_en": "Where is [she] going to work?",
+      "slot_values": [
+        "she",
+        "he",
+        "Madina",
+        "your brother",
+        "your friend"
+      ],
+      "l1_interference": {
+        "ru": "'Where she is going to work?'. Target: Where is she going to work?"
+      }
+    },
+    {
+      "chunk_en": "[She] is going to work [for a tour company]",
+      "slot_values": [
+        "She",
+        "He",
+        "My friend",
+        "My sister",
+        "in a hospital",
+        "at a school",
+        "in an office",
+        "at a hotel",
+        "in a shop",
+        "at home",
+        "in a bank",
+        "in a restaurant",
+        "for a tour company"
+      ]
+    },
+    {
+      "chunk_en": "When are you going to [start]?",
+      "slot_values": [
+        "start",
+        "finish",
+        "call them",
+        "send your CV",
+        "move"
+      ],
+      "semantic_note": "Answer with a time: in May, next week, after the exams."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "apply"
+    },
+    {
+      "chunk_en": "a CV"
+    },
+    {
+      "chunk_en": "a job advert"
+    },
+    {
+      "chunk_en": "part-time"
+    },
+    {
+      "chunk_en": "full-time"
+    },
+    {
+      "chunk_en": "an interview"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "work"
+    ],
+    "fallback": {
+      "work": "talk about Dana's job advert"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about a job advert and plans: friends discussing a part-time job, a parent asking about summer work, a student asking a classmate. The student asks AND answers with real plans."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Dana, I saw a job advert: a tour company needs an assistant with English.",
+      "Dana: Part-time? Are you going to send it to me?",
+      "Timur: I have just sent it. Are you going to apply?",
+      "Dana: Yes, I am! But… where is the office?",
+      "Timur: In the city centre. When are you going to send your CV?",
+      "Dana: Tonight. Sam is going to help me."
+    ],
+    "context_ru": "Тимур нашёл объявление: туркомпании в Алматы нужен помощник с английским.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a part-time job at a tour company",
+    "a job advert on Telegram",
+    "the city centre of Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am going to be [a doctor]",
+      "from_lesson": "UIL_EL_10_01"
+    },
+    {
+      "chunk_en": "Have you [packed your bag] yet?",
+      "from_lesson": "UIL_EL_09_02"
+    },
+    {
+      "chunk_en": "I have just [arrived]",
+      "from_lesson": "UIL_EL_09_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about question word order or short answers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — прогнозы: «It will be great!», «I think you will get the job».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Group by role (R12): questions first, then answers. Repairs: 'You are going to apply?', 'Do you going to…?', 'Yes, I do', 'Where she is going…?'."
+  },
+  "lso_module_title": {
+    "ru": "Первая работа",
+    "kk": "Алғашқы жұмыс"
+  }
+}

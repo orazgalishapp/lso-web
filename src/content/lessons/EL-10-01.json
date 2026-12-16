@@ -1,0 +1,199 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_10_01",
+  "lso_module": "EL-10",
+  "lso_lesson": "EL-10-01",
+  "level": "A1",
+  "lesson_number": 61,
+  "title_en": "I Am Going to Be a Doctor",
+  "objective_ru": "Вы научитесь говорить о планах и намерениях: «I am going to be a doctor», «She is going to work in a hospital», — и называть профессии: a teacher, an engineer, a journalist.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I am going to be [a doctor]",
+      "slot_values": [
+        "a doctor",
+        "a teacher",
+        "an engineer",
+        "a programmer",
+        "a driver",
+        "a dentist",
+        "a journalist",
+        "an actor",
+        "a manager",
+        "a waiter",
+        "a tour guide",
+        "a nurse"
+      ],
+      "l1_interference": {
+        "ru": "'I am going to be doctor' — a/an before a job. 'I going to be' — am is needed. 'I am going to doctor' — be is needed.",
+        "kk": "'Дәрігер болмақпын' -> 'I doctor will be'. Model: I am going to be a doctor: am + going to + be + a job."
+      }
+    },
+    {
+      "chunk_en": "She is going to work [in a hospital]",
+      "slot_values": [
+        "in a hospital",
+        "at a school",
+        "in an office",
+        "at a hotel",
+        "in a shop",
+        "at home",
+        "in a bank",
+        "in a restaurant",
+        "for a tour company"
+      ],
+      "l1_interference": {
+        "ru": "'She going to work' / 'She is go to work'. Target: is going to + verb."
+      }
+    },
+    {
+      "chunk_en": "[A driver] drives. [A teacher] teaches.",
+      "slot_values": [
+        "A driver",
+        "A teacher",
+        "A writer",
+        "A dancer",
+        "A singer",
+        "A player",
+        "drives",
+        "teaches",
+        "writes",
+        "dances",
+        "sings",
+        "plays"
+      ],
+      "semantic_note": "Word building: verb + -er (teach-teacher), -or (act-actor, direct-director), -ist (dentist, journalist, artist)."
+    },
+    {
+      "chunk_en": "I am not going to [work in an office]",
+      "slot_values": [
+        "work in an office",
+        "be a teacher",
+        "live in a big city",
+        "study at night"
+      ],
+      "l1_interference": {
+        "ru": "'I do not going to' / 'I am not go to'. Target: am not going to + verb."
+      }
+    },
+    {
+      "chunk_en": "What are you going to do [after university]?",
+      "slot_values": [
+        "after university",
+        "this summer",
+        "next year",
+        "after school",
+        "at the weekend"
+      ],
+      "l1_interference": {
+        "ru": "'What you are going to do?'. Target: What are you going to do…?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a job"
+    },
+    {
+      "chunk_en": "a career"
+    },
+    {
+      "chunk_en": "a hospital"
+    },
+    {
+      "chunk_en": "an office"
+    },
+    {
+      "chunk_en": "a dream"
+    },
+    {
+      "chunk_en": "-er / -or / -ist"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "talk about Dana and Madina's plans",
+      "interests": "talk about dream jobs"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Plans for the future: students talking about jobs after university, a parent asking a teenager, friends at a reunion. The student talks about real plans or a dream job; Assel offers job words."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Madina, what are you going to do after university?",
+      "Madina: I am going to be a doctor — a children's doctor. I am going to work in a hospital in Taraz.",
+      "Dana: In Taraz? Not in Almaty?",
+      "Madina: My family is there. And you?",
+      "Dana: I am not going to work in an office. I am going to work with tourists!"
+    ],
+    "context_ru": "Поздний вечер в общежитии: Дана и Мадина говорят о том, кем станут.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a children's doctor in Taraz",
+    "working with tourists in Almaty",
+    "life after university"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I would like to [go to Burabay]",
+      "from_lesson": "UIL_EL_05_04"
+    },
+    {
+      "chunk_en": "We are [having a той] [this weekend]",
+      "from_lesson": "UIL_EL_04_03"
+    },
+    {
+      "chunk_en": "He [became a boxer] when he was [ten]",
+      "from_lesson": "UIL_EL_07_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about am/is/are or a/an.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вопросы о планах и местах работы: «Are you going to apply?», «Where is he going to work?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Repairs: 'going to be doctor', 'I going to', 'I am going to doctor', 'I do not going to', 'What you are going to do?'."
+  },
+  "lso_module_title": {
+    "ru": "Первая работа",
+    "kk": "Алғашқы жұмыс"
+  }
+}

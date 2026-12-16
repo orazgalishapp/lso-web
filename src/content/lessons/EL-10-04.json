@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_10_04",
+  "lso_module": "EL-10",
+  "lso_lesson": "EL-10-04",
+  "level": "A1",
+  "lesson_number": 64,
+  "title_en": "You Should Be on Time",
+  "objective_ru": "Вы научитесь давать и просить совет: «You should be on time», «You should not talk too much», «What should I do?», «I think you should…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "You should [be on time]",
+      "slot_values": [
+        "be on time",
+        "smile",
+        "speak slowly",
+        "wear a shirt",
+        "read about the company",
+        "practise the questions"
+      ],
+      "l1_interference": {
+        "ru": "'You should to be on time' / 'You should being'. After should: the base verb, no 'to'.",
+        "kk": "'Уақытында келуің керек' -> 'You must to come in time'. Model: You should be on time: should + verb (a soft advice)."
+      }
+    },
+    {
+      "chunk_en": "You should not [talk too much]",
+      "slot_values": [
+        "talk too much",
+        "be late",
+        "wear jeans",
+        "worry",
+        "look at your phone"
+      ],
+      "l1_interference": {
+        "ru": "'You do not should' / 'You should not to'. Target: should not + verb."
+      }
+    },
+    {
+      "chunk_en": "What should I [do]?",
+      "slot_values": [
+        "do",
+        "wear",
+        "say",
+        "take",
+        "ask"
+      ],
+      "l1_interference": {
+        "ru": "'What I should do?' / 'What should I to do?'. Target: What should I do?"
+      }
+    },
+    {
+      "chunk_en": "I think you should [ask Timur]",
+      "slot_values": [
+        "ask Timur",
+        "go to bed early",
+        "take a taxi",
+        "call them",
+        "practise with Sam"
+      ],
+      "semantic_note": "Softer advice with I think. 'have to' (lesson 23) = a rule or necessity; should = advice, your choice."
+    },
+    {
+      "chunk_en": "Should I [wear a suit]?",
+      "slot_values": [
+        "wear a suit",
+        "bring my CV",
+        "speak English",
+        "arrive early"
+      ],
+      "semantic_note": "Yes, you should / No, you should not."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "advice"
+    },
+    {
+      "chunk_en": "a tip"
+    },
+    {
+      "chunk_en": "on time"
+    },
+    {
+      "chunk_en": "a suit"
+    },
+    {
+      "chunk_en": "polite"
+    },
+    {
+      "chunk_en": "nervous"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "work",
+      "daily_routine"
+    ],
+    "fallback": {
+      "work": "give Dana advice for the interview",
+      "daily_routine": "give advice for a busy week"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Asking for and giving advice: before an interview, a first day at work, a trip, an exam. Everyday advice only — never medical, legal or money advice (rule 3). The student asks Assel for advice about something real and gives advice back."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: The interview is tomorrow! What should I wear?",
+      "Timur: You should wear a shirt. You should not wear jeans.",
+      "Dana: Should I speak English?",
+      "Sam: Yes, you should — it is a job with tourists!",
+      "Timur: And you should be on time. You should not talk too much.",
+      "Dana: Timur, you talk too much!"
+    ],
+    "context_ru": "Вечер перед собеседованием: Тимур и Сэм засыпают Дану советами.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a job interview in Almaty",
+    "a brother with too much advice",
+    "a shirt, not jeans"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It will not be [easy]",
+      "from_lesson": "UIL_EL_10_03"
+    },
+    {
+      "chunk_en": "I have to [study a lot]",
+      "from_lesson": "UIL_EL_03_05"
+    },
+    {
+      "chunk_en": "I can [swim]",
+      "from_lesson": "UIL_EL_04_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modal verbs (can, have to, will).",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — само собеседование: «Tell me about yourself», «I am good at…», «Why do you want this job?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Repairs: 'should to', 'do not should', 'What I should do?'. If the student asks for advice about health, law or money, answer in one sentence that Assel is not the right person for that, and offer to practise the English for asking a doctor/lawyer instead."
+  },
+  "lso_module_title": {
+    "ru": "Первая работа",
+    "kk": "Алғашқы жұмыс"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_10_05",
+  "lso_module": "EL-10",
+  "lso_lesson": "EL-10-05",
+  "level": "A1",
+  "lesson_number": 65,
+  "title_en": "Tell Me About Yourself",
+  "objective_ru": "Вы научитесь отвечать на простом собеседовании: «I am a student at…», «I am good at talking to people», «I would like this job because…», «I can start on Monday».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I am [a student] at [university]",
+      "slot_values": [
+        "a student",
+        "a teacher",
+        "a nurse",
+        "a manager",
+        "university",
+        "a school",
+        "a hospital",
+        "a bank"
+      ],
+      "l1_interference": {
+        "ru": "'I am student' — a/an before a job. 'I work as manager' -> as a manager."
+      },
+      "semantic_note": "Answer to 'Tell me about yourself' — first name and general facts only, no addresses or ID (rule 6)."
+    },
+    {
+      "chunk_en": "I am good at [talking to people]",
+      "slot_values": [
+        "talking to people",
+        "English",
+        "computers",
+        "maths",
+        "organising things",
+        "cooking"
+      ],
+      "l1_interference": {
+        "ru": "'I am good in English' / 'I am good at talk'. Target: good at + noun / -ing.",
+        "kk": "'Адамдармен сөйлесуге шебермін' -> 'I am good for talk with people'. Model: I am good at talking to people."
+      }
+    },
+    {
+      "chunk_en": "I can [speak three languages]",
+      "slot_values": [
+        "speak three languages",
+        "use a computer",
+        "drive",
+        "work at weekends",
+        "work in a team"
+      ],
+      "semantic_note": "Recycles can (lesson 28)."
+    },
+    {
+      "chunk_en": "I would like this job because [I love meeting people]",
+      "slot_values": [
+        "I love meeting people",
+        "I want to practise my English",
+        "I like travelling",
+        "it is near my home"
+      ],
+      "l1_interference": {
+        "ru": "'because of I love…' / 'I want this job, because…' fine. Target: because + sentence."
+      }
+    },
+    {
+      "chunk_en": "I can start [on Monday]",
+      "slot_values": [
+        "on Monday",
+        "next week",
+        "in June",
+        "tomorrow"
+      ]
+    },
+    {
+      "chunk_en": "What time does [the work] start?",
+      "slot_values": [
+        "the work",
+        "the first day",
+        "the tour",
+        "the training"
+      ],
+      "semantic_note": "Assel (the manager) asks 'Do you have any questions?'; the student asks one question back. Recycles do/does questions."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an interview"
+    },
+    {
+      "chunk_en": "a team"
+    },
+    {
+      "chunk_en": "experience"
+    },
+    {
+      "chunk_en": "Tell me about yourself."
+    },
+    {
+      "chunk_en": "Why do you want this job?"
+    },
+    {
+      "chunk_en": "We will call you."
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "play Dana at her interview",
+      "interests": "use hobbies as skills"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A simple job interview: Assel is the manager of a tour company, a cafe, a hotel or an office; the student answers about themselves, their skills and why they want the job, then asks one question. Use the student's real skills and a job they would like. First name only — no phone, address, ID or salary details of real people."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Manager: Tell me about yourself, Dana.",
+      "Dana: I am a student at university. I am good at talking to people, and I can speak three languages: Kazakh, Russian and English.",
+      "Manager: Why do you want this job?",
+      "Dana: I would like this job because I love meeting people from other countries.",
+      "Manager: When can you start?",
+      "Dana: I can start on Monday. Do you have… sorry — what time does the work start?",
+      "Manager: At nine. We will call you!"
+    ],
+    "context_ru": "Собеседование Даны в туркомпании: менеджер говорит только по-английски.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "speaking Kazakh, Russian and English",
+    "a tour company in Almaty",
+    "a part-time job for a student"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "You should [be on time]",
+      "from_lesson": "UIL_EL_10_04"
+    },
+    {
+      "chunk_en": "I can [swim]",
+      "from_lesson": "UIL_EL_04_04"
+    },
+    {
+      "chunk_en": "I would like to [go to Burabay]",
+      "from_lesson": "UIL_EL_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about a/an, can or would like.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок Elementary: первый день Даны на работе — всё, что вы выучили за курс.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Interview tone: Assel is a friendly manager, never harsh. Repairs: 'I am student', 'good in', 'good at talk', 'because of I…'."
+  },
+  "lso_module_title": {
+    "ru": "Первая работа",
+    "kk": "Алғашқы жұмыс"
+  }
+}

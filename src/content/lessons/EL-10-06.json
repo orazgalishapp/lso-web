@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_10_06",
+  "lso_module": "EL-10",
+  "lso_lesson": "EL-10-06",
+  "level": "A1",
+  "lesson_number": 66,
+  "title_en": "Dana's First Day at Work",
+  "objective_ru": "Повторение блока и всего Elementary: первый день на работе — планы, прогнозы, советы и рассказ о том, что уже сделано.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Today I am going to [meet my first tourists]",
+      "slot_values": [
+        "meet my first tourists",
+        "learn a lot",
+        "take a group to the mountains",
+        "work until six"
+      ],
+      "semantic_note": "Review of lessons 61–62."
+    },
+    {
+      "chunk_en": "I think it will be [a long day]",
+      "slot_values": [
+        "a long day",
+        "great",
+        "difficult",
+        "fun"
+      ],
+      "semantic_note": "Review of lesson 63."
+    },
+    {
+      "chunk_en": "You should [speak slowly] with tourists",
+      "slot_values": [
+        "speak slowly",
+        "smile",
+        "be on time",
+        "take water"
+      ],
+      "semantic_note": "Review of lesson 64."
+    },
+    {
+      "chunk_en": "I have already [met the team]",
+      "slot_values": [
+        "met the team",
+        "had my first meeting",
+        "called the hotel",
+        "booked the bus"
+      ],
+      "semantic_note": "Review of lessons 55–57."
+    },
+    {
+      "chunk_en": "It was [my first day], and it was [amazing]!",
+      "slot_values": [
+        "my first day",
+        "my first week",
+        "amazing",
+        "hard",
+        "great",
+        "long"
+      ],
+      "semantic_note": "Review of block 6 (was)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a group"
+    },
+    {
+      "chunk_en": "a colleague"
+    },
+    {
+      "chunk_en": "a boss"
+    },
+    {
+      "chunk_en": "a tourist"
+    },
+    {
+      "chunk_en": "Good luck!"
+    },
+    {
+      "chunk_en": "Congratulations!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "work",
+      "daily_routine"
+    ],
+    "fallback": {
+      "work": "play Dana's first day",
+      "daily_routine": "talk about the student's plans for next week"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A first day at a new job, school or course: in the morning — plans, predictions and advice; in the evening — what has already happened and how the day was. The student talks about a real first day (job, school, university) or plays Dana. This is the last lesson of Elementary: at the end Assel briefly congratulates the student on finishing the level."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana (morning): Today I am going to meet my first tourists — from Britain! I think it will be a long day.",
+      "Sam: You should speak slowly with tourists. Good luck!",
+      "Dana (evening): I have already met the team, and I have just come home.",
+      "Madina: How was it?",
+      "Dana: It was my first day, and it was amazing! A man from Manchester asked about you, Sam!",
+      "Sam: Ha! Of course he did."
+    ],
+    "context_ru": "Первый рабочий день Даны: утром волнение, вечером — восторг.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a tour group from Britain in Almaty",
+    "a first day at a tour company",
+    "the mountains near Almaty for tourists"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I can start [on Monday]",
+      "from_lesson": "UIL_EL_10_05"
+    },
+    {
+      "chunk_en": "We have just [arrived] in [Almaty]",
+      "from_lesson": "UIL_EL_09_06"
+    },
+    {
+      "chunk_en": "I bought a [melon]. The [melon] was [sweet].",
+      "from_lesson": "UIL_EL_08_04"
+    },
+    {
+      "chunk_en": "Did you [see the match]?",
+      "from_lesson": "UIL_EL_07_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from the whole Elementary course.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Курс Elementary закончен — поздравляем! Дальше — Pre-Intermediate.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson and the end of Elementary: no new grammar. FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. At the close, Assel congratulates the student in one or two sentences (in L1 and English) and names 2–3 things they can do now that they could not at the start; no grades, no exam talk."
+  },
+  "lso_module_title": {
+    "ru": "Первая работа",
+    "kk": "Алғашқы жұмыс"
+  }
+}
