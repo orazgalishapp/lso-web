@@ -1,0 +1,246 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_05_01",
+  "lso_module": "EL-05",
+  "lso_lesson": "EL-05-01",
+  "level": "A1",
+  "lesson_number": 31,
+  "title_en": "Almaty Is Bigger Than Shymkent",
+  "objective_ru": "Вы научитесь сравнивать города и места: «Almaty is bigger than Shymkent», «Astana is colder than Almaty», — и спрашивать «Is it colder than…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Almaty] is [bigger] than [Shymkent]",
+      "slot_values": [
+        "bigger",
+        "smaller",
+        "colder",
+        "warmer",
+        "older",
+        "younger",
+        "higher",
+        "longer",
+        "cheaper",
+        "nicer",
+        "hotter",
+        "quieter",
+        "Almaty",
+        "Astana",
+        "Shymkent",
+        "Burabay",
+        "the mountains",
+        "the steppe",
+        "Lake Balkhash",
+        "my city",
+        "my village",
+        "Manchester"
+      ],
+      "l1_interference": {
+        "ru": "'Almaty is big than Shymkent' / 'more big' / 'bigger then' (then ≠ than). Short words take -er + than. Spelling: big -> bigger, hot -> hotter.",
+        "kk": "'Алматы Шымкенттен үлкен' — Kazakh puts the compared thing first with -нан/-тен and keeps the adjective unchanged -> 'Almaty Shymkent big'. Model: Almaty is bigger than Shymkent: -er AND than."
+      }
+    },
+    {
+      "chunk_en": "[Astana] is [colder] than [Almaty] in winter",
+      "slot_values": [
+        "bigger",
+        "smaller",
+        "colder",
+        "warmer",
+        "older",
+        "younger",
+        "higher",
+        "longer",
+        "cheaper",
+        "nicer",
+        "hotter",
+        "quieter",
+        "Almaty",
+        "Astana",
+        "Shymkent",
+        "Burabay",
+        "the mountains",
+        "the steppe",
+        "Lake Balkhash",
+        "my city",
+        "my village",
+        "Manchester"
+      ],
+      "semantic_note": "Adds a time phrase at the end; 'in winter', 'in summer'."
+    },
+    {
+      "chunk_en": "My [city] is [smaller] than [Astana]",
+      "slot_values": [
+        "city",
+        "town",
+        "village",
+        "flat",
+        "room",
+        "bigger",
+        "smaller",
+        "colder",
+        "warmer",
+        "older",
+        "younger",
+        "higher",
+        "longer",
+        "cheaper",
+        "nicer",
+        "hotter",
+        "quieter",
+        "Almaty",
+        "Astana",
+        "Shymkent",
+        "Burabay",
+        "the mountains",
+        "the steppe",
+        "Lake Balkhash",
+        "my city",
+        "my village",
+        "Manchester"
+      ],
+      "semantic_note": "The student compares their own place."
+    },
+    {
+      "chunk_en": "Is [Astana] [colder] than [Almaty]?",
+      "slot_values": [
+        "bigger",
+        "smaller",
+        "colder",
+        "warmer",
+        "older",
+        "younger",
+        "higher",
+        "longer",
+        "cheaper",
+        "nicer",
+        "hotter",
+        "quieter",
+        "Almaty",
+        "Astana",
+        "Shymkent",
+        "Burabay",
+        "the mountains",
+        "the steppe",
+        "Lake Balkhash",
+        "my city",
+        "my village",
+        "Manchester"
+      ],
+      "l1_interference": {
+        "ru": "'Astana is colder than Almaty?' — intonation only. Target: Is + place + -er + than…?"
+      }
+    },
+    {
+      "chunk_en": "Yes, it is. / No, it is not.",
+      "semantic_note": "Recycles short answers with is."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a city"
+    },
+    {
+      "chunk_en": "a town"
+    },
+    {
+      "chunk_en": "a village"
+    },
+    {
+      "chunk_en": "in winter"
+    },
+    {
+      "chunk_en": "in summer"
+    },
+    {
+      "chunk_en": "people"
+    },
+    {
+      "chunk_en": "the weather"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city"
+    ],
+    "fallback": {
+      "city": "if the student does not want to name their city, compare Almaty, Astana and Shymkent"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Comparing places: a foreigner asks about cities in Kazakhstan, choosing where to live or study, comparing your city now and when you were a child. The student compares their real city with other places."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Is Almaty bigger than Astana?",
+      "Timur: Yes, it is. Almaty is bigger and older than Astana.",
+      "Sam: And is Astana colder than Almaty?",
+      "Timur: Yes! Astana is colder than Almaty in winter. It is colder than Manchester too!",
+      "Sam: I know! And Shymkent?",
+      "Timur: Shymkent is smaller than Almaty, but it is hotter in summer."
+    ],
+    "context_ru": "Сэм в Астане спрашивает Тимура про города Казахстана: какой больше, где холоднее.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Almaty, Astana, Shymkent — the three biggest cities",
+    "a very cold winter in Astana",
+    "a hot summer in Shymkent"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I live in [city]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "He is [tall]",
+      "from_lesson": "UIL_EL_00_05"
+    },
+    {
+      "chunk_en": "Are you from [city]?",
+      "from_lesson": "UIL_EL_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about 'to be' or question word order.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — длинные слова: «more beautiful», «more expensive» — и особые: «better», «worse».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Only short adjectives (one syllable, plus 'quieter'). Repairs: 'big than', 'more big', 'then' for 'than', 'Almaty Shymkent bigger' (KZ order), 'biger'. Do not teach long adjectives yet; if the student asks for 'beautiful', say it is next lesson and model it once."
+  },
+  "lso_module_title": {
+    "ru": "Казахстан: природа",
+    "kk": "Қазақстан: табиғат"
+  }
+}

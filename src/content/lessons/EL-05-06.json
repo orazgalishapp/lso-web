@@ -1,0 +1,237 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_05_06",
+  "lso_module": "EL-05",
+  "lso_lesson": "EL-05-06",
+  "level": "A1",
+  "lesson_number": 36,
+  "title_en": "Our Trip to Burabay",
+  "objective_ru": "Повторение блока: вы спланируете поездку — сравните места, выберете «самое красивое», скажете, что хотели бы сделать, и узнаете цену по телефону.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Burabay] is [nicer] than [Almaty] in summer",
+      "slot_values": [
+        "bigger",
+        "smaller",
+        "colder",
+        "warmer",
+        "older",
+        "younger",
+        "higher",
+        "longer",
+        "cheaper",
+        "nicer",
+        "hotter",
+        "quieter",
+        "more beautiful",
+        "more expensive",
+        "more interesting",
+        "more popular",
+        "more famous",
+        "more comfortable",
+        "more difficult",
+        "Almaty",
+        "Astana",
+        "Shymkent",
+        "Burabay",
+        "the mountains",
+        "the steppe",
+        "Lake Balkhash",
+        "my city",
+        "my village",
+        "Manchester"
+      ],
+      "semantic_note": "Review of lessons 31–32 (-er / more)."
+    },
+    {
+      "chunk_en": "It is the [most beautiful] [place] in Kazakhstan",
+      "slot_values": [
+        "the highest",
+        "the biggest",
+        "the longest",
+        "the coldest",
+        "the oldest",
+        "the most beautiful",
+        "the most famous",
+        "the best",
+        "mountain",
+        "lake",
+        "river",
+        "city",
+        "place",
+        "animal",
+        "park",
+        "canyon"
+      ],
+      "semantic_note": "Review of lesson 33."
+    },
+    {
+      "chunk_en": "I would like to [see the lakes]",
+      "slot_values": [
+        "go to Burabay",
+        "see the mountains",
+        "see a snow leopard",
+        "visit Charyn Canyon",
+        "travel abroad",
+        "live by a lake",
+        "go camping",
+        "learn to ride a horse",
+        "see the lakes",
+        "ride a horse",
+        "swim in the lake"
+      ],
+      "semantic_note": "Review of lesson 34."
+    },
+    {
+      "chunk_en": "Would you like to [come with us]? Yes, please. / No, thank you.",
+      "slot_values": [
+        "go to Burabay",
+        "see the mountains",
+        "see a snow leopard",
+        "visit Charyn Canyon",
+        "travel abroad",
+        "live by a lake",
+        "go camping",
+        "learn to ride a horse",
+        "come with us"
+      ],
+      "semantic_note": "Review of lesson 34."
+    },
+    {
+      "chunk_en": "How much is [a room]? It is [twenty thousand] tenge.",
+      "slot_values": [
+        "a room",
+        "a ticket",
+        "a horse ride",
+        "two thousand",
+        "five thousand",
+        "twenty thousand"
+      ],
+      "semantic_note": "Review of lesson 35."
+    },
+    {
+      "chunk_en": "We are [going to Burabay] [in July]",
+      "slot_values": [
+        "going to Burabay",
+        "staying in a hotel",
+        "taking the train",
+        "in July",
+        "on Friday",
+        "next week"
+      ],
+      "semantic_note": "Review of plans with -ing (lesson 27); months take in."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a trip"
+    },
+    {
+      "chunk_en": "a hotel"
+    },
+    {
+      "chunk_en": "a forest"
+    },
+    {
+      "chunk_en": "a lake"
+    },
+    {
+      "chunk_en": "Have a good trip!"
+    },
+    {
+      "chunk_en": "Let's go!"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "plan the trip with Dana, Timur and Sam",
+      "city": "start the trip from Almaty or Astana"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Planning a trip together: choosing between two places, saying what each person would like to do, calling for a price, and fixing the plan. The student plans a real dream trip in Kazakhstan, or joins Dana, Timur and Sam."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Burabay is nicer than Almaty in summer. It is the most beautiful place in Kazakhstan!",
+      "Dana: OK, OK! I would like to swim in the lake.",
+      "Sam: I would like to ride a horse. How much is a horse ride?",
+      "Timur: I think it is five thousand tenge.",
+      "Dana: Would you like to come with us, Madina?",
+      "Madina: Yes, please!",
+      "Timur: Great! We are going to Burabay in July."
+    ],
+    "context_ru": "Дана, Тимур, Сэм и Мадина планируют летнюю поездку в Бурабай.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a summer trip to Burabay",
+    "the train from Astana to Burabay",
+    "a horse ride in the forest"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We are [having a той] [this weekend]",
+      "from_lesson": "UIL_EL_04_03"
+    },
+    {
+      "chunk_en": "Let's [go to a concert]!",
+      "from_lesson": "UIL_EL_04_05"
+    },
+    {
+      "chunk_en": "There are some [cafes]",
+      "from_lesson": "UIL_EL_03_02"
+    },
+    {
+      "chunk_en": "How often do you [go to the gym]?",
+      "from_lesson": "UIL_EL_02_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from blocks 3–5.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Казахстан: природа» закончен! Дальше — «Город вечером»: прошедшее время — «I was at home», «We watched a film», «I could not sleep».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar except 'in + month'. Collect 2–3 repeated errors for closing_memory. Prices are examples, not real quotes; if the student asks for real prices, say they change and to check the official site."
+  },
+  "lso_module_title": {
+    "ru": "Казахстан: природа",
+    "kk": "Қазақстан: табиғат"
+  }
+}

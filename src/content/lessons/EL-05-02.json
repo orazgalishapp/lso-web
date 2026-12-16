@@ -1,0 +1,231 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_05_02",
+  "lso_module": "EL-05",
+  "lso_lesson": "EL-05-02",
+  "level": "A1",
+  "lesson_number": 32,
+  "title_en": "The Mountains Are More Beautiful",
+  "objective_ru": "Вы научитесь сравнивать с длинными словами — «more beautiful», «more expensive» — и с особыми: «better», «worse», — и говорить, что вам больше нравится.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The mountains] are more [beautiful] than [the steppe]",
+      "slot_values": [
+        "more beautiful",
+        "more expensive",
+        "more interesting",
+        "more popular",
+        "more famous",
+        "more comfortable",
+        "more difficult",
+        "the mountains",
+        "the steppe",
+        "the city",
+        "the village",
+        "Almaty",
+        "Astana"
+      ],
+      "l1_interference": {
+        "ru": "'more beautifuler', 'beautifuler'. Long words: more + word, no -er.",
+        "kk": "'Таулар даладан әдемірек' -> 'mountains beautifuler steppe'. Model: more beautiful than."
+      }
+    },
+    {
+      "chunk_en": "[A taxi] is more [expensive] than [a bus]",
+      "slot_values": [
+        "more beautiful",
+        "more expensive",
+        "more interesting",
+        "more popular",
+        "more famous",
+        "more comfortable",
+        "more difficult",
+        "a taxi",
+        "a bus",
+        "a hotel",
+        "a flat",
+        "a train",
+        "a plane"
+      ]
+    },
+    {
+      "chunk_en": "[Summer] is better than [winter]",
+      "slot_values": [
+        "Summer",
+        "Winter",
+        "Tea",
+        "Coffee",
+        "The train",
+        "The plane",
+        "My city",
+        "Almaty"
+      ],
+      "l1_interference": {
+        "ru": "'more good', 'gooder', 'more better' (from 'более лучше'). good -> better: one word only."
+      }
+    },
+    {
+      "chunk_en": "[The traffic] is worse in [Almaty]",
+      "slot_values": [
+        "The traffic",
+        "The weather",
+        "The air",
+        "The road",
+        "Almaty",
+        "Astana",
+        "Shymkent",
+        "Burabay",
+        "the mountains",
+        "the steppe",
+        "Lake Balkhash",
+        "my city",
+        "my village",
+        "Manchester"
+      ],
+      "l1_interference": {
+        "ru": "'more bad', 'badder'. bad -> worse."
+      }
+    },
+    {
+      "chunk_en": "I think [the mountains] are [more beautiful]",
+      "slot_values": [
+        "more beautiful",
+        "more expensive",
+        "more interesting",
+        "more popular",
+        "more famous",
+        "more comfortable",
+        "more difficult",
+        "bigger",
+        "smaller",
+        "colder",
+        "warmer",
+        "older",
+        "younger",
+        "higher",
+        "longer",
+        "cheaper",
+        "nicer",
+        "hotter",
+        "quieter",
+        "better",
+        "worse",
+        "the mountains",
+        "the steppe",
+        "the city",
+        "the village"
+      ],
+      "semantic_note": "Giving an opinion; recycles 'What do you think of…?' from block 2 — any opinion is fine."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the air"
+    },
+    {
+      "chunk_en": "the traffic"
+    },
+    {
+      "chunk_en": "nature"
+    },
+    {
+      "chunk_en": "quiet"
+    },
+    {
+      "chunk_en": "noisy"
+    },
+    {
+      "chunk_en": "I agree."
+    },
+    {
+      "chunk_en": "I do not agree."
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "compare Almaty and Astana",
+      "interests": "compare summer and winter, tea and coffee"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Giving opinions by comparing: city or village, mountains or steppe, train or plane, summer or winter. A friendly argument; the student gives their real opinions and agrees or disagrees."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: I think the mountains are more beautiful than the steppe.",
+      "Timur: No! The steppe is more interesting. And Burabay is better than Almaty.",
+      "Dana: But the air is better in the mountains.",
+      "Timur: The traffic is worse in Almaty — that is true!",
+      "Sam: I think tea is better than coffee.",
+      "Dana and Timur: No, Sam!"
+    ],
+    "context_ru": "Дана, Тимур и Сэм спорят: горы или степь, Алматы или Бурабай — и чай или кофе.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the mountains near Almaty",
+    "the steppe in the north",
+    "traffic in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What do you think of [Dimash]?",
+      "from_lesson": "UIL_EL_02_05"
+    },
+    {
+      "chunk_en": "[Almaty] is [bigger] than [Shymkent]",
+      "from_lesson": "UIL_EL_05_01"
+    },
+    {
+      "chunk_en": "I really like [boxing]",
+      "from_lesson": "UIL_EL_02_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -er/than or opinions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — самое-самое: «the highest mountain in Kazakhstan», «the most beautiful place».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'more beautifuler', 'more good', 'more better', 'badder'. Two-syllable rules are not taught; 'quieter/noisier' only if the student needs them. Opinions about cities never become jokes about people from those cities."
+  },
+  "lso_module_title": {
+    "ru": "Казахстан: природа",
+    "kk": "Қазақстан: табиғат"
+  }
+}

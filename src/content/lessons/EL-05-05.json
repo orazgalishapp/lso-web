@@ -1,0 +1,184 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_05_05",
+  "lso_module": "EL-05",
+  "lso_lesson": "EL-05-05",
+  "level": "A1",
+  "lesson_number": 35,
+  "title_en": "Can I Have Some Information?",
+  "objective_ru": "Вы научитесь звонить, чтобы узнать информацию: «Hello, I would like some information about…», «How much is a ticket?», «What time does it open?», «Can I book a room?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Hello, I would like some information about [the park]",
+      "slot_values": [
+        "the park",
+        "the tour",
+        "the hotel",
+        "the boat trip",
+        "the museum",
+        "the train"
+      ],
+      "l1_interference": {
+        "ru": "'some informations' / 'an information' — information has no plural and no 'an'.",
+        "kk": "'Ақпарат керек еді' -> 'I need informations'. Model: I would like some information about…"
+      }
+    },
+    {
+      "chunk_en": "How much is [a ticket]?",
+      "slot_values": [
+        "a ticket",
+        "a room",
+        "the tour",
+        "a horse ride",
+        "a boat trip"
+      ],
+      "l1_interference": {
+        "ru": "'How much costs a ticket?' / 'How many is a ticket?'. Target: How much is…? Answer: It is [5,000] tenge."
+      }
+    },
+    {
+      "chunk_en": "It is [five thousand] tenge",
+      "slot_values": [
+        "two thousand",
+        "five thousand",
+        "ten thousand",
+        "fifteen thousand",
+        "twenty thousand"
+      ],
+      "l1_interference": {
+        "ru": "'five thousands tenge' — no -s on thousand after a number. 'tenges' -> tenge."
+      }
+    },
+    {
+      "chunk_en": "What time does [it] open?",
+      "slot_values": [
+        "it",
+        "the park",
+        "the museum",
+        "the ticket office"
+      ],
+      "l1_interference": {
+        "ru": "'What time it opens?' / 'When opens it?'. Target: What time does it open? Answer: It opens at nine."
+      }
+    },
+    {
+      "chunk_en": "Can I book [a room for two people]?",
+      "slot_values": [
+        "a room for two people",
+        "a tour for Saturday",
+        "two tickets",
+        "a table for four"
+      ],
+      "semantic_note": "Recycles can from block 4; 'book' = забронировать / брондау."
+    },
+    {
+      "chunk_en": "Thank you for your help!"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a ticket office"
+    },
+    {
+      "chunk_en": "a booking"
+    },
+    {
+      "chunk_en": "per person"
+    },
+    {
+      "chunk_en": "Hold on, please."
+    },
+    {
+      "chunk_en": "Of course."
+    },
+    {
+      "chunk_en": "Anything else?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city"
+    ],
+    "fallback": {
+      "city": "use Burabay or Charyn Canyon as the place"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A phone call to get information: a national park, a hotel near a lake, a horse-riding tour, a boat trip. Assel plays the person on the phone; the student calls and asks about price, opening time and booking. Never ask for or give real phone numbers or card details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Hello, I would like some information about the boat trip on the lake.",
+      "Woman: Of course. The boat trip is at ten and at two.",
+      "Sam: How much is a ticket?",
+      "Woman: It is five thousand tenge per person.",
+      "Sam: Can I book two tickets for Saturday?",
+      "Woman: Yes, of course.",
+      "Sam: Thank you for your help!"
+    ],
+    "context_ru": "Сэм сам звонит в Бурабай и узнаёт про прогулку на лодке по озеру — первый раз по-английски по телефону в Казахстане.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a boat trip on a lake in Burabay",
+    "prices in tenge",
+    "a horse ride in the mountains"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I would like to [go to Burabay]",
+      "from_lesson": "UIL_EL_05_04"
+    },
+    {
+      "chunk_en": "It is [seven] o'clock",
+      "from_lesson": "UIL_EL_00_06"
+    },
+    {
+      "chunk_en": "I can [swim]",
+      "from_lesson": "UIL_EL_04_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about do/does questions or numbers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока: Дана, Тимур и Сэм планируют поездку в Бурабай — сравнения, «самое-самое», «would like» и звонок в отель.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'informations', 'How much costs…?', 'five thousands', 'What time it opens?'. Numbers: practise thousands only as needed. PRIVACY: in the role-play the student never gives a real phone number, card number or full name; if asked 'your name for the booking', first name only."
+  },
+  "lso_module_title": {
+    "ru": "Казахстан: природа",
+    "kk": "Қазақстан: табиғат"
+  }
+}

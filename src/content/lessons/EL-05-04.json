@@ -1,0 +1,184 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_05_04",
+  "lso_module": "EL-05",
+  "lso_lesson": "EL-05-04",
+  "level": "A1",
+  "lesson_number": 34,
+  "title_en": "I Would Like to Go to Burabay",
+  "objective_ru": "Вы научитесь говорить, чего хотели бы: «I would like to go to Burabay», «I would like a cup of tea», — и вежливо предлагать: «Would you like…?» — «Yes, please / No, thank you».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I would like to [go to Burabay]",
+      "slot_values": [
+        "go to Burabay",
+        "see the mountains",
+        "see a snow leopard",
+        "visit Charyn Canyon",
+        "travel abroad",
+        "live by a lake",
+        "go camping",
+        "learn to ride a horse"
+      ],
+      "l1_interference": {
+        "ru": "'I would like go' (to dropped) / 'I like to go' (= мне нравится, a habit!). would like = хотел бы: I would like TO + verb.",
+        "kk": "'Бурабайға барғым келеді' -> 'I want go Burabay'. Model: I would like to go to Burabay — 'to' twice: to go, to Burabay."
+      }
+    },
+    {
+      "chunk_en": "I would like [a cup of tea]",
+      "slot_values": [
+        "a cup of tea",
+        "a map",
+        "a ticket",
+        "some water",
+        "a room for two people",
+        "some information"
+      ],
+      "semantic_note": "would like + a thing (no 'to'). Polite: in a cafe, at a hotel."
+    },
+    {
+      "chunk_en": "Would you like [some tea]?",
+      "slot_values": [
+        "some tea",
+        "some coffee",
+        "a map",
+        "to see the lake",
+        "to go to the mountains",
+        "to come with us"
+      ],
+      "l1_interference": {
+        "ru": "'Do you would like…?', 'You would like tea?'. Target: Would you like…? Compare: Do you like tea? (in general) vs Would you like tea? (now, an offer)."
+      }
+    },
+    {
+      "chunk_en": "Yes, please. / No, thank you.",
+      "l1_interference": {
+        "ru": "'Yes, I would like' / 'No, I would not like' sound strange as short answers. Natural: Yes, please / No, thank you."
+      }
+    },
+    {
+      "chunk_en": "He would like to [see a snow leopard]",
+      "slot_values": [
+        "go to Burabay",
+        "see the mountains",
+        "see a snow leopard",
+        "visit Charyn Canyon",
+        "travel abroad",
+        "live by a lake",
+        "go camping",
+        "learn to ride a horse"
+      ],
+      "l1_interference": {
+        "ru": "'He woulds like' / 'He would likes'. would never changes; no -s anywhere."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a dream"
+    },
+    {
+      "chunk_en": "one day"
+    },
+    {
+      "chunk_en": "a trip"
+    },
+    {
+      "chunk_en": "abroad"
+    },
+    {
+      "chunk_en": "Of course!"
+    },
+    {
+      "chunk_en": "Here you are."
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "talk about dream trips in Kazakhstan",
+      "city": "talk about places near the student's city by name only"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Wishes and polite offers: planning a dream trip, a host offering tea and food to a guest, a travel agency asking what the client would like. The student talks about real wishes and accepts or refuses offers."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Sam, would you like to go to Burabay this summer?",
+      "Sam: Yes, please! I would like to see the lakes. And I would like to see a snow leopard.",
+      "Timur: Ha! The snow leopard lives in the mountains, not in Burabay.",
+      "Dana: Would you like some tea, Sam?",
+      "Sam: Yes, please. With milk!",
+      "Dana: Of course. Here you are."
+    ],
+    "context_ru": "Дома у Тимура в Астане: Тимур зовёт Сэма в Бурабай, Сэм мечтает увидеть ирбиса, Дана угощает чаем.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Burabay — lakes and forests in the north",
+    "the snow leopard in the mountains",
+    "tea with milk — in Kazakhstan too!"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Do you [like football]?",
+      "from_lesson": "UIL_EL_02_02"
+    },
+    {
+      "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+      "from_lesson": "UIL_EL_05_03"
+    },
+    {
+      "chunk_en": "Let's [go to a concert]!",
+      "from_lesson": "UIL_EL_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about 'to' after verbs or do/does in questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — звонок, чтобы узнать информацию: «Hello, I would like some information about…», «How much is a ticket?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "The main trap is the meaning: 'I like to go' (habit, мне нравится) vs 'I would like to go' (wish, хотел бы) — check the meaning first (rule R3a). Repairs: 'I would like go', 'Do you would like…?', 'Yes, I would like'. Contraction 'I'd like' is passive only (heard, not taught)."
+  },
+  "lso_module_title": {
+    "ru": "Казахстан: природа",
+    "kk": "Қазақстан: табиғат"
+  }
+}

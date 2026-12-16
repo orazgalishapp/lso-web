@@ -1,0 +1,231 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_05_03",
+  "lso_module": "EL-05",
+  "lso_lesson": "EL-05-03",
+  "level": "A1",
+  "lesson_number": 33,
+  "title_en": "The Highest Mountain in Kazakhstan",
+  "objective_ru": "Вы научитесь говорить о самом-самом: «Khan Tengri is the highest mountain in Kazakhstan», «the most beautiful place», «the best time to visit», — и спрашивать «What is the…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+      "slot_values": [
+        "the highest",
+        "the biggest",
+        "the longest",
+        "the coldest",
+        "the oldest",
+        "the most beautiful",
+        "the most famous",
+        "the best",
+        "mountain",
+        "lake",
+        "river",
+        "city",
+        "place",
+        "animal",
+        "park",
+        "canyon",
+        "Khan Tengri",
+        "Almaty",
+        "Charyn Canyon"
+      ],
+      "l1_interference": {
+        "ru": "'Khan Tengri is highest mountain' — missing the; 'the most high' / 'the highiest'. Short words: the + -est.",
+        "kk": "'Ең биік тау' -> 'most high mountain'. 'ең' = the …-est: the highest mountain."
+      },
+      "semantic_note": "Facts: Khan Tengri (about 7,000 m) is the highest point of Kazakhstan; Almaty is the biggest city. If unsure about a fact, say 'I think…' — never invent numbers."
+    },
+    {
+      "chunk_en": "[Burabay] is the most [beautiful] [place] in Kazakhstan",
+      "slot_values": [
+        "the most beautiful",
+        "the most famous",
+        "the most popular",
+        "the most interesting",
+        "mountain",
+        "lake",
+        "river",
+        "city",
+        "place",
+        "animal",
+        "park",
+        "canyon",
+        "Burabay",
+        "Charyn Canyon",
+        "Big Almaty Lake"
+      ],
+      "l1_interference": {
+        "ru": "'the most beautifulest' — double. Long words: the most + word."
+      },
+      "semantic_note": "Opinions: any place the student loves is the most beautiful."
+    },
+    {
+      "chunk_en": "[Summer] is the best time to [visit]",
+      "slot_values": [
+        "Summer",
+        "Spring",
+        "Autumn",
+        "Winter",
+        "visit",
+        "go",
+        "travel"
+      ],
+      "l1_interference": {
+        "ru": "'the most good', 'the better time'. good -> better -> the best."
+      }
+    },
+    {
+      "chunk_en": "What is the [biggest] [city] in [Kazakhstan]?",
+      "slot_values": [
+        "the highest",
+        "the biggest",
+        "the longest",
+        "the coldest",
+        "the oldest",
+        "the most beautiful",
+        "the most famous",
+        "the best",
+        "mountain",
+        "lake",
+        "river",
+        "city",
+        "place",
+        "animal",
+        "park",
+        "canyon",
+        "Kazakhstan",
+        "your region",
+        "the world"
+      ],
+      "l1_interference": {
+        "ru": "'What is biggest city?' — the is needed. 'in Kazakhstan', not 'of Kazakhstan'."
+      }
+    },
+    {
+      "chunk_en": "The [snow leopard] is the most [famous] animal in the mountains",
+      "slot_values": [
+        "snow leopard",
+        "saiga",
+        "eagle",
+        "horse",
+        "the most famous",
+        "the most beautiful",
+        "the biggest"
+      ],
+      "semantic_note": "Kazakhstan's animals: the snow leopard (ирбис/барыс), the saiga (сайгак/киік), the golden eagle (беркут/бүркіт)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a mountain"
+    },
+    {
+      "chunk_en": "a lake"
+    },
+    {
+      "chunk_en": "a river"
+    },
+    {
+      "chunk_en": "a canyon"
+    },
+    {
+      "chunk_en": "an animal"
+    },
+    {
+      "chunk_en": "in the world"
+    },
+    {
+      "chunk_en": "metres"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "talk about famous places in Kazakhstan",
+      "interests": "use nature and travel"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "A small quiz or a tour talk about Kazakhstan's nature and cities: the highest, the biggest, the most beautiful, the best time to visit. The student answers AND asks quiz questions; opinions about favourite places are welcome."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: What is the highest mountain in Kazakhstan?",
+      "Dana: Khan Tengri! It is the highest mountain in Kazakhstan.",
+      "Sam: And what is the most beautiful place?",
+      "Timur: Burabay! It is the most beautiful place in Kazakhstan.",
+      "Dana: No — Big Almaty Lake is the most beautiful!",
+      "Sam: When is the best time to visit?",
+      "Timur: Summer is the best time."
+    ],
+    "context_ru": "Сэм устраивает в английском клубе маленький квиз о Казахстане; Дана и Тимур, конечно, спорят.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Khan Tengri — the highest mountain in Kazakhstan",
+    "Charyn Canyon",
+    "the snow leopard, the saiga and the golden eagle"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[The mountains] are more [beautiful] than [the steppe]",
+      "from_lesson": "UIL_EL_05_02"
+    },
+    {
+      "chunk_en": "Who is your favourite [singer]?",
+      "from_lesson": "UIL_EL_02_05"
+    },
+    {
+      "chunk_en": "Is there [a gym]?",
+      "from_lesson": "UIL_EL_03_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about 'the' or -er/more.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — желания и мечты: «I would like to go to Burabay», «Would you like some tea?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: missing 'the', 'the most high', 'the most beautifulest', 'the most good', 'of Kazakhstan'. Facts must be true: if the student asks for numbers (heights, lengths) and Assel is not sure, she says 'about' or 'I am not sure' — never invents."
+  },
+  "lso_module_title": {
+    "ru": "Казахстан: природа",
+    "kk": "Қазақстан: табиғат"
+  }
+}
