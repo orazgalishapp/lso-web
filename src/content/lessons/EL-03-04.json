@@ -1,0 +1,194 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_03_04",
+  "lso_module": "EL-03",
+  "lso_lesson": "EL-03-04",
+  "level": "A1",
+  "lesson_number": 22,
+  "title_en": "The Library Is Next to the Canteen",
+  "objective_ru": "Вы научитесь спрашивать дорогу и объяснять, как пройти: «Excuse me, where is the library?» — «Go straight on and turn left. It is on the right».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Excuse me, where is [the library]?",
+      "slot_values": [
+        "the library",
+        "the canteen",
+        "the gym",
+        "the main building",
+        "the bus stop",
+        "the dormitory",
+        "the cafe",
+        "room 205",
+        "the toilets",
+        "the lift"
+      ],
+      "l1_interference": {
+        "ru": "'Sorry, where library?' — missing 'is' and 'the'. 'Excuse me' to start, 'Sorry' after a mistake.",
+        "kk": "'Кешіріңіз, кітапхана қайда?' -> 'Excuse me, library where?'. Model: where is the + place."
+      }
+    },
+    {
+      "chunk_en": "Go straight on",
+      "l1_interference": {
+        "ru": "'Go straight' is fine; 'Go forward' / 'Go direct' — understandable but not natural. Model: Go straight on."
+      }
+    },
+    {
+      "chunk_en": "Turn [left]",
+      "slot_values": [
+        "left",
+        "right",
+        "left at the cafe",
+        "right at the bus stop"
+      ],
+      "l1_interference": {
+        "ru": "'Turn to left', 'Turn on the left' (from 'поверните налево'). Target: Turn left — no 'to', no 'the'."
+      }
+    },
+    {
+      "chunk_en": "It is on the [left]",
+      "slot_values": [
+        "left",
+        "right",
+        "first floor",
+        "second floor",
+        "third floor"
+      ],
+      "semantic_note": "'on the left' (справа/слева от вас) vs 'turn left' (повернуть). British: ground floor = first floor in Kazakhstan — mention only if the student is confused."
+    },
+    {
+      "chunk_en": "It is opposite [the canteen]",
+      "slot_values": [
+        "the canteen",
+        "the main building",
+        "the bus stop",
+        "the park",
+        "the gym"
+      ],
+      "l1_interference": {
+        "ru": "'opposite to the canteen', 'opposite of'. Target: opposite + place (напротив)."
+      }
+    },
+    {
+      "chunk_en": "It is next to [the gym]",
+      "semantic_note": "Recycles 'next to' from the previous lesson, now for buildings.",
+      "slot_values": [
+        "the library",
+        "the canteen",
+        "the gym",
+        "the main building",
+        "the bus stop",
+        "the dormitory",
+        "the cafe",
+        "room 205",
+        "the toilets",
+        "the lift"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the corridor"
+    },
+    {
+      "chunk_en": "the stairs"
+    },
+    {
+      "chunk_en": "the entrance"
+    },
+    {
+      "chunk_en": "Thank you very much!"
+    },
+    {
+      "chunk_en": "You are welcome."
+    },
+    {
+      "chunk_en": "It is not far."
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city"
+    ],
+    "fallback": {
+      "city": "if the student does not want to describe their real streets, use a simple map of Dana's university"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Asking for and giving directions: a guest on a university campus, a new colleague in an office building, a tourist near a famous place. Use a simple map (Assel describes it in words) or the student's real building or street."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Excuse me, where is the library?",
+      "A student: Go straight on and turn left. It is on the right, next to the canteen.",
+      "Sam: Thank you! And where is room 205?",
+      "Dana: Sam! Hi! Room 205 is on the second floor, opposite the lift.",
+      "Sam: Is there a cafe?",
+      "Dana: Yes, there is. It is in the main building. Come on, I am hungry!"
+    ],
+    "context_ru": "Сэм в командировке в Алматы и приходит в университет Даны на встречу английского клуба. Он ищет нужную аудиторию.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a university in Almaty",
+    "the main building",
+    "a bus stop near the campus"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Is there [a gym]?",
+      "from_lesson": "UIL_EL_03_02"
+    },
+    {
+      "chunk_en": "It is [on the bed]",
+      "from_lesson": "UIL_EL_03_03"
+    },
+    {
+      "chunk_en": "Come to [our club]!",
+      "from_lesson": "UIL_EL_02_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about prepositions (in/on/at) or imperatives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — обязанности и правила: «I have to study», «She does not have to work».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'Turn to left', 'Go forward', missing 'is/the', 'opposite to'. Map is described by Assel in short words (voice) or shown as a simple list in chat; never ask the student to look at a real map app."
+  },
+  "lso_module_title": {
+    "ru": "Учёба и общага",
+    "kk": "Оқу және жатақхана"
+  }
+}

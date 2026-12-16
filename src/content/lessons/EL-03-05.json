@@ -1,0 +1,204 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_03_05",
+  "lso_module": "EL-03",
+  "lso_lesson": "EL-03-05",
+  "level": "A1",
+  "lesson_number": 23,
+  "title_en": "I Have to Study",
+  "objective_ru": "Вы научитесь говорить о правилах и обязанностях: «I have to get up early», «I do not have to work», «Do you have to…?», «She has to…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I have to [study a lot]",
+      "slot_values": [
+        "study a lot",
+        "get up early",
+        "clean the room",
+        "be home by eleven",
+        "wear a uniform",
+        "work on Saturdays",
+        "cook for my family",
+        "take the bus",
+        "pay for the room",
+        "speak English at work"
+      ],
+      "l1_interference": {
+        "ru": "'I must to study' / 'I have study' / 'I should study' for 'я должен'. Target: have to + verb (no -s, no -ing).",
+        "kk": "'Оқуым керек' -> 'I need study' / 'Study is need'. Model: I have to + verb."
+      }
+    },
+    {
+      "chunk_en": "She has to [be home by eleven]",
+      "slot_values": [
+        "study a lot",
+        "get up early",
+        "clean the room",
+        "be home by eleven",
+        "wear a uniform",
+        "work on Saturdays",
+        "cook for my family",
+        "take the bus",
+        "pay for the room",
+        "speak English at work"
+      ],
+      "l1_interference": {
+        "ru": "'She have to' — the -s again (block 1). 'She has to studies' — -s only once, on 'has'."
+      }
+    },
+    {
+      "chunk_en": "I do not have to [work on Saturdays]",
+      "slot_values": [
+        "study a lot",
+        "get up early",
+        "clean the room",
+        "be home by eleven",
+        "wear a uniform",
+        "work on Saturdays",
+        "cook for my family",
+        "take the bus",
+        "pay for the room",
+        "speak English at work"
+      ],
+      "l1_interference": {
+        "ru": "'I have not to work' / 'I must not work' (= запрещено!). 'do not have to' = не нужно, можно не делать. Check the meaning: не обязан vs нельзя.",
+        "kk": "'Жұмыс істеуім керек емес' -> 'I have to not work'. Model: I do not have to + verb."
+      }
+    },
+    {
+      "chunk_en": "Do you have to [wear a uniform]?",
+      "slot_values": [
+        "study a lot",
+        "get up early",
+        "clean the room",
+        "be home by eleven",
+        "wear a uniform",
+        "work on Saturdays",
+        "cook for my family",
+        "take the bus",
+        "pay for the room",
+        "speak English at work"
+      ],
+      "l1_interference": {
+        "ru": "'Have you to wear…?' / 'You have to wear?'. Target: Do you have to…? — Yes, I do / No, I do not (like block 2)."
+      }
+    },
+    {
+      "chunk_en": "Does she have to [cook]?",
+      "slot_values": [
+        "cook",
+        "study a lot",
+        "get up early",
+        "pay for the room",
+        "work"
+      ],
+      "semantic_note": "Recycles Does she…? from block 2; 'Does she has to' is the typical error."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a rule"
+    },
+    {
+      "chunk_en": "the dormitory rules"
+    },
+    {
+      "chunk_en": "every day"
+    },
+    {
+      "chunk_en": "on weekdays"
+    },
+    {
+      "chunk_en": "by eleven o'clock"
+    },
+    {
+      "chunk_en": "It is OK."
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "daily_routine",
+      "profession"
+    ],
+    "fallback": {
+      "daily_routine": "if the student does not want to talk about their duties, talk about Dana's or Madina's dormitory rules",
+      "profession": "if the student does not work or study, talk about duties at home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Rules and duties: dormitory or office rules, a new job or school, comparing life now and before. The student talks about their real duties at work, at university or at home; a little humour about annoying rules is welcome."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Do you have to be home early, Dana?",
+      "Dana: Yes, I do. I have to be home by eleven. It is a dormitory rule!",
+      "Sam: And Madina?",
+      "Dana: She has to study a lot — she studies medicine. And she has to get up at six.",
+      "Sam: Do you have to clean the room?",
+      "Dana: Yes, on Saturdays. But I do not have to cook — there is a canteen!"
+    ],
+    "context_ru": "После встречи клуба Сэм и Дана говорят о правилах общежития и жизни студентов.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "dormitory rules: home by eleven",
+    "medicine students study a lot",
+    "a canteen at the university"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She works in [a school]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "Does he [play chess]?",
+      "from_lesson": "UIL_EL_02_02"
+    },
+    {
+      "chunk_en": "I do not [cook]",
+      "from_lesson": "UIL_EL_01_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -s (she has), do/does or 'must to'.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока: экскурсия по общежитию для новых студентов — всё вместе: there is, где что, как пройти и правила.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'I must to', 'She have to', 'I have not to', confusion do-not-have-to vs must-not (meaning check first, rule R3a). 'must' is passive only; do not teach 'mustn't' — that comes later."
+  },
+  "lso_module_title": {
+    "ru": "Учёба и общага",
+    "kk": "Оқу және жатақхана"
+  }
+}

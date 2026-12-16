@@ -1,0 +1,207 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_03_03",
+  "lso_module": "EL-03",
+  "lso_lesson": "EL-03-03",
+  "level": "A1",
+  "lesson_number": 21,
+  "title_en": "My Phone Is on the Bed",
+  "objective_ru": "Вы научитесь говорить, где что находится: in, on, under, next to, behind, in front of, between — и спрашивать «Where is my…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where is [my phone]?",
+      "slot_values": [
+        "my phone",
+        "my keys",
+        "my bag",
+        "my laptop",
+        "my book",
+        "my glasses",
+        "the remote",
+        "my headphones",
+        "my passport",
+        "my student card"
+      ],
+      "l1_interference": {
+        "ru": "'Where my phone?' — missing 'is'. Plural: 'Where is my keys?' -> Where are my keys?",
+        "kk": "'Телефоным қайда?' has no verb -> 'Where my phone?'. Model: Where + is + my + thing."
+      }
+    },
+    {
+      "chunk_en": "It is [on the bed]",
+      "slot_values": [
+        "on the bed",
+        "on the desk",
+        "in the bag",
+        "in the wardrobe",
+        "under the bed",
+        "under the pillow",
+        "next to the lamp",
+        "behind the door",
+        "in front of the window",
+        "between the books"
+      ],
+      "l1_interference": {
+        "ru": "'It is on bed' — missing 'the'. 'на столе' / 'в сумке': на -> on, в -> in. 'It is lying on the bed' is fine but not needed.",
+        "kk": "Kazakh endings (-да/-де, -тың астында) come after the noun -> 'bed on' / 'bed under'. Model: preposition first: on the bed, under the bed."
+      }
+    },
+    {
+      "chunk_en": "They are [under the pillow]",
+      "slot_values": [
+        "on the bed",
+        "on the desk",
+        "in the bag",
+        "in the wardrobe",
+        "under the bed",
+        "under the pillow",
+        "next to the lamp",
+        "behind the door",
+        "in front of the window",
+        "between the books"
+      ],
+      "semantic_note": "For plural things (keys, glasses, headphones): They are… 'glasses' and 'headphones' are always plural."
+    },
+    {
+      "chunk_en": "next to [the lamp]",
+      "slot_values": [
+        "the lamp",
+        "the window",
+        "the door",
+        "the bed",
+        "the fridge"
+      ],
+      "l1_interference": {
+        "ru": "'near with', 'next the lamp', 'next of'. Target: next to (рядом с)."
+      }
+    },
+    {
+      "chunk_en": "between [the books]",
+      "slot_values": [
+        "the books",
+        "the beds",
+        "the desk and the window",
+        "the fridge and the door"
+      ],
+      "semantic_note": "between = между двумя вещами; 'between the desk and the window'."
+    },
+    {
+      "chunk_en": "behind / in front of [the door]",
+      "slot_values": [
+        "the door",
+        "the sofa",
+        "the TV",
+        "the window",
+        "the wardrobe"
+      ],
+      "l1_interference": {
+        "ru": "'in front the door', 'before the door' (from 'перед'). Target: in front of. 'behind' = за, сзади."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Here it is!"
+    },
+    {
+      "chunk_en": "I cannot find…"
+    },
+    {
+      "chunk_en": "Look!"
+    },
+    {
+      "chunk_en": "a pillow"
+    },
+    {
+      "chunk_en": "a drawer"
+    },
+    {
+      "chunk_en": "everywhere"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "home"
+    ],
+    "fallback": {
+      "home": "if the student does not want to talk about their room, play 'find the thing' in Dana and Madina's room"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Looking for lost things: someone cannot find their keys before leaving, a friend helps on the phone, describing where things are in a picture or in your room. The student says where things really are in their room or on their desk."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Dana, where is my phone?",
+      "Dana: I do not know. Is it on your desk?",
+      "Madina: No, it is not. My desk is clean!",
+      "Dana: Is it under your pillow? It is always under your pillow.",
+      "Madina: Yes! Here it is! Where are my keys?",
+      "Dana: They are on the fridge, next to my coffee."
+    ],
+    "context_ru": "Утро в общежитии: Мадина опаздывает и не может найти телефон и ключи, Дана помогает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dormitory room in Almaty",
+    "a dombra on the wall",
+    "a student card"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "There are [two beds]",
+      "from_lesson": "UIL_EL_03_01"
+    },
+    {
+      "chunk_en": "These are my [things]",
+      "from_lesson": "UIL_EL_00_04"
+    },
+    {
+      "chunk_en": "I always [drink tea in the morning]",
+      "from_lesson": "UIL_EL_02_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about 'the', 'is/are' or this/these.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — университет и дорога: «The library is next to the canteen», «Go straight on and turn left».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: missing 'is' in 'Where my phone?', missing 'the', preposition after the noun (KZ), 'in front the door', 'next the'. Use the student's real desk/room or a quick 'find it' game; 6 prepositions are enough."
+  },
+  "lso_module_title": {
+    "ru": "Учёба и общага",
+    "kk": "Оқу және жатақхана"
+  }
+}

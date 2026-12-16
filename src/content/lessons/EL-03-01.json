@@ -1,0 +1,199 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_03_01",
+  "lso_module": "EL-03",
+  "lso_lesson": "EL-03-01",
+  "level": "A1",
+  "lesson_number": 19,
+  "title_en": "There Is a Desk in My Room",
+  "objective_ru": "Вы научитесь описывать свою комнату или квартиру: что в ней есть — «There is a desk», «There are two beds» — и где вы живёте.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "There is [a desk] in my room",
+      "slot_values": [
+        "a bed",
+        "a desk",
+        "a chair",
+        "a window",
+        "a lamp",
+        "a wardrobe",
+        "a shelf",
+        "a fridge",
+        "a TV",
+        "a mirror",
+        "a carpet",
+        "a sofa"
+      ],
+      "l1_interference": {
+        "ru": "'In my room is a desk' / 'In my room there is…' word order calqued from 'В моей комнате есть…'. Also 'In my room have a desk' (from 'у меня есть'). Target: There is + a + noun + in my room.",
+        "kk": "'Менің бөлмемде үстел бар' -> 'In my room table bar' / 'My room has table'. Model: There is a desk in my room — 'бар' = 'there is'."
+      }
+    },
+    {
+      "chunk_en": "There are [two beds]",
+      "slot_values": [
+        "two beds",
+        "two desks",
+        "three chairs",
+        "some books",
+        "some pictures",
+        "some plants",
+        "a lot of clothes",
+        "some shelves"
+      ],
+      "l1_interference": {
+        "ru": "'There is two beds' — singular verb with plural noun. Count: one -> is, two or more -> are.",
+        "kk": "Kazakh has no plural agreement after numbers ('екі кереует') -> 'There is two bed'. Check both: are + plural -s."
+      }
+    },
+    {
+      "chunk_en": "I live in [a flat]",
+      "slot_values": [
+        "a flat",
+        "a house",
+        "a dormitory",
+        "a room",
+        "a big city",
+        "a small town",
+        "a village"
+      ],
+      "l1_interference": {
+        "ru": "'I live in flat' — missing article. Also 'I live at dormitory'. Target: in + a/the."
+      }
+    },
+    {
+      "chunk_en": "My room is [small]",
+      "slot_values": [
+        "small",
+        "big",
+        "light",
+        "dark",
+        "clean",
+        "untidy",
+        "nice",
+        "cold",
+        "warm"
+      ],
+      "semantic_note": "Recycles 'to be' + adjective; 'untidy' = not clean, things everywhere."
+    },
+    {
+      "chunk_en": "It has got [a big window]",
+      "slot_values": [
+        "a big window",
+        "a balcony",
+        "two rooms",
+        "a small kitchen",
+        "a nice view"
+      ],
+      "semantic_note": "Recycles 'has got' from block 0; both 'There is a balcony' and 'It has got a balcony' are correct — accept either."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a room"
+    },
+    {
+      "chunk_en": "a kitchen"
+    },
+    {
+      "chunk_en": "a bathroom"
+    },
+    {
+      "chunk_en": "a floor"
+    },
+    {
+      "chunk_en": "a dormitory"
+    },
+    {
+      "chunk_en": "a roommate"
+    },
+    {
+      "chunk_en": "furniture"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "home"
+    ],
+    "fallback": {
+      "home": "if the student does not want to talk about their home, describe a dream room or Dana's room — every answer is fine"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Describing a home or a room: a video call showing your room to a friend, looking for a roommate, an ad for a room to rent. The student describes their real room; if they prefer not to, a dream room or Dana's room."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Hi, Dana! Is this your room?",
+      "Dana: Yes, it is. It is small. There are two beds — one is Madina's.",
+      "Sam: There is a big window!",
+      "Dana: Yes, and there is a small fridge. But there is not a TV.",
+      "Sam: Where is your desk?",
+      "Dana: My desk is here. It is not very tidy!"
+    ],
+    "context_ru": "Дана по видеосвязи показывает Сэму свою комнату в общежитии в Алматы.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dormitory in Almaty",
+    "a flat in Astana",
+    "a carpet on the wall — a typical Kazakh home"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Have you got a [brother / sister]?",
+      "from_lesson": "UIL_EL_00_05"
+    },
+    {
+      "chunk_en": "I really like [boxing]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "This is my [family member]",
+      "from_lesson": "UIL_EL_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about a/an, plural -s or 'to be'.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вопросы и отрицания: «Is there a gym?» — «No, there is not», «Are there any shops?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs in order: 'In my room is…', 'There is two beds', 'In my room have…', missing article. Do not teach 'some/any' yet beyond 'some books' as a fixed chunk — that is the next lesson."
+  },
+  "lso_module_title": {
+    "ru": "Учёба и общага",
+    "kk": "Оқу және жатақхана"
+  }
+}

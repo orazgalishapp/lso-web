@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_03_02",
+  "lso_module": "EL-03",
+  "lso_lesson": "EL-03-02",
+  "level": "A1",
+  "lesson_number": 20,
+  "title_en": "Is There a Gym?",
+  "objective_ru": "Вы научитесь спрашивать, что есть в здании или районе, и отвечать: «Is there a gym?» — «No, there is not», «Are there any shops?» — «Yes, there are some».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Is there [a gym]?",
+      "slot_values": [
+        "a library",
+        "a canteen",
+        "a gym",
+        "a kitchen",
+        "a laundry",
+        "a cafe",
+        "a shop",
+        "a lift",
+        "a car park",
+        "a computer room",
+        "a swimming pool"
+      ],
+      "l1_interference": {
+        "ru": "Question by intonation only: 'There is a gym?'. Target: Is there…? (swap).",
+        "kk": "'Спортзал бар ма?' -> 'Gym is there?' / 'There is gym?'. Model: Is there + a + place?"
+      }
+    },
+    {
+      "chunk_en": "Yes, there is. / No, there is not.",
+      "l1_interference": {
+        "ru": "'Yes, is' / 'No, there not' / 'Yes, there is a.' Short answer keeps 'there'. No contraction yet ('there isn't' later)."
+      }
+    },
+    {
+      "chunk_en": "Are there any [shops]?",
+      "slot_values": [
+        "shops",
+        "cafes",
+        "parks",
+        "computers",
+        "lifts",
+        "students from abroad",
+        "buses"
+      ],
+      "l1_interference": {
+        "ru": "'Is there any shops?' and 'Are there some shops?' in questions. Rule for now: questions and 'not' -> any; 'yes' sentences -> some.",
+        "kk": "Kazakh question particle 'ма/ме' sits at the end — learners keep 'there are' order: 'There are shops?'. Model: Are there any…?"
+      }
+    },
+    {
+      "chunk_en": "There are some [cafes]",
+      "slot_values": [
+        "cafes",
+        "shops",
+        "parks",
+        "trees",
+        "students"
+      ],
+      "semantic_note": "'some' = несколько, not translated as 'какие-то'."
+    },
+    {
+      "chunk_en": "There are not any [parks]",
+      "slot_values": [
+        "parks",
+        "shops",
+        "cafes",
+        "lifts",
+        "buses"
+      ],
+      "l1_interference": {
+        "ru": "'There are no any parks' (double negative from 'нет никаких'). Target: There are not any parks (or There are no parks — accept, but practise 'not any')."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "near"
+    },
+    {
+      "chunk_en": "here"
+    },
+    {
+      "chunk_en": "in the building"
+    },
+    {
+      "chunk_en": "in the area"
+    },
+    {
+      "chunk_en": "the basement"
+    },
+    {
+      "chunk_en": "a lot of"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "city"
+    ],
+    "fallback": {
+      "city": "if the student does not want to name their area, ask about a place they know well or about Dana's university"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Asking about a building or an area: a new student asks about the dormitory, someone looks at a flat to rent, a tourist asks about a district. The student asks AND answers about their real area or building."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Is there a gym in your dormitory?",
+      "Dana: No, there is not. But there is a swimming pool near the university.",
+      "Timur: Are there any cafes?",
+      "Dana: Yes, there are some cafes. There is a canteen too.",
+      "Timur: Is there a kitchen?",
+      "Dana: Yes, there is a kitchen on every floor."
+    ],
+    "context_ru": "Тимур звонит Дане и расспрашивает, что есть в её общежитии и рядом с университетом.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dormitory near the university in Almaty",
+    "a new district in Astana",
+    "a basement laundry"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "There is [a desk] in my room",
+      "from_lesson": "UIL_EL_03_01"
+    },
+    {
+      "chunk_en": "Do you [like football]?",
+      "from_lesson": "UIL_EL_02_02"
+    },
+    {
+      "chunk_en": "I go [swimming]",
+      "from_lesson": "UIL_EL_02_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about question word order (Do you…?, Is he…?).",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — где что лежит: «My phone is on the bed», «The keys are under the pillow».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Repairs: 'There is a gym?' (intonation only), 'Is there any shops?', 'There are no any…', short answers 'Yes, is'. Keep some/any to this simple rule; do not go into countable/uncountable (block 8)."
+  },
+  "lso_module_title": {
+    "ru": "Учёба и общага",
+    "kk": "Оқу және жатақхана"
+  }
+}
