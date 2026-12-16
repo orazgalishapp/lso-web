@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_01_06",
+  "lso_module": "PI-01",
+  "lso_lesson": "PI-01-06",
+  "level": "A2",
+  "lesson_number": 78,
+  "title_en": "The Worst Day Ever",
+  "objective_ru": "Повторение блока: вы рассказываете историю неудачного дня целиком — что случилось, что вы чувствовали и чем всё кончилось — и реагируете на чужую.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Yesterday I [missed my train]",
+      "slot_values": [
+        "missed my train",
+        "lost my keys",
+        "forgot my phone",
+        "fell asleep on the bus"
+      ],
+      "semantic_note": "Review: past simple."
+    },
+    {
+      "chunk_en": "I was really [annoyed] because [my phone was dead]",
+      "slot_values": [
+        "annoyed",
+        "embarrassed",
+        "worried",
+        "my phone was dead",
+        "I was late",
+        "it was raining"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "It was an extremely [tiring] day",
+      "slot_values": [
+        "tiring",
+        "annoying",
+        "strange",
+        "stressful"
+      ],
+      "semantic_note": "Review of lesson 2 (-ing)."
+    },
+    {
+      "chunk_en": "Did you [call anyone]?",
+      "slot_values": [
+        "call anyone",
+        "take a taxi",
+        "get home late",
+        "tell your boss"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "In the end, [I got home at midnight]",
+      "slot_values": [
+        "I got home at midnight",
+        "the meeting was online",
+        "it was a funny story"
+      ],
+      "semantic_note": "Review of lesson 5."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the worst day ever"
+    },
+    {
+      "chunk_en": "an alarm"
+    },
+    {
+      "chunk_en": "a dead phone"
+    },
+    {
+      "chunk_en": "an intercity bus"
+    },
+    {
+      "chunk_en": "anyway"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "profession",
+      "daily_routine"
+    ],
+    "fallback": {
+      "work": "tell Timur's worst day",
+      "profession": "tell a bad exam day",
+      "daily_routine": "tell a bad morning"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a whole story of a bad (but not tragic) day: missed transport, lost things, being late. The student tells a real or invented story from start to end; Assel listens, reacts and asks questions, then tells her own short story for the student to react to. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Yesterday was the worst day ever.",
+      "Sam: Really? What happened?",
+      "Timur: I missed my train to Karaganda. My phone was dead, so there was no alarm.",
+      "Sam: How annoying! So what did you do?",
+      "Timur: I took a bus. It was an extremely tiring journey.",
+      "Sam: And the meeting?",
+      "Timur: I was an hour late. I was really embarrassed.",
+      "Sam: Did you call your boss?",
+      "Timur: With a dead phone? No! In the end, the meeting was online anyway."
+    ],
+    "context_ru": "Тимур, брат Даны (тимлид в IT-компании в Астане, вечно забывает зарядить телефон), рассказывает британскому коллеге Сэму о самом неудачном дне.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the train from Astana to Karaganda",
+    "a dead phone and no alarm",
+    "an intercity bus"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "How [embarrassing]!",
+      "from_lesson": "UIL_PI_01_05"
+    },
+    {
+      "chunk_en": "What happened?",
+      "from_lesson": "UIL_PI_01_04"
+    },
+    {
+      "chunk_en": "I'm [bored]",
+      "from_lesson": "UIL_PI_01_02"
+    },
+    {
+      "chunk_en": "I didn't [sleep much]",
+      "from_lesson": "UIL_PI_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Что случилось?» закончен! Дальше — «Приключения на Алтае»: что происходило в тот момент — «I was walking when it started to rain».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Что случилось?",
+    "kk": "Не болды?"
+  }
+}

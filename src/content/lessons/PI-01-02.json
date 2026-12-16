@@ -1,0 +1,191 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_01_02",
+  "lso_module": "PI-01",
+  "lso_lesson": "PI-01-02",
+  "level": "A2",
+  "lesson_number": 74,
+  "title_en": "I'm Bored — Not Boring!",
+  "objective_ru": "Вы научитесь различать «I'm bored» (мне скучно) и «It's boring» (это скучное), «interested» и «interesting».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm [bored]",
+      "slot_values": [
+        "bored",
+        "tired",
+        "interested",
+        "excited",
+        "confused",
+        "surprised"
+      ],
+      "l1_interference": {
+        "ru": "'I am boring' = «я скучный человек»! How I feel: -ed (I'm bored).",
+        "kk": "'Іш пысты' -> 'I am boring'. Model: I'm bored (-ed = what I feel)."
+      }
+    },
+    {
+      "chunk_en": "The [film] was [boring]",
+      "slot_values": [
+        "film",
+        "lecture",
+        "museum",
+        "trip",
+        "game",
+        "boring",
+        "tiring",
+        "interesting",
+        "exciting",
+        "confusing"
+      ],
+      "l1_interference": {
+        "ru": "'The film was bored' — the thing that makes you feel it: -ing (boring, tiring)."
+      }
+    },
+    {
+      "chunk_en": "I'm interested in [history]",
+      "slot_values": [
+        "history",
+        "art",
+        "football",
+        "cooking",
+        "IT",
+        "old cars"
+      ],
+      "l1_interference": {
+        "ru": "'I'm interesting in history' / 'interested about'. interested IN + noun / -ing.",
+        "kk": "'Тарихқа қызығамын' -> 'I am interesting to history'. Model: I'm interested in history."
+      }
+    },
+    {
+      "chunk_en": "Are you interested in [art]?",
+      "slot_values": [
+        "art",
+        "sport",
+        "politics",
+        "music",
+        "science"
+      ],
+      "semantic_note": "If the student picks politics, keep it to 'Yes/No, I'm (not) interested' — no political discussion (rule 3)."
+    },
+    {
+      "chunk_en": "It was a really [exciting] [match]",
+      "slot_values": [
+        "exciting",
+        "interesting",
+        "tiring",
+        "surprising",
+        "match",
+        "day",
+        "trip",
+        "story"
+      ],
+      "semantic_note": "-ing adjective before a noun."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "fascinating"
+    },
+    {
+      "chunk_en": "amazing"
+    },
+    {
+      "chunk_en": "annoying"
+    },
+    {
+      "chunk_en": "a guided tour"
+    },
+    {
+      "chunk_en": "an exhibition"
+    },
+    {
+      "chunk_en": "gold"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "talk about Sam's parents at the museum"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A day out with different tastes: a museum, a lecture, a match, a long queue, a film. The student says how they felt (-ed) and what things were like (-ing), and what they are interested in."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Helen: David, I'm bored. This room is boring.",
+      "David: Boring? It's fascinating! I'm really interested in old gold.",
+      "Helen: You're interested in everything.",
+      "Sam: Mum, are you tired?",
+      "Helen: A bit. The flight was very tiring.",
+      "David: But it was a really exciting day!"
+    ],
+    "context_ru": "Родители Сэма, Хелен и Дэвид, впервые в Казахстане; Сэм ведёт их в Национальный музей в Астане.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the National Museum in Astana",
+    "a long lecture at university",
+    "waiting in a long queue at the bank"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm really keen on [hiking]",
+      "from_lesson": "UIL_PI_00_03"
+    },
+    {
+      "chunk_en": "I can't stand [horror films]",
+      "from_lesson": "UIL_PI_00_03"
+    },
+    {
+      "chunk_en": "I was [a bit] [nervous]",
+      "from_lesson": "UIL_PI_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вопросы о прошлом: «Where did you go?», «How was it?» — без «Where you went?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'I am boring' (meaning 'I feel bored' — check the meaning first, with a smile), 'The film was bored', 'interesting in', 'interested about'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Что случилось?",
+    "kk": "Не болды?"
+  }
+}

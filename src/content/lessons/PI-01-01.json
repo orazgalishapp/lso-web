@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_01_01",
+  "lso_module": "PI-01",
+  "lso_lesson": "PI-01-01",
+  "level": "A2",
+  "lesson_number": 73,
+  "title_en": "I Was So Nervous!",
+  "objective_ru": "Вы научитесь рассказывать, что вы чувствовали: «I was a bit nervous», «I was delighted when I got the place», «I felt relieved».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I was [a bit] [nervous]",
+      "slot_values": [
+        "a bit",
+        "quite",
+        "really",
+        "extremely",
+        "nervous",
+        "anxious",
+        "upset",
+        "embarrassed",
+        "worried",
+        "tired",
+        "proud",
+        "excited"
+      ],
+      "l1_interference": {
+        "ru": "'I was nervous a bit' — a bit / quite / really / extremely go before the adjective.",
+        "kk": "'Сәл қобалжыдым' -> 'I was nervous a little'. Model: I was a bit nervous."
+      },
+      "semantic_note": "Scale: a bit < quite < really < extremely."
+    },
+    {
+      "chunk_en": "I was [delighted] when [I got the place]",
+      "slot_values": [
+        "delighted",
+        "surprised",
+        "upset",
+        "scared",
+        "I got the place",
+        "I saw the results",
+        "the plane took off",
+        "I lost my bag"
+      ],
+      "l1_interference": {
+        "ru": "'I was delighted when I get the place' — both parts in the past."
+      }
+    },
+    {
+      "chunk_en": "How did you feel?",
+      "l1_interference": {
+        "ru": "'How you felt?' / 'How did you felt?' — did + base form: How did you feel?"
+      }
+    },
+    {
+      "chunk_en": "I felt [relieved]",
+      "slot_values": [
+        "relieved",
+        "better",
+        "lonely",
+        "homesick",
+        "proud",
+        "much calmer"
+      ],
+      "l1_interference": {
+        "ru": "'I felt myself relieved' (из «чувствовал себя») — no 'myself': I felt relieved.",
+        "kk": "'Өзімді жақсы сезіндім' -> 'I felt myself good'. Model: I felt better."
+      }
+    },
+    {
+      "chunk_en": "Why were you [upset]?",
+      "slot_values": [
+        "upset",
+        "nervous",
+        "so happy",
+        "late",
+        "worried"
+      ],
+      "l1_interference": {
+        "ru": "'Why you were upset?' — question order: Why were you upset?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "anxious"
+    },
+    {
+      "chunk_en": "delighted"
+    },
+    {
+      "chunk_en": "relieved"
+    },
+    {
+      "chunk_en": "homesick"
+    },
+    {
+      "chunk_en": "an interview"
+    },
+    {
+      "chunk_en": "a scholarship"
+    },
+    {
+      "chunk_en": "my hands were shaking"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "profession",
+      "work"
+    ],
+    "fallback": {
+      "profession": "talk about Dana's interview for Manchester",
+      "work": "talk about a first day at a new job"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about feelings at real moments: before and after an exam, an interview, a first day at work, a first flight, a performance. The student tells how they felt before, during and after. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: So how was the interview for Manchester?",
+      "Dana: I was extremely nervous before it. My hands were cold!",
+      "Sam: And during the interview?",
+      "Dana: I was a bit anxious at first, but the teachers were kind.",
+      "Sam: How did you feel when they called you?",
+      "Dana: I was delighted when I got the place! And Mum felt relieved."
+    ],
+    "context_ru": "Дана рассказывает Сэму (британцу из Манчестера, коллеге её брата Тимура), как прошло собеседование на обмен в Манчестер.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "stress before the UNT (the national university exam)",
+    "a job interview in Almaty",
+    "flying for the first time"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "How was [the concert]?",
+      "from_lesson": "UIL_EL_06_02"
+    },
+    {
+      "chunk_en": "It was [great]",
+      "from_lesson": "UIL_EL_06_01"
+    },
+    {
+      "chunk_en": "I [know] what you mean",
+      "from_lesson": "UIL_PI_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple and adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I'm bored» или «I'm boring»? Как не назвать себя скучным человеком.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Feelings are personal: let the student choose small, everyday moments. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it. Repairs: 'I was nervous a bit', 'I felt myself…', 'How did you felt?', 'Why you were…?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Что случилось?",
+    "kk": "Не болды?"
+  }
+}

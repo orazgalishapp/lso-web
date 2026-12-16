@@ -1,0 +1,190 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_01_03",
+  "lso_module": "PI-01",
+  "lso_lesson": "PI-01-03",
+  "level": "A2",
+  "lesson_number": 75,
+  "title_en": "Where Did You Go?",
+  "objective_ru": "Вы научитесь расспрашивать о прошлом: «Where did you go?», «Who did you go with?», «How was the trip?» — и отвечать «I didn't sleep much».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where did you go [last weekend]?",
+      "slot_values": [
+        "last weekend",
+        "on holiday",
+        "yesterday evening",
+        "in the summer"
+      ],
+      "l1_interference": {
+        "ru": "'Where you went?' / 'Where did you went?' — did + base verb: Where did you go?",
+        "kk": "'Қайда бардың?' -> 'Where you went?'. Model: Where did you go?"
+      }
+    },
+    {
+      "chunk_en": "Who did you go with?",
+      "l1_interference": {
+        "ru": "'With who you went?' — the preposition goes to the end: Who did you go with?"
+      }
+    },
+    {
+      "chunk_en": "How long did you stay [there]?",
+      "slot_values": [
+        "there",
+        "in Burabay",
+        "at the camp",
+        "with your grandmother"
+      ],
+      "l1_interference": {
+        "ru": "'How long you stayed?' — did + stay."
+      }
+    },
+    {
+      "chunk_en": "How was [the trip]?",
+      "slot_values": [
+        "the trip",
+        "the weather",
+        "the food",
+        "the hotel",
+        "the journey"
+      ],
+      "l1_interference": {
+        "ru": "'How it was?' — with was there is no did, and was goes first: How was the trip?",
+        "kk": "'Сапар қалай болды?' -> 'How the trip was?'. Model: How was the trip?"
+      }
+    },
+    {
+      "chunk_en": "Did you [enjoy it]?",
+      "slot_values": [
+        "enjoy it",
+        "take any photos",
+        "see any animals",
+        "sleep in a tent"
+      ],
+      "l1_interference": {
+        "ru": "'Did you enjoyed it?' — after did: base form."
+      }
+    },
+    {
+      "chunk_en": "I didn't [sleep much]",
+      "slot_values": [
+        "sleep much",
+        "take a warm jacket",
+        "see any animals",
+        "want to go home"
+      ],
+      "l1_interference": {
+        "ru": "'I didn't slept' — didn't + base form."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a tent"
+    },
+    {
+      "chunk_en": "a campfire"
+    },
+    {
+      "chunk_en": "freezing"
+    },
+    {
+      "chunk_en": "the view"
+    },
+    {
+      "chunk_en": "a lake"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "ask about Timur's weekend in Burabay",
+      "interests": "ask about a past weekend of a character"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Asking about someone's trip or weekend: a call with a family member, colleagues on Monday, a friend back from holiday. The student asks the questions (where, who with, how long, how was it, did you…) and then answers about their own real trip."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Where did you go last weekend?",
+      "Timur: We went to Burabay.",
+      "Dana: Who did you go with?",
+      "Timur: With three friends from work.",
+      "Dana: How long did you stay there?",
+      "Timur: Two days. We slept in a tent.",
+      "Dana: How was the weather?",
+      "Timur: Cold! I didn't sleep much.",
+      "Dana: Did you enjoy it?",
+      "Timur: Yes, I did. It was amazing."
+    ],
+    "context_ru": "Дана звонит брату Тимуру (программист в Астане, недавно увлёкся походами) и расспрашивает о выходных в Бурабае.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a weekend in Burabay",
+    "camping near a lake",
+    "a trip to Turkistan"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Did you [see the match]?",
+      "from_lesson": "UIL_EL_07_04"
+    },
+    {
+      "chunk_en": "Where did you [go]?",
+      "from_lesson": "UIL_EL_07_05"
+    },
+    {
+      "chunk_en": "How did you feel?",
+      "from_lesson": "UIL_PI_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «What happened?»: мелкие неприятности и травмы — I fell off my bike, I cut my finger.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main target: questions. Repairs: 'Where you went?', 'Where did you went?', 'How it was?', 'With who you went?' ('With whom did you go?' is correct but formal — accept). Short answers: Yes, I did / No, I didn't."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Что случилось?",
+    "kk": "Не болды?"
+  }
+}

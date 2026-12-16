@@ -1,0 +1,166 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_01_05",
+  "lso_module": "PI-01",
+  "lso_lesson": "PI-01-05",
+  "level": "A2",
+  "lesson_number": 77,
+  "title_en": "Really? What Happened Next?",
+  "objective_ru": "Вы научитесь слушать чужую историю с интересом: «Really? What happened next?», «How embarrassing!», «That sounds awful!», и заканчивать свою: «In the end, …».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "How [embarrassing]!",
+      "slot_values": [
+        "embarrassing",
+        "awful",
+        "annoying",
+        "funny",
+        "lucky",
+        "amazing"
+      ],
+      "l1_interference": {
+        "ru": "'How it embarrassing!' / 'What embarrassing!' — How + adjective!",
+        "kk": "'Қандай ұят!' -> 'What shame!'. Model: How embarrassing!"
+      }
+    },
+    {
+      "chunk_en": "Really? What happened next?",
+      "semantic_note": "Keeps the story going; say it with interest."
+    },
+    {
+      "chunk_en": "So what did you do?",
+      "l1_interference": {
+        "ru": "'So what you did?' — did + do."
+      }
+    },
+    {
+      "chunk_en": "That sounds [scary]",
+      "slot_values": [
+        "scary",
+        "awful",
+        "fun",
+        "stressful",
+        "funny"
+      ],
+      "l1_interference": {
+        "ru": "'It sounds like scary' — sounds + adjective (sounds like + noun: sounds like a nightmare)."
+      }
+    },
+    {
+      "chunk_en": "In the end, [everything was OK]",
+      "slot_values": [
+        "everything was OK",
+        "we found it",
+        "the teacher laughed too",
+        "I got home at midnight"
+      ],
+      "semantic_note": "Finishes a story. 'At the end' = at the end of the film/street."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "You won't believe it!"
+    },
+    {
+      "chunk_en": "I went red"
+    },
+    {
+      "chunk_en": "Everyone laughed"
+    },
+    {
+      "chunk_en": "No way!"
+    },
+    {
+      "chunk_en": "a lecture"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "profession",
+      "interests"
+    ],
+    "fallback": {
+      "profession": "react to Madina's story",
+      "interests": "Assel tells a funny story about a character"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling and listening to small funny or annoying stories: a mistake at university, a lost thing, a strange day. First Assel tells a short story with pauses and the student reacts; then the student tells a real small story and Assel reacts. Reactions like 'How funny!' are only for small stories. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: You won't believe it! In the lecture I put up my hand and said, 'Mum, can I ask a question?'",
+      "Dana: No! How embarrassing!",
+      "Madina: Everyone laughed.",
+      "Dana: So what did you do?",
+      "Madina: I said, 'Sorry, Professor!' and went red.",
+      "Dana: That sounds awful! What happened next?",
+      "Madina: In the end, the professor laughed too."
+    ],
+    "context_ru": "Мадина, соседка Даны по общежитию (студентка-медик), рассказывает, как случайно назвала профессора «мамой».",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a lecture at a medical university",
+    "a funny story at a family dastarkhan",
+    "a mistake in a group chat"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Lucky you! / That sounds great!",
+      "from_lesson": "UIL_EL_07_05"
+    },
+    {
+      "chunk_en": "What happened?",
+      "from_lesson": "UIL_PI_01_04"
+    },
+    {
+      "chunk_en": "How was [the trip]?",
+      "from_lesson": "UIL_PI_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple and question words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «The Worst Day Ever»: расскажите свою историю целиком.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Speaking lesson: reactions and story endings. Never answer serious news with 'How funny/awful!' — rule 3a. Repairs: 'How it embarrassing', 'What embarrassing', 'sounds like scary', 'At the end' for a story."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Что случилось?",
+    "kk": "Не болды?"
+  }
+}

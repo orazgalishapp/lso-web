@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_01_04",
+  "lso_module": "PI-01",
+  "lso_lesson": "PI-01-04",
+  "level": "A2",
+  "lesson_number": 76,
+  "title_en": "What Happened?",
+  "objective_ru": "Вы научитесь спрашивать и рассказывать о мелких неприятностях: «What happened?», «I fell off my bike», «I cut my finger», «It still hurts a bit».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What happened?",
+      "l1_interference": {
+        "ru": "'What was happened?' / 'What happens?' — What happened? (no did, no was).",
+        "kk": "'Не болды?' -> 'What was?'. Model: What happened?"
+      }
+    },
+    {
+      "chunk_en": "I fell off [my bike]",
+      "slot_values": [
+        "my bike",
+        "a horse",
+        "my skateboard",
+        "a chair"
+      ],
+      "l1_interference": {
+        "ru": "'I falled from bike' — fall / fell; fell off my bike."
+      }
+    },
+    {
+      "chunk_en": "I [cut] my [finger]",
+      "slot_values": [
+        "cut",
+        "burnt",
+        "hurt",
+        "finger",
+        "hand",
+        "knee",
+        "ankle",
+        "back"
+      ],
+      "l1_interference": {
+        "ru": "'I cut the finger' / 'I cut myself finger' — with body parts: my. cut / burnt / hurt.",
+        "kk": "'Саусағымды кесіп алдым' -> 'I cut finger'. Model: I cut my finger."
+      }
+    },
+    {
+      "chunk_en": "Does it hurt?",
+      "l1_interference": {
+        "ru": "'Is it hurt?' / 'It hurts?' — Does it hurt?"
+      }
+    },
+    {
+      "chunk_en": "It still hurts a bit",
+      "semantic_note": "Answer to 'Does it hurt?'; still = it continues."
+    },
+    {
+      "chunk_en": "Did you go to [the doctor]?",
+      "slot_values": [
+        "the doctor",
+        "the hospital",
+        "the pharmacy"
+      ],
+      "l1_interference": {
+        "ru": "'Did you go to doctor?' — the doctor."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a plaster"
+    },
+    {
+      "chunk_en": "a bandage"
+    },
+    {
+      "chunk_en": "a bruise"
+    },
+    {
+      "chunk_en": "a wrist"
+    },
+    {
+      "chunk_en": "it isn't broken"
+    },
+    {
+      "chunk_en": "ice"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "daily_routine"
+    ],
+    "fallback": {
+      "interests": "talk about Erik's horse tour",
+      "daily_routine": "talk about a small accident at home or in the kitchen"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Small accidents only: in the kitchen, on a bike, in sport, on a trip. A friend notices a plaster or a bandage and asks. The student tells about a real small accident (or invents one). Assel is not a doctor: no medical advice except 'see a doctor'. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Erik! What happened to your hand?",
+      "Erik: I fell off a horse in the Altai.",
+      "Dana: Oh no! Does it hurt?",
+      "Erik: It still hurts a bit. I hurt my wrist.",
+      "Dana: Did you go to the doctor?",
+      "Erik: Yes. It isn't broken. The horse is fine too!"
+    ],
+    "context_ru": "Ерік, коллега Даны и горный гид из Усть-Каменогорска, вернулся из конного тура на Алтае с забинтованной рукой.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "horse riding in the Altai",
+    "a pharmacy (дәріхана) on every street",
+    "skiing at Shymbulak"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I went to [Turkey] [last year]",
+      "from_lesson": "UIL_EL_07_01"
+    },
+    {
+      "chunk_en": "You should [be on time]",
+      "from_lesson": "UIL_EL_10_04"
+    },
+    {
+      "chunk_en": "Where did you go [last weekend]?",
+      "from_lesson": "UIL_PI_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about irregular past forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — как слушать чужую историю: «Really? What happened next?», «How awful!», «So what did you do?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Lesson 76 = R9 milestone L76: the student's language is almost never needed. Only small injuries; never diagnose or advise treatment. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it. Repairs: 'What was happened?', 'I falled', 'I cut the finger', 'Is it hurt?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Что случилось?",
+    "kk": "Не болды?"
+  }
+}
