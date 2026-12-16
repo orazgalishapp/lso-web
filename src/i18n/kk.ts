@@ -465,6 +465,7 @@ const kk: Dictionary = {
       plans: "Сабақ жоспарлары",
       students: "Оқушылар",
       library: "Сабақтар кітапханасы",
+      sets: "Жиындар мен суреттер",
       subscription: "Жазылым",
       admin: "Әкімші панелі",
       notifications: "Хабарландырулар",

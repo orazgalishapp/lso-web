@@ -953,6 +953,174 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/study-sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tutor — my study sets, or (scope=shared) the sets other tutors shared */
+        get: operations["listStudySets"];
+        put?: never;
+        /** Tutor — a new study set (words, or a labelled picture) */
+        post: operations["createStudySet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-sets/assigned": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Student — the sets my tutors gave me, with my best quiz result */
+        get: operations["getAssignedStudySets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-sets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** One set — its owner, any tutor if shared, or a student it was given to (others 404) */
+        get: operations["getStudySet"];
+        /** Tutor — change my set */
+        put: operations["updateStudySet"];
+        post?: never;
+        /** Tutor — delete my set (students it was given to lose it too) */
+        delete: operations["deleteStudySet"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-sets/{id}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tutor — copy a shared set (or my own) into my sets */
+        post: operations["copyStudySet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-sets/{id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tutor — give my set to a student I have (or had) lessons with; the student gets an email */
+        post: operations["assignStudySet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-sets/{id}/assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** Tutor — who has my set and their best results */
+        get: operations["getStudySetAssignees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-sets/{id}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Student — my quiz result on a set given to me (the best one is kept) */
+        put: operations["saveStudySetResult"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-pictures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tutor — upload a picture for a labelled-picture set (≤ 1 MB; JPEG, PNG or WebP, checked by its first bytes) */
+        post: operations["uploadStudyPicture"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/study-pictures/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** The picture — for its owner and anyone who may see a set that uses it */
+        get: operations["getStudyPicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/course/students/{studentId}/profile": {
         parameters: {
             query?: never;
@@ -2264,7 +2432,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed";
+        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed" | "picture_not_found";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;
@@ -3067,6 +3235,50 @@ export interface components {
             stoppedAt?: string;
             note?: string;
         };
+        StudySetWord: {
+            en: string;
+            tr: string;
+        };
+        StudySetLabel: {
+            /** @description Percent of the picture's width */
+            x: number;
+            /** @description Percent of the picture's height */
+            y: number;
+            en: string;
+            tr?: string;
+        };
+        /** @description `words` needs at least 2 words; `picture` needs an uploaded picture (`422 picture_not_found` if it is not mine) and at least 2 labels. */
+        StudySetInput: {
+            /** @enum {string} */
+            kind: "words" | "picture";
+            title: string;
+            /** @enum {string|null} */
+            level?: "A1" | "A2" | "B1" | "B2" | "C1" | null;
+            words?: components["schemas"]["StudySetWord"][];
+            /** Format: uuid */
+            pictureId?: string | null;
+            labels?: components["schemas"]["StudySetLabel"][];
+            /** @description Other tutors see it in «Общие наборы» and can copy it */
+            shared?: boolean;
+        };
+        StudySet: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            kind: "words" | "picture";
+            title: string;
+            level: string | null;
+            words: components["schemas"]["StudySetWord"][];
+            /** Format: uuid */
+            pictureId: string | null;
+            labels: components["schemas"]["StudySetLabel"][];
+            shared: boolean;
+            mine: boolean;
+            /** @description The author's first name */
+            by: string | null;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         StudentProfile: {
             student: {
                 /** Format: uuid */
@@ -3669,7 +3881,7 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`, `lesson_not_completed`) */
+        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`, `lesson_not_completed`, `picture_not_found`) */
         Unprocessable: {
             headers: {
                 [name: string]: unknown;
@@ -5199,6 +5411,376 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CoursePath"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listStudySets: {
+        parameters: {
+            query?: {
+                scope?: "mine" | "shared";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The sets */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["StudySet"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    createStudySet: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudySetInput"];
+            };
+        };
+        responses: {
+            /** @description Made */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudySet"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["Unprocessable"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getAssignedStudySets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The sets */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: (components["schemas"]["StudySet"] & {
+                            bestScore: number | null;
+                            total: number | null;
+                            /** Format: date-time */
+                            assignedAt: string;
+                        })[];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getStudySet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The set */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudySet"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateStudySet: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudySetInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudySet"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    deleteStudySet: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    copyStudySet: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The copy */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudySet"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    assignStudySet: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    studentId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Given (again → nothing changes) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        assigned: true;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getStudySetAssignees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The students */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            studentId: string;
+                            firstName: string;
+                            bestScore: number | null;
+                            total: number | null;
+                            /** Format: date-time */
+                            assignedAt: string;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    saveStudySetResult: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    score: number;
+                    total: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        bestScore: number | null;
+                        total: number | null;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    uploadStudyPicture: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "image/jpeg": string;
+                "image/png": string;
+                "image/webp": string;
+            };
+        };
+        responses: {
+            /** @description Kept */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        mime: string;
+                        size: number;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getStudyPicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The picture */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                    "image/png": string;
+                    "image/webp": string;
                 };
             };
             401: components["responses"]["Unauthorized"];

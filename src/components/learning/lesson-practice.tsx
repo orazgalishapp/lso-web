@@ -11,8 +11,9 @@ import { kzWhen } from "@/lib/kz-time";
 import { sayAloud, type LessonNote } from "@/lib/lesson-notes";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { SetPractice } from "@/components/sets/set-practice";
 
-const T = {
+export const PRACTICE_T = {
   ru: {
     title: "Слова и квиз урока",
     back: "Мои уроки",
@@ -38,6 +39,7 @@ const T = {
     start: "Начать квиз",
     score: "{score} из {total}",
     best: "Лучший результат: {best} из {total} · попыток: {n}",
+    bestOnly: "Лучший результат: {best} из {total}",
     missed: "Повторите",
     saved: "Результат сохранён — преподаватель его увидит.",
     retry: "Пройти ещё раз",
@@ -68,16 +70,18 @@ const T = {
     start: "Квизді бастау",
     score: "{total} ішінен {score}",
     best: "Ең жақсы нәтиже: {total} ішінен {best} · әрекет: {n}",
+    bestOnly: "Ең жақсы нәтиже: {total} ішінен {best}",
     missed: "Қайталаңыз",
     saved: "Нәтиже сақталды — мұғалім оны көреді.",
     retry: "Қайта өту",
     q: "{n} сұрақтың {i}-сі",
   },
 };
-type Tx = (typeof T)["ru"];
+export type Tx = (typeof PRACTICE_T)["ru"];
+const T = PRACTICE_T;
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
-type Word = { en: string; tr: string };
+export type Word = { en: string; tr: string };
 type Mistake = { wrong: string; right: string; tag: string };
 /** «Make the phrase» from the plan's exercises (answers are shown to the student after the lesson). */
 type Build = { prompt: string; answer: string };
@@ -119,9 +123,12 @@ function useActivity() {
   };
 }
 
-/** Reads `?id=` (the lesson). */
+/** Reads `?id=` (a lesson) or `?set=` (a study set from a tutor). */
 export function LessonPracticeRoute({ lang }: { lang: Locale }) {
-  const id = useSearchParams().get("id") ?? "";
+  const q = useSearchParams();
+  const set = q.get("set");
+  if (set) return <SetPractice key={set} id={set} lang={lang} />;
+  const id = q.get("id") ?? "";
   return <LessonPractice key={id} id={id} lang={lang} />;
 }
 
@@ -200,7 +207,20 @@ export function LessonPractice({ id, lang }: { id: string; lang: Locale }) {
             {tab === "cards" && words.length > 0 && <Cards words={words} t={t} />}
             {tab === "learn" && words.length > 0 && <Learn words={words} t={t} />}
             {(tab === "quiz" || words.length === 0) && (
-              <Quiz b={b} words={words} mistakes={mistakes} builds={builds} t={t} lang={lang} onSaved={(nb) => setData((d) => d && { ...d, b: nb })} />
+              <Quiz
+                best={b.quiz && { best: b.quiz.bestScore, total: b.quiz.total, n: b.quiz.attempts }}
+                save={async (score, total, missed) => {
+                  const nb = await api<Booking>(`/bookings/${b.id}/quiz`, { method: "PUT", body: { score, total, missed } });
+                  setData((d) => d && { ...d, b: nb });
+                  return t.saved;
+                }}
+                backHref={href(lang, "/app/lessons")}
+                words={words}
+                mistakes={mistakes}
+                builds={builds}
+                t={t}
+                lang={lang}
+              />
             )}
           </div>
         </>
@@ -209,7 +229,7 @@ export function LessonPractice({ id, lang }: { id: string; lang: Locale }) {
   );
 }
 
-function Cards({ words, t }: { words: Word[]; t: Tx }) {
+export function Cards({ words, t }: { words: Word[]; t: Tx }) {
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const w = words[i]!;
@@ -246,7 +266,7 @@ function Cards({ words, t }: { words: Word[]; t: Tx }) {
 }
 
 /** Guided learn mode: every word twice (choose, then type); a wrong answer puts the word back a few places later. */
-function Learn({ words, t }: { words: Word[]; t: Tx }) {
+export function Learn({ words, t }: { words: Word[]; t: Tx }) {
   const done = useActivity();
   const fresh = () => shuffle(words.map((w) => ({ w, stage: 0 })));
   const [queue, setQueue] = useState(fresh);
@@ -365,22 +385,28 @@ function buildQuiz(words: Word[], mistakes: Mistake[], builds: Build[]): Q[] {
   return [...fixes, ...wordQs, ...made].sort((a, b) => typed(a) - typed(b));
 }
 
-function Quiz({
-  b,
+export type Missed = { kind: "mistake"; tag: string; wrong: string; right: string } | { kind: "word"; en: string; tr: string };
+
+export function Quiz({
+  best,
+  save,
+  backHref,
   words,
   mistakes,
   builds,
   t,
   lang,
-  onSaved,
 }: {
-  b: Booking;
+  /** The best result so far (n = attempts, if known). */
+  best: { best: number; total: number; n?: number } | null;
+  /** Saves the result; resolves to the line shown under the score. */
+  save: (score: number, total: number, missed: Missed[]) => Promise<string>;
+  backHref: string;
   words: Word[];
   mistakes: Mistake[];
   builds: Build[];
   t: Tx;
   lang: Locale;
-  onSaved: (b: Booking) => void;
 }) {
   const done = useActivity();
   const [qs, setQs] = useState<Q[] | null>(null);
@@ -394,7 +420,6 @@ function Quiz({
 
   useEffect(() => {
     if (!finished || !qs) return;
-    type Missed = { kind: "mistake"; tag: string; wrong: string; right: string } | { kind: "word"; en: string; tr: string };
     const missed = qs.flatMap((q, k): Missed[] =>
       answers[k] || q.kind === "build"
         ? []
@@ -403,11 +428,8 @@ function Quiz({
           : [{ kind: "word", en: q.w.en, tr: q.w.tr }],
     );
     done();
-    api<Booking>(`/bookings/${b.id}/quiz`, { method: "PUT", body: { score: answers.filter(Boolean).length, total: qs.length, missed } })
-      .then((nb) => {
-        onSaved(nb);
-        setSaved(t.saved);
-      })
+    save(answers.filter(Boolean).length, qs.length, missed)
+      .then(setSaved)
       .catch((err) => setSaved(errorText(err, lang)));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per finished quiz
   }, [finished]);
@@ -416,7 +438,7 @@ function Quiz({
     return (
       <div className="rounded-3xl bg-background p-6 text-center shadow-soft">
         <p>{fill(t.quizHint, { n })}</p>
-        {b.quiz && <p className="mt-1 text-sm text-muted-foreground">{fill(t.best, { best: b.quiz.bestScore, total: b.quiz.total, n: b.quiz.attempts })}</p>}
+        {best && <p className="mt-1 text-sm text-muted-foreground">{fill(best.n ? t.best : t.bestOnly, { best: best.best, total: best.total, n: best.n ?? 0 })}</p>}
         <Button className="mt-4" size="lg" onClick={() => setQs(buildQuiz(words, mistakes, builds))}>
           {t.start}
         </Button>
@@ -466,7 +488,7 @@ function Quiz({
             <RotateCcwIcon className="size-4" />
             {t.retry}
           </Button>
-          <Link href={href(lang, "/app/lessons")} className={buttonVariants()}>
+          <Link href={backHref} className={buttonVariants()}>
             {t.back}
           </Link>
         </div>

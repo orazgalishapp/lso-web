@@ -8,7 +8,7 @@ export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLocale();
-  return { title: lang === "kk" ? "Сабақтың сөздері мен квизі" : "Слова и квиз урока" };
+  return { title: lang === "kk" ? "Жаттығу: сөздер мен квиз" : "Практика: слова и квиз" };
 }
 
 /** After a lesson (`?id=<lesson>`): its words as cards, a learn mode and a short quiz — the homework sent by email. */

@@ -1,5 +1,6 @@
 "use client";
 
+import { AssignedSets } from "@/components/sets/study-sets";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -111,6 +112,8 @@ export function MyLessons({ lang, t }: { lang: Locale; t: T }) {
           </div>
         )}
       </div>
+
+      {!plans && <AssignedSets lang={lang} />}
 
       <div role="tablist" className="mt-6 inline-flex rounded-full bg-background p-1 shadow-soft">
         {(["upcoming", "past"] as const).map((k) => (

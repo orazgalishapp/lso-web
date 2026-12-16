@@ -462,6 +462,7 @@ const ru = {
       plans: "Планы уроков",
       students: "Ученики",
       library: "Библиотека уроков",
+      sets: "Наборы и картинки",
       subscription: "Подписка",
       admin: "Админ-панель",
       notifications: "Уведомления",

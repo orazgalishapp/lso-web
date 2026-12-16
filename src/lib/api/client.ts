@@ -79,6 +79,8 @@ export type CourseLessonSummary = Schemas["CourseLessonSummary"];
 export type CourseLesson = Schemas["CourseLesson"];
 export type CoursePath = Schemas["CoursePath"];
 export type StudentProfile = Schemas["StudentProfile"];
+export type StudySet = Schemas["StudySet"];
+export type StudySetInput = Schemas["StudySetInput"];
 export type LessonPlan = Schemas["LessonPlan"];
 export type LessonPlanInput = Schemas["LessonPlanInput"];
 /** A tutor in the catalogue (first name only). */

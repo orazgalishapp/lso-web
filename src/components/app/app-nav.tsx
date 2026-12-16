@@ -19,6 +19,7 @@ import {
   TrendingUpIcon,
   UsersIcon,
   LibraryIcon,
+  LayersIcon,
   type LucideIcon, RepeatIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
@@ -37,6 +38,7 @@ function items(n: NavText, me: Me): Item[] {
         { path: "/app/lessons/schedule", label: n.schedule, icon: CalendarClockIcon },
         { path: "/app/lessons/plans", label: n.plans, icon: ClipboardListIcon },
         { path: "/app/lessons/library", label: n.library, icon: LibraryIcon },
+        { path: "/app/lessons/sets", label: n.sets, icon: LayersIcon },
         { path: "/app/students", label: n.students, icon: GraduationCapIcon },
         { path: "/app/billing", label: n.subscription, icon: CreditCardIcon },
         { path: "/app/settings", label: n.settings, icon: SettingsIcon },
