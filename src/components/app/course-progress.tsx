@@ -267,8 +267,15 @@ export function CourseProgramme({
               <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-dark">
                 {items[0].level}
               </span>
-              {text.module} {Number(m.slice(-2))}
-              {title && <span className="text-foreground">· {title}</span>}
+              {/^\d+$/.test(m.slice(-2)) ? (
+                <>
+                  {text.module} {Number(m.slice(-2))}
+                  {title && <span className="text-foreground">· {title}</span>}
+                </>
+              ) : (
+                // Review lessons (PI-R1 …) are a topic of their own, named by the title only.
+                title && <span className="text-foreground">{title}</span>
+              )}
             </h2>
             <ol className="grid gap-3">
               {items.map((l) => {

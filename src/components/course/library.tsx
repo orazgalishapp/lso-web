@@ -152,7 +152,7 @@ export function CourseLibrary({ lang }: { lang: Locale }) {
                 <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-dark">
                   {ls[0].course === "pre-intermediate" ? "Pre-Intermediate" : "Elementary"} · {ls[0].level}
                 </span>
-                {t.topic} {Number(m.slice(-2))} ·{" "}
+                {/^\d+$/.test(m.slice(-2)) && <>{t.topic} {Number(m.slice(-2))} ·{" "}</>}
                 <span className="text-foreground">
                   {ls[0].moduleTitle[lang] || ls[0].moduleTitle.ru}
                 </span>
