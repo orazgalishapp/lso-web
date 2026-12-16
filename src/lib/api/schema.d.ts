@@ -606,6 +606,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/bookings/{bookingId}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tutor — «Завершить урок»
+         * @description Decides the outcome now (the student came → `completed`, otherwise `no_show_student`), stops a recording and
+         *     closes the video room, so the student's app shows the end screen. Only the tutor, only while the room is open
+         *     (`422 lesson_finished`). Without the student it is allowed only 15 minutes after the start (`422 too_early_to_finish`
+         *     with `params.waitUntil`).
+         */
+        post: operations["finishBooking"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/bookings/{bookingId}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Student — move the lesson to another time of the same tutor
+         * @description Allowed until the free-cancel time (12 hours before the start; later → `422 too_late_to_reschedule`). The new
+         *     time follows the booking rules (`422 booking_time_invalid`, `409 slot_taken`). The old lesson becomes
+         *     `cancelled_by_student` with reason `rescheduled` (not a late cancel); the new one keeps the plan, source and
+         *     payment marks and has `rescheduledFromId`. The tutor gets an email. Returns the new lesson.
+         */
+        post: operations["rescheduleBooking"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/bookings/{bookingId}/rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Student — rate a completed lesson
+         * @description 1–5 stars, tags from a fixed list and an optional comment. Only the student, only a `completed` lesson, until
+         *     7 days after it (`422 rating_closed`); sending again changes it. The tutor sees it on the lesson card.
+         */
+        put: operations["rateBooking"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/bookings/{bookingId}/recording-consent": {
         parameters: {
             query?: never;
@@ -2149,7 +2216,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai";
+        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;
@@ -2650,7 +2717,29 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 title: string;
+                /** @description The plan was made from this library lesson */
+                courseLessonId: string | null;
             } | null;
+            /**
+             * Format: date-time
+             * @description The tutor pressed «Завершить урок»
+             */
+            endedAt: string | null;
+            /**
+             * Format: uuid
+             * @description This lesson replaced one the student moved
+             */
+            rescheduledFromId: string | null;
+            /** @description The student's rating; both people see it. */
+            rating: {
+                stars: number;
+                tags: components["schemas"]["RatingTag"][];
+                comment: string;
+                /** Format: date-time */
+                updatedAt: string;
+            } | null;
+            /** @description This student may rate (or change the rating) now */
+            canRate: boolean;
             /** Format: date-time */
             cancelledAt: string | null;
             lateCancel: boolean;
@@ -2674,6 +2763,8 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
         };
+        /** @enum {string} */
+        RatingTag: "clear" | "useful" | "friendly" | "good_pace" | "too_fast" | "too_slow" | "tech_problems" | "late_start";
         /**
          * @description kaspi_transfer = to the tutor's Kaspi by phone; kaspi_pay = the Kaspi Pay link of the tutor's own ИП.
          * @enum {string}
@@ -3469,7 +3560,7 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`) */
+        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`) */
         Unprocessable: {
             headers: {
                 [name: string]: unknown;
@@ -4431,6 +4522,111 @@ export interface operations {
         };
         responses: {
             /** @description Cancelled */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Booking"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    finishBooking: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                bookingId: components["parameters"]["BookingId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ended */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Booking"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    rescheduleBooking: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                bookingId: components["parameters"]["BookingId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: date-time */
+                    startsAt: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Moved; the new lesson */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Booking"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    rateBooking: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                bookingId: components["parameters"]["BookingId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    stars: number;
+                    tags?: components["schemas"]["RatingTag"][];
+                    comment?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
             200: {
                 headers: {
                     [name: string]: unknown;

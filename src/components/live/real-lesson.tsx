@@ -52,6 +52,8 @@ export function RealStudentRoom(props: { id: string; lang: Locale; t: Dictionary
       checkHref={href(lang, `/app/room/${id}/check`)}
       live={{ bookingId: id, recording: s.booking.recording }}
       complaint={props.complaint}
+      endHref={href(lang, `/app/lessons/${id}/rate`)}
+      selfName={s.me.displayName}
     />
   );
 }
@@ -96,7 +98,7 @@ export function RealTutorRoom(props: {
       demoAction={props.demoAction}
       lang={lang}
       langLabel={props.langLabel}
-      afterHref={href(lang, "/app/lessons")}
+      afterHref={href(lang, `/tutor/lessons/${id}/after`)}
       live={{ bookingId: id, recording: s.booking.recording }}
     />
   );

@@ -85,10 +85,16 @@ export function StudentPath({
   lang,
   studentId,
   bookingId,
+  suggestLessonId = null,
+  autoOpen = false,
 }: {
   lang: Locale;
   studentId: string;
   bookingId: string | null;
+  /** The library lesson this lesson's plan was made from: the form picks it instead of «next». */
+  suggestLessonId?: string | null;
+  /** Open the record form at once (the after-lesson summary), unless this lesson is already recorded. */
+  autoOpen?: boolean;
 }) {
   const t = T[lang];
   const [path, setPath] = useState<CoursePath | null>(null);
@@ -112,12 +118,15 @@ export function StudentPath({
         if (off) return;
         setPath(p);
         setLessons(l.items);
+        const recorded = bookingId && p.steps.some((x) => x.bookingId === bookingId);
+        const pick = suggestLessonId && l.items.some((x) => x.id === suggestLessonId) ? suggestLessonId : p.next?.lesson.id;
+        if (autoOpen && !recorded && pick) setForm({ lessonId: pick, status: "done", stoppedAt: "", note: "" });
       })
       .catch((err) => !off && setError(errorText(err, lang)));
     return () => {
       off = true;
     };
-  }, [studentId, lang]);
+  }, [studentId, lang, bookingId, suggestLessonId, autoOpen]);
 
   async function save() {
     if (!form) return;
@@ -219,7 +228,7 @@ export function StudentPath({
                 className="h-9"
                 onClick={() =>
                   setForm({
-                    lessonId: path.next!.lesson.id,
+                    lessonId: suggestLessonId && lessons.some((x) => x.id === suggestLessonId) ? suggestLessonId : path.next!.lesson.id,
                     status: "done",
                     stoppedAt: "",
                     note: "",

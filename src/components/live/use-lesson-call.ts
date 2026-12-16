@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  DisconnectReason,
   Room,
   RoomEvent,
   Track,
@@ -26,9 +27,12 @@ export type CallMsg =
   | { type: "game:answer"; answer: Answer }
   | { type: "game:stop" }
   /** I changed my answer about recording: the other screen updates without asking the API. */
-  | { type: "consent"; granted: boolean };
+  | { type: "consent"; granted: boolean }
+  /** The tutor pressed «Завершить урок»: the student's screen goes to the end screen (the API also closes the room). */
+  | { type: "end" };
 
-export type CallStatus = "connecting" | "connected" | "reconnecting" | "closed" | "error";
+/** "ended": the room was closed by the server (the tutor ended the lesson). */
+export type CallStatus = "connecting" | "connected" | "reconnecting" | "closed" | "ended" | "error";
 
 export type LessonCall = {
   status: CallStatus;
@@ -150,7 +154,7 @@ export function useLessonCall(
       .on(RoomEvent.RecordingStatusChanged, (on: boolean) => setRecording(on))
       .on(RoomEvent.Reconnecting, () => setStatus("reconnecting"))
       .on(RoomEvent.Reconnected, () => setStatus("connected"))
-      .on(RoomEvent.Disconnected, () => !cancelled && setStatus("closed"));
+      .on(RoomEvent.Disconnected, (reason?: DisconnectReason) => !cancelled && setStatus(reason === DisconnectReason.ROOM_DELETED ? "ended" : "closed"));
 
     (async () => {
       try {

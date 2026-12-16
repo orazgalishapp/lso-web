@@ -224,11 +224,14 @@ export function lessonView(l: LiveLesson, lang: Locale) {
     startsAt: null as string | null,
     myRole: "student" as "student" | "tutor",
     /** Real lessons: the plan the tutor picked (null = none yet). */
-    plan: null as { id: string; title: string } | null,
+    plan: null as { id: string; title: string; courseLessonId?: string | null } | null,
     /** Real lessons: price and how the student pays the tutor (directly, via Kaspi). */
     payment: null as BookingPayment | null,
     status: null as BookingStatus | null,
     lateCancel: false,
+    /** Real lessons: the student's rating (both see it) and whether the student may still rate. */
+    ratingFull: null as Booking["rating"] | null,
+    canRate: false,
   };
 }
 
@@ -255,7 +258,7 @@ export function bookingLessonView(b: Booking, lang: Locale, now = Date.now()): L
     durationMin: Math.round((new Date(b.endsAt).getTime() - start) / 60_000),
     startsInMin: ended ? null : Math.ceil((start - now) / 60_000),
     daysAgo: ended ? Math.max(0, Math.floor((now - start) / 86_400_000)) : null,
-    rating: null,
+    rating: b.rating?.stars ?? null,
     note: null,
     homework: null,
     mistakes: [],
@@ -267,6 +270,8 @@ export function bookingLessonView(b: Booking, lang: Locale, now = Date.now()): L
     payment: b.payment,
     status: b.status,
     lateCancel: b.lateCancel,
+    ratingFull: b.rating,
+    canRate: b.canRate,
   };
 }
 

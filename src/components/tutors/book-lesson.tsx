@@ -25,7 +25,7 @@ const T = {
     pickFirst: "Выберите время слева",
     duration: "50 минут, видеоурок прямо в UiLearn",
     rule: "Бесплатная отмена — не позже чем за 12 часов до начала.",
-    pay: "Оплата пакетом уроков появится позже — сейчас запись без оплаты (тестовый режим).",
+    pay: "Оплата — напрямую преподавателю через Kaspi, после записи.",
     confirm: "Подтвердить запись",
     booking: "Записываем…",
     done: "Вы записаны!",
@@ -33,6 +33,12 @@ const T = {
     toLessons: "Мои уроки",
     more: "Записаться ещё",
     notFound: "Преподаватель не найден.",
+    moveTitle: "Перенос урока",
+    moveFrom: "Сейчас: {when}. Выберите новое время — старое освободится.",
+    moveConfirm: "Перенести на это время",
+    moving: "Переносим…",
+    moved: "Урок перенесён!",
+    movedText: "Преподаватель получил уведомление. Новое время — в «Мои уроки».",
   },
   kk: {
     back: "Барлық мұғалімдер",
@@ -44,7 +50,7 @@ const T = {
     pickFirst: "Сол жақтан уақыт таңдаңыз",
     duration: "50 минут, бейнесабақ тікелей UiLearn платформасында",
     rule: "Тегін болдырмау — басталуға 12 сағаттан кешіктірмей.",
-    pay: "Сабақ пакетімен төлеу кейін қосылады — қазір төлемсіз жазылу (тест режимі).",
+    pay: "Төлем — жазылғаннан кейін мұғалімге тікелей Kaspi арқылы.",
     confirm: "Жазылуды растау",
     booking: "Жазып жатырмыз…",
     done: "Сіз жазылдыңыз!",
@@ -52,6 +58,12 @@ const T = {
     toLessons: "Менің сабақтарым",
     more: "Тағы жазылу",
     notFound: "Мұғалім табылмады.",
+    moveTitle: "Сабақты ауыстыру",
+    moveFrom: "Қазір: {when}. Жаңа уақытты таңдаңыз — ескісі босайды.",
+    moveConfirm: "Осы уақытқа ауыстыру",
+    moving: "Ауыстырып жатырмыз…",
+    moved: "Сабақ ауыстырылды!",
+    movedText: "Мұғалімге хабарлама жіберілді. Жаңа уақыт — «Менің сабақтарым» бөлімінде.",
   },
 };
 
@@ -60,11 +72,17 @@ export function BookLessonRoute({ lang }: { lang: Locale }) {
   const q = useSearchParams();
   const id = q.get("id") ?? "";
   const invite = q.get("invite") ?? undefined;
-  return <BookLesson key={id} tutorId={id} lang={lang} inviteCode={invite} />;
+  const move = q.get("move") ?? undefined;
+  return <BookLesson key={`${id}:${move}`} tutorId={id} lang={lang} inviteCode={invite} moveId={move} />;
 }
 
-/** Student: pick a day and a free time of one tutor (Kazakhstan time) → book. */
-export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lang: Locale; inviteCode?: string }) {
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+
+/**
+ * Student: pick a day and a free time of one tutor (Kazakhstan time) → book.
+ * `moveId`: moving an existing lesson to the picked time (POST /bookings/{id}/reschedule).
+ */
+export function BookLesson({ tutorId, lang, inviteCode, moveId }: { tutorId: string; lang: Locale; inviteCode?: string; moveId?: string }) {
   const t = T[lang];
   const [tutor, setTutor] = useState<TutorCard | null>(null);
   const [slots, setSlots] = useState<TutorSlots | null>(null);
@@ -74,6 +92,17 @@ export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lan
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [booked, setBooked] = useState<Booking | null>(null);
+  const [moving, setMoving] = useState<Booking | null>(null);
+  useEffect(() => {
+    if (!moveId) return;
+    let off = false;
+    api<Booking>(`/bookings/${moveId}`)
+      .then((b) => !off && setMoving(b))
+      .catch(() => undefined);
+    return () => {
+      off = true;
+    };
+  }, [moveId]);
   // One key per attempt: a retry after a lost answer does not book twice.
   const attempt = useRef<string | null>(null);
 
@@ -113,7 +142,9 @@ export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lan
     setError(null);
     try {
       attempt.current ??= crypto.randomUUID();
-      const b = await api<Booking>("/bookings", { body: { tutorId, startsAt: picked, ...(inviteCode ? { inviteCode } : {}) }, headers: { "Idempotency-Key": attempt.current } });
+      const b = moveId
+        ? await api<Booking>(`/bookings/${moveId}/reschedule`, { body: { startsAt: picked } })
+        : await api<Booking>("/bookings", { body: { tutorId, startsAt: picked, ...(inviteCode ? { inviteCode } : {}) }, headers: { "Idempotency-Key": attempt.current } });
       setBooked(b);
     } catch (err) {
       setError(errorText(err, lang));
@@ -149,11 +180,11 @@ export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lan
     return (
       <div className="mx-auto max-w-xl py-10 text-center">
         <CheckCircle2Icon className="mx-auto size-14 text-success" />
-        <h1 className="mt-4 text-2xl font-semibold">{t.done}</h1>
+        <h1 className="mt-4 text-2xl font-semibold">{moveId ? t.moved : t.done}</h1>
         <p className="mt-2 text-lg">
           {tutor.displayName} · {kzDay(booked.startsAt, lang)}, {kzTime(booked.startsAt, lang)}–{kzTime(booked.endsAt, lang)}
         </p>
-        <p className="mt-2 text-muted-foreground">{t.doneText}</p>
+        <p className="mt-2 text-muted-foreground">{moveId ? t.movedText : t.doneText}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Link href={href(lang, "/app/lessons")} className={cn(buttonVariants({ size: "lg" }), "h-11 px-6")}>
             {t.toLessons}
@@ -179,6 +210,12 @@ export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lan
           {tutor.bio && <p className="text-sm text-muted-foreground">{tutor.bio}</p>}
         </div>
       </div>
+      {moveId && (
+        <div className="mt-4 rounded-2xl bg-brand-soft/60 px-4 py-3 text-sm">
+          <p className="font-semibold">{t.moveTitle}</p>
+          {moving && <p className="mt-0.5">{fill(t.moveFrom, { when: `${kzDay(moving.startsAt, lang)}, ${kzTime(moving.startsAt, lang)}` })}</p>}
+        </div>
+      )}
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_20rem]">
         <section className="rounded-3xl bg-background p-5 shadow-soft">
@@ -266,7 +303,7 @@ export function BookLesson({ tutorId, lang, inviteCode }: { tutorId: string; lan
             </p>
           )}
           <button className={cn(buttonVariants({ size: "lg" }), "mt-4 h-11 w-full")} disabled={!picked || busy} onClick={book}>
-            {busy ? t.booking : t.confirm}
+            {busy ? (moveId ? t.moving : t.booking) : moveId ? t.moveConfirm : t.confirm}
           </button>
         </aside>
       </div>

@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLiveLesson, lessonView, liveLessons } from "@/lib/live-lessons";
-import { RateLesson } from "@/components/live/rate-lesson";
+import { RateLesson, RealRateLesson } from "@/components/live/rate-lesson";
+import { isRealLessonId } from "@/lib/api/client";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
 export const instant = false;
@@ -27,9 +28,11 @@ export default function RatePage({ params }: PageProps<"/[lang]/app/lessons/[id]
 }
 
 async function Rate({ params }: { params: PageProps<"/[lang]/app/lessons/[id]/rate">["params"] }) {
-  const l = getLiveLesson((await params).id);
-  if (!l) notFound();
+  const { id } = await params;
   const lang = await getLocale();
   const dict = await getDictionary();
+  if (isRealLessonId(id)) return <RealRateLesson id={id} lang={lang} t={dict.app.rate} complaint={dict.app.lessons.complaint} />;
+  const l = getLiveLesson(id);
+  if (!l) notFound();
   return <RateLesson lesson={lessonView(l, lang)} lang={lang} t={dict.app.rate} />;
 }

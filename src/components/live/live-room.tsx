@@ -48,6 +48,10 @@ type Props = {
   live?: { bookingId: string; recording: Consent };
   /** Texts of the complaint form (real lessons): «Пожаловаться на преподавателя» opens it. */
   complaint?: Dictionary["app"]["lessons"]["complaint"];
+  /** Real lessons: where the student goes when the tutor ends the lesson (the rating screen). */
+  endHref?: string;
+  /** The student's own name (its first letter is shown on the own tile when the camera is off). */
+  selfName?: string;
 };
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -63,7 +67,7 @@ export function LiveRoom(props: Props) {
   return <Room {...props} />;
 }
 
-function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complaint }: Props) {
+function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complaint, endHref, selfName }: Props) {
   const [complaintOpen, setComplaintOpen] = useState(false);
   const router = useRouter();
   const tutor = lesson.tutor.name;
@@ -104,6 +108,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
   // Real lesson: video room + everything the tutor sends (slides, stage, chat, words, games).
   const [game, setGame] = useState<{ round: Round; answer: Answer | null } | null>(null);
   const [sentSlide, setSentSlide] = useState<{ slide: LessonView["slides"][number]; total: number } | null>(null);
+  const ended = useRef(false);
   const call = useLessonCall(live?.bookingId ?? null, { mic: prefs.mic, cam: prefs.cam && !prefs.audioOnly }, (m) => {
     if (m.type === "slide") {
       setSlide(m.index);
@@ -115,7 +120,13 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
     else if (m.type === "game:start") setGame({ round: m.round, answer: null });
     else if (m.type === "game:stop") setGame(null);
     else if (m.type === "consent") rec.setTheirs(m.granted);
+    else if (m.type === "end") ended.current = true;
   });
+  // The tutor ended the lesson (message, or the server closed the room): go to the rating screen.
+  useEffect(() => {
+    if (!live || !endHref) return;
+    if (call.status === "ended" || (call.status === "closed" && ended.current)) router.replace(endHref);
+  }, [call.status, live, endHref, router]);
   const recording = live ? call.recording : prefs.record;
   const tutorSpeaking = live ? call.otherSpeaking : speaking;
   const tutorTrack = live ? call.otherVideo : null;
@@ -374,6 +385,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
           ) : current ? (
             <SlideView
               slide={current}
+              roomForTiles
               caption={`${fill(t.slide, { i: slide! + 1, n: slideCount })} · ${fill(t.showsSlides, { name: tutor })}`}
             />
           ) : (
@@ -409,7 +421,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
             />
             {!showCam && (
               <div className="grid size-full place-items-center">
-                <span className="grid size-12 place-items-center rounded-full bg-brand text-lg font-semibold">А</span>
+                <span className="grid size-12 place-items-center rounded-full bg-brand text-lg font-semibold">{(selfName?.trim()[0] ?? "А").toUpperCase()}</span>
               </div>
             )}
             <span className="absolute bottom-1.5 left-2 flex items-center gap-1 rounded-md bg-black/50 px-1.5 py-0.5 text-[11px]">
@@ -708,14 +720,16 @@ export function RoomClosed({ error, params, lang, backHref }: { error: string | 
   );
 }
 
-export function SlideView({ slide, caption }: { slide: LessonView["slides"][number]; caption: string }) {
+export function SlideView({ slide, caption, roomForTiles }: { slide: LessonView["slides"][number]; caption: string; roomForTiles?: boolean }) {
+  // Long slides get smaller text so nothing is cut off; `roomForTiles` keeps the slide clear of the video tiles on the right.
+  const long = slide.lines.length > 4 || slide.lines.some((l) => l.length > 45);
   return (
-    <div className="flex size-full flex-col items-center justify-center gap-3 p-4 sm:p-8">
-      <div className="flex aspect-video max-h-full w-full max-w-3xl flex-col justify-center rounded-2xl bg-white p-6 text-[#1d1b2e] shadow-2xl sm:p-12">
-        <h2 className="text-2xl font-bold sm:text-4xl">{slide.title}</h2>
-        <ul className="mt-4 grid gap-2 sm:mt-6 sm:gap-3">
+    <div className={cn("flex size-full flex-col items-center justify-center gap-3 p-4 sm:p-8", roomForTiles && "sm:pr-52")}>
+      <div className="flex max-h-full w-full max-w-3xl flex-col justify-center overflow-y-auto rounded-2xl bg-white p-6 text-[#1d1b2e] shadow-2xl sm:min-h-[45%] sm:p-10">
+        <h2 className={cn("font-bold", long ? "text-xl sm:text-3xl" : "text-2xl sm:text-4xl")}>{slide.title}</h2>
+        <ul className="mt-4 grid gap-2 sm:mt-5 sm:gap-2.5">
           {slide.lines.map((l) => (
-            <li key={l} className="flex items-baseline gap-3 text-base sm:text-2xl">
+            <li key={l} className={cn("flex items-baseline gap-3", long ? "text-base sm:text-xl" : "text-base sm:text-2xl")}>
               <span className="size-2 shrink-0 translate-y-[-2px] rounded-full bg-brand sm:size-2.5" />
               {l}
             </li>

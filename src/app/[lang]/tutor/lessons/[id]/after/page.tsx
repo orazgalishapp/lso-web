@@ -5,6 +5,8 @@ import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLiveLesson, liveLessons, tutorView } from "@/lib/live-lessons";
 import { TutorAfter } from "@/components/live/tutor-after";
+import { RealTutorAfter } from "@/components/live/real-after";
+import { isRealLessonId } from "@/lib/api/client";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
 export const instant = false;
@@ -29,9 +31,11 @@ export default function AfterPage({ params }: PageProps<"/[lang]/tutor/lessons/[
 
 async function After({ params }: { params: PageProps<"/[lang]/tutor/lessons/[id]/after">["params"] }) {
   const { id } = await params;
+  const lang = await getLocale();
+  // A real lesson (UUID): everything comes from the API in the browser.
+  if (isRealLessonId(id)) return <RealTutorAfter id={id} lang={lang} />;
   const l = getLiveLesson(id);
   if (!l) notFound();
-  const lang = await getLocale();
   const dict = await getDictionary();
 
   return (

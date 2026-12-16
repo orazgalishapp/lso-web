@@ -34,7 +34,7 @@ import { useLessonCall } from "./use-lesson-call";
 import { LessonGame } from "./lesson-game";
 import { GAMES, canPlay, isChoice, isCorrect, makeRound, phrasesFrom, roundKey, type Answer, type GameKind, type Round } from "@/lib/lesson-games";
 import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
-import { api } from "@/lib/api/client";
+import { api, ApiError } from "@/lib/api/client";
 import { MISTAKE_TAGS, type LessonNote, type LessonNoteInput } from "@/lib/lesson-notes";
 
 type T = Dictionary["app"]["tutorRoom"];
@@ -362,10 +362,29 @@ export function TutorRoom({
     say(t.saved);
   }
 
-  function end() {
+  async function end() {
     const summary: TutorSummary = { elapsed, mistakes, words, recorded: live ? Boolean(rec.consent?.allowed) : recording };
     sessionStorage.setItem(summaryKey(lesson.id), JSON.stringify(summary));
-    void call.leave().then(() => router.push(afterHref));
+    if (live) {
+      // The API decides the outcome and closes the room; the student's screen goes to the rating.
+      try {
+        call.send({ type: "end" });
+        await api(`/bookings/${live.bookingId}/finish`, { body: {} });
+      } catch (err) {
+        if (err instanceof ApiError && err.code === "too_early_to_finish") {
+          const at = new Date(String(err.params.waitUntil ?? "")).toLocaleTimeString(lang === "kk" ? "kk-KZ" : "ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Almaty" });
+          setDialog(null);
+          return say(fill(t.tooEarlyToEnd, { time: at }));
+        }
+        // Already ended (e.g. the other tab) → just go on to the summary.
+        if (!(err instanceof ApiError && err.code === "lesson_finished")) {
+          setDialog(null);
+          return say(t.endFailed);
+        }
+      }
+    }
+    await call.leave();
+    router.push(afterHref);
   }
 
   if (live && call.status === "error") return <RoomClosed error={call.error} params={call.errorParams} lang={lang} backHref={afterHref} />;
@@ -409,7 +428,7 @@ export function TutorRoom({
           {live && call.otherScreen ? (
             <VideoTrackView track={call.otherScreen} contain className="size-full bg-black" />
           ) : current ? (
-            <SlideView slide={current} caption={`${t.slides} ${slide + 1} / ${lesson.slides.length}`} />
+            <SlideView slide={current} roomForTiles caption={`${t.slides} ${slide + 1} / ${lesson.slides.length}`} />
           ) : (
             <TutorTile name={student} speaking={studentSpeaking} big note={waiting} track={studentTrack} />
           )}
@@ -899,7 +918,7 @@ export function TutorRoom({
                   <button onClick={() => setDialog(null)} className="h-11 rounded-full border font-medium hover:bg-muted">
                     {t.stay}
                   </button>
-                  <button onClick={end} className="h-11 rounded-full bg-red-500 font-medium text-white hover:bg-red-600">
+                  <button onClick={() => void end()} className="h-11 rounded-full bg-red-500 font-medium text-white hover:bg-red-600">
                     {t.endCta}
                   </button>
                 </div>

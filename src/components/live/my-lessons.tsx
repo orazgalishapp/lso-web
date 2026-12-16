@@ -236,6 +236,8 @@ function Upcoming({
         ? // Real lesson: exact time in Kazakhstan time; the room opens 10 minutes before the start.
           realWhen(l.startsAt, now, lang, t)
         : when(Math.max(0, Math.ceil((l.startsInMin ?? 0) - (now - opened) / 60_000)), now, lang, t);
+  // Once a real lesson has started it can no longer be cancelled or moved (the outcome is decided by who came).
+  const started = Boolean(l.startsAt && now !== null && new Date(l.startsAt).getTime() <= now);
   // A tutor goes straight into the tutor room; a student checks camera and microphone first.
   const enterHref = l.myRole === "tutor" ? href(lang, `/tutor/room/${l.id}`) : href(lang, `/app/room/${l.id}/check`);
 
@@ -275,10 +277,19 @@ function Upcoming({
         ) : (
           <span className="mr-2 text-xs text-muted-foreground">{t.enterHint}</span>
         )}
-        <button className={cn(buttonVariants({ variant: "outline" }), "h-10")} onClick={onRule}>
-          {t.reschedule}
-        </button>
-        {l.status === "booked" && (
+        {l.myRole === "student" && l.status === "booked" && w && !started && (
+          // Moving is free until 12 hours before the start; later the rule explains why only cancelling is left.
+          w.start.getTime() - (now ?? 0) >= 12 * 3600_000 ? (
+            <Link href={`${href(lang, "/app/tutors/book")}?id=${l.tutor.id}&move=${l.id}`} className={cn(buttonVariants({ variant: "outline" }), "h-10")}>
+              {t.reschedule}
+            </Link>
+          ) : (
+            <button className={cn(buttonVariants({ variant: "outline" }), "h-10")} onClick={onRule}>
+              {t.reschedule}
+            </button>
+          )
+        )}
+        {l.status === "booked" && !started && (
           <button className={cn(buttonVariants({ variant: "ghost" }), "h-10 text-muted-foreground")} onClick={() => setCancelOpen(true)}>
             {t.cancel}
           </button>
@@ -529,12 +540,24 @@ function Past({
                 {[1, 2, 3, 4, 5].map((i) => (
                   <StarIcon key={i} className={cn("size-4", i <= stars ? "fill-sun text-sun" : "text-muted-foreground/30")} />
                 ))}
+                {l.myRole === "student" && l.canRate && (
+                  <Link href={href(lang, `/app/lessons/${l.id}/rate`)} className="ml-2 text-xs font-medium text-brand hover:underline">
+                    {t.rateEdit}
+                  </Link>
+                )}
               </span>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                <StarIcon className="mr-1 inline size-3.5" />
-                {t.rateSoon}
-              </span>
+            ) : l.myRole === "student" && l.canRate ? (
+              <Link href={href(lang, `/app/lessons/${l.id}/rate`)} className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
+                <StarIcon className="size-4" />
+                {t.rateNow}
+              </Link>
+            ) : l.myRole === "tutor" && l.status === "completed" ? (
+              <span className="text-xs text-muted-foreground">{t.notRated}</span>
+            ) : null}
+            {l.myRole === "tutor" && l.status === "completed" && (
+              <Link href={href(lang, `/tutor/lessons/${l.id}/after`)} className="text-sm font-medium text-brand hover:underline">
+                {t.summary}
+              </Link>
             )}
             {l.myRole && (
               <Link href={`${href(lang, "/app/lessons/notes")}?id=${l.id}`} className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">

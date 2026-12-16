@@ -22,6 +22,8 @@ type Row = {
   last: string | null;
   invite: boolean;
   lastBooking: string | null;
+  /** The library lesson of the last lesson's plan (preselected when recording it). */
+  lastLessonId: string | null;
 };
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -60,6 +62,7 @@ export function MyStudents({ lang, t }: { lang: Locale; t: Text }) {
         last: null,
         invite: false,
         lastBooking: null,
+        lastLessonId: null,
       };
       r.count += 1;
       r.invite ||= b.source === "tutor_invite";
@@ -72,6 +75,7 @@ export function MyStudents({ lang, t }: { lang: Locale; t: Text }) {
       if (b.startsAt < now && (!r.last || b.startsAt > r.last)) {
         r.last = b.startsAt;
         r.lastBooking = b.id;
+        r.lastLessonId = b.plan?.courseLessonId ?? null;
       }
       by.set(r.id, r);
     }
@@ -161,6 +165,7 @@ export function MyStudents({ lang, t }: { lang: Locale; t: Text }) {
                       lang={lang}
                       studentId={r.id}
                       bookingId={r.lastBooking}
+                      suggestLessonId={r.lastLessonId}
                     />
                   </div>
                 )}
