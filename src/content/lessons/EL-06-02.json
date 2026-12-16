@@ -1,0 +1,211 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_06_02",
+  "lso_module": "EL-06",
+  "lso_lesson": "EL-06-02",
+  "level": "A1",
+  "lesson_number": 38,
+  "title_en": "Were You at the Concert?",
+  "objective_ru": "Вы научитесь спрашивать о прошлом и отвечать: «Were you at the concert?» — «Yes, I was / No, I was not», «Where were you?», «How was it?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where were you [last night]?",
+      "slot_values": [
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "l1_interference": {
+        "ru": "'Where you were?' / 'Where was you?'. Target: Where + were + you?",
+        "kk": "'Кеше қайда болдыңыз?' -> 'Yesterday where you were?'. Model: Where were you yesterday? (time at the end)."
+      }
+    },
+    {
+      "chunk_en": "Were you [at the concert]?",
+      "slot_values": [
+        "at home",
+        "at work",
+        "at the cinema",
+        "at a cafe",
+        "at a concert",
+        "at the theatre",
+        "at the gym",
+        "at a restaurant",
+        "in the park",
+        "at university",
+        "at a той",
+        "at my friend's flat",
+        "at the concert",
+        "at the той"
+      ],
+      "l1_interference": {
+        "ru": "'You were at the concert?' (intonation only) / 'Did you was…?'. Target: Were you…?"
+      }
+    },
+    {
+      "chunk_en": "Yes, I was. / No, I was not.",
+      "l1_interference": {
+        "ru": "'Yes, I were' / 'No, I wasn't' (contraction later). After 'Were you…?' the answer is 'I was'."
+      }
+    },
+    {
+      "chunk_en": "How was [the concert]?",
+      "slot_values": [
+        "the concert",
+        "the film",
+        "your weekend",
+        "the той",
+        "the party",
+        "your day"
+      ],
+      "semantic_note": "Answer with 'It was [great]' from the last lesson."
+    },
+    {
+      "chunk_en": "I was not [at work] [on Monday]",
+      "slot_values": [
+        "at home",
+        "at work",
+        "at the cinema",
+        "at a cafe",
+        "at a concert",
+        "at the theatre",
+        "at the gym",
+        "at a restaurant",
+        "in the park",
+        "at university",
+        "at a той",
+        "at my friend's flat",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "l1_interference": {
+        "ru": "'I didn't was at work' / 'I not was'. Target: was not."
+      }
+    },
+    {
+      "chunk_en": "Was [the film] [good]?",
+      "slot_values": [
+        "the film",
+        "the food",
+        "the music",
+        "the party",
+        "good",
+        "long",
+        "expensive",
+        "fun"
+      ],
+      "semantic_note": "Third person question; answer Yes, it was / No, it was not."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Really?"
+    },
+    {
+      "chunk_en": "Lucky you!"
+    },
+    {
+      "chunk_en": "the weekend"
+    },
+    {
+      "chunk_en": "a party"
+    },
+    {
+      "chunk_en": "the food"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "weekend"
+    ],
+    "fallback": {
+      "weekend": "use Dana's concert or Sam's той"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Asking about someone's past weekend or evening: colleagues on Monday, a parent asking a teenager, friends comparing weekends. The student asks AND answers with real information."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur, were you at the той on Saturday? Of course you were!",
+      "Timur: Yes, I was. And you were there too!",
+      "Sam: How was my kara zhorga?",
+      "Timur: It was… very funny!",
+      "Sam: Was your grandmother happy?",
+      "Timur: Yes, she was. It was a great той."
+    ],
+    "context_ru": "Сэм и Тимур в офисе вспоминают той бабушки Гульнар.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a той in Shymkent",
+    "Monday morning at the office",
+    "the kara zhorga"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I was [at home] [last night]",
+      "from_lesson": "UIL_EL_06_01"
+    },
+    {
+      "chunk_en": "Are you [free] [on Friday evening]?",
+      "from_lesson": "UIL_EL_04_03"
+    },
+    {
+      "chunk_en": "Yes, I am",
+      "from_lesson": "UIL_EL_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about question word order or short answers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — что вы могли и не могли: «I could swim when I was five», «I could not find a taxi».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Group by role (R12): questions first, then answers. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Repairs: 'Where you were?', 'Did you was…?', 'Yes, I were', 'I not was'."
+  },
+  "lso_module_title": {
+    "ru": "Город вечером",
+    "kk": "Кешкі қала"
+  }
+}

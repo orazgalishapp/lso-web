@@ -1,0 +1,207 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_06_05",
+  "lso_module": "EL-06",
+  "lso_lesson": "EL-06-05",
+  "level": "A1",
+  "lesson_number": 41,
+  "title_en": "First We Walked, Then We Danced",
+  "objective_ru": "Вы научитесь рассказывать о вечере по порядку: «First we walked in the park, then we danced, after that we talked in a cafe. Finally we arrived home at midnight».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "First, we [walked in the park]",
+      "slot_values": [
+        "watched a film",
+        "walked in the park",
+        "played chess",
+        "cooked dinner",
+        "visited my parents",
+        "stayed at home",
+        "talked to my friend",
+        "listened to music",
+        "danced",
+        "called my mother",
+        "worked late",
+        "studied",
+        "walked in the park",
+        "arrived at the cafe",
+        "waited for the bus"
+      ],
+      "l1_interference": {
+        "ru": "'At first we walked' — 'at first' means 'вначале (а потом всё изменилось)'. For a sequence: First, …",
+        "kk": "'Алдымен саябақта серуендедік' -> 'First park we walked'. Model: First, we walked in the park."
+      }
+    },
+    {
+      "chunk_en": "Then we [danced]",
+      "slot_values": [
+        "watched a film",
+        "walked in the park",
+        "played chess",
+        "cooked dinner",
+        "visited my parents",
+        "stayed at home",
+        "talked to my friend",
+        "listened to music",
+        "danced",
+        "called my mother",
+        "worked late",
+        "studied"
+      ]
+    },
+    {
+      "chunk_en": "After that, we [talked in a cafe]",
+      "slot_values": [
+        "watched a film",
+        "walked in the park",
+        "played chess",
+        "cooked dinner",
+        "visited my parents",
+        "stayed at home",
+        "talked to my friend",
+        "listened to music",
+        "danced",
+        "called my mother",
+        "worked late",
+        "studied",
+        "talked in a cafe",
+        "listened to music"
+      ],
+      "l1_interference": {
+        "ru": "'After we talked' (without 'that') changes the meaning. Target: After that, …"
+      }
+    },
+    {
+      "chunk_en": "Finally, we [arrived home] at [midnight]",
+      "slot_values": [
+        "arrived home",
+        "arrived at the dormitory",
+        "walked home",
+        "midnight",
+        "eleven",
+        "half past ten"
+      ],
+      "l1_interference": {
+        "ru": "'arrived to home' / 'arrived in home'. Target: arrived home (no preposition) / arrived at the dormitory."
+      }
+    },
+    {
+      "chunk_en": "It was a [great] evening!",
+      "slot_values": [
+        "great",
+        "amazing",
+        "boring",
+        "fun",
+        "very loud",
+        "too long",
+        "expensive",
+        "cold"
+      ],
+      "semantic_note": "Closing comment; recycles It was…"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an evening"
+    },
+    {
+      "chunk_en": "a story"
+    },
+    {
+      "chunk_en": "midnight"
+    },
+    {
+      "chunk_en": "the end"
+    },
+    {
+      "chunk_en": "What happened then?"
+    },
+    {
+      "chunk_en": "What did you do?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "weekend"
+    ],
+    "fallback": {
+      "weekend": "tell Dana and Madina's concert evening together"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Telling the story of an evening or a day in order: a message to a friend, a short story for the English club, telling a parent about a celebration. The student tells a real evening (or a planned one as if it happened) using First, Then, After that, Finally."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: First, we waited for Madina's mother's call. Then we walked to the concert hall.",
+      "Madina: After that, we listened to Dimash for three hours!",
+      "Dana: Then we could not find a taxi, so we walked home.",
+      "Madina: Finally, we arrived at the dormitory at midnight.",
+      "Dana: It was a great evening!"
+    ],
+    "context_ru": "Дана и Мадина записывают для английского клуба короткий рассказ «Наш вечер на концерте».",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an evening in Almaty",
+    "walking home after a concert",
+    "the English speaking club"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Yesterday I [watched a film]",
+      "from_lesson": "UIL_EL_06_04"
+    },
+    {
+      "chunk_en": "I could not [find a taxi]",
+      "from_lesson": "UIL_EL_06_03"
+    },
+    {
+      "chunk_en": "It is half past [seven]",
+      "from_lesson": "UIL_EL_00_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -ed or word order.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока: телефонное сообщение — «Can I leave a message?», «I will tell him» — и рассказ о прошлом вечере.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Sequencers only with past regular verbs, was/were and could. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Repairs: 'At first' for a sequence, 'After we…', 'arrived to home'."
+  },
+  "lso_module_title": {
+    "ru": "Город вечером",
+    "kk": "Кешкі қала"
+  }
+}

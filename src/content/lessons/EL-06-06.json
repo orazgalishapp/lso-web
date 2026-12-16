@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_06_06",
+  "lso_module": "EL-06",
+  "lso_lesson": "EL-06-06",
+  "level": "A1",
+  "lesson_number": 42,
+  "title_en": "Can I Leave a Message?",
+  "objective_ru": "Вы научитесь оставлять и принимать сообщение по телефону и предлагать помощь: «Can I leave a message?», «He is not here», «I will tell him», «I will call you back», — и коротко рассказать, что было вчера.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Can I speak to [Timur], please?",
+      "slot_values": [
+        "Timur",
+        "Dana",
+        "Sam",
+        "the manager",
+        "your mother"
+      ],
+      "l1_interference": {
+        "ru": "'Can I speak with Timur?' (fine, passive) / 'Give me Timur' (from «дайте Тимура») — too direct. Target: Can I speak to …, please?"
+      }
+    },
+    {
+      "chunk_en": "Sorry, he is not here. He was [at work] [yesterday] too.",
+      "slot_values": [
+        "at home",
+        "at work",
+        "at the cinema",
+        "at a cafe",
+        "at a concert",
+        "at the theatre",
+        "at the gym",
+        "at a restaurant",
+        "in the park",
+        "at university",
+        "at a той",
+        "at my friend's flat",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "semantic_note": "Review of was/were in a real situation."
+    },
+    {
+      "chunk_en": "Can I leave a message?",
+      "l1_interference": {
+        "ru": "'Can I give a message?' / 'Can I leave message?'. Target: leave a message."
+      }
+    },
+    {
+      "chunk_en": "I will [tell him]",
+      "slot_values": [
+        "tell him",
+        "tell her",
+        "call you back",
+        "give him the message",
+        "help you",
+        "send you the address"
+      ],
+      "l1_interference": {
+        "ru": "'I will to tell him' / 'I tell him' for an offer. will + verb, no 'to'. Contraction I'll is passive.",
+        "kk": "'Айтамын' -> 'I tell him' for a promise. Model: I will tell him — a promise or an offer."
+      },
+      "semantic_note": "will ONLY for offers and promises made now; future plans stay with -ing (block 4); predictions are block 10."
+    },
+    {
+      "chunk_en": "Please tell him [I called]",
+      "slot_values": [
+        "I called",
+        "Sam called",
+        "the concert was amazing",
+        "I could not come"
+      ],
+      "semantic_note": "Recycles past forms inside the message."
+    },
+    {
+      "chunk_en": "Thank you! Bye!"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a message"
+    },
+    {
+      "chunk_en": "back"
+    },
+    {
+      "chunk_en": "Just a moment."
+    },
+    {
+      "chunk_en": "Who is calling?"
+    },
+    {
+      "chunk_en": "the phone is off"
+    },
+    {
+      "chunk_en": "What did you do?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "name"
+    ],
+    "fallback": {
+      "name": "use only the student's first name in the role-play; never a phone number"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Phone calls where the person is not there: calling a friend's flat, an office, a family member. The student leaves a message about something that happened (past), and also takes a message and offers help with 'I will…'. Never use real phone numbers or addresses."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Hello, can I speak to Timur, please?",
+      "Sam: Sorry, Dana, he is not here. His phone is off — again!",
+      "Dana: Can I leave a message?",
+      "Sam: Of course. I will tell him.",
+      "Dana: Please tell him I called. The concert was amazing, and I recorded a video for Mum.",
+      "Sam: OK! I will tell him tonight.",
+      "Dana: Thank you! Bye!"
+    ],
+    "context_ru": "Дана звонит Тимуру, у Тимура опять сел телефон, и трубку берёт Сэм.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a phone that is always off",
+    "a video from a concert for Mum",
+    "calling a brother in Astana from Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "First, we [walked in the park]",
+      "from_lesson": "UIL_EL_06_05"
+    },
+    {
+      "chunk_en": "Where were you [last night]?",
+      "from_lesson": "UIL_EL_06_02"
+    },
+    {
+      "chunk_en": "Would you like [some tea]?",
+      "from_lesson": "UIL_EL_05_04"
+    },
+    {
+      "chunk_en": "Thank you for your help!",
+      "from_lesson": "UIL_EL_05_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from blocks 4–6.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Город вечером» закончен! Дальше — «Известные люди Казахстана»: неправильные глаголы — «went», «saw», «had» — и вопросы «Did you…?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Last lesson of the block: phone language + 'I will' for offers + review of was/were, could, -ed in the message. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. PRIVACY: no phone numbers, addresses or surnames in the role-play. Repairs: 'Give me Timur', 'leave message', 'I will to tell'."
+  },
+  "lso_module_title": {
+    "ru": "Город вечером",
+    "kk": "Кешкі қала"
+  }
+}

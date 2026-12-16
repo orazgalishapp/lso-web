@@ -1,0 +1,205 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_06_03",
+  "lso_module": "EL-06",
+  "lso_lesson": "EL-06-03",
+  "level": "A1",
+  "lesson_number": 39,
+  "title_en": "I Could Not Sleep",
+  "objective_ru": "Вы научитесь говорить, что могли и не могли в прошлом: «When I was five, I could swim», «I could not find a taxi», «Could you…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "When I was [five], I could [swim]",
+      "slot_values": [
+        "five",
+        "six",
+        "ten",
+        "a child",
+        "at school",
+        "swim",
+        "read",
+        "ride a bike",
+        "speak Kazakh",
+        "play the dombra",
+        "dance",
+        "cook"
+      ],
+      "l1_interference": {
+        "ru": "'When I was five, I can swim' — tense mix. Past: could. 'When I was child' — missing a.",
+        "kk": "'Бес жасымда жүзе алатынмын' -> 'In five years I can swim'. Model: When I was five, I could swim."
+      }
+    },
+    {
+      "chunk_en": "I could not [find a taxi]",
+      "slot_values": [
+        "find a taxi",
+        "sleep",
+        "find my phone",
+        "hear the music",
+        "call you",
+        "open the door",
+        "finish my work"
+      ],
+      "l1_interference": {
+        "ru": "'I couldn't to find', 'I could not found' — after could: the base verb, no 'to', no past form. Contraction couldn't is passive."
+      }
+    },
+    {
+      "chunk_en": "She could [speak Kazakh] very well",
+      "slot_values": [
+        "swim",
+        "read",
+        "ride a bike",
+        "speak Kazakh",
+        "play the dombra",
+        "dance",
+        "cook",
+        "speak English",
+        "play the dombra"
+      ],
+      "semantic_note": "Recycles 'very well' from lesson 28; could never takes -s."
+    },
+    {
+      "chunk_en": "Could you [swim] when you were [a child]?",
+      "slot_values": [
+        "swim",
+        "read",
+        "ride a bike",
+        "speak Kazakh",
+        "play the dombra",
+        "dance",
+        "cook",
+        "a child",
+        "ten",
+        "at school"
+      ],
+      "l1_interference": {
+        "ru": "'Did you could…?' / 'You could swim?'. Target: Could you…? Answers: Yes, I could / No, I could not."
+      }
+    },
+    {
+      "chunk_en": "Yes, I could. / No, I could not."
+    },
+    {
+      "chunk_en": "It was [too loud], so I could not [hear the music]",
+      "slot_values": [
+        "great",
+        "amazing",
+        "boring",
+        "fun",
+        "very loud",
+        "too long",
+        "expensive",
+        "cold",
+        "find a taxi",
+        "sleep",
+        "find my phone",
+        "hear the music",
+        "call you",
+        "open the door",
+        "finish my work"
+      ],
+      "semantic_note": "'so' = поэтому; joins a reason and a result."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "when I was young"
+    },
+    {
+      "chunk_en": "a child"
+    },
+    {
+      "chunk_en": "so"
+    },
+    {
+      "chunk_en": "because"
+    },
+    {
+      "chunk_en": "all night"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "talk about the characters as children or about Sam at the той"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about abilities in the past and small problems: what you could do as a child, a bad evening (could not find a taxi, could not sleep, could not hear). The student uses real memories; light humour is welcome."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: The concert was amazing, but after it we could not find a taxi!",
+      "Dana: So we walked home. I could not sleep — my feet!",
+      "Madina: And I could not find my phone. It was in my bag!",
+      "Dana: When I was ten, I could walk all day. Not now!"
+    ],
+    "context_ru": "Утром после концерта Дана и Мадина рассказывают друг другу, как добирались домой.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "no taxi after a big concert in Almaty",
+    "a long walk home at night",
+    "a dormitory at midnight"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I can [swim]",
+      "from_lesson": "UIL_EL_04_04"
+    },
+    {
+      "chunk_en": "I cannot [sing]",
+      "from_lesson": "UIL_EL_04_04"
+    },
+    {
+      "chunk_en": "Where is [my phone]?",
+      "from_lesson": "UIL_EL_03_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about can/cannot or 'to' after verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — прошедшее время обычных глаголов: «We watched a film», «I cooked dinner».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "could = past of can (ability) only; 'Could you…?' as a polite request is passive. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. 'walked' and 'was' are the only other past forms used. Repairs: 'I can' in the past, 'could not found', 'Did you could…?'."
+  },
+  "lso_module_title": {
+    "ru": "Город вечером",
+    "kk": "Кешкі қала"
+  }
+}

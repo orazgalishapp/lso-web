@@ -1,0 +1,231 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_06_01",
+  "lso_module": "EL-06",
+  "lso_lesson": "EL-06-01",
+  "level": "A1",
+  "lesson_number": 37,
+  "title_en": "I Was at Home Last Night",
+  "objective_ru": "Вы научитесь говорить, где вы были: «I was at home last night», «We were at a cafe yesterday», «It was great».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I was [at home] [last night]",
+      "slot_values": [
+        "at home",
+        "at work",
+        "at the cinema",
+        "at a cafe",
+        "at a concert",
+        "at the theatre",
+        "at the gym",
+        "at a restaurant",
+        "in the park",
+        "at university",
+        "at a той",
+        "at my friend's flat",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "l1_interference": {
+        "ru": "'I was go to the cinema' / 'I was in cinema yesterday' — 'был' + verb is a calque. 'Where I was' = place only: I was at the cinema. 'Yesterday I am at home' — present by mistake.",
+        "kk": "'Кеше үйде болдым' -> 'Yesterday home I was' / 'I was home in'. Model: I was + at home + last night (place, then time)."
+      }
+    },
+    {
+      "chunk_en": "He was [at work] [yesterday]",
+      "slot_values": [
+        "at home",
+        "at work",
+        "at the cinema",
+        "at a cafe",
+        "at a concert",
+        "at the theatre",
+        "at the gym",
+        "at a restaurant",
+        "in the park",
+        "at university",
+        "at a той",
+        "at my friend's flat",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "semantic_note": "I / he / she / it -> was."
+    },
+    {
+      "chunk_en": "We were [at a cafe] [on Saturday]",
+      "slot_values": [
+        "at home",
+        "at work",
+        "at the cinema",
+        "at a cafe",
+        "at a concert",
+        "at the theatre",
+        "at the gym",
+        "at a restaurant",
+        "in the park",
+        "at university",
+        "at a той",
+        "at my friend's flat",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "l1_interference": {
+        "ru": "'We was' — you / we / they -> were. Count the people: one -> was, more -> were."
+      }
+    },
+    {
+      "chunk_en": "It was [great]",
+      "slot_values": [
+        "great",
+        "amazing",
+        "boring",
+        "fun",
+        "very loud",
+        "too long",
+        "expensive",
+        "cold"
+      ],
+      "l1_interference": {
+        "ru": "'It was very interesting' fine; 'Was great' — the subject 'it' is needed in English.",
+        "kk": "'Керемет болды' has no subject -> 'Was great'. Model: It was great."
+      }
+    },
+    {
+      "chunk_en": "[last night] / [yesterday] / [last weekend]",
+      "slot_values": [
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "l1_interference": {
+        "ru": "'in last weekend', 'at yesterday', 'the last night'. last / yesterday take no preposition and no 'the'."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the past"
+    },
+    {
+      "chunk_en": "last"
+    },
+    {
+      "chunk_en": "ago"
+    },
+    {
+      "chunk_en": "a concert hall"
+    },
+    {
+      "chunk_en": "a club"
+    },
+    {
+      "chunk_en": "busy"
+    },
+    {
+      "chunk_en": "tired"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "weekend"
+    ],
+    "fallback": {
+      "weekend": "if the student does not want to talk about their weekend, talk about Dana and Madina's concert evening"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Talking about where people were: Monday-morning chat at work or university, a friend who called when you were busy, a family member asking where you were. The student says where they really were yesterday and last weekend."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Hi, Dana! Where were you on Sunday? I called you!",
+      "Dana: I was at the Dimash concert with Madina!",
+      "Timur: Was it good?",
+      "Dana: It was amazing! We were at the concert hall from seven to eleven.",
+      "Timur: And I was at home. It was boring!"
+    ],
+    "context_ru": "В понедельник Тимур звонит Дане: в воскресенье она не отвечала на звонки — была на концерте Димаша.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a Dimash concert in Almaty",
+    "a Sunday evening in Almaty",
+    "a cafe on Abay Avenue"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What do you do at the weekend?",
+      "from_lesson": "UIL_EL_02_03"
+    },
+    {
+      "chunk_en": "I am [cooking]",
+      "from_lesson": "UIL_EL_04_02"
+    },
+    {
+      "chunk_en": "What do you think of [Dimash]?",
+      "from_lesson": "UIL_EL_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about am/is/are vs was/were or prepositions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вопросы о прошлом: «Were you at the concert?» — «Yes, I was», «Where were you?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Only was/were + place + time; no other past verbs yet. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Repairs: 'I was go', 'We was', 'Was great', 'in last weekend'."
+  },
+  "lso_module_title": {
+    "ru": "Город вечером",
+    "kk": "Кешкі қала"
+  }
+}

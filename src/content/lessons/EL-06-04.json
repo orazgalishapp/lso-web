@@ -1,0 +1,219 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EL_06_04",
+  "lso_module": "EL-06",
+  "lso_lesson": "EL-06-04",
+  "level": "A1",
+  "lesson_number": 40,
+  "title_en": "We Watched a Film",
+  "objective_ru": "Вы научитесь рассказывать, что делали вчера: «I watched a film», «We cooked dinner», «I stayed at home», — правильные глаголы с -ed.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Yesterday I [watched a film]",
+      "slot_values": [
+        "watched a film",
+        "walked in the park",
+        "played chess",
+        "cooked dinner",
+        "visited my parents",
+        "stayed at home",
+        "talked to my friend",
+        "listened to music",
+        "danced",
+        "called my mother",
+        "worked late",
+        "studied"
+      ],
+      "l1_interference": {
+        "ru": "'Yesterday I watch a film' — no past ending. Also 'I was watched' (из «я был… смотрел»): was + verb is wrong here. Target: verb + -ed, no was.",
+        "kk": "'Кеше фильм көрдім' -> 'Yesterday I film watch'. Model: Yesterday I watched a film: verb + ed, then the thing."
+      }
+    },
+    {
+      "chunk_en": "We [cooked dinner] [last night]",
+      "slot_values": [
+        "watched a film",
+        "walked in the park",
+        "played chess",
+        "cooked dinner",
+        "visited my parents",
+        "stayed at home",
+        "talked to my friend",
+        "listened to music",
+        "danced",
+        "called my mother",
+        "worked late",
+        "studied",
+        "yesterday",
+        "last night",
+        "last weekend",
+        "last Sunday",
+        "on Saturday",
+        "yesterday evening",
+        "two days ago"
+      ],
+      "semantic_note": "-ed is the same for all people: I / he / we / they watched."
+    },
+    {
+      "chunk_en": "She [visited her parents]",
+      "slot_values": [
+        "visited her parents",
+        "called her mother",
+        "worked late",
+        "studied",
+        "stayed at home",
+        "danced"
+      ],
+      "l1_interference": {
+        "ru": "'She visiteds' / 'She was visited'. Past: no -s. study -> studied (y -> ied); stay -> stayed."
+      }
+    },
+    {
+      "chunk_en": "I [stayed at home] and [listened to music]",
+      "slot_values": [
+        "watched a film",
+        "walked in the park",
+        "played chess",
+        "cooked dinner",
+        "visited my parents",
+        "stayed at home",
+        "talked to my friend",
+        "listened to music",
+        "danced",
+        "called my mother",
+        "worked late",
+        "studied"
+      ],
+      "semantic_note": "Two verbs joined by 'and': both in the past."
+    },
+    {
+      "chunk_en": "[Two days] ago I [called my mother]",
+      "slot_values": [
+        "Two days",
+        "Three days",
+        "A week",
+        "An hour",
+        "watched a film",
+        "walked in the park",
+        "played chess",
+        "cooked dinner",
+        "visited my parents",
+        "stayed at home",
+        "talked to my friend",
+        "listened to music",
+        "danced",
+        "called my mother",
+        "worked late",
+        "studied"
+      ],
+      "l1_interference": {
+        "ru": "'Before two days' / 'two days before' (из «два дня назад»). Target: two days ago (ago at the end of the time)."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "ago"
+    },
+    {
+      "chunk_en": "all day"
+    },
+    {
+      "chunk_en": "late"
+    },
+    {
+      "chunk_en": "early"
+    },
+    {
+      "chunk_en": "and then"
+    },
+    {
+      "chunk_en": "What did you do?"
+    }
+  ],
+  "form_policy": "uncontracted_first",
+  "personal_facts": {
+    "used": [
+      "daily_routine"
+    ],
+    "fallback": {
+      "daily_routine": "if the student does not want to talk about yesterday, talk about Sam's and Timur's evening"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": true,
+    "situation_constraint": "Telling what you did yesterday or last weekend: small talk on Monday, a diary, a parent asking a student. The student uses real activities; Assel offers regular verbs for them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: What about you, Timur? Last night?",
+      "Timur: I stayed at home. I played chess online and watched boxing.",
+      "Dana: And Sam?",
+      "Timur: Sam cooked pasta. Again! He called me at ten and talked about the той.",
+      "Dana: Ha! He danced very well!",
+      "Timur: Very badly! But everybody laughed and clapped."
+    ],
+    "context_ru": "Дана звонит Тимуру: она была на концерте, а что делали вечером Тимур и Сэм?",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "playing chess online",
+    "watching boxing (Gennady Golovkin)",
+    "calling your mother in the evening"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "In the evening I [cook dinner]",
+      "from_lesson": "UIL_EL_01_03"
+    },
+    {
+      "chunk_en": "She watches [TV]",
+      "from_lesson": "UIL_EL_01_02"
+    },
+    {
+      "chunk_en": "I was [at home] [last night]",
+      "from_lesson": "UIL_EL_06_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -s endings or present vs past.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — рассказ по порядку: «First we walked in the park, then we danced, after that…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Regular verbs only. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Pronunciation (voice): model the three endings watched /t/, played /d/, visited /ɪd/ — do not explain rules. Repairs: 'Yesterday I watch', 'I was watched', 'She visiteds', 'before two days'."
+  },
+  "lso_module_title": {
+    "ru": "Город вечером",
+    "kk": "Кешкі қала"
+  }
+}
