@@ -13,19 +13,20 @@ import type { Dictionary } from "@/i18n/ru";
 import type { LessonSummary } from "@/lib/lessons";
 import { api, type CoursePath } from "@/lib/api/client";
 import { buttonVariants } from "@/components/ui/button";
-import { useDoneLessons } from "@/components/lesson-board/progress";
+import { moveLocalToAccount, useDoneLessons } from "@/components/lesson-board/progress";
 import { kzWhen } from "@/lib/kz-time";
 import { cn } from "@/lib/utils";
 
 const lessonHref = (lang: Locale, id: string) =>
   href(lang, `/app/lesson/${id}`);
 
-/** The student's course path from the account (lessons with tutors); null while loading or when signed out. */
+/** The student's course path from the account (with tutors and alone); null while loading or when signed out. */
 function useCoursePath() {
   const [path, setPath] = useState<CoursePath | null>(null);
   useEffect(() => {
     let off = false;
-    api<CoursePath>("/course/me")
+    moveLocalToAccount()
+      .then((moved) => moved ?? api<CoursePath>("/course/me"))
       .then((p) => !off && setPath(p))
       .catch(() => {});
     return () => {

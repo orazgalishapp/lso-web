@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { api } from "@/lib/api/client";
 import type { GameCompleteMessage, L10n } from "@/lib/games/types";
 
@@ -84,7 +84,45 @@ function subscribe(cb: () => void) {
   };
 }
 
+type AccountResult = { template: string; topic: string; level: string; score: number; maxScore: number; correct: number; total: number; at: string };
+
+/**
+ * Recent finished games: from the account (the same on every device), refreshed after each game; the list kept in
+ * this browser is used only when the account cannot be reached.
+ */
 export function useRecentResults(): SavedResult[] {
   const raw = useSyncExternalStore(subscribe, () => read(RESULTS), () => "[]");
-  return JSON.parse(raw) as SavedResult[];
+  const [account, setAccount] = useState<SavedResult[] | null>(null);
+  useEffect(() => {
+    let off = false;
+    const load = () =>
+      api<{ items: AccountResult[] }>("/me/game-results")
+        .then((r) => {
+          if (off) return;
+          setAccount(
+            r.items.map((x) => ({
+              type: "LESSON_GAME_COMPLETE",
+              template: x.template as SavedResult["template"],
+              topic: x.topic,
+              level: x.level as SavedResult["level"],
+              score: x.score,
+              maxScore: x.maxScore,
+              correct: x.correct,
+              totalQuestions: x.total,
+              mistakes: [],
+              at: Date.parse(x.at),
+            })),
+          );
+        })
+        .catch(() => undefined);
+    void load();
+    // The result is sent a moment after the game ends; read the list again then.
+    const again = () => setTimeout(() => void load(), 1500);
+    window.addEventListener(EVENT, again);
+    return () => {
+      off = true;
+      window.removeEventListener(EVENT, again);
+    };
+  }, []);
+  return account ?? (JSON.parse(raw) as SavedResult[]);
 }

@@ -43,7 +43,7 @@ const T = {
     empty: "Уроков курса ещё не отмечали.",
     by: "{who}",
     you: "вы",
-    ai: "ИИ-учитель",
+    self: "самостоятельно",
     undo: "Удалить отметку",
     sure: "Удалить эту отметку?",
   },
@@ -69,7 +69,7 @@ const T = {
     empty: "Курс сабақтары әлі белгіленбеген.",
     by: "{who}",
     you: "сіз",
-    ai: "ЖИ-мұғалім",
+    self: "өз бетімен",
     undo: "Белгіні өшіру",
     sure: "Бұл белгіні өшіресіз бе?",
   },
@@ -351,7 +351,7 @@ export function StudentPath({
                     </Link>{" "}
                     <span className="text-muted-foreground">
                       · {t[s.status]} · {kzWhen(s.createdAt, lang)} ·{" "}
-                      {s.mine ? t.you : s.by?.displayName || t.ai}
+                      {s.mine ? t.you : s.by?.displayName || t.self}
                     </span>
                   </p>
                   {s.stoppedAt && (

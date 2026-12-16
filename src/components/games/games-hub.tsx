@@ -19,6 +19,7 @@ import {
   SpellCheckIcon,
   WandSparklesIcon,
   type LucideIcon,
+  Gamepad2Icon,
 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { TEMPLATES, TEMPLATE_BY_ID } from "@/lib/games/catalog";
@@ -288,7 +289,7 @@ export function GamesHub({ t, lang, teacher }: { t: GT; lang: Locale; teacher: {
           <h2 className="text-lg font-semibold">{t.recent}</h2>
           <div className="mt-3 flex gap-3 overflow-x-auto pb-2">
             {recent.slice(0, 6).map((r) => {
-              const Icon = GAME_ICONS[r.template];
+              const Icon = GAME_ICONS[r.template] ?? Gamepad2Icon;
               return (
                 <div key={r.at} className="flex min-w-56 items-center gap-3 rounded-2xl bg-background p-3 shadow-soft">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-dark">
