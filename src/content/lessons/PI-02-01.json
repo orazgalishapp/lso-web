@@ -1,0 +1,189 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_02_01",
+  "lso_module": "PI-02",
+  "lso_lesson": "PI-02-01",
+  "level": "A2",
+  "lesson_number": 79,
+  "title_en": "Cliffs, Valleys and Lakes",
+  "objective_ru": "Вы научитесь описывать природу и пейзаж: «The path was very steep», «There are high cliffs on both sides», «It's flat and dry».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We camped next to [a lake]",
+      "slot_values": [
+        "a lake",
+        "a river",
+        "a waterfall",
+        "a forest",
+        "a small village"
+      ],
+      "l1_interference": {
+        "ru": "'We camped near of the lake' / 'next the lake' — next to / near (without of).",
+        "kk": "'Көлдің жанында' -> 'near of the lake'. Model: next to a lake."
+      }
+    },
+    {
+      "chunk_en": "The [path] was very [steep]",
+      "slot_values": [
+        "path",
+        "road",
+        "hill",
+        "slope",
+        "steep",
+        "narrow",
+        "rocky",
+        "muddy"
+      ],
+      "l1_interference": {
+        "ru": "'The way was very steep' — a path for walking; way = direction or method."
+      }
+    },
+    {
+      "chunk_en": "There are [high cliffs] on both sides",
+      "slot_values": [
+        "high cliffs",
+        "tall trees",
+        "snowy peaks",
+        "small hills"
+      ],
+      "semantic_note": "on both sides = слева и справа; also 'on the left / on the right'."
+    },
+    {
+      "chunk_en": "What's the landscape like [in your region]?",
+      "slot_values": [
+        "in your region",
+        "near your city",
+        "in the Altai",
+        "where your grandparents live"
+      ],
+      "l1_interference": {
+        "ru": "'How is the landscape?' — What's it like? asks for a description."
+      }
+    },
+    {
+      "chunk_en": "It's [flat] and [dry]",
+      "slot_values": [
+        "flat",
+        "hilly",
+        "green",
+        "dry",
+        "rocky",
+        "wooded",
+        "windy"
+      ],
+      "semantic_note": "Answer to 'What's the landscape like?'. Steppe = flat; mountains = rocky, steep."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a valley"
+    },
+    {
+      "chunk_en": "a peak"
+    },
+    {
+      "chunk_en": "a glacier"
+    },
+    {
+      "chunk_en": "a marmot"
+    },
+    {
+      "chunk_en": "the steppe"
+    },
+    {
+      "chunk_en": "a national park"
+    },
+    {
+      "chunk_en": "a view"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "weekend"
+    ],
+    "fallback": {
+      "city": "describe the landscape near the student's city",
+      "weekend": "describe Erik's photos from the Altai"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing real places: the landscape near the student's city or village, a place from a trip, photos from the mountains or the steppe. The student describes what is there and what it is like."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: Look, these are my photos from the Altai.",
+      "Dana: Wow! Where did you camp?",
+      "Erik: Here — we camped next to a lake. The water was freezing!",
+      "Dana: And this? The path looks very steep.",
+      "Erik: It was steep and rocky. There are high cliffs on both sides.",
+      "Dana: What's the landscape like near the lake?",
+      "Erik: It's green and quiet. And there are lots of marmots!"
+    ],
+    "context_ru": "Ерік, горный гид из Усть-Каменогорска и коллега Даны по туркомпании, показывает Дане фотографии маршрута по Алтаю.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Katon-Karagay National Park in the Altai",
+    "the flat steppe near Karaganda",
+    "mountains near Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+      "from_lesson": "UIL_EL_05_03"
+    },
+    {
+      "chunk_en": "How was [the trip]?",
+      "from_lesson": "UIL_PI_01_03"
+    },
+    {
+      "chunk_en": "Did you [enjoy it]?",
+      "from_lesson": "UIL_PI_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about prepositions and adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — что происходило в тот момент: «At seven o'clock we were climbing».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Lesson 79: R9 L76 applies — the student's L1 almost never. Repairs: 'near of', 'next the lake', 'How is the landscape?', 'the way was steep'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Приключения на Алтае",
+    "kk": "Алтайдағы шытырман оқиғалар"
+  }
+}

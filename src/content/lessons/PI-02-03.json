@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_02_03",
+  "lso_module": "PI-02",
+  "lso_lesson": "PI-02-03",
+  "level": "A2",
+  "lesson_number": 81,
+  "title_en": "We Were Walking When It Started to Rain",
+  "objective_ru": "Вы научитесь соединять фон и событие в одной истории: «We were walking when it started to rain», «While we were climbing, Erik told a story».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We were [walking] when [it started to rain]",
+      "slot_values": [
+        "walking",
+        "having lunch",
+        "crossing the river",
+        "taking photos",
+        "it started to rain",
+        "we saw a marmot",
+        "my phone rang"
+      ],
+      "l1_interference": {
+        "ru": "'When we walked, it rained' — the long background: was/were + -ing; the short event: past simple.",
+        "kk": "'Жүріп келе жатқанда жаңбыр жауды' -> 'When we walked, it rained'. Model: We were walking when it started to rain."
+      }
+    },
+    {
+      "chunk_en": "While we were [climbing], [Erik told a story]",
+      "slot_values": [
+        "climbing",
+        "cooking",
+        "driving",
+        "Erik told a story",
+        "I lost my hat",
+        "the sun came out"
+      ],
+      "l1_interference": {
+        "ru": "'While we climbed' is possible, but with while the background is usually continuous."
+      }
+    },
+    {
+      "chunk_en": "When [the sun came out], we [took photos]",
+      "slot_values": [
+        "the sun came out",
+        "we got to the top",
+        "the rain stopped",
+        "took photos",
+        "had tea",
+        "started walking again"
+      ],
+      "semantic_note": "Two short events one after another: past simple + past simple. Contrast with item 1."
+    },
+    {
+      "chunk_en": "What were you doing when [it happened]?",
+      "slot_values": [
+        "it happened",
+        "the storm started",
+        "the lights went out",
+        "I called you"
+      ],
+      "l1_interference": {
+        "ru": "'What did you do when it happened?' changes the meaning: = what did you do after it."
+      }
+    },
+    {
+      "chunk_en": "Suddenly, [a horse appeared]",
+      "slot_values": [
+        "a horse appeared",
+        "it got dark",
+        "we heard a noise",
+        "the wind started"
+      ],
+      "semantic_note": "Suddenly + past simple: the short event in a story."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "as (= while)"
+    },
+    {
+      "chunk_en": "a storm"
+    },
+    {
+      "chunk_en": "thunder"
+    },
+    {
+      "chunk_en": "lightning"
+    },
+    {
+      "chunk_en": "the top"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "tell the story of Timur's rainy day",
+      "interests": "build a story from a photo"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a short story with a background and events: a walk, a trip, a day in the city when something happened (rain, a phone call, an animal, a power cut). The student tells a real or invented small story. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: How was the Altai?",
+      "Timur: Wet! On the second day we were walking along the valley when it started to rain.",
+      "Sam: Oh no! What were you doing when the storm started?",
+      "Timur: We were crossing a river! While we were crossing it, I dropped my hat.",
+      "Sam: And then?",
+      "Timur: Suddenly, a horse appeared — with a farmer on it! He helped us. When the rain stopped, we had tea at his house."
+    ],
+    "context_ru": "Тимур вернулся из похода по Алтаю и рассказывает британскому коллеге Сэму, как их застала гроза.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "sudden rain in the mountains",
+    "a farmer's house in an Altai village",
+    "tea with a local family"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What happened?",
+      "from_lesson": "UIL_PI_01_04"
+    },
+    {
+      "chunk_en": "That sounds [scary]",
+      "from_lesson": "UIL_PI_01_05"
+    },
+    {
+      "chunk_en": "First, we [walked in the park]",
+      "from_lesson": "UIL_EL_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple vs past continuous.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — куда и как шли: up the hill, across the river, through the forest.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main contrast: background (was -ing) vs event (past simple). Check the meaning with R3a when the student's form changes the story ('What did you do when…' vs 'What were you doing when…'). Repairs: 'When we walked, it rained', 'While I was walk'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Приключения на Алтае",
+    "kk": "Алтайдағы шытырман оқиғалар"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_02_04",
+  "lso_module": "PI-02",
+  "lso_lesson": "PI-02-04",
+  "level": "A2",
+  "lesson_number": 82,
+  "title_en": "Up the Hill, Across the River",
+  "objective_ru": "Вы научитесь описывать путь: «We walked up the hill and across the river», и делать прилагательные из слов: danger → dangerous, peace → peaceful.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We walked [up] [the hill]",
+      "slot_values": [
+        "up",
+        "down",
+        "along",
+        "across",
+        "through",
+        "around",
+        "the hill",
+        "the path",
+        "the river",
+        "the forest",
+        "the lake"
+      ],
+      "l1_interference": {
+        "ru": "'We walked on the hill' (по холму) — movement: up / down / along / across / through.",
+        "kk": "'Төбеге шықтық' -> 'We went on the hill'. Model: We walked up the hill."
+      }
+    },
+    {
+      "chunk_en": "How did you get [to the lake]?",
+      "slot_values": [
+        "to the lake",
+        "to the village",
+        "to the top",
+        "home"
+      ],
+      "l1_interference": {
+        "ru": "'How did you get the lake?' — get to a place; but get home (no to)."
+      }
+    },
+    {
+      "chunk_en": "We went across the river [on horses]",
+      "slot_values": [
+        "on horses",
+        "by boat",
+        "on foot",
+        "over a bridge"
+      ],
+      "semantic_note": "on horses / on foot / by boat."
+    },
+    {
+      "chunk_en": "Don't go too close to [the edge]",
+      "slot_values": [
+        "the edge",
+        "the water",
+        "the cliff",
+        "the fire"
+      ],
+      "l1_interference": {
+        "ru": "'Don't go too close the edge' — close to."
+      }
+    },
+    {
+      "chunk_en": "It was a [peaceful] [place]",
+      "slot_values": [
+        "peaceful",
+        "dangerous",
+        "beautiful",
+        "successful",
+        "place",
+        "climb",
+        "trip",
+        "day"
+      ],
+      "l1_interference": {
+        "ru": "'It was a peace place' / 'a danger climb' — noun → adjective: peace → peaceful, danger → dangerous, beauty → beautiful, success → successful."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a bridge"
+    },
+    {
+      "chunk_en": "the edge"
+    },
+    {
+      "chunk_en": "a slope"
+    },
+    {
+      "chunk_en": "the opposite bank"
+    },
+    {
+      "chunk_en": "a ford"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "weekend"
+    ],
+    "fallback": {
+      "city": "describe the way from home to a favourite place",
+      "weekend": "describe Erik's route"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing a route: a walk in the mountains, a way to a lake, the way from home to a favourite place in the city or the countryside. The student describes a real route step by step."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: How did you get to the lake?",
+      "Erik: First we walked up the hill, then along the valley.",
+      "Dana: And the river?",
+      "Erik: We went across the river on horses. Then through a forest.",
+      "Dana: Was it dangerous?",
+      "Erik: Only near the cliff. I always say: 'Don't go too close to the edge!' But the lake is a really peaceful place."
+    ],
+    "context_ru": "Дана готовит описание тура для туристов и расспрашивает Еріка, как группа добирается до горного озера на Алтае.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a horse ride across a mountain river",
+    "a route for tourists in the Altai",
+    "walking along the river in Ust-Kamenogorsk"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We camped next to [a lake]",
+      "from_lesson": "UIL_PI_02_01"
+    },
+    {
+      "chunk_en": "I fell off [my bike]",
+      "from_lesson": "UIL_PI_01_04"
+    },
+    {
+      "chunk_en": "Let's [go to a concert]!",
+      "from_lesson": "UIL_EL_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about prepositions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — описать фото и предложить план: «Why don't we go camping?», «How about going in June?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Two targets: prepositions of movement and word building (-ful, -ous). Repairs: 'walked on the hill', 'get the lake', 'close the edge', 'a peace place'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Приключения на Алтае",
+    "kk": "Алтайдағы шытырман оқиғалар"
+  }
+}

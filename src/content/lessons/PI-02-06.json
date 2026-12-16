@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_02_06",
+  "lso_module": "PI-02",
+  "lso_lesson": "PI-02-06",
+  "level": "A2",
+  "lesson_number": 84,
+  "title_en": "Lost in the Fog",
+  "objective_ru": "Повторение блока: вы рассказываете историю похода целиком — пейзаж, что происходило, что случилось, куда шли — и предлагаете, что делать.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We were [walking along the valley] when [the fog came down]",
+      "slot_values": [
+        "walking along the valley",
+        "having lunch",
+        "taking photos",
+        "the fog came down",
+        "it started to snow"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "While Erik was [looking at the map], [we made tea]",
+      "slot_values": [
+        "looking at the map",
+        "calling the camp",
+        "checking the path",
+        "we made tea",
+        "I took photos"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "We couldn't see [the path]",
+      "slot_values": [
+        "the path",
+        "the lake",
+        "anything",
+        "the other group"
+      ],
+      "semantic_note": "could (Elementary) in a story."
+    },
+    {
+      "chunk_en": "Why don't we [wait here]?",
+      "slot_values": [
+        "wait here",
+        "go back",
+        "stay together",
+        "call the camp"
+      ],
+      "semantic_note": "Review of lesson 5."
+    },
+    {
+      "chunk_en": "We walked [down] [the steep path] [slowly]",
+      "slot_values": [
+        "down",
+        "along",
+        "the steep path",
+        "the river",
+        "slowly",
+        "carefully"
+      ],
+      "semantic_note": "Review of lesson 4."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "fog"
+    },
+    {
+      "chunk_en": "a map"
+    },
+    {
+      "chunk_en": "a compass"
+    },
+    {
+      "chunk_en": "the camp"
+    },
+    {
+      "chunk_en": "carefully"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "tell the story of the fog",
+      "interests": "invent a short hiking story together"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a whole trip story with a small problem (fog, rain, a lost path) and a happy end; deciding together what to do. The student tells a real or invented story; Assel asks questions and reacts. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: Last year I had a strange day in the mountains.",
+      "Dana: Really? What happened?",
+      "Erik: We were walking along the valley when the fog came down. We couldn't see the path.",
+      "Dana: That sounds scary!",
+      "Erik: A tourist said, 'Why don't we go back?' But I said, 'Why don't we wait here?' While I was looking at the map, the group made tea.",
+      "Dana: And then?",
+      "Erik: After an hour, the fog went away. We walked down the steep path slowly. In the end, we were at the camp for dinner!"
+    ],
+    "context_ru": "Ерік рассказывает Дане о случае в горах, когда группу накрыл туман.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "fog in the mountains",
+    "a tour group in the Altai",
+    "tea on a gas stove in the mountains"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "In the end, [everything was OK]",
+      "from_lesson": "UIL_PI_01_05"
+    },
+    {
+      "chunk_en": "How [embarrassing]!",
+      "from_lesson": "UIL_PI_01_05"
+    },
+    {
+      "chunk_en": "I could not [find a taxi]",
+      "from_lesson": "UIL_EL_06_03"
+    },
+    {
+      "chunk_en": "What were you doing [at nine last night]?",
+      "from_lesson": "UIL_PI_02_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block and block 1.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Приключения на Алтае» закончен! Дальше — повторение блоков 0–2, а потом «Кино и сериалы».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Приключения на Алтае",
+    "kk": "Алтайдағы шытырман оқиғалар"
+  }
+}

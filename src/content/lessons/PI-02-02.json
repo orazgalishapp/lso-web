@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_02_02",
+  "lso_module": "PI-02",
+  "lso_lesson": "PI-02-02",
+  "level": "A2",
+  "lesson_number": 80,
+  "title_en": "What Were You Doing at Seven?",
+  "objective_ru": "Вы научитесь говорить, что происходило в какой-то момент в прошлом: «At seven o'clock we were climbing», «What were you doing at nine last night?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "At [seven o'clock] I was [having breakfast]",
+      "slot_values": [
+        "seven o'clock",
+        "nine last night",
+        "midnight",
+        "having breakfast",
+        "watching a film",
+        "driving home",
+        "talking to my mum"
+      ],
+      "l1_interference": {
+        "ru": "'I was have breakfast' / 'I had breakfast at seven' for an action in progress — was + -ing.",
+        "kk": "'Сағат жетіде таңғы ас ішіп отырдым' -> 'I was eat breakfast'. Model: I was having breakfast."
+      }
+    },
+    {
+      "chunk_en": "They were [climbing] all morning",
+      "slot_values": [
+        "climbing",
+        "walking",
+        "riding",
+        "packing",
+        "working"
+      ],
+      "l1_interference": {
+        "ru": "'They was climbing' — they / we / you were."
+      }
+    },
+    {
+      "chunk_en": "I wasn't [sleeping]",
+      "slot_values": [
+        "sleeping",
+        "listening",
+        "working",
+        "joking"
+      ],
+      "l1_interference": {
+        "ru": "'I didn't sleeping' — past continuous negative: wasn't / weren't + -ing."
+      }
+    },
+    {
+      "chunk_en": "What were you doing [at nine last night]?",
+      "slot_values": [
+        "at nine last night",
+        "at seven this morning",
+        "when I called",
+        "at lunchtime yesterday"
+      ],
+      "l1_interference": {
+        "ru": "'What did you do at nine?' — 'did' asks about a finished action; 'were you doing' asks what was in progress at that moment."
+      }
+    },
+    {
+      "chunk_en": "Were you [working] at that time?",
+      "slot_values": [
+        "working",
+        "driving",
+        "sleeping",
+        "studying"
+      ]
+    },
+    {
+      "chunk_en": "Yes, I was. / No, I wasn't.",
+      "semantic_note": "Short answers to Were you…?; no 'Yes, I was working' needed."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in progress"
+    },
+    {
+      "chunk_en": "at that moment"
+    },
+    {
+      "chunk_en": "all morning"
+    },
+    {
+      "chunk_en": "a signal"
+    },
+    {
+      "chunk_en": "a missed call"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "daily_routine",
+      "routine"
+    ],
+    "fallback": {
+      "daily_routine": "ask what the student was doing at times yesterday",
+      "routine": "talk about Timur's trip day"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Checking what people were doing at a certain time: a missed call, an alibi game ('Where were you at 9 p.m.?'), a day on a trip. The student says what they were really doing at times yesterday and asks the same."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Timur! I called you three times at seven! What were you doing?",
+      "Timur: At seven o'clock we were climbing to the lake. There was no signal.",
+      "Dana: Were you sleeping in a tent?",
+      "Timur: No, I wasn't sleeping — it was too cold! We were sitting by the fire.",
+      "Dana: And Erik?",
+      "Timur: Erik was telling stories all evening!"
+    ],
+    "context_ru": "Тимур (брат Даны, программист из Астаны) в походе по Алтаю с гидом Еріком; Дана не может до него дозвониться и волнуется.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "no phone signal in the mountains",
+    "a campfire in the Altai",
+    "a group hike from Ust-Kamenogorsk"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I was [at home] [last night]",
+      "from_lesson": "UIL_EL_06_01"
+    },
+    {
+      "chunk_en": "I am [cooking]",
+      "from_lesson": "UIL_EL_04_02"
+    },
+    {
+      "chunk_en": "Where did you go [last weekend]?",
+      "from_lesson": "UIL_PI_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about was/were and -ing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — две части одной истории: «I was walking when it started to rain».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'I was have', 'They was', 'I didn't sleeping', 'What did you do at nine?' when the meaning is 'in progress'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Приключения на Алтае",
+    "kk": "Алтайдағы шытырман оқиғалар"
+  }
+}

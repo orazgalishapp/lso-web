@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_02_05",
+  "lso_module": "PI-02",
+  "lso_lesson": "PI-02-05",
+  "level": "A2",
+  "lesson_number": 83,
+  "title_en": "Why Don't We Go Camping?",
+  "objective_ru": "Вы научитесь описывать фото («In this photo, we're standing next to a lake») и предлагать план: «Why don't we go camping?», «How about going in June?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "In this photo, [we're standing next to a lake]",
+      "slot_values": [
+        "we're standing next to a lake",
+        "my friends are having a picnic",
+        "it's snowing",
+        "a man is riding a horse"
+      ],
+      "l1_interference": {
+        "ru": "'On this photo' — in this photo; what is happening in it: present continuous.",
+        "kk": "'Бұл суретте' -> 'On this photo'. Model: In this photo, …"
+      }
+    },
+    {
+      "chunk_en": "In the background, there's [a mountain]",
+      "slot_values": [
+        "a mountain",
+        "a forest",
+        "a small village",
+        "a river"
+      ],
+      "semantic_note": "in the background / in the foreground / on the left / on the right."
+    },
+    {
+      "chunk_en": "Why don't we [go camping]?",
+      "slot_values": [
+        "go camping",
+        "take a tent",
+        "go in June",
+        "ask Erik",
+        "leave early"
+      ],
+      "l1_interference": {
+        "ru": "'Why we don't go camping?' — word order: Why don't we…? It's a suggestion, not a real 'why'."
+      }
+    },
+    {
+      "chunk_en": "How about [going in June]?",
+      "slot_values": [
+        "going in June",
+        "taking the train",
+        "staying two nights",
+        "inviting Madina"
+      ],
+      "l1_interference": {
+        "ru": "'How about go in June?' — How about + -ing."
+      }
+    },
+    {
+      "chunk_en": "That's a great idea, but [it's too cold in May]",
+      "slot_values": [
+        "it's too cold in May",
+        "I'm working that weekend",
+        "it's too expensive",
+        "I can't ride a horse"
+      ],
+      "semantic_note": "Polite way to say no to a suggestion."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in the foreground"
+    },
+    {
+      "chunk_en": "on the left"
+    },
+    {
+      "chunk_en": "a picnic"
+    },
+    {
+      "chunk_en": "a sleeping bag"
+    },
+    {
+      "chunk_en": "Sounds good!"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "plan a trip with the characters",
+      "interests": "describe a photo from the lesson"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing a photo (from the student's own trip, or one Assel describes in words) and planning a trip together: where, when, how, what to take. The student suggests, accepts and politely refuses."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Is this your photo from the Altai?",
+      "Timur: Yes. In this photo, we're standing next to a lake. In the background, there's a glacier.",
+      "Madina: It's beautiful! Why don't we all go there in summer?",
+      "Dana: That's a great idea, but I'm in Manchester until June.",
+      "Madina: How about going in July, then?",
+      "Timur: Perfect. And why don't we ask Erik to be our guide?"
+    ],
+    "context_ru": "Тимур показывает Мадине и Дане фото с Алтая, и друзья начинают планировать общий летний поход.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "planning a summer trip with friends",
+    "a photo with a glacier in the background",
+    "camping near Lake Markakol"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Let's [go to a concert]!",
+      "from_lesson": "UIL_EL_04_05"
+    },
+    {
+      "chunk_en": "What about [Saturday]?",
+      "from_lesson": "UIL_EL_04_05"
+    },
+    {
+      "chunk_en": "I'm thinking about [going abroad]",
+      "from_lesson": "UIL_PI_00_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about suggestions and present continuous.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «Lost in the Fog»: история похода целиком.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Speaking lesson. If the student has no photo, Assel describes one in words and the student continues. Repairs: 'On this photo', 'Why we don't…?', 'How about go'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Приключения на Алтае",
+    "kk": "Алтайдағы шытырман оқиғалар"
+  }
+}
