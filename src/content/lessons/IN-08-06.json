@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_08_06",
+  "lso_module": "IN-08",
+  "lso_lesson": "IN-08-06",
+  "level": "B1",
+  "lesson_number": 188,
+  "title_en": "It All Started with a Message",
+  "objective_ru": "Повторение блока и письмо: вы пишете рассказ (10–14 предложений) о недоразумении из-за сообщения — с пересказом слов и вопросов, вводными «It all started when…», «To my surprise…», «In the end…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It all started when [I got a strange message]",
+      "slot_values": [
+        "I got a strange message",
+        "my phone died",
+        "I sent a voice message to the wrong chat"
+      ]
+    },
+    {
+      "chunk_en": "[He] said he [would be there] [the next day]",
+      "slot_values": [
+        "He",
+        "She",
+        "would be there",
+        "had already left",
+        "the next day",
+        "that evening"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "I asked [her] what [had happened]",
+      "slot_values": [
+        "her",
+        "him",
+        "my friend",
+        "had happened",
+        "she meant",
+        "he was doing"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "To my surprise, [she had sent it to the whole group]",
+      "slot_values": [
+        "she had sent it to the whole group",
+        "everyone was waiting for me",
+        "it was a joke"
+      ]
+    },
+    {
+      "chunk_en": "In the end, [we all laughed about it]",
+      "slot_values": [
+        "we all laughed about it",
+        "I apologised",
+        "everything was fine"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Suddenly"
+    },
+    {
+      "chunk_en": "Meanwhile"
+    },
+    {
+      "chunk_en": "As soon as"
+    },
+    {
+      "chunk_en": "Eventually"
+    },
+    {
+      "chunk_en": "a misunderstanding"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "family",
+      "work"
+    ],
+    "fallback": {
+      "habits": "Aliya's story about a message sent to the wrong chat",
+      "family": "a family misunderstanding",
+      "work": "a message mix-up at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a story (10–14 sentences) about a misunderstanding caused by a message, a call or a voice note (real or invented): beginning, what people said and asked (reported speech), the surprise, the ending. Assel reads it, asks one question, then gives at most 3 corrections; the student writes the final version. Use first names only; no real screenshots or numbers. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (story for her course): It all started when I sent a voice message to the wrong chat.",
+      "I meant to tell Madina that I couldn't stand our professor's jokes.",
+      "Instead, the message went to the whole course chat — including the professor.",
+      "The next morning he asked me to stay after class. I asked him what had happened.",
+      "To my surprise, he said he had laughed for ten minutes and suggested using my voice for the university podcast.",
+      "In the end, he became our first guest!"
+    ],
+    "context_ru": "Алия пишет рассказ для курса журналистики — о голосовом, отправленном не в тот чат.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a voice message in the wrong group chat",
+    "a professor with a sense of humour",
+    "a university podcast's first guest"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I tried to call, but I couldn't get through",
+      "from_lesson": "UIL_IN_08_01"
+    },
+    {
+      "chunk_en": "[He] told me (that) [he had lost his keys]",
+      "from_lesson": "UIL_IN_08_02"
+    },
+    {
+      "chunk_en": "[He] asked where I [lived]",
+      "from_lesson": "UIL_IN_08_03"
+    },
+    {
+      "chunk_en": "[She] suggested [going together]",
+      "from_lesson": "UIL_IN_08_04"
+    },
+    {
+      "chunk_en": "It looks as if [they're celebrating]",
+      "from_lesson": "UIL_IN_08_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Сообщения» закончен! Дальше — «Путешествие Элли и Тома»: «If I had known…» и проблемы в дороге.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Сообщения",
+    "kk": "Хабарламалар"
+  }
+}

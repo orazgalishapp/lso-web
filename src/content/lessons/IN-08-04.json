@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_08_04",
+  "lso_module": "IN-08",
+  "lso_lesson": "IN-08-04",
+  "level": "B1",
+  "lesson_number": 186,
+  "title_en": "She Suggested Going",
+  "objective_ru": "Вы научитесь пересказывать советы, предложения и отказы: «She advised me to rest», «He offered to drive», «They refused to wait», «She suggested going together», «He reminded me to bring my passport».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[She] advised me to [take a break]",
+      "slot_values": [
+        "She",
+        "My doctor",
+        "My teacher",
+        "take a break",
+        "apply again",
+        "speak more"
+      ],
+      "semantic_note": "advise / remind / warn / ask / tell + person + to do."
+    },
+    {
+      "chunk_en": "[He] offered to [drive us]",
+      "slot_values": [
+        "He",
+        "Timur",
+        "My neighbour",
+        "drive us",
+        "help",
+        "pay for the tickets"
+      ],
+      "l1_interference": {
+        "ru": "'He offered me to drive' — offer TO do (no person); offer someone something."
+      }
+    },
+    {
+      "chunk_en": "They refused to [wait]",
+      "slot_values": [
+        "wait",
+        "pay",
+        "listen",
+        "change the date"
+      ]
+    },
+    {
+      "chunk_en": "[She] suggested [going together]",
+      "slot_values": [
+        "She",
+        "Aliya",
+        "My friend",
+        "going together",
+        "taking a taxi",
+        "starting earlier"
+      ],
+      "l1_interference": {
+        "ru": "'She suggested me to go' — suggest + -ING / suggest that we go.",
+        "kk": "'Бірге баруды ұсынды' -> 'She suggested me to go together'. Model: She suggested going together."
+      }
+    },
+    {
+      "chunk_en": "[He] reminded me to [bring my passport]",
+      "slot_values": [
+        "He",
+        "Mum",
+        "bring my passport",
+        "call Grandma",
+        "charge my phone"
+      ]
+    },
+    {
+      "chunk_en": "She warned us not to [swim there]",
+      "slot_values": [
+        "swim there",
+        "drink the tap water",
+        "leave bags on the bus"
+      ],
+      "l1_interference": {
+        "ru": "'warned us to not' / 'warned not swim' — warned us NOT TO swim."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "promise"
+    },
+    {
+      "chunk_en": "agree"
+    },
+    {
+      "chunk_en": "admit"
+    },
+    {
+      "chunk_en": "deny"
+    },
+    {
+      "chunk_en": "insist"
+    },
+    {
+      "chunk_en": "recommend"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work"
+    ],
+    "fallback": {
+      "family": "everyone's advice before Dana's trip",
+      "work": "advice the student was given at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Reporting what people said with reporting verbs: Assel gives short direct speech ('Why don't we go together?', 'I'll drive you', 'Don't swim there!', 'No, I won't wait') and the student reports it with suggest / offer / refuse / warn / remind / advise. Then the student reports the best and the worst advice they've ever had. No real medical or legal advice is repeated as advice. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Your trip to the Altai is on Monday! What did everyone say?",
+      "Dana: Mum reminded me to bring warm clothes — five times.",
+      "Dana: Timur offered to drive us to the airport, and Erik warned us not to swim in the river — it's freezing.",
+      "Aliya: And Madina?",
+      "Dana: She advised me to take a first-aid kit. And Sam suggested going together, so he's coming!",
+      "Aliya: And the bus company?",
+      "Dana: They refused to change the date. Typical!"
+    ],
+    "context_ru": "Дана едет в тур на Алтай и пересказывает Алие советы всей семьи.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a first-aid kit for the Altai",
+    "a freezing mountain river",
+    "a brother who offers a lift to the airport"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If I were [you], I'd [take the second flat]",
+      "from_lesson": "UIL_IN_04_04"
+    },
+    {
+      "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+      "from_lesson": "UIL_IN_02_05"
+    },
+    {
+      "chunk_en": "You should have [backed it up]",
+      "from_lesson": "UIL_IN_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about verb patterns.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — описываем фотографию.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reporting verbs and their patterns. Write the patterns once if needed (offer / refuse / agree / promise TO do; advise / remind / warn / tell SOMEONE to do; suggest -ING / that…). Repairs: 'suggested me to', 'offered me to drive', 'warned to not', 'refused waiting'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Сообщения",
+    "kk": "Хабарламалар"
+  }
+}

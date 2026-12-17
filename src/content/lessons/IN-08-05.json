@@ -1,0 +1,180 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_08_05",
+  "lso_module": "IN-08",
+  "lso_lesson": "IN-08-05",
+  "level": "B1",
+  "lesson_number": 187,
+  "title_en": "It Looks as If They're Celebrating",
+  "objective_ru": "Вы научитесь описывать фотографию и делать догадки: «In the foreground I can see…», «It looks as if they're celebrating», «It might have been taken in the summer», «I'd guess that…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "In the [foreground] I can see [a group of friends]",
+      "slot_values": [
+        "foreground",
+        "background",
+        "middle",
+        "a group of friends",
+        "a woman with a dombra",
+        "some mountains"
+      ]
+    },
+    {
+      "chunk_en": "It looks as if [they're celebrating]",
+      "slot_values": [
+        "they're celebrating",
+        "it's very cold",
+        "they've just won something",
+        "they're waiting for someone"
+      ],
+      "l1_interference": {
+        "ru": "'It looks like they celebrate' — It looks as if / like they're celebrating (continuous for now)."
+      }
+    },
+    {
+      "chunk_en": "It might have been taken [in the summer]",
+      "slot_values": [
+        "in the summer",
+        "at a wedding",
+        "early in the morning",
+        "in the Altai"
+      ],
+      "semantic_note": "Review of block 5 (modals in the past) + passive (block 7)."
+    },
+    {
+      "chunk_en": "[The man on the left] seems [a bit nervous]",
+      "slot_values": [
+        "The man on the left",
+        "The girl in the middle",
+        "Everyone",
+        "a bit nervous",
+        "really happy",
+        "tired"
+      ]
+    },
+    {
+      "chunk_en": "I'd guess that [they're colleagues]",
+      "slot_values": [
+        "they're colleagues",
+        "it's a family",
+        "this is their first trip"
+      ]
+    },
+    {
+      "chunk_en": "It reminds me of [my sister's wedding]",
+      "slot_values": [
+        "my sister's wedding",
+        "a trip I took",
+        "my school days"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a caption"
+    },
+    {
+      "chunk_en": "a selfie"
+    },
+    {
+      "chunk_en": "a group photo"
+    },
+    {
+      "chunk_en": "posed"
+    },
+    {
+      "chunk_en": "natural"
+    },
+    {
+      "chunk_en": "on the right"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "an old family photo",
+      "interests": "a photo from the student's phone (described, not sent)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Like the speaking exam: Assel describes 2 photos in words (the student can't see real images) — e.g. friends on a mountain, a family at a toi, an office party — and the student describes and speculates (who, where, when, feelings, what happened before). Then the student describes a favourite photo of their own in words (no sending real photos, names or faces needed). Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (podcast): Sam, describe this photo for our listeners.",
+      "Sam: In the foreground I can see a group of friends on a mountain. It looks as if they're celebrating.",
+      "Sam: It might have been taken in the summer — nobody's wearing a coat.",
+      "Sam: The man on the left seems a bit nervous. I'd guess that he's afraid of heights.",
+      "Aliya: That's Erik!",
+      "Sam: Erik? Afraid of heights? It must have been his first climb. It reminds me of my first trip here."
+    ],
+    "context_ru": "Алия придумала рубрику: гость описывает фото для слушателей, которые его не видят.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a group photo on a mountain top",
+    "a podcast describing photos for listeners",
+    "a mountain guide's first climb"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It must have been [the update]",
+      "from_lesson": "UIL_IN_05_03"
+    },
+    {
+      "chunk_en": "This [carpet] was [made] by hand",
+      "from_lesson": "UIL_IN_07_02"
+    },
+    {
+      "chunk_en": "My brother, who you met [at the wedding], [is a pilot]",
+      "from_lesson": "UIL_IN_06_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about speculation and description.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — пишем рассказ: «It all started with a message…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Speaking lesson (photo description): Assel describes the photo in text; the student describes and speculates for 1–2 minutes (R10), then at most 4 errors. Repairs: 'It looks like they celebrate', 'on the photo' (in the photo), 'might be taken' for the past, 'at the background'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Сообщения",
+    "kk": "Хабарламалар"
+  }
+}

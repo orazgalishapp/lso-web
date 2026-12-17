@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_08_02",
+  "lso_module": "IN-08",
+  "lso_lesson": "IN-08-02",
+  "level": "B1",
+  "lesson_number": 184,
+  "title_en": "She Said She'd Call the Next Day",
+  "objective_ru": "Вы научитесь пересказывать чужие слова: «She said she was coming the next day», «He told me he had lost his keys», «They said they would meet us there» — с правильным временем, «there» и «the day before».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[She] said (that) [she was coming] the next day",
+      "slot_values": [
+        "She",
+        "He",
+        "Erik",
+        "she was coming",
+        "he would call",
+        "the group was arriving"
+      ],
+      "semantic_note": "tomorrow -> the next day; today -> that day; here -> there; yesterday -> the day before.",
+      "l1_interference": {
+        "ru": "'She said she will come tomorrow' — said + backshift: she WOULD come THE NEXT DAY (if 'tomorrow' has passed).",
+        "kk": "'Ертең келемін деді' -> 'She said I will come tomorrow'. Model: She said she would come the next day."
+      }
+    },
+    {
+      "chunk_en": "[He] told me (that) [he had lost his keys]",
+      "slot_values": [
+        "He",
+        "She",
+        "Timur",
+        "he had lost his keys",
+        "she had already left",
+        "they had missed the bus"
+      ],
+      "l1_interference": {
+        "ru": "'He said me' — said (no person) / told ME."
+      }
+    },
+    {
+      "chunk_en": "They said they would [meet us] there",
+      "slot_values": [
+        "meet us",
+        "wait for us",
+        "call us"
+      ]
+    },
+    {
+      "chunk_en": "[She] said (that) she [couldn't come] [that day]",
+      "slot_values": [
+        "She",
+        "Madina",
+        "couldn't come",
+        "had to work",
+        "wasn't feeling well",
+        "that day",
+        "that evening"
+      ]
+    },
+    {
+      "chunk_en": "He said (that) he'd seen it [the day before]",
+      "slot_values": [
+        "the day before",
+        "the week before",
+        "a year earlier"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "mention"
+    },
+    {
+      "chunk_en": "explain"
+    },
+    {
+      "chunk_en": "admit"
+    },
+    {
+      "chunk_en": "a misunderstanding"
+    },
+    {
+      "chunk_en": "pass on a message"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "family",
+      "habits"
+    ],
+    "fallback": {
+      "work": "messages Dana passes on at Erik's company",
+      "family": "a family message that got mixed up",
+      "habits": "a misunderstanding the student remembers"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Passing on messages: Assel gives voice messages from different characters ('I'll be there tomorrow', 'I've lost the tickets') and the student reports them to someone else the next day, changing tenses and time words. Then the student reports a real or invented conversation from last week. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik (yesterday): \"I'll be in Almaty tomorrow. I've lost my keys, so I'm staying with Timur.\"",
+      "Dana (today, to Madina): Erik said he would be in Almaty the next day — so, today!",
+      "Madina: Where is he staying?",
+      "Dana: He told me he had lost his keys, so he was staying with Timur.",
+      "Madina: And the Korean group?",
+      "Dana: They said they would meet us there — at the office, at ten."
+    ],
+    "context_ru": "Дана пересказывает Мадине вчерашнее голосовое сообщение Ерика.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a guide who lost his keys",
+    "staying at a friend's flat in Almaty",
+    "a group meeting at the office at ten"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "He said (that) he was [tired]",
+      "from_lesson": "UIL_PI_08_02"
+    },
+    {
+      "chunk_en": "They said they would [call me]",
+      "from_lesson": "UIL_PI_08_02"
+    },
+    {
+      "chunk_en": "This time next [week] I'll be [lying on a beach]",
+      "from_lesson": "UIL_IN_03_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about reported speech and past forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «He asked where I lived»: пересказываем вопросы.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Reported statements were introduced in Pre-Intermediate; here the full system: backshift, time and place words. If the reported fact is still true, no backshift is fine ('She said she lives in Taraz'). Repairs: 'said me', 'said she will … tomorrow', 'told that'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Сообщения",
+    "kk": "Хабарламалар"
+  }
+}

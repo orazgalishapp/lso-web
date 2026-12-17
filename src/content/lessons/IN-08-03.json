@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_08_03",
+  "lso_module": "IN-08",
+  "lso_lesson": "IN-08-03",
+  "level": "B1",
+  "lesson_number": 185,
+  "title_en": "He Asked Where I Lived",
+  "objective_ru": "Вы научитесь пересказывать вопросы: «He asked where I lived», «She asked if I could help», «They wanted to know when we were leaving» — без вопросительного порядка слов.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[He] asked where I [lived]",
+      "slot_values": [
+        "He",
+        "The interviewer",
+        "Aliya",
+        "lived",
+        "worked",
+        "had studied"
+      ],
+      "l1_interference": {
+        "ru": "'He asked where do I live' — reported questions: normal word order, no do: where I lived.",
+        "kk": "'Қайда тұратынымды сұрады' -> 'He asked where do I live'. Model: He asked where I lived."
+      }
+    },
+    {
+      "chunk_en": "She asked if I could [help her]",
+      "slot_values": [
+        "help her",
+        "come earlier",
+        "speak Korean"
+      ],
+      "semantic_note": "Yes / no questions: asked if / whether.",
+      "l1_interference": {
+        "ru": "'She asked me can I help' — asked IF I could help."
+      }
+    },
+    {
+      "chunk_en": "They wanted to know when [we were leaving]",
+      "slot_values": [
+        "we were leaving",
+        "the bus would come",
+        "lunch was"
+      ]
+    },
+    {
+      "chunk_en": "[Aliya] asked me why I [had chosen English]",
+      "slot_values": [
+        "Aliya",
+        "My boss",
+        "had chosen English",
+        "was late",
+        "wanted the job"
+      ]
+    },
+    {
+      "chunk_en": "Could you tell me where [the station] is?",
+      "slot_values": [
+        "the station",
+        "the meeting room",
+        "the nearest pharmacy"
+      ],
+      "semantic_note": "Indirect questions (polite): normal word order after Could you tell me / Do you know.",
+      "l1_interference": {
+        "ru": "'Could you tell me where is the station?' — where the station IS."
+      }
+    },
+    {
+      "chunk_en": "Do you know what time [it starts]?",
+      "slot_values": [
+        "it starts",
+        "the shop closes",
+        "they arrive"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "wonder"
+    },
+    {
+      "chunk_en": "enquire"
+    },
+    {
+      "chunk_en": "an interviewer"
+    },
+    {
+      "chunk_en": "a survey question"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "the questions at Dana's master's interview",
+      "interests": "questions the student was asked at an interview"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "After an interview (a job, a master's programme, a visa, Aliya's podcast): the student reports the questions they were asked and their answers. Assel gives a list of questions from 'the interviewer'; the student reports them. Then polite indirect questions in a new town (Could you tell me…?). No real visa or legal advice. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: So, how was the master's interview?",
+      "Dana: Long! First they asked where I lived and why I had chosen tourism.",
+      "Dana: Then one professor asked if I could speak another language.",
+      "Madina: What did you say?",
+      "Dana: I said I could speak Kazakh, Russian and English — and a bit of Korean!",
+      "Dana: They wanted to know when I could start. I asked if they could tell me when I'd know the result.",
+      "Madina: And?",
+      "Dana: In two weeks."
+    ],
+    "context_ru": "Дана была на собеседовании в магистратуру и пересказывает вопросы Мадине.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a master's interview in tourism",
+    "speaking Kazakh, Russian, English and a bit of Korean",
+    "waiting two weeks for a result"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm calling about [the flat on Abay Avenue]",
+      "from_lesson": "UIL_IN_04_03"
+    },
+    {
+      "chunk_en": "When could we come and see it?",
+      "from_lesson": "UIL_IN_04_03"
+    },
+    {
+      "chunk_en": "I've been [learning English] for [two years]",
+      "from_lesson": "UIL_IN_02_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about word order in questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — advise, offer, refuse, suggest: глаголы пересказа.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reported and indirect questions. Main KZ/RU trap: question word order after 'asked' / 'Could you tell me'. Repairs: 'asked where do I live', 'asked me can I', 'Could you tell me where is…', 'asked that if'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Сообщения",
+    "kk": "Хабарламалар"
+  }
+}

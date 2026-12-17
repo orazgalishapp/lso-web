@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_08_01",
+  "lso_module": "IN-08",
+  "lso_lesson": "IN-08-01",
+  "level": "B1",
+  "lesson_number": 183,
+  "title_en": "I Couldn't Get Through",
+  "objective_ru": "Вы научитесь говорить о звонках и сообщениях: «I couldn't get through», «She hung up on me», «Can I call you back?», «We got cut off», «My phone died», «He left me on read».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I tried to call, but I couldn't get through",
+      "l1_interference": {
+        "ru": "'I couldn't call to him' — I couldn't get through (to him).",
+        "kk": "'Хабарласа алмадым' -> 'I couldn't connect him'. Model: I couldn't get through."
+      }
+    },
+    {
+      "chunk_en": "[She] hung up on me!",
+      "slot_values": [
+        "She",
+        "He",
+        "The operator"
+      ],
+      "semantic_note": "hang up = end a call; hang up ON someone = rudely."
+    },
+    {
+      "chunk_en": "Can I call you back [in ten minutes]?",
+      "slot_values": [
+        "in ten minutes",
+        "after work",
+        "tonight"
+      ],
+      "l1_interference": {
+        "ru": "'I will call you again back' / 'I'll call back you' — I'll call you back."
+      }
+    },
+    {
+      "chunk_en": "We got cut off [in the tunnel]",
+      "slot_values": [
+        "in the tunnel",
+        "in the lift",
+        "in the mountains"
+      ]
+    },
+    {
+      "chunk_en": "Sorry, my phone [died]",
+      "slot_values": [
+        "died",
+        "was on silent",
+        "was in my bag"
+      ]
+    },
+    {
+      "chunk_en": "[He] left me on read [for two days]",
+      "slot_values": [
+        "He",
+        "She",
+        "My brother",
+        "for two days",
+        "all weekend"
+      ],
+      "semantic_note": "Read the message but didn't reply."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a missed call"
+    },
+    {
+      "chunk_en": "a voice message"
+    },
+    {
+      "chunk_en": "a group chat"
+    },
+    {
+      "chunk_en": "mute"
+    },
+    {
+      "chunk_en": "block"
+    },
+    {
+      "chunk_en": "an emoji"
+    },
+    {
+      "chunk_en": "a typo"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "family",
+      "work"
+    ],
+    "fallback": {
+      "habits": "Erik and Dana's missed calls",
+      "family": "how the student's family keeps in touch",
+      "work": "calls and messages at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Calls and messages: the student talks about how they keep in touch (calls, voice messages, group chats), a time a call went wrong, and annoying message habits. Assel plays a friend who 'couldn't get through' and they sort it out. Invented or retold messages only. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: Dana! I tried to call you five times, but I couldn't get through.",
+      "Dana: Sorry, my phone died. And yesterday we got cut off in the mountains.",
+      "Erik: And then you left me on read for two days!",
+      "Dana: I didn't! I sent a voice message… Oh. It's still in my drafts.",
+      "Erik: The Korean group's guide hung up on me, too. What a week!",
+      "Dana: Can I call you back in ten minutes? I'm on the bus."
+    ],
+    "context_ru": "Ерік не может дозвониться до Даны — а у неё сел телефон и «пропало» голосовое.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "no signal in the Altai mountains",
+    "a voice message stuck in drafts",
+    "a tour company owner who calls five times"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm having trouble with [my internet]",
+      "from_lesson": "UIL_IN_05_05"
+    },
+    {
+      "chunk_en": "Sorry, I didn't catch [the last step]",
+      "from_lesson": "UIL_IN_05_05"
+    },
+    {
+      "chunk_en": "Sorry I couldn't make it to [your birthday]",
+      "from_lesson": "UIL_IN_01_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about phrasal verbs and past simple.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «She said she'd call the next day»: пересказываем, что сказали.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Repairs: 'couldn't call to him', 'call back you', 'my phone sat down' (died), 'he read and didn't answer' (left me on read — informal, fine)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Сообщения",
+    "kk": "Хабарламалар"
+  }
+}
