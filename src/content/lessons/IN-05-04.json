@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_05_04",
+  "lso_module": "IN-05",
+  "lso_lesson": "IN-05-04",
+  "level": "B1",
+  "lesson_number": 167,
+  "title_en": "You Should Have Backed It Up",
+  "objective_ru": "Вы научитесь говорить о том, что надо было сделать иначе: «You should have backed it up», «I shouldn't have clicked the link», «We could have asked Timur», «I needn't have worried».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "You should have [backed it up]",
+      "slot_values": [
+        "backed it up",
+        "charged it",
+        "read the instructions",
+        "asked me"
+      ],
+      "semantic_note": "should have done = it was a good idea, but you didn't.",
+      "l1_interference": {
+        "ru": "'You should backed it up' / 'You should went' — should HAVE + past participle.",
+        "kk": "'Сақтап қою керек еді' -> 'You should saved it'. Model: You should have saved it."
+      }
+    },
+    {
+      "chunk_en": "I shouldn't have [clicked the link]",
+      "slot_values": [
+        "clicked the link",
+        "stayed up so late",
+        "posted that photo",
+        "bought the cheapest one"
+      ]
+    },
+    {
+      "chunk_en": "We could have [asked Timur]",
+      "slot_values": [
+        "asked Timur",
+        "taken the bus",
+        "fixed it ourselves"
+      ],
+      "semantic_note": "could have = it was possible, but we didn't."
+    },
+    {
+      "chunk_en": "I needn't have [worried] — [it was fine]",
+      "slot_values": [
+        "worried",
+        "bought a new charger",
+        "called the shop",
+        "it was fine",
+        "it was just the cable"
+      ]
+    },
+    {
+      "chunk_en": "If I were you, I'd [change your password] now",
+      "slot_values": [
+        "change your password",
+        "call the bank on the official number",
+        "tell your friends"
+      ],
+      "semantic_note": "Advice about NOW after a mistake; never ask what the password is."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a scam"
+    },
+    {
+      "chunk_en": "a fake message"
+    },
+    {
+      "chunk_en": "phishing"
+    },
+    {
+      "chunk_en": "two-step verification"
+    },
+    {
+      "chunk_en": "a link"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "work"
+    ],
+    "fallback": {
+      "habits": "Saule clicks a strange link",
+      "work": "a small mistake at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Small mistakes and regrets with technology (a lost phone, a broken screen, a strange link, a photo posted by mistake): the student says what they should / shouldn't / could have done and gives advice for now. Then real small mistakes from the student's life. If the student describes a real scam with money lost, Assel stops the role-play: call the bank on its official number now (rule 3a). Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule: Dana, I got a message from 'the bank' with a link. I clicked it.",
+      "Dana: Mum! You shouldn't have clicked the link. Did you type any codes?",
+      "Saule: No — it asked for my card number, so I closed it.",
+      "Dana: Good. You could have called me first! If I were you, I'd change your password now.",
+      "Saule: I've already called the bank on the number on my card. They said everything is fine.",
+      "Dana: Then you needn't have worried. But next time — ask me!"
+    ],
+    "context_ru": "Мама Сауле получила подозрительное сообщение «от банка» и нажала на ссылку.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a fake bank message",
+    "a mother calling her bank on the number on the card",
+    "a daughter who works with tourists online"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I wish I'd [taken the other flat]",
+      "from_lesson": "UIL_IN_04_05"
+    },
+    {
+      "chunk_en": "If I were [you], I'd [take the second flat]",
+      "from_lesson": "UIL_IN_04_04"
+    },
+    {
+      "chunk_en": "It was [careless] of me to [leave it there]",
+      "from_lesson": "UIL_PI_08_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modals and past participles.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — звоним в техподдержку.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: should / shouldn't / could / needn't have. The scam story shows the safe behaviour (no codes, official number) — Assel can say it once, without a lecture. Repairs: 'should went', 'should saved', 'must have to', 'could asked'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Технологии",
+    "kk": "Технологиялар"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_05_06",
+  "lso_module": "IN-05",
+  "lso_lesson": "IN-05-06",
+  "level": "B1",
+  "lesson_number": 169,
+  "title_en": "Has Anyone Else Had This Problem?",
+  "objective_ru": "Повторение блока и письмо: вы пишете пост на форуме — описываете проблему с техникой, что уже пробовали, догадки о причине, и просите совета; потом отвечаете на чужой пост.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Has anyone else had this problem?",
+      "semantic_note": "Forum opening question."
+    },
+    {
+      "chunk_en": "Since [the last update], my [phone] keeps [freezing]",
+      "slot_values": [
+        "the last update",
+        "Monday",
+        "phone",
+        "laptop",
+        "freezing",
+        "losing Wi-Fi"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "I've tried [both] [restarting it] and [resetting it]",
+      "slot_values": [
+        "both",
+        "restarting it",
+        "updating it",
+        "resetting it",
+        "charging it overnight"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "It must have [something to do with the update]",
+      "slot_values": [
+        "something to do with the update",
+        "been the new app",
+        "got wet"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "Any advice would be really appreciated",
+      "semantic_note": "Polite forum ending; also: Thanks in advance!"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a thread"
+    },
+    {
+      "chunk_en": "a reply"
+    },
+    {
+      "chunk_en": "Thanks in advance"
+    },
+    {
+      "chunk_en": "solved"
+    },
+    {
+      "chunk_en": "a moderator"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "Gulnar's forum question (written by Timur)",
+      "interests": "a tech problem the student had"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a forum post (8–12 sentences) about a real or invented tech problem: what happens, since when, what they've tried, a guess about the cause, a request for advice. Then Assel posts a reply with a mistake in it and the student writes a short reply back ('You should have…', 'It might have been…'). Assel gives at most 3 corrections; the student writes the final version. No passwords, codes, account names or brands needed. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur (posting for Grandma): Has anyone else had this problem?",
+      "Since the last update, my grandmother's phone keeps freezing when she sends voice messages.",
+      "We've tried both restarting it and deleting old photos (only 500 of 3,000!).",
+      "It must have something to do with the update, because it was fine before.",
+      "Any advice would be really appreciated. Thanks in advance!"
+    ],
+    "context_ru": "Тимур пишет на форуме за бабушку: телефон зависает на голосовых сообщениях.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a forum for phone users",
+    "voice messages from a grandmother",
+    "deleting old photos"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "My [laptop] keeps [crashing]",
+      "from_lesson": "UIL_IN_05_01"
+    },
+    {
+      "chunk_en": "Neither of them [works]",
+      "from_lesson": "UIL_IN_05_02"
+    },
+    {
+      "chunk_en": "He can't have [deleted it] — [he wasn't here]",
+      "from_lesson": "UIL_IN_05_03"
+    },
+    {
+      "chunk_en": "You should have [backed it up]",
+      "from_lesson": "UIL_IN_05_04"
+    },
+    {
+      "chunk_en": "I'm having trouble with [my internet]",
+      "from_lesson": "UIL_IN_05_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Технологии» закончен! Дальше — «Люди, которые вдохновляют»: who, which, whose, where.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Технологии",
+    "kk": "Технологиялар"
+  }
+}

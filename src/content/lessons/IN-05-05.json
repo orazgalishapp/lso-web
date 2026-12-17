@@ -1,0 +1,167 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_05_05",
+  "lso_module": "IN-05",
+  "lso_lesson": "IN-05-05",
+  "level": "B1",
+  "lesson_number": 168,
+  "title_en": "Could You Walk Me Through It?",
+  "objective_ru": "Вы научитесь звонить в техподдержку: объяснить проблему, сказать, что уже пробовали, и попросить помощи: «I'm having trouble with…», «It says…», «I've already tried…», «Could you walk me through it?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm having trouble with [my internet]",
+      "slot_values": [
+        "my internet",
+        "the app",
+        "my account",
+        "the printer"
+      ],
+      "l1_interference": {
+        "ru": "'I have a problem with my internet' is fine; 'I have trouble in' — trouble WITH."
+      }
+    },
+    {
+      "chunk_en": "It says [\"Error 404\"]",
+      "slot_values": [
+        "\"Error 404\"",
+        "\"No connection\"",
+        "\"Try again later\""
+      ],
+      "semantic_note": "Reading an error message."
+    },
+    {
+      "chunk_en": "I've already tried [restarting the router]",
+      "slot_values": [
+        "restarting the router",
+        "updating the app",
+        "logging out and in again"
+      ],
+      "l1_interference": {
+        "ru": "'I already tried to restart' (fine in US); here: I've already tried restarting."
+      }
+    },
+    {
+      "chunk_en": "Could you walk me through it?",
+      "semantic_note": "Also: Could you say that again more slowly?"
+    },
+    {
+      "chunk_en": "Sorry, I didn't catch [the last step]",
+      "slot_values": [
+        "the last step",
+        "your name",
+        "that"
+      ]
+    },
+    {
+      "chunk_en": "I'm not going to give you any codes",
+      "semantic_note": "Safe phrase: real support never needs SMS codes or full passwords."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a router"
+    },
+    {
+      "chunk_en": "a reference number"
+    },
+    {
+      "chunk_en": "hold the line"
+    },
+    {
+      "chunk_en": "put you through"
+    },
+    {
+      "chunk_en": "a technician"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "work"
+    ],
+    "fallback": {
+      "home": "Dana's internet problem in the new flat",
+      "work": "a call to IT support at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Role-play: the student calls an internet or app support line (Assel is the friendly operator): explains the problem, reads an error, says what they've tried, follows steps, asks to repeat. In a second short call the 'operator' suddenly asks for an SMS code — the student must refuse. Then a short chat about real tech support experiences. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Operator: Good morning, how can I help?",
+      "Dana: Hi, I'm having trouble with my internet. It says 'No connection'.",
+      "Operator: Have you tried restarting the router?",
+      "Dana: Yes, I've already tried restarting it twice.",
+      "Operator: OK, let's check the settings.",
+      "Dana: Could you walk me through it? I'm not very good with this.",
+      "Operator: Of course. First, open… Sorry, could you read me the code from the SMS?",
+      "Dana: Hmm — I'm not going to give you any codes. I'll call back on the official number."
+    ],
+    "context_ru": "В новой квартире Даны пропал интернет; она звонит в поддержку — и замечает странную просьбу.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "home internet in a new flat",
+    "an operator asking for an SMS code",
+    "calling back on the official number"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm calling about [the flat on Abay Avenue]",
+      "from_lesson": "UIL_IN_04_03"
+    },
+    {
+      "chunk_en": "Is it still available?",
+      "from_lesson": "UIL_IN_04_03"
+    },
+    {
+      "chunk_en": "What would you recommend?",
+      "from_lesson": "UIL_IN_02_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite questions and present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — пост на форуме: просим помощи с техникой.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Role-play lesson: R10 during the call, then at most 4 errors. The 'SMS code' moment is part of the role-play to practise refusing; praise a clear refusal. Repairs: 'trouble in', 'I already tried', 'Can you explain me', 'repeat again'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Технологии",
+    "kk": "Технологиялар"
+  }
+}

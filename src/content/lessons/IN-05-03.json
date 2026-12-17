@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_05_03",
+  "lso_module": "IN-05",
+  "lso_lesson": "IN-05-03",
+  "level": "B1",
+  "lesson_number": 166,
+  "title_en": "It Must Have Been the Update",
+  "objective_ru": "Вы научитесь делать выводы о прошлом: «It must have been the update», «He can't have deleted it», «She might have forgotten», «Someone could have taken it».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It must have been [the update]",
+      "slot_values": [
+        "the update",
+        "the cat",
+        "a virus",
+        "the cold"
+      ],
+      "semantic_note": "must have + past participle = I'm almost sure it happened.",
+      "l1_interference": {
+        "ru": "'It must had been' / 'must be the update' (about the past) — must HAVE BEEN.",
+        "kk": "'Жаңарту болса керек' -> 'It must was the update'. Model: It must have been the update."
+      }
+    },
+    {
+      "chunk_en": "He can't have [deleted it] — [he wasn't here]",
+      "slot_values": [
+        "deleted it",
+        "seen the message",
+        "taken it",
+        "he wasn't here",
+        "he doesn't know the password",
+        "he was asleep"
+      ],
+      "semantic_note": "can't have done = I'm sure it didn't happen.",
+      "l1_interference": {
+        "ru": "'He mustn't have deleted it' — for 'impossible': can't have."
+      }
+    },
+    {
+      "chunk_en": "She might have [forgotten to save it]",
+      "slot_values": [
+        "forgotten to save it",
+        "turned off the Wi-Fi",
+        "changed the settings"
+      ]
+    },
+    {
+      "chunk_en": "Someone could have [used my account]",
+      "slot_values": [
+        "used my account",
+        "moved the files",
+        "spilled tea on it"
+      ]
+    },
+    {
+      "chunk_en": "You must be [joking]!",
+      "slot_values": [
+        "joking",
+        "tired",
+        "really worried"
+      ],
+      "semantic_note": "Contrast: must + be = deduction about NOW."
+    },
+    {
+      "chunk_en": "What do you think happened?"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a glitch"
+    },
+    {
+      "chunk_en": "a bug"
+    },
+    {
+      "chunk_en": "evidence"
+    },
+    {
+      "chunk_en": "a clue"
+    },
+    {
+      "chunk_en": "deduce"
+    },
+    {
+      "chunk_en": "accidentally"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "habits"
+    ],
+    "fallback": {
+      "work": "Timur's missing files at work",
+      "habits": "a small mystery from the student's life"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A small tech mystery (lost files, a strange post, an empty battery, a deleted photo): Assel gives clues one by one and the student makes deductions with must / can't / might / could have. Then the student tells a small mystery of their own and Assel guesses. No real hacking stories with money lost — those go to rule 3a. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: My presentation has disappeared! It was here yesterday.",
+      "Sam: It must have been the update last night.",
+      "Timur: It can't have been the update — I turned it off.",
+      "Sam: Then Madina might have closed it without saving? She used your laptop.",
+      "Timur: She can't have — she doesn't know the password.",
+      "Sam: Hmm. Someone could have moved it… Look — it's in the bin!",
+      "Timur: …I must have deleted it myself."
+    ],
+    "context_ru": "У Тимура пропала презентация перед важной встречей; Сэм играет в детектива.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a presentation for a big meeting",
+    "an update at night",
+    "a file found in the recycle bin"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It [might] be [a sprain]",
+      "from_lesson": "UIL_IN_03_02"
+    },
+    {
+      "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+      "from_lesson": "UIL_IN_01_02"
+    },
+    {
+      "chunk_en": "It wasn't a theft — it was [a surprise party]",
+      "from_lesson": "UIL_PI_08_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modals and past participles.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «You should have backed it up»: критика и сожаления о прошлом.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: modals of deduction in the past. Check the participle every time (have gone, have seen, have taken). Repairs: 'must had', 'must have went', 'mustn't have' (for impossible), 'can't deleted'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Технологии",
+    "kk": "Технологиялар"
+  }
+}

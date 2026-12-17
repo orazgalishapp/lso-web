@@ -1,0 +1,189 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_05_02",
+  "lso_module": "IN-05",
+  "lso_lesson": "IN-05-02",
+  "level": "B1",
+  "lesson_number": 165,
+  "title_en": "Neither of Them Works",
+  "objective_ru": "Вы научитесь точно говорить «каждый», «оба», «ни один»: «Every phone has a camera», «Each of us has a laptop», «Both of them are old», «Neither of them works», «None of my friends…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Every [student] has [a laptop] now",
+      "slot_values": [
+        "student",
+        "room",
+        "phone",
+        "a laptop",
+        "Wi-Fi",
+        "a camera"
+      ],
+      "l1_interference": {
+        "ru": "'Every students have' — every + SINGULAR noun + has.",
+        "kk": "'Әр студенттің ноутбугы бар' -> 'Every students have'. Model: Every student has a laptop."
+      }
+    },
+    {
+      "chunk_en": "Each of us [has our own password]",
+      "slot_values": [
+        "has our own password",
+        "pays a bit",
+        "uses a different app"
+      ],
+      "semantic_note": "each of + plural noun/pronoun + singular verb."
+    },
+    {
+      "chunk_en": "Both of [my phones] are [old]",
+      "slot_values": [
+        "my phones",
+        "my parents",
+        "the laptops",
+        "old",
+        "slow",
+        "on the same plan"
+      ],
+      "l1_interference": {
+        "ru": "'The both phones' — both (of) my phones; no 'the' before both."
+      }
+    },
+    {
+      "chunk_en": "Neither of them [works]",
+      "slot_values": [
+        "works",
+        "has a camera",
+        "was cheap",
+        "knows the password"
+      ],
+      "l1_interference": {
+        "ru": "'Neither of them doesn't work' — neither is already negative: Neither of them works."
+      }
+    },
+    {
+      "chunk_en": "You can use either [the laptop] or [the tablet]",
+      "slot_values": [
+        "the laptop",
+        "my phone",
+        "the tablet",
+        "Dana's"
+      ]
+    },
+    {
+      "chunk_en": "None of my [friends] [use email]",
+      "slot_values": [
+        "friends",
+        "colleagues",
+        "students",
+        "use email",
+        "print photos",
+        "remember phone numbers"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a device"
+    },
+    {
+      "chunk_en": "a plan"
+    },
+    {
+      "chunk_en": "a charger"
+    },
+    {
+      "chunk_en": "compatible"
+    },
+    {
+      "chunk_en": "share a screen"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits",
+      "work"
+    ],
+    "fallback": {
+      "family": "the family's old gadgets",
+      "habits": "how the student's friends use technology",
+      "work": "devices at the student's work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Comparing two gadgets, two apps or two plans from short descriptions (no brands needed — 'Phone A / Phone B'), then talking about the student's family and friends: what every / each / both / neither / none of them does with technology. No brand recommendations. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule: Timur, I need a laptop for my English classes. You've got two old ones.",
+      "Timur: Both of them are slow, Mum. And neither of them has a good camera.",
+      "Saule: Every student in my online group has a camera!",
+      "Timur: You can use either my tablet or Dana's laptop.",
+      "Dana: Each of us needs our own laptop, Timur!",
+      "Saule: None of my colleagues use tablets. I want a laptop."
+    ],
+    "context_ru": "Мама Сауле учит английский онлайн — ей нужен ноутбук с камерой; дети спорят, чей отдать.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "online English classes for a teacher",
+    "two old laptops in a family",
+    "a tablet nobody wants"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+      "from_lesson": "UIL_IN_04_02"
+    },
+    {
+      "chunk_en": "About [a third] of [our listeners] [walk to work]",
+      "from_lesson": "UIL_IN_03_05"
+    },
+    {
+      "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+      "from_lesson": "UIL_IN_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about quantifiers and singular / plural.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It must have been the update»: догадки о прошлом.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: quantifiers. Repairs: 'every students', 'the both', 'neither of them doesn't', 'none of my friend', 'each students'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Технологии",
+    "kk": "Технологиялар"
+  }
+}

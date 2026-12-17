@@ -1,0 +1,197 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_05_01",
+  "lso_module": "IN-05",
+  "lso_lesson": "IN-05-01",
+  "level": "B1",
+  "lesson_number": 164,
+  "title_en": "It Keeps Crashing",
+  "objective_ru": "Вы научитесь говорить о технике и проблемах с ней: «My laptop keeps crashing», «I've run out of storage», «Have you backed it up?», «Try logging out and in again».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "My [laptop] keeps [crashing]",
+      "slot_values": [
+        "laptop",
+        "phone",
+        "the app",
+        "crashing",
+        "freezing",
+        "switching itself off"
+      ],
+      "l1_interference": {
+        "ru": "'My laptop always crashes now' is OK; for an annoying repeated problem: keeps + -ing.",
+        "kk": "'Ноутбугім қатып қала береді' -> 'my laptop keeps freeze'. Model: My laptop keeps freezing."
+      }
+    },
+    {
+      "chunk_en": "I've run out of [storage]",
+      "slot_values": [
+        "storage",
+        "battery",
+        "data",
+        "space"
+      ],
+      "l1_interference": {
+        "ru": "'The memory is finished' — I've run out of storage / space."
+      }
+    },
+    {
+      "chunk_en": "Have you [backed up] [your photos]?",
+      "slot_values": [
+        "backed up",
+        "updated",
+        "deleted",
+        "uploaded",
+        "your photos",
+        "the app",
+        "your files"
+      ]
+    },
+    {
+      "chunk_en": "Try [logging out] and [in] again",
+      "slot_values": [
+        "logging out",
+        "switching it off",
+        "in",
+        "on"
+      ],
+      "semantic_note": "Computer verbs: log in / out, switch on / off, download, upload, scroll, swipe, charge, install."
+    },
+    {
+      "chunk_en": "I [downloaded] [an app] to [edit photos]",
+      "slot_values": [
+        "downloaded",
+        "installed",
+        "an app",
+        "a program",
+        "edit photos",
+        "learn words",
+        "pay bills"
+      ]
+    },
+    {
+      "chunk_en": "The screen [is cracked]",
+      "slot_values": [
+        "is cracked",
+        "has gone black",
+        "won't turn on",
+        "is frozen"
+      ],
+      "semantic_note": "won't = refuses to (for machines)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a charger"
+    },
+    {
+      "chunk_en": "a cable"
+    },
+    {
+      "chunk_en": "Wi-Fi"
+    },
+    {
+      "chunk_en": "a password"
+    },
+    {
+      "chunk_en": "a notification"
+    },
+    {
+      "chunk_en": "an update"
+    },
+    {
+      "chunk_en": "a cloud"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "Grandma Gulnar's new smartphone",
+      "work": "tech problems at work",
+      "interests": "the student's favourite apps"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Everyday tech: the student talks about their devices, favourite apps and real (or invented) tech problems; Assel plays a friend who is bad with technology and needs help (Grandma Gulnar or Saule). No passwords or codes are needed — say 'my password' without the password. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Gulnar (voice message): Timur, my phone keeps freezing! And it says I've run out of storage.",
+      "Timur: Әже, have you backed up your photos?",
+      "Gulnar: Backed up? I've got three thousand photos of my grandchildren!",
+      "Timur: OK — try switching it off and on again first.",
+      "Gulnar: The screen has gone black!",
+      "Timur: That means it's switching off, Әже. Wait a minute…",
+      "Gulnar: …It's working! You're a genius."
+    ],
+    "context_ru": "Бабушка Гульнар осваивает смартфон, а Тимур помогает по голосовым сообщениям.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a grandmother with three thousand photos",
+    "voice messages between Shymkent and Almaty",
+    "an IT team lead as family tech support"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Our school] was built in [the 1970s]",
+      "from_lesson": "UIL_PI_09_02"
+    },
+    {
+      "chunk_en": "My [back] is killing me!",
+      "from_lesson": "UIL_IN_03_01"
+    },
+    {
+      "chunk_en": "I wish I could [cook like my mum]",
+      "from_lesson": "UIL_IN_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about phrasal verbs and present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — every, each, both, neither: сравниваем телефоны.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Repairs: 'keeps freeze', 'the memory is finished', 'switch off it' (switch it off), 'I loaded the app' (downloaded)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Технологии",
+    "kk": "Технологиялар"
+  }
+}
