@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_04_03",
+  "lso_module": "IN-04",
+  "lso_lesson": "IN-04-03",
+  "level": "B1",
+  "lesson_number": 159,
+  "title_en": "Is It Still Available?",
+  "objective_ru": "Вы научитесь звонить хозяину квартиры и говорить о чувствах с правильным предлогом: «Is it still available?», «Are bills included?», «We're worried about the noise», «She's fed up with the dorm», «We're keen on the balcony».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm calling about [the flat on Abay Avenue]",
+      "slot_values": [
+        "the flat on Abay Avenue",
+        "your advert",
+        "the two-bedroom flat"
+      ],
+      "semantic_note": "A street name from an advert is fine; never the student's own address."
+    },
+    {
+      "chunk_en": "Is it still available?",
+      "l1_interference": {
+        "ru": "'Is it still free?' — for a flat: available."
+      }
+    },
+    {
+      "chunk_en": "Are [bills] included?",
+      "slot_values": [
+        "bills",
+        "the internet",
+        "heating",
+        "furniture"
+      ]
+    },
+    {
+      "chunk_en": "We're a bit worried about [the noise]",
+      "slot_values": [
+        "the noise",
+        "the heating",
+        "the stairs",
+        "the neighbours"
+      ],
+      "l1_interference": {
+        "ru": "'worried for the noise' — worried ABOUT.",
+        "kk": "'Шудан алаңдаймыз' -> 'worried from the noise'. Model: worried about the noise."
+      }
+    },
+    {
+      "chunk_en": "[Madina] is fed up with [the dorm]",
+      "slot_values": [
+        "Madina",
+        "I",
+        "My brother",
+        "the dorm",
+        "the long commute",
+        "sharing a room"
+      ],
+      "semantic_note": "Adjective + preposition: fed up with, keen on, proud of, good at, afraid of, interested in, responsible for, tired of.",
+      "l1_interference": {
+        "ru": "'fed up of' (UK informal, OK) / 'tired from' — tired OF."
+      }
+    },
+    {
+      "chunk_en": "When could we come and see it?",
+      "semantic_note": "Also: Would Saturday morning suit you?"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a landlord"
+    },
+    {
+      "chunk_en": "a tenant"
+    },
+    {
+      "chunk_en": "a deposit"
+    },
+    {
+      "chunk_en": "a contract"
+    },
+    {
+      "chunk_en": "furnished"
+    },
+    {
+      "chunk_en": "a viewing"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "city"
+    ],
+    "fallback": {
+      "home": "Dana's call to a landlord",
+      "city": "renting in the student's city"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Role-play phone call: the student calls a landlord (Assel) about an advert — availability, bills, furniture, rules (pets, guests), worries, a viewing time. Then a short chat with adjective + preposition about the student's home life (what they're fed up with, keen on, proud of). Amounts are invented. No legal advice about contracts or deposits. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Hello, I'm calling about the flat on Abay Avenue. Is it still available?",
+      "Landlord: Yes, it is.",
+      "Dana: Great! Are bills included?",
+      "Landlord: The internet is, but heating isn't.",
+      "Dana: We're a bit worried about the noise — is the street busy?",
+      "Landlord: Not at night. Who's going to live there?",
+      "Dana: Me and my friend — she's a doctor, she's fed up with the dorm! When could we come and see it?",
+      "Landlord: Saturday at ten?"
+    ],
+    "context_ru": "Дана звонит хозяину второй квартиры, чтобы договориться о просмотре.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a flat on Abay Avenue in Almaty",
+    "heating bills in winter",
+    "a viewing on Saturday morning"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Could we have [a table by the window]?",
+      "from_lesson": "UIL_IN_02_03"
+    },
+    {
+      "chunk_en": "I see your point, but [it's too expensive]",
+      "from_lesson": "UIL_PI_04_05"
+    },
+    {
+      "chunk_en": "I'm interested in [history]",
+      "from_lesson": "UIL_PI_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about prepositions and polite questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «If we had a balcony, we'd…»: мечтаем о доме.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Role-play lesson: R10 during the call, then at most 4 errors. If the student asks about a real contract problem or a deposit dispute, Assel says she can't give legal advice and suggests a lawyer or an official service. Repairs: 'Is it free?', 'worried for', 'tired from', 'interested about', 'good in'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свой дом",
+    "kk": "Өз үйің"
+  }
+}

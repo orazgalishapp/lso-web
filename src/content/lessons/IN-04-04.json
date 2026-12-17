@@ -1,0 +1,191 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_04_04",
+  "lso_module": "IN-04",
+  "lso_lesson": "IN-04-04",
+  "level": "B1",
+  "lesson_number": 160,
+  "title_en": "If We Had a Balcony",
+  "objective_ru": "Вы научитесь говорить о воображаемом: «If we had a balcony, we'd grow tomatoes», «If I lived closer, I wouldn't need a car», «What would you do if…?» — и не путать с реальными планами (If we find…, we'll…).",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "If we had [a balcony], we'd [grow tomatoes]",
+      "slot_values": [
+        "a balcony",
+        "a garden",
+        "a bigger kitchen",
+        "grow tomatoes",
+        "have dinner outside",
+        "invite everyone"
+      ],
+      "semantic_note": "Second conditional: imaginary present (we don't have a balcony).",
+      "l1_interference": {
+        "ru": "'If we would have a balcony' — If we HAD…, we'd…",
+        "kk": "'Балконымыз болса, қызанақ өсірер едік' -> 'If we will have'. Model: If we had a balcony, we'd grow tomatoes."
+      }
+    },
+    {
+      "chunk_en": "If I lived [closer to work], I wouldn't [need a car]",
+      "slot_values": [
+        "closer to work",
+        "in the city centre",
+        "in a village",
+        "need a car",
+        "spend so long on the bus",
+        "see my friends so often"
+      ]
+    },
+    {
+      "chunk_en": "If I were [you], I'd [take the second flat]",
+      "slot_values": [
+        "you",
+        "Dana",
+        "take the second flat",
+        "ask about the heating",
+        "wait a bit"
+      ],
+      "semantic_note": "Review of Pre-Intermediate: were for advice."
+    },
+    {
+      "chunk_en": "What would you change if you could?",
+      "semantic_note": "Asking about an imaginary situation."
+    },
+    {
+      "chunk_en": "If we find [a flat] by [May], we'll [move in June]",
+      "slot_values": [
+        "a flat",
+        "a flatmate",
+        "May",
+        "the end of the month",
+        "move in June",
+        "have a party"
+      ],
+      "semantic_note": "Contrast: a real possibility -> first conditional.",
+      "l1_interference": {
+        "ru": "Second vs first: real plan — If we find…, we'll…; imaginary — If we found…, we'd…"
+      }
+    },
+    {
+      "chunk_en": "I'd [paint the walls] if I [didn't rent]",
+      "slot_values": [
+        "paint the walls",
+        "knock down a wall",
+        "get a dog",
+        "didn't rent",
+        "owned the flat",
+        "had more time"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "imaginary"
+    },
+    {
+      "chunk_en": "a dream home"
+    },
+    {
+      "chunk_en": "renovate"
+    },
+    {
+      "chunk_en": "decorate"
+    },
+    {
+      "chunk_en": "move in"
+    },
+    {
+      "chunk_en": "a view"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "lives_with",
+      "city"
+    ],
+    "fallback": {
+      "home": "Dana and Madina's dream home",
+      "lives_with": "living with other people",
+      "city": "living somewhere different"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Real vs imaginary homes: the student imagines changes to their home and life ('If I had…, I'd…', 'If I lived…, I wouldn't…') and talks about real plans with first conditional. Assel asks 'What would you change if you could?' and 'Is that real or a dream?'. No lotteries or money amounts. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: If we had a balcony, we'd grow tomatoes!",
+      "Dana: You'd forget to water them after a night shift.",
+      "Madina: OK — but if I lived closer to the hospital, I wouldn't spend two hours on the bus.",
+      "Dana: So, if you were me, which flat would you take?",
+      "Madina: If I were you, I'd take the second flat.",
+      "Dana: Fine. If the landlord says yes by May, we'll move in June!",
+      "Madina: And I'd paint the walls yellow if we didn't rent…"
+    ],
+    "context_ru": "Дана и Мадина мечтают, какой была бы их квартира, и решают, какую снять.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "growing tomatoes on a balcony",
+    "two hours on the bus after a night shift",
+    "moving in June"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If I had [more money], I'd [travel more]",
+      "from_lesson": "UIL_PI_07_05"
+    },
+    {
+      "chunk_en": "If I were you, I'd [buy it second-hand]",
+      "from_lesson": "UIL_PI_07_05"
+    },
+    {
+      "chunk_en": "If you don't [rest it], it'll [get worse]",
+      "from_lesson": "UIL_IN_03_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about conditionals.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I wish we had more space»: желания и сожаления.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Second conditional was introduced in Pre-Intermediate; here: more verbs, negatives, questions and the real vs imaginary contrast. Repairs: 'If we would have', 'If I was you' (accept, show were), 'we will' in the result of an imaginary condition."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свой дом",
+    "kk": "Өз үйің"
+  }
+}

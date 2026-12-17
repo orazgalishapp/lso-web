@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_04_05",
+  "lso_module": "IN-04",
+  "lso_lesson": "IN-04-05",
+  "level": "B1",
+  "lesson_number": 161,
+  "title_en": "I Wish We Had More Space",
+  "objective_ru": "Вы научитесь говорить о желаниях и сожалениях: «I wish we had more space», «I wish I could cook», «If only the neighbours were quieter», «I wish I'd taken the other flat».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I wish we had [more space]",
+      "slot_values": [
+        "more space",
+        "a washing machine",
+        "a bigger fridge",
+        "a lift"
+      ],
+      "semantic_note": "I wish + past simple = I'd like the present to be different.",
+      "l1_interference": {
+        "ru": "'I wish we have more space' — I wish + PAST: had.",
+        "kk": "'Көбірек орын болғанын қалаймын' -> 'I wish we have'. Model: I wish we had more space."
+      }
+    },
+    {
+      "chunk_en": "I wish I could [cook like my mum]",
+      "slot_values": [
+        "cook like my mum",
+        "fix things",
+        "sleep longer",
+        "play the dombra"
+      ]
+    },
+    {
+      "chunk_en": "If only [the neighbours] were [quieter]!",
+      "slot_values": [
+        "the neighbours",
+        "the walls",
+        "the bus",
+        "quieter",
+        "thicker",
+        "faster"
+      ]
+    },
+    {
+      "chunk_en": "I wish I'd [taken the other flat]",
+      "slot_values": [
+        "taken the other flat",
+        "checked the heating",
+        "brought more clothes",
+        "listened to Mum"
+      ],
+      "semantic_note": "I wish + past perfect = regret about the past.",
+      "l1_interference": {
+        "ru": "'I wish I would have taken' — I wish I'D TAKEN (had + past participle)."
+      }
+    },
+    {
+      "chunk_en": "I wish [Madina] wouldn't [leave her shoes everywhere]",
+      "slot_values": [
+        "Madina",
+        "my flatmate",
+        "the neighbours",
+        "leave her shoes everywhere",
+        "play music so late",
+        "use my mug"
+      ],
+      "semantic_note": "wish + would = an annoying habit of someone else (not yourself)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a regret"
+    },
+    {
+      "chunk_en": "a flatmate"
+    },
+    {
+      "chunk_en": "house rules"
+    },
+    {
+      "chunk_en": "annoying"
+    },
+    {
+      "chunk_en": "share the housework"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "lives_with",
+      "habits"
+    ],
+    "fallback": {
+      "home": "Dana and Madina's first month in the flat",
+      "lives_with": "sharing a home",
+      "habits": "small annoying habits at home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "One month after moving: wishes and small regrets about the home and flatmates (or family at home). The student talks about real or invented wishes about their home, skills and small regrets. Keep it light — about space, noise, shoes, cooking; never judge the student's real family or flatmates. If a wish is about something serious (illness, loss, conflict), respond warmly and don't push. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana (voice message to Ellie): We've been here a month! I love it, but I wish we had more space.",
+      "Dana: I wish I could cook like Mum — we eat pasta every day.",
+      "Dana: If only the neighbours were quieter! They play music until two.",
+      "Dana: And I wish Madina wouldn't leave her shoes everywhere. Don't tell her!",
+      "Madina (from the kitchen): I heard that!",
+      "Dana: Oh no. I wish I'd sent this from the street…"
+    ],
+    "context_ru": "Месяц в новой квартире: Дана записывает голосовое сообщение Элли.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "pasta every day in a student flat",
+    "neighbours with loud music",
+    "a voice message to a friend in Manchester"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'll never get used to [the traffic]",
+      "from_lesson": "UIL_IN_01_04"
+    },
+    {
+      "chunk_en": "I didn't mean to [upset you]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "When I was a teenager, I [wanted to be a singer]",
+      "from_lesson": "UIL_IN_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about wish and past forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — письмо подруге: «We've finally moved!».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. New grammar: I wish / If only + past simple, could, past perfect, would. Write the three meanings once if needed (wish + past = now; wish + had done = past regret; wish + would = someone's annoying habit). Repairs: 'I wish I have', 'I wish I would have taken', 'I wish I would' (about yourself)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свой дом",
+    "kk": "Өз үйің"
+  }
+}

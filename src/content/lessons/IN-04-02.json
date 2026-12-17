@@ -1,0 +1,194 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_04_02",
+  "lso_module": "IN-04",
+  "lso_lesson": "IN-04-02",
+  "level": "B1",
+  "lesson_number": 158,
+  "title_en": "The Closer, the Better",
+  "objective_ru": "Вы научитесь подробно сравнивать: «far cheaper», «slightly bigger», «not nearly as bright as», «the most convenient by far», «The closer it is, the better».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+      "slot_values": [
+        "The first flat",
+        "The studio",
+        "far",
+        "much",
+        "slightly",
+        "a bit",
+        "cheaper",
+        "bigger",
+        "quieter",
+        "more convenient",
+        "the second one",
+        "the dorm"
+      ],
+      "l1_interference": {
+        "ru": "'more cheaper' / 'very cheaper' — cheaper; far / much / a bit + comparative."
+      }
+    },
+    {
+      "chunk_en": "It's not nearly as [bright] as [the other one]",
+      "slot_values": [
+        "bright",
+        "spacious",
+        "modern",
+        "the other one",
+        "our old flat"
+      ]
+    },
+    {
+      "chunk_en": "It's by far the [most convenient] [option]",
+      "slot_values": [
+        "most convenient",
+        "cheapest",
+        "nicest",
+        "option",
+        "flat",
+        "area"
+      ]
+    },
+    {
+      "chunk_en": "The [closer] it is, the [better]",
+      "slot_values": [
+        "closer",
+        "bigger",
+        "older",
+        "better",
+        "more expensive",
+        "more we'll have to pay for heating"
+      ],
+      "semantic_note": "the + comparative…, the + comparative…",
+      "l1_interference": {
+        "ru": "'The more close, the more better' — the closer, the better.",
+        "kk": "'Неғұрлым жақын болса, соғұрлым жақсы' -> 'the more close, the more good'. Model: The closer, the better."
+      }
+    },
+    {
+      "chunk_en": "The more I [think about it], the more I [like the first one]",
+      "slot_values": [
+        "think about it",
+        "look at the photos",
+        "like the first one",
+        "worry about the noise",
+        "want the balcony"
+      ]
+    },
+    {
+      "chunk_en": "It's [getting] [more and more expensive]",
+      "slot_values": [
+        "getting",
+        "becoming",
+        "more and more expensive",
+        "harder and harder",
+        "bigger and bigger"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "spacious"
+    },
+    {
+      "chunk_en": "convenient"
+    },
+    {
+      "chunk_en": "a neighbourhood"
+    },
+    {
+      "chunk_en": "within walking distance"
+    },
+    {
+      "chunk_en": "a commute"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "city"
+    ],
+    "fallback": {
+      "home": "two flats Dana and Madina compare",
+      "city": "two areas of the student's city"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Comparing two (or three) homes from short descriptions Assel gives — like the speaking exam: size, light, location, transport, noise, price level ('cheaper / more expensive', no real amounts needed). The student compares, chooses and justifies; then compares two areas of their own town. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: OK, two options. The first flat is far cheaper than the second one.",
+      "Madina: But it's not nearly as bright, and it's forty minutes from the hospital.",
+      "Dana: The second one is slightly smaller, but it's by far the most convenient.",
+      "Madina: For me, the closer it is, the better — after a night shift I can't stand buses.",
+      "Dana: True. And rents are getting more and more expensive.",
+      "Madina: The more I think about it, the more I like the second one."
+    ],
+    "context_ru": "Дана и Мадина сравнивают две квартиры: дешёвую подальше и подороже рядом с больницей.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a flat forty minutes from the hospital",
+    "rents in Almaty going up",
+    "a quiet street near the metro"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Astana] is much [colder] than [Almaty]",
+      "from_lesson": "UIL_PI_04_02"
+    },
+    {
+      "chunk_en": "It wasn't as [relaxing] as I'd expected",
+      "from_lesson": "UIL_IN_00_01"
+    },
+    {
+      "chunk_en": "[The cinema] is a good option, but [it's not very social]",
+      "from_lesson": "UIL_IN_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about comparatives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — звоним хозяину квартиры: «Is it still available?» и «worried about the noise».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Main point: the + comparative, the + comparative and modifiers (far, much, slightly, not nearly as). Repairs: 'more cheaper', 'the more better', 'very cheaper', 'the most convenient from all'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свой дом",
+    "kk": "Өз үйің"
+  }
+}

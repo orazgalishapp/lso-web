@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_04_06",
+  "lso_module": "IN-04",
+  "lso_lesson": "IN-04-06",
+  "level": "B1",
+  "lesson_number": 162,
+  "title_en": "We've Finally Moved!",
+  "objective_ru": "Повторение блока и письмо: вы пишете письмо другу о новом (или настоящем) жилье — какое оно, сравнение со старым, что бы вы изменили и о чём жалеете, приглашение в гости.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Guess what — we've finally [moved]!",
+      "slot_values": [
+        "moved",
+        "found a flat",
+        "finished the repairs"
+      ],
+      "semantic_note": "Informal letter opening with news."
+    },
+    {
+      "chunk_en": "It's [much] [brighter] than [the dorm]",
+      "slot_values": [
+        "much",
+        "far",
+        "a bit",
+        "brighter",
+        "quieter",
+        "bigger",
+        "the dorm",
+        "our old flat"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "If we had [a bit more money], we'd [buy a sofa]",
+      "slot_values": [
+        "a bit more money",
+        "more time",
+        "a car",
+        "buy a sofa",
+        "repaint the kitchen",
+        "get a cat"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "I only wish [it was closer to the centre]",
+      "slot_values": [
+        "it was closer to the centre",
+        "we had a balcony",
+        "I'd moved sooner"
+      ],
+      "semantic_note": "Review of lesson 5."
+    },
+    {
+      "chunk_en": "You must come and stay — [there's a sofa bed]!",
+      "slot_values": [
+        "there's a sofa bed",
+        "we've got a spare room",
+        "the view is amazing"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Guess what"
+    },
+    {
+      "chunk_en": "Anyway"
+    },
+    {
+      "chunk_en": "Speaking of"
+    },
+    {
+      "chunk_en": "Write soon"
+    },
+    {
+      "chunk_en": "Hugs"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "city",
+      "lives_with"
+    ],
+    "fallback": {
+      "home": "Dana's letter to Ellie about the new flat",
+      "city": "the student's home town",
+      "lives_with": "the people the student lives with"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes an informal letter or long message (8–12 sentences) to a friend about their new or current home: what it's like, a comparison with the old place, what they'd change if they could, one wish or small regret, an invitation. Assel reads it as the friend, replies warmly, then gives at most 3 corrections; the student writes the final version. No address — a city or district is enough. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana (email to Ellie): Guess what — we've finally moved!",
+      "It's a two-bedroom flat on the fifth floor, much brighter than the dorm.",
+      "If we had a bit more money, we'd buy a sofa — at the moment we sit on cushions!",
+      "I only wish it was closer to the centre, but it's next to Madina's hospital.",
+      "You must come and stay in the summer — there's a sofa bed (well, there will be)!",
+      "Write soon! Hugs, Dana"
+    ],
+    "context_ru": "Дана пишет Элли в Манчестер о новой квартире — и зовёт её в гости летом (Элли с Томом приедут в блоке 9).",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "moving out of a student dormitory",
+    "a sofa bed for a guest from England",
+    "a flat next to a hospital"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We live in a [two-bedroom] [flat] on the [fifth] floor",
+      "from_lesson": "UIL_IN_04_01"
+    },
+    {
+      "chunk_en": "The [closer] it is, the [better]",
+      "from_lesson": "UIL_IN_04_02"
+    },
+    {
+      "chunk_en": "We're a bit worried about [the noise]",
+      "from_lesson": "UIL_IN_04_03"
+    },
+    {
+      "chunk_en": "If I lived [closer to work], I wouldn't [need a car]",
+      "from_lesson": "UIL_IN_04_04"
+    },
+    {
+      "chunk_en": "I wish I'd [taken the other flat]",
+      "from_lesson": "UIL_IN_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Свой дом» закончен! Дальше — повторение блоков 3–4, а потом «Технологии».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свой дом",
+    "kk": "Өз үйің"
+  }
+}
