@@ -1,0 +1,174 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_01_03",
+  "lso_module": "IN-01",
+  "lso_lesson": "IN-01-03",
+  "level": "B1",
+  "lesson_number": 140,
+  "title_en": "She Used to Walk to School",
+  "objective_ru": "Вы научитесь рассказывать, как было раньше: «My grandma used to walk to school», «We didn't use to have a TV», «There used to be a cinema here», «Did you use to…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "My grandma used to [walk five kilometres to school]",
+      "slot_values": [
+        "walk five kilometres to school",
+        "make all her clothes",
+        "write letters",
+        "milk the cows every morning"
+      ],
+      "l1_interference": {
+        "ru": "'My grandma was used to walk' — past habit: used to + verb.",
+        "kk": "'Әжем мектепке жаяу баратын' -> 'was used to walk'. Model: used to walk."
+      }
+    },
+    {
+      "chunk_en": "We didn't use to [have a TV]",
+      "slot_values": [
+        "have a TV",
+        "have a phone at home",
+        "eat out",
+        "travel abroad"
+      ],
+      "l1_interference": {
+        "ru": "'didn't used to' — after didn't: use (no d)."
+      }
+    },
+    {
+      "chunk_en": "Did you use to [play outside all day]?",
+      "slot_values": [
+        "play outside all day",
+        "spend summers in the village",
+        "have a pet",
+        "wear a school uniform"
+      ]
+    },
+    {
+      "chunk_en": "There used to be [a cinema] here",
+      "slot_values": [
+        "a cinema",
+        "a market",
+        "a park",
+        "a small shop"
+      ]
+    },
+    {
+      "chunk_en": "Now I usually [text my friends], but I used to [call them]",
+      "slot_values": [
+        "text my friends",
+        "shop online",
+        "call them",
+        "visit them",
+        "go to the market"
+      ],
+      "l1_interference": {
+        "ru": "'I use to get up early' (now) — present habit: I usually…; used to is only past."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in those days"
+    },
+    {
+      "chunk_en": "nowadays"
+    },
+    {
+      "chunk_en": "back then"
+    },
+    {
+      "chunk_en": "a landline"
+    },
+    {
+      "chunk_en": "a letter"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city",
+      "habits"
+    ],
+    "fallback": {
+      "family": "how Grandma Gulnar used to live",
+      "city": "how the student's city used to be",
+      "habits": "the student's childhood habits"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Then and now: how life used to be for grandparents, for the student as a child, and in the student's town. The student compares real memories with life today. Assel plays Grandma Gulnar or asks the student about their childhood. Keep it about everyday life — no politics about the past. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Gulnar (voice message): Timur, you young people don't walk anywhere! I used to walk five kilometres to school.",
+      "Timur: Әже, did you use to walk in winter too?",
+      "Gulnar: Of course! And we didn't use to have a TV — we told stories in the evenings.",
+      "Timur: There used to be a cinema in your village, right?",
+      "Gulnar: Yes — it's a shop now. Now I usually watch films on my phone, but I used to love that cinema."
+    ],
+    "context_ru": "Бабушка Гульнар отвечает Тимуру голосовыми сообщениями: как жили, когда она была маленькой.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "walking to school in winter in the 1960s",
+    "a village cinema that is a shop now",
+    "evening stories instead of TV"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+      "from_lesson": "UIL_IN_00_02"
+    },
+    {
+      "chunk_en": "[Our school] was built in [the 1970s]",
+      "from_lesson": "UIL_PI_09_02"
+    },
+    {
+      "chunk_en": "I can't stand [waiting], but I don't mind [cooking]",
+      "from_lesson": "UIL_PI_00_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about used to and present habits.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I'm used to…» и «I'm getting used to…»: привыкнуть к новому.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Talk about the past only as everyday life (school, home, food, technology) — no political judgements about historical periods (rule 3); if the student brings them up, one polite sentence and back to everyday life. Repairs: 'was used to walk', 'didn't used to', 'I use to' for the present."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Три поколения",
+    "kk": "Үш буын"
+  }
+}

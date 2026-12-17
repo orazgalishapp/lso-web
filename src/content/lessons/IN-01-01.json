@@ -1,0 +1,191 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_01_01",
+  "lso_module": "IN-01",
+  "lso_lesson": "IN-01-01",
+  "level": "B1",
+  "lesson_number": 138,
+  "title_en": "Ages and Stages",
+  "objective_ru": "Вы научитесь рассказывать о жизни человека по этапам: «She was born in 1952», «He was brought up by his grandparents», «They got married in their twenties», «She retired ten years ago».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "She was born in [1952] in [a village near Shymkent]",
+      "slot_values": [
+        "1952",
+        "the sixties",
+        "1990",
+        "a village near Shymkent",
+        "Almaty",
+        "Taraz"
+      ],
+      "l1_interference": {
+        "ru": "'She was born in 1952 year' / 'She born in…' — was born in + year (no 'year').",
+        "kk": "'1952 жылы туған' -> 'born in 1952 year'. Model: She was born in 1952."
+      }
+    },
+    {
+      "chunk_en": "He was brought up by [his grandparents]",
+      "slot_values": [
+        "his grandparents",
+        "his aunt",
+        "his mum",
+        "a big family"
+      ],
+      "l1_interference": {
+        "ru": "'He grew up by his grandparents' — grow up (сам вырос) IN a place; bring up (воспитать) — be brought up BY."
+      }
+    },
+    {
+      "chunk_en": "They got married when they were [twenty]",
+      "slot_values": [
+        "twenty",
+        "very young",
+        "students",
+        "in their thirties"
+      ],
+      "l1_interference": {
+        "ru": "'They married with each other' — got married; married to someone."
+      }
+    },
+    {
+      "chunk_en": "She's in her [seventies] now",
+      "slot_values": [
+        "seventies",
+        "twenties",
+        "forties",
+        "early sixties",
+        "late thirties"
+      ],
+      "l1_interference": {
+        "ru": "'She is in her seventy' — in her seventies (plural)."
+      }
+    },
+    {
+      "chunk_en": "She retired [ten years ago], but she's still [very active]",
+      "slot_values": [
+        "ten years ago",
+        "last year",
+        "very active",
+        "busy every day",
+        "learning new things"
+      ]
+    },
+    {
+      "chunk_en": "When I was a teenager, I [wanted to be a singer]",
+      "slot_values": [
+        "wanted to be a singer",
+        "lived with my grandparents",
+        "spent every summer in the village"
+      ],
+      "semantic_note": "Stages: a baby, a child, a teenager, in your twenties, middle-aged, elderly / retired."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a centenarian"
+    },
+    {
+      "chunk_en": "an adult"
+    },
+    {
+      "chunk_en": "middle-aged"
+    },
+    {
+      "chunk_en": "elderly"
+    },
+    {
+      "chunk_en": "settle down"
+    },
+    {
+      "chunk_en": "a grandchild"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "family_members"
+    ],
+    "fallback": {
+      "family": "Grandma Gulnar's life",
+      "family_members": "the life of someone older the student knows"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling the life story of an older person — a grandparent, a neighbour, a teacher (or Grandma Gulnar): born, brought up, school, work, married, retired, now. The student tells a real or partly invented story; Assel asks about the stages. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (podcast, 'Three Generations'): Today I'm talking to Dana about her grandmother.",
+      "Dana: Әже Gulnar was born in 1952 in a village near Shymkent.",
+      "Dana: Her mother worked in the fields, so she was brought up by her grandparents.",
+      "Dana: She and Grandpa got married when they were twenty — and they were together fifty years.",
+      "Aliya: And now?",
+      "Dana: She's in her seventies now. She retired ten years ago, but she's still very active — she sends voice messages to everyone!"
+    ],
+    "context_ru": "Алия начинает в подкасте серию «Три поколения»; первая гостья — Дана, она рассказывает о бабушке Гульнар.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a village near Shymkent in the 1950s",
+    "grandparents bringing up a child",
+    "a grandmother sending voice messages"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She's [a nurse] and he's [an engineer]",
+      "from_lesson": "UIL_IN_00_04"
+    },
+    {
+      "chunk_en": "I don't [know] [anyone] here yet",
+      "from_lesson": "UIL_IN_00_02"
+    },
+    {
+      "chunk_en": "I was [delighted] when [I got the place]",
+      "from_lesson": "UIL_PI_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple and life events.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — день рождения әже: что уже случилось, что происходило и что случилось потом.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Repairs: 'born in 1952 year', 'grew up by', 'married with', 'in her seventy'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Три поколения",
+    "kk": "Үш буын"
+  }
+}

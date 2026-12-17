@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_01_04",
+  "lso_module": "IN-01",
+  "lso_lesson": "IN-01-04",
+  "level": "B1",
+  "lesson_number": 141,
+  "title_en": "I'm Getting Used to It",
+  "objective_ru": "Вы научитесь говорить о привычке и привыкании: «I'm used to getting up early», «I'm getting used to living alone», «I'll never get used to the traffic» — и не путать это с «used to + глагол».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm used to [getting up early]",
+      "slot_values": [
+        "getting up early",
+        "working at night",
+        "the cold",
+        "living with lots of people"
+      ],
+      "semantic_note": "be used to + -ing / noun = it is normal for me.",
+      "l1_interference": {
+        "ru": "'I am used to get up early' — be used to + -ING.",
+        "kk": "'Ерте тұруға үйренгенмін' -> 'I am used to get up'. Model: I'm used to getting up."
+      }
+    },
+    {
+      "chunk_en": "I'm getting used to [living alone]",
+      "slot_values": [
+        "living alone",
+        "the traffic",
+        "my new job",
+        "the mountains outside my window"
+      ],
+      "semantic_note": "get used to = become used to (it's changing)."
+    },
+    {
+      "chunk_en": "I'll never get used to [the traffic]",
+      "slot_values": [
+        "the traffic",
+        "the heat",
+        "night shifts",
+        "cooking for myself"
+      ]
+    },
+    {
+      "chunk_en": "It took me a while to get used to [the new city]",
+      "slot_values": [
+        "the new city",
+        "the food",
+        "speaking English all day"
+      ]
+    },
+    {
+      "chunk_en": "I used to [live in Astana], so I'm used to [the cold]",
+      "slot_values": [
+        "live in Astana",
+        "work nights",
+        "share a room",
+        "the cold",
+        "noise",
+        "little sleep"
+      ],
+      "semantic_note": "Contrast in one sentence: used to + verb (past habit) vs be used to + -ing/noun.",
+      "l1_interference": {
+        "ru": "'I used to living' / 'I'm used to live' — mixed patterns."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "adapt"
+    },
+    {
+      "chunk_en": "a routine"
+    },
+    {
+      "chunk_en": "homesick"
+    },
+    {
+      "chunk_en": "a change"
+    },
+    {
+      "chunk_en": "settle in"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "routine",
+      "home"
+    ],
+    "fallback": {
+      "city": "Timur getting used to Almaty",
+      "routine": "a change in the student's routine",
+      "home": "living in a new place"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Getting used to changes: a new city, a new job, living alone, a new baby, night shifts, a new language. The student talks about real changes in their life — what they're used to, what they're getting used to, and what they'll never get used to."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: So, Timur, how's Almaty after Astana?",
+      "Timur: I used to live in Astana, so I'm used to the cold — Almaty winters are easy!",
+      "Timur: But I'll never get used to the traffic here.",
+      "Sam: And living alone?",
+      "Timur: I'm getting used to it. It took me a while to get used to cooking for myself.",
+      "Madina (joining): Try night shifts! I'm used to sleeping four hours now."
+    ],
+    "context_ru": "Тимур рассказывает Сэму и Мадине, как привыкает к жизни в Алматы.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Almaty traffic after Astana",
+    "an Astana winter",
+    "a doctor's night shifts"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm thinking about [doing a master's]",
+      "from_lesson": "UIL_IN_00_02"
+    },
+    {
+      "chunk_en": "I enjoy [shopping online]",
+      "from_lesson": "UIL_PI_07_04"
+    },
+    {
+      "chunk_en": "I'm going to [move] [next month]",
+      "from_lesson": "UIL_IN_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -ing forms and used to.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — семейные разногласия: как спокойно поговорить.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: three similar patterns. Write the contrast once if needed (used to do = past habit; be used to doing = normal for me; get used to doing = becoming normal). Repairs: 'I'm used to get up', 'I used to living', 'I'm use to'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Три поколения",
+    "kk": "Үш буын"
+  }
+}

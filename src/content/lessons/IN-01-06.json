@@ -1,0 +1,162 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_01_06",
+  "lso_module": "IN-01",
+  "lso_lesson": "IN-01-06",
+  "level": "B1",
+  "lesson_number": 143,
+  "title_en": "A Message to Grandma",
+  "objective_ru": "Повторение блока и письмо: вы пишете тёплое сообщение бабушке (или другому старшему родственнику) — извиниться, рассказать новости, вспомнить прошлое и поделиться, к чему привыкаете.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Sorry I couldn't make it to [your birthday]",
+      "slot_values": [
+        "your birthday",
+        "the party",
+        "dinner on Sunday"
+      ],
+      "semantic_note": "make it = manage to come."
+    },
+    {
+      "chunk_en": "I was [working] when you called",
+      "slot_values": [
+        "working",
+        "driving",
+        "in a meeting",
+        "on a night shift"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "I still remember how you used to [tell us stories]",
+      "slot_values": [
+        "tell us stories",
+        "make baursaks for us",
+        "take us to the river"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "I'm slowly getting used to [living in the city]",
+      "slot_values": [
+        "living in the city",
+        "my new job",
+        "the early mornings"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "Can't wait to see you!",
+      "semantic_note": "Informal message ending; also: Lots of love, Take care."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Lots of love"
+    },
+    {
+      "chunk_en": "Take care"
+    },
+    {
+      "chunk_en": "Give my love to…"
+    },
+    {
+      "chunk_en": "I miss you"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "family_members"
+    ],
+    "fallback": {
+      "family": "Timur's message to Grandma Gulnar",
+      "family_members": "a message to an older relative"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes an informal message (8–12 sentences) to a grandparent or another older person they love (or to Grandma Gulnar): an apology for missing something, news, a memory with 'used to', a change they're getting used to, a warm ending. Assel reads it as the grandparent would, replies warmly, then gives at most 3 corrections; the student writes the final version. No real addresses or phone numbers. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur (writing): Hi Әже! Sorry I couldn't make it to your birthday — I had a work trip.",
+      "Timur: I was in a meeting when you called, so I didn't answer. Sorry!",
+      "Timur: I still remember how you used to tell us stories in the summer kitchen.",
+      "Timur: I'm slowly getting used to living in Almaty — the traffic is terrible, but the mountains are beautiful.",
+      "Timur: Can't wait to see you at New Year! Lots of love, Timur"
+    ],
+    "context_ru": "Тимур пропустил день рождения бабушки (опоздал — см. урок 2) и пишет ей тёплое сообщение.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a message to a grandmother in Shymkent",
+    "a summer kitchen in the village",
+    "New Year with the family"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She was born in [1952] in [a village near Shymkent]",
+      "from_lesson": "UIL_IN_01_01"
+    },
+    {
+      "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+      "from_lesson": "UIL_IN_01_02"
+    },
+    {
+      "chunk_en": "There used to be [a cinema] here",
+      "from_lesson": "UIL_IN_01_03"
+    },
+    {
+      "chunk_en": "I'll never get used to [the traffic]",
+      "from_lesson": "UIL_IN_01_04"
+    },
+    {
+      "chunk_en": "I really look up to [my grandmother]",
+      "from_lesson": "UIL_IN_01_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Три поколения» закончен! Дальше — «Свободное время»: «I've been learning English for two years».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. If the student writes to a relative who has died, accept it warmly as a 'letter to remember' and never correct the feelings — only the language, gently. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Три поколения",
+    "kk": "Үш буын"
+  }
+}

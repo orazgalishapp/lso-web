@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_01_05",
+  "lso_module": "IN-01",
+  "lso_lesson": "IN-01-05",
+  "level": "B1",
+  "lesson_number": 142,
+  "title_en": "Let's Talk About It Calmly",
+  "objective_ru": "Вы научитесь спокойно обсуждать разногласия: «I see where you're coming from, but…», «I didn't mean to upset you», «Let's talk about it calmly» — и говорить об отношениях: get on with, look up to, fall out.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I get on well with [my sister]",
+      "slot_values": [
+        "my sister",
+        "my parents",
+        "my flatmate",
+        "my grandmother"
+      ],
+      "l1_interference": {
+        "ru": "'I get well with' / 'We have good relations' — get on (well) with.",
+        "kk": "'Әпкеммен тіл табысамын' -> 'I find language with'. Model: I get on well with my sister."
+      }
+    },
+    {
+      "chunk_en": "I really look up to [my grandmother]",
+      "slot_values": [
+        "my grandmother",
+        "my dad",
+        "my teacher",
+        "my older brother"
+      ],
+      "semantic_note": "look up to = respect and admire."
+    },
+    {
+      "chunk_en": "We fell out over [something silly]",
+      "slot_values": [
+        "something silly",
+        "money",
+        "the wedding plans",
+        "housework"
+      ]
+    },
+    {
+      "chunk_en": "I see where you're coming from, but [I don't agree]",
+      "slot_values": [
+        "I don't agree",
+        "it's my decision",
+        "it's too expensive"
+      ],
+      "semantic_note": "Polite disagreement (B1 level of 'I see your point, but…')."
+    },
+    {
+      "chunk_en": "I didn't mean to [upset you]",
+      "slot_values": [
+        "upset you",
+        "shout",
+        "sound rude",
+        "make you angry"
+      ],
+      "l1_interference": {
+        "ru": "'I didn't want to upset you' is OK; 'I didn't mean upset you' — mean TO."
+      }
+    },
+    {
+      "chunk_en": "Let's talk about it calmly",
+      "semantic_note": "Also: Can we find a compromise?"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an argument"
+    },
+    {
+      "chunk_en": "accusing"
+    },
+    {
+      "chunk_en": "defensive"
+    },
+    {
+      "chunk_en": "make up"
+    },
+    {
+      "chunk_en": "a compromise"
+    },
+    {
+      "chunk_en": "a generation gap"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "siblings"
+    ],
+    "fallback": {
+      "family": "Timur and Saule's wedding argument",
+      "siblings": "a small disagreement between friends"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A small family disagreement (wedding plans, housework, money for a trip, screen time) as a role-play: the student and Assel take opposite sides and find a compromise calmly. Then the student talks about who they get on with and look up to. Keep the conflict small and invented; never judge the student's real relatives. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule: Timur, three hundred guests is normal for a wedding! All our relatives must come.",
+      "Timur: Mum, I see where you're coming from, but it's too expensive.",
+      "Saule: So you don't want your aunts there?",
+      "Timur: I didn't mean to upset you. Let's talk about it calmly.",
+      "Saule: …All right. A hundred and fifty?",
+      "Timur (to Sam later): We fell out over something silly. But I get on well with Mum — I really look up to her."
+    ],
+    "context_ru": "Тимур и мама спорят о свадьбе: сколько гостей приглашать.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "how many guests to invite to a wedding",
+    "aunts and cousins at a toi",
+    "a compromise with parents"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I [disagree] with you",
+      "from_lesson": "UIL_PI_03_04"
+    },
+    {
+      "chunk_en": "I see your point, but [it's too expensive]",
+      "from_lesson": "UIL_PI_04_05"
+    },
+    {
+      "chunk_en": "That's [unfair]!",
+      "from_lesson": "UIL_IN_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite phrases and phrasal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — сообщение бабушке: всё, что вы выучили, в одном письме.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Role-play lesson: Assel plays the other side firmly but kindly (R10 during the role-play), then reviews at most 4 errors. Repairs: 'get well with', 'look up at', 'I didn't mean upset', 'We have good relations'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Три поколения",
+    "kk": "Үш буын"
+  }
+}

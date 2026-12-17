@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_01_02",
+  "lso_module": "IN-01",
+  "lso_lesson": "IN-01-02",
+  "level": "B1",
+  "lesson_number": 139,
+  "title_en": "When We Arrived, Everyone Was Dancing",
+  "objective_ru": "Вы научитесь точно передавать порядок событий в прошлом: «When we arrived, they were dancing / they started dancing / they had already eaten», «I'd never seen her so happy».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "When we arrived, everyone was [dancing]",
+      "slot_values": [
+        "dancing",
+        "singing",
+        "sitting at the table",
+        "watching the video"
+      ],
+      "semantic_note": "Past continuous: it was already in progress.",
+      "l1_interference": {
+        "ru": "'When we arrived, everyone danced' — means they started after we came. In progress: was dancing."
+      }
+    },
+    {
+      "chunk_en": "When Grandma came in, we [started singing]",
+      "slot_values": [
+        "started singing",
+        "turned off the lights",
+        "all stood up"
+      ],
+      "semantic_note": "Past simple: it happened after."
+    },
+    {
+      "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+      "slot_values": [
+        "eaten the beshbarmak",
+        "cut the cake",
+        "given her the presents"
+      ],
+      "l1_interference": {
+        "ru": "'When Timur came, we already ate' — earlier action: had already eaten.",
+        "kk": "'Тимур келгенде, біз жеп қойған едік' -> 'we already ate'. Model: we had already eaten."
+      }
+    },
+    {
+      "chunk_en": "While Grandma was [telling a story], [the lights went out]",
+      "slot_values": [
+        "telling a story",
+        "opening her presents",
+        "making a speech",
+        "the lights went out",
+        "her phone rang",
+        "Timur arrived"
+      ]
+    },
+    {
+      "chunk_en": "I'd never seen her so [happy] before",
+      "slot_values": [
+        "happy",
+        "surprised",
+        "emotional",
+        "excited"
+      ]
+    },
+    {
+      "chunk_en": "What had happened?",
+      "semantic_note": "Asking about an earlier event in a story."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a toi"
+    },
+    {
+      "chunk_en": "a toast"
+    },
+    {
+      "chunk_en": "a speech"
+    },
+    {
+      "chunk_en": "a cake with candles"
+    },
+    {
+      "chunk_en": "relatives"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "family_members"
+    ],
+    "fallback": {
+      "family": "Grandma Gulnar's birthday party",
+      "family_members": "a family celebration the student remembers"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling the story of a family celebration (a birthday, a toi, a wedding, a New Year evening): what was happening when you arrived, what happened next, what had already happened. The student tells a real or invented story; Assel asks 'What had happened before?' and 'What were people doing?'. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: How was Grandma's birthday?",
+      "Dana: Amazing! When we arrived, everyone was dancing in the yard.",
+      "Dana: Timur was late. By the time he arrived, we had already eaten the beshbarmak!",
+      "Madina: Oh no!",
+      "Dana: And while Grandma was making a speech, the lights went out. When they came back on, we all started singing.",
+      "Dana: I'd never seen her so happy before."
+    ],
+    "context_ru": "Дана рассказывает Мадине, как прошёл 72-й день рождения бабушки Гульнар в Шымкенте.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a 72nd birthday toi in Shymkent",
+    "beshbarmak for forty relatives",
+    "a power cut during a speech"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We were [walking] when [it started to rain]",
+      "from_lesson": "UIL_PI_02_03"
+    },
+    {
+      "chunk_en": "When I got to [the shop], it had [closed]",
+      "from_lesson": "UIL_PI_07_03"
+    },
+    {
+      "chunk_en": "I realised I had left [my wallet] at home",
+      "from_lesson": "UIL_PI_07_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past tenses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «My grandma used to…»: как жили раньше.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Main point: the three past forms change the meaning (was dancing / danced / had danced). Check the meaning before correcting (R3a): 'Were they already dancing, or did they start when you came?'. Repairs: 'we already ate' (earlier), 'everyone danced' (in progress), 'I never saw her so happy'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Три поколения",
+    "kk": "Үш буын"
+  }
+}
