@@ -1,0 +1,172 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_04_06",
+  "lso_module": "AD-04",
+  "lso_lesson": "AD-04-06",
+  "level": "C1",
+  "lesson_number": 286,
+  "title_en": "A Proposal for Our Street",
+  "objective_ru": "Вы напишете предложение для района (proposal, 16–20 предложений): «The purpose of this proposal is to…», «At present,…», «I propose that the street be…», «This would not only…, but also…», «Should the plan go ahead,…», «I strongly recommend…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The purpose of this proposal is to [suggest ways to make our street greener]",
+      "slot_values": [
+        "suggest ways to make our street greener",
+        "improve the courtyard",
+        "make the area safer for children"
+      ]
+    },
+    {
+      "chunk_en": "At present, [there is nowhere for children to play]",
+      "slot_values": [
+        "there is nowhere for children to play",
+        "the courtyard is used for parking",
+        "there are very few trees"
+      ]
+    },
+    {
+      "chunk_en": "I propose that [the courtyard] be [turned into a garden]",
+      "slot_values": [
+        "the courtyard",
+        "the empty plot",
+        "the old garage",
+        "turned into a garden",
+        "used as a playground",
+        "repaired"
+      ],
+      "semantic_note": "Subjunctive from Upper-Intermediate: propose that + subject + base form."
+    },
+    {
+      "chunk_en": "This would not only [make the area greener], but also [bring neighbours together]",
+      "slot_values": [
+        "make the area greener",
+        "be safer",
+        "be cheap",
+        "bring neighbours together",
+        "attract families",
+        "reduce noise"
+      ]
+    },
+    {
+      "chunk_en": "Should the plan go ahead, [residents could help with planting]",
+      "slot_values": [
+        "residents could help with planting",
+        "work could start in spring",
+        "a trial period would be wise"
+      ]
+    },
+    {
+      "chunk_en": "In conclusion, I strongly recommend [that the garden be created]",
+      "slot_values": [
+        "that the garden be created",
+        "a meeting with residents",
+        "starting with a small trial"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "headings"
+    },
+    {
+      "chunk_en": "residents"
+    },
+    {
+      "chunk_en": "a budget (no figures)"
+    },
+    {
+      "chunk_en": "feasible"
+    },
+    {
+      "chunk_en": "in the long run"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "city": "a place in the student's town that could be improved",
+      "home": "the student's courtyard or street"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a proposal (16–20 sentences, with headings: Introduction / Current situation / Proposal / Benefits / Conclusion) to the residents' committee of their building or street (real or invented) about one small local improvement. Assel gives at most 3 corrections and one register note (formal, impersonal; headings; no slang), then the final version. Local design only — no politics, no real money figures. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: The residents' committee wants proposals for the courtyard. Shall we write one, Timur?",
+      "Timur: 'The purpose of this proposal is to make our courtyard greener.'",
+      "Zarina: 'At present, the courtyard is used for parking.'",
+      "Timur: 'I propose that it be turned into a garden.'",
+      "Zarina: 'This would not only make the area greener, but also bring neighbours together.'",
+      "Timur: 'In conclusion, I strongly recommend starting with a small trial.'"
+    ],
+    "context_ru": "Зарина и Тимур пишут предложение для жильцов: сделать сад во дворе.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a courtyard used for parking",
+    "a garden for neighbours",
+    "a residents' committee"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "The aim of this report is to [present the results of the clean-up day]",
+      "from_lesson": "UIL_UP_08_06"
+    },
+    {
+      "chunk_en": "It is recommended that [the event] [be held twice a year]",
+      "from_lesson": "UIL_UP_08_06"
+    },
+    {
+      "chunk_en": "It is essential that [guides] [be trained properly]",
+      "from_lesson": "UIL_UP_04_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: conditionals, inversion, comparatives, reduced relatives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — повторение блоков 3–4.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices. Writing: 16–20 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'I propose that it is turned' (be turned), 'This would not only make … but also it brings', 'Should the plan goes ahead', 'The purpose of this proposal is suggesting'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Перемены",
+    "kk": "Өзгерістер"
+  }
+}

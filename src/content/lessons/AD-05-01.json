@@ -1,0 +1,164 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_05_01",
+  "lso_module": "AD-05",
+  "lso_lesson": "AD-05-01",
+  "level": "C1",
+  "lesson_number": 288,
+  "title_en": "A Storm in a Teacup",
+  "objective_ru": "Вы научитесь говорить о ссорах и примирении точными выражениями: «We had a heated argument about…», «It was a storm in a teacup», «He dropped a bombshell», «We cleared the air», «We reached a compromise», «There's no point in holding a grudge».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We had a heated argument about [where to spend the holidays]",
+      "slot_values": [
+        "where to spend the holidays",
+        "the washing-up",
+        "whose turn it was to drive"
+      ],
+      "l1_interference": {
+        "ru": "'a hot argument' — a HEATED argument."
+      }
+    },
+    {
+      "chunk_en": "Looking back, it was a storm in a teacup",
+      "slot_values": [],
+      "semantic_note": "= a lot of fuss about something small."
+    },
+    {
+      "chunk_en": "[He] dropped a bombshell: [he was leaving the team]",
+      "slot_values": [
+        "He",
+        "She",
+        "My cousin",
+        "he was leaving the team",
+        "she was moving to Astana",
+        "he'd sold his car"
+      ],
+      "semantic_note": "Idiom: surprising, shocking news (no real bombs in this lesson)."
+    },
+    {
+      "chunk_en": "We sat down and cleared the air",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "In the end, we reached a compromise: [we'd take turns]",
+      "slot_values": [
+        "we'd take turns",
+        "half the holiday at each place",
+        "he drives there, I drive back"
+      ]
+    },
+    {
+      "chunk_en": "There's no point in holding a grudge",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'keep evil' / 'keep offence' — HOLD A GRUDGE."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "fall out with"
+    },
+    {
+      "chunk_en": "make up"
+    },
+    {
+      "chunk_en": "bury the hatchet"
+    },
+    {
+      "chunk_en": "a sore point"
+    },
+    {
+      "chunk_en": "a misunderstanding"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits"
+    ],
+    "fallback": {
+      "family": "a small, harmless family disagreement (invented if the student prefers)",
+      "habits": "how the student usually handles disagreements"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A small argument: the student tells the story of a small, harmless disagreement (real or invented) — what it was about, the bombshell if any, how they cleared the air and reached a compromise — and says how they usually handle arguments. Assel plays Timur, who had a heated argument with Zarina about the holidays. Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Zarina and I had a heated argument about the holidays.",
+      "Dana: About what exactly?",
+      "Timur: I wanted the mountains, she wanted the sea. Then she dropped a bombshell: she'd already booked Turkey!",
+      "Dana: Ha! And?",
+      "Timur: We sat down and cleared the air. We reached a compromise: half sea, half mountains.",
+      "Dana: So it was a storm in a teacup. There's no point in holding a grudge."
+    ],
+    "context_ru": "Тимур рассказывает Дане о споре с Зариной из-за отпуска.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "mountains or sea for the holidays",
+    "a ticket already booked",
+    "half the holiday in each place"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We argue about [silly things], but we always make up",
+      "from_lesson": "UIL_UP_05_01"
+    },
+    {
+      "chunk_en": "[Traffic jams] drive me crazy",
+      "from_lesson": "UIL_UP_02_01"
+    },
+    {
+      "chunk_en": "[She] talked me into [joining the choir]",
+      "from_lesson": "UIL_UP_05_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about relationships and feelings.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — короткие ответы как у носителей: «I'd love to», «I didn't mean to», «I hope not».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that. Repairs: 'a hot argument', 'a storm in a glass' (calque — teacup), 'we made a compromise' (reached), 'keep a grudge' (hold), 'dropped the bomb'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Спор без ссоры",
+    "kk": "Ұрыссыз дау"
+  }
+}

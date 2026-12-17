@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_08_03",
+  "lso_module": "AD-08",
+  "lso_lesson": "AD-08-03",
+  "level": "C1",
+  "lesson_number": 309,
+  "title_en": "I Wish You Wouldn't Do That",
+  "objective_ru": "Вы научитесь всем значениям would: «Would you mind if I…?», «She wouldn't listen» (отказ), «That would be…» (догадка), «I would have thought…», «If only they would…», «I wish you wouldn't…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Would you mind if I [opened the window]?",
+      "slot_values": [
+        "opened the window",
+        "changed the music",
+        "took the last piece"
+      ],
+      "semantic_note": "Past form after 'Would you mind if I…' = polite."
+    },
+    {
+      "chunk_en": "I told [her] to [rest], but she wouldn't listen",
+      "slot_values": [
+        "her",
+        "Grandma",
+        "my brother",
+        "rest",
+        "sit down",
+        "slow down"
+      ],
+      "semantic_note": "wouldn't = refused to (past)."
+    },
+    {
+      "chunk_en": "That would be [Grandma's recipe], I imagine",
+      "slot_values": [
+        "Grandma's recipe",
+        "the 90s",
+        "Zarina's idea"
+      ],
+      "semantic_note": "would for an assumption."
+    },
+    {
+      "chunk_en": "I would have thought [it was obvious]",
+      "slot_values": [
+        "it was obvious",
+        "they'd call first",
+        "you knew"
+      ]
+    },
+    {
+      "chunk_en": "If only [the neighbours] would [turn the music down]",
+      "slot_values": [
+        "the neighbours",
+        "my brother",
+        "the bus",
+        "turn the music down",
+        "call more often",
+        "come on time"
+      ]
+    },
+    {
+      "chunk_en": "I wish you wouldn't [eat in front of the TV]",
+      "slot_values": [
+        "eat in front of the TV",
+        "leave dishes in the sink",
+        "check your phone at dinner"
+      ],
+      "semantic_note": "wish + would = an annoying habit you want to change."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "would rather"
+    },
+    {
+      "chunk_en": "would sooner"
+    },
+    {
+      "chunk_en": "wouldn't dream of"
+    },
+    {
+      "chunk_en": "would you believe it"
+    },
+    {
+      "chunk_en": "I'd have thought"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits",
+      "lives_with"
+    ],
+    "fallback": {
+      "family": "small family habits at the table",
+      "habits": "a habit someone has that the student wishes they'd change",
+      "lives_with": "life with flatmates or family"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Life at home: Assel plays Madina, sharing a flat with Dana; they talk about small annoying habits, refusals and polite requests at home and at family dinners. The student uses would in at least 4 different meanings. Keep it light; no real conflicts pushed. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Would you mind if I opened the window? It's hot.",
+      "Dana: Go ahead. I told Grandma to rest, but she wouldn't listen. She cooked for three days.",
+      "Madina: That would be her famous plov, I imagine.",
+      "Dana: Yes. And Timur ate in front of the TV again. I wish he wouldn't.",
+      "Madina: I would have thought Zarina would stop him!",
+      "Dana: If only she would!"
+    ],
+    "context_ru": "Мадина и Дана болтают о привычках родных за семейным ужином.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Grandma's plov after three days of cooking",
+    "a family dinner in front of the TV",
+    "a flat shared by two friends"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd rather you [didn't tell anyone]",
+      "from_lesson": "UIL_UP_02_04"
+    },
+    {
+      "chunk_en": "We would [spend hours] [filming silly videos]",
+      "from_lesson": "UIL_UP_01_04"
+    },
+    {
+      "chunk_en": "[He]'s forever [losing his keys]",
+      "from_lesson": "UIL_AD_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about would and wish.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — поколения: «In my parents' day…», «It's a sign of the times».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so. Repairs: 'Would you mind if I open' (opened is more polite), 'she didn't want to listen' (fine — show 'wouldn't'), 'I wish you don't' (wouldn't), 'If only they will'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Мода, еда, поколения",
+    "kk": "Сән, тағам, ұрпақтар"
+  }
+}

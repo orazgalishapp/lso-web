@@ -1,0 +1,170 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_04_01",
+  "lso_module": "AD-04",
+  "lso_lesson": "AD-04-01",
+  "level": "C1",
+  "lesson_number": 281,
+  "title_en": "A Change for the Better",
+  "objective_ru": "Вы научитесь точно говорить о переменах: «The area has been transformed», «They've modified the plans», «It's a change for the better», «I had a change of heart», «It took me a while to adapt to…», «The street is unrecognisable».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The old factory area] has been completely transformed",
+      "slot_values": [
+        "The old factory area",
+        "Our street",
+        "The station"
+      ],
+      "semantic_note": "Synonyms: change, alter (small), modify (adjust), transform (completely), adapt (to new conditions), refine (improve details)."
+    },
+    {
+      "chunk_en": "They've modified the plans [after complaints from residents]",
+      "slot_values": [
+        "after complaints from residents",
+        "to save the old trees",
+        "several times"
+      ]
+    },
+    {
+      "chunk_en": "On the whole, it's a change for the better",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'a change to better' — a change FOR THE better."
+      }
+    },
+    {
+      "chunk_en": "I had a change of heart about [moving to the city]",
+      "slot_values": [
+        "moving to the city",
+        "the new park",
+        "working from home"
+      ]
+    },
+    {
+      "chunk_en": "It took me a while to adapt to [the noise]",
+      "slot_values": [
+        "the noise",
+        "the new job",
+        "living alone"
+      ],
+      "l1_interference": {
+        "ru": "'adapt to' + noun / -ing: adapt to living, not 'adapt to live'."
+      }
+    },
+    {
+      "chunk_en": "[The street] is unrecognisable now",
+      "slot_values": [
+        "The street",
+        "My old school",
+        "The centre"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an alteration"
+    },
+    {
+      "chunk_en": "a transformation"
+    },
+    {
+      "chunk_en": "gradual"
+    },
+    {
+      "chunk_en": "drastic"
+    },
+    {
+      "chunk_en": "for good"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home",
+      "work"
+    ],
+    "fallback": {
+      "city": "how the student's town has changed",
+      "home": "a change in the student's home or street",
+      "work": "a change at the student's work or studies"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Change: the student describes how a place they know has changed (transformed? a change for the better?) and one personal change they adapted to or had a change of heart about (their choice). Assel plays Zarina, whose studio is in a transformed old factory area. City change as design and daily life only. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: This whole factory area has been completely transformed.",
+      "Erlan: I worked near here in the 90s. It's unrecognisable now!",
+      "Zarina: They modified the plans to save the old trees.",
+      "Erlan: I had a change of heart. At first I hated the idea.",
+      "Zarina: And now?",
+      "Erlan: On the whole, it's a change for the better. It took me a while to adapt to the cafés, though!"
+    ],
+    "context_ru": "Зарина показывает отцу Тимура старый заводской район, где теперь её бюро.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an old factory area turned into studios",
+    "trees saved by residents",
+    "a street that is unrecognisable"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "The [house] looks [completely different] now",
+      "from_lesson": "UIL_UP_00_05"
+    },
+    {
+      "chunk_en": "I'm at the stage where [I want something more stable]",
+      "from_lesson": "UIL_UP_00_03"
+    },
+    {
+      "chunk_en": "[She]'s settled down in [Almaty]",
+      "from_lesson": "UIL_UP_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about vocabulary for change.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — условные без if: «Had I known…», «Should you need…», «Were I you…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices. Repairs: 'a change to better', 'adapt to live', 'changed completely transformed', 'unrecognised'. Precise word: 'transformed' instead of 'changed very much'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Перемены",
+    "kk": "Өзгерістер"
+  }
+}

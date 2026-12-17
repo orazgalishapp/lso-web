@@ -1,0 +1,187 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_05_03",
+  "lso_module": "AD-05",
+  "lso_lesson": "AD-05-03",
+  "level": "C1",
+  "lesson_number": 290,
+  "title_en": "There's No Need for You to Apologise",
+  "objective_ru": "Вы научитесь конструкции for + существительное + инфинитив: «It's important for kids to…», «It's not unusual for siblings to…», «The best thing is for both sides to…», «There's no need for you to…», «It's time for us to…», «It would be a mistake for him to…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It's important for [kids] to [feel heard]",
+      "slot_values": [
+        "kids",
+        "everyone",
+        "teenagers",
+        "feel heard",
+        "have a say",
+        "calm down first"
+      ],
+      "l1_interference": {
+        "ru": "'It's important that kids to feel' — It's important FOR kids TO feel.",
+        "kk": "'Балаларға … маңызды' -> 'for kids to…'."
+      }
+    },
+    {
+      "chunk_en": "It's not unusual for [siblings] to [argue]",
+      "slot_values": [
+        "siblings",
+        "flatmates",
+        "colleagues",
+        "argue",
+        "compete",
+        "disagree about money"
+      ]
+    },
+    {
+      "chunk_en": "The best thing is for [both sides] to [take a break]",
+      "slot_values": [
+        "both sides",
+        "everyone",
+        "you two",
+        "take a break",
+        "say sorry",
+        "talk it through"
+      ]
+    },
+    {
+      "chunk_en": "There's no need for [you] to [apologise]",
+      "slot_values": [
+        "you",
+        "anyone",
+        "him",
+        "apologise",
+        "worry",
+        "shout"
+      ]
+    },
+    {
+      "chunk_en": "It's time for [us] to [talk]",
+      "slot_values": [
+        "us",
+        "you",
+        "them",
+        "talk",
+        "move on",
+        "decide"
+      ]
+    },
+    {
+      "chunk_en": "It would be a mistake for [him] to [give up now]",
+      "slot_values": [
+        "him",
+        "her",
+        "us",
+        "give up now",
+        "decide in anger",
+        "say nothing"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "calm down"
+    },
+    {
+      "chunk_en": "take sides"
+    },
+    {
+      "chunk_en": "see both sides"
+    },
+    {
+      "chunk_en": "a mediator"
+    },
+    {
+      "chunk_en": "a cooling-off period"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work"
+    ],
+    "fallback": {
+      "family": "how disagreements are handled in families in general",
+      "work": "how disagreements are handled at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Giving perspective: Assel plays Saule, who has two students in her class (invented) who keep arguing, and asks the student what she should do. The student gives advice and general opinions using for + noun + infinitive (at least 5), then talks about what is normal and helpful in families or at work in general (no personal questions). Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule: Two boys in my class keep arguing. What would you do?",
+      "Madina: It's not unusual for teenagers to compete.",
+      "Saule: True. But one of them is very upset.",
+      "Madina: It's important for him to feel heard. The best thing is for both sides to take a break.",
+      "Saule: I want to call their parents.",
+      "Madina: It would be a mistake for you to decide in anger. But it's time for them to talk."
+    ],
+    "context_ru": "Сауле советуется с Мадиной: двое учеников постоянно спорят.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a classroom in an Almaty school",
+    "two boys who keep arguing",
+    "a teacher asking for advice"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "You'd better [get some sleep]",
+      "from_lesson": "UIL_UP_02_04"
+    },
+    {
+      "chunk_en": "Take a deep breath and [count to ten]",
+      "from_lesson": "UIL_UP_02_03"
+    },
+    {
+      "chunk_en": "Stay calm — panicking won't help",
+      "from_lesson": "UIL_UP_02_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about infinitives and advice.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — сочетания: «lose your temper», «take offence», «hold a grudge».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that. Repairs: 'It's important that kids to feel', 'It's important for kids feel', 'no need you to apologise', 'It's time to us talk'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Спор без ссоры",
+    "kk": "Ұрыссыз дау"
+  }
+}

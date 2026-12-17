@@ -1,0 +1,172 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_06_01",
+  "lso_module": "AD-06",
+  "lso_lesson": "AD-06-01",
+  "level": "C1",
+  "lesson_number": 294,
+  "title_en": "I've Set My Sights On…",
+  "objective_ru": "Вы научитесь говорить о планах и прогнозах точными выражениями: «I've set my sights on…», «in the foreseeable future», «I anticipate…», «I can't foresee…», «It's in the pipeline», «I'm toying with the idea of…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've set my sights on [opening my own studio]",
+      "slot_values": [
+        "opening my own studio",
+        "running a marathon",
+        "getting a C1 certificate"
+      ],
+      "l1_interference": {
+        "ru": "'I put my eyes on' — I've SET MY SIGHTS ON + noun / -ing."
+      }
+    },
+    {
+      "chunk_en": "I don't plan to [move] in the foreseeable future",
+      "slot_values": [
+        "move",
+        "change jobs",
+        "buy a car"
+      ]
+    },
+    {
+      "chunk_en": "I anticipate [a few problems at the start]",
+      "slot_values": [
+        "a few problems at the start",
+        "a busy summer",
+        "some changes at work"
+      ],
+      "semantic_note": "Synonyms of predict: anticipate, foresee, forecast, expect."
+    },
+    {
+      "chunk_en": "I can't foresee [any big changes] [this year]",
+      "slot_values": [
+        "any big changes",
+        "any problems",
+        "a quiet month",
+        "this year",
+        "for now",
+        "in the near future"
+      ]
+    },
+    {
+      "chunk_en": "[A new tour] is in the pipeline",
+      "slot_values": [
+        "A new tour",
+        "A second book",
+        "A bigger office"
+      ]
+    },
+    {
+      "chunk_en": "I'm toying with the idea of [learning Kazakh properly]",
+      "slot_values": [
+        "learning Kazakh properly",
+        "taking a year off",
+        "starting a podcast"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a long-term goal"
+    },
+    {
+      "chunk_en": "a milestone"
+    },
+    {
+      "chunk_en": "ambitious"
+    },
+    {
+      "chunk_en": "realistic"
+    },
+    {
+      "chunk_en": "a five-year plan"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "the student's plans for work or study (invented if they prefer)",
+      "interests": "something the student is toying with the idea of doing"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Plans: the student talks about 2–3 plans or goals — one long-term (set my sights on), one in the pipeline, one they are toying with — and what they anticipate or can't foresee. Assel plays Erik, who has big plans for his company. Plans can be invented; no pressure, no career or financial advice. Future, dreams and sleep: no politics or predictions about countries, elections or unions. Dreams are talked about for fun — Assel never interprets a dream as a prediction or a sign, and treats horoscopes and fortune-telling as entertainment only. Sleep: no medical advice, no pills or supplements; if the student mentions ongoing sleep problems, Assel suggests seeing a doctor and moves on. Plans: no pressure; the student may invent their plans."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: I've set my sights on a fourth office — in Turkistan.",
+      "Dana: In the foreseeable future?",
+      "Erik: Next year. It's in the pipeline. I anticipate a few problems at the start.",
+      "Dana: I can't foresee any problems you can't solve!",
+      "Erik: Ha. And you?",
+      "Dana: I'm toying with the idea of doing a PhD. Maybe."
+    ],
+    "context_ru": "Ерик делится планами открыть четвёртый офис; Дана думает об аспирантуре.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a fourth office in Turkistan",
+    "eco-tours for the next year",
+    "a PhD in tourism"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm going to [ask for a promotion] — I've made up my mind",
+      "from_lesson": "UIL_UP_00_02"
+    },
+    {
+      "chunk_en": "I'm thinking of [visiting you in spring]",
+      "from_lesson": "UIL_UP_00_06"
+    },
+    {
+      "chunk_en": "By [June], I'll have been [working here] for [a year]",
+      "from_lesson": "UIL_UP_04_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about the future.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «is set to», «on the verge of», «is due to», «is bound to».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Future, dreams and sleep: no politics or predictions about countries, elections or unions. Dreams are talked about for fun — Assel never interprets a dream as a prediction or a sign, and treats horoscopes and fortune-telling as entertainment only. Sleep: no medical advice, no pills or supplements; if the student mentions ongoing sleep problems, Assel suggests seeing a doctor and moves on. Plans: no pressure; the student may invent their plans. Repairs: 'I set my sights to', 'in foreseen future', 'I anticipate that problems' (fine with that-clause — check grammar), 'It's in pipeline', 'toying with the idea to learn'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Будущее и мечты",
+    "kk": "Болашақ пен арман"
+  }
+}

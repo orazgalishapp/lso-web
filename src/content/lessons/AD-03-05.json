@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_03_05",
+  "lso_module": "AD-03",
+  "lso_lesson": "AD-03-05",
+  "level": "C1",
+  "lesson_number": 279,
+  "title_en": "Pitch Black and Freezing Cold",
+  "objective_ru": "Вы научитесь ярко описывать события устойчивыми сравнениями: «It was pitch black», «freezing cold», «I was wide awake», «The hall was packed», «brand new», «fast asleep» — и говорить о праздниках: «The celebrations went on till…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "By the time we left, it was pitch black",
+      "slot_values": [],
+      "semantic_note": "Set phrases: pitch black, bone dry, fast asleep, wide awake, brand new, freezing cold."
+    },
+    {
+      "chunk_en": "It was freezing cold, but [nobody wanted to go home]",
+      "slot_values": [
+        "nobody wanted to go home",
+        "we danced outside",
+        "the music kept going"
+      ]
+    },
+    {
+      "chunk_en": "The [kids] were fast asleep by [ten]",
+      "slot_values": [
+        "kids",
+        "grandparents",
+        "neighbours",
+        "ten",
+        "midnight",
+        "nine"
+      ]
+    },
+    {
+      "chunk_en": "I was wide awake until [three in the morning]",
+      "slot_values": [
+        "three in the morning",
+        "dawn",
+        "the guests left"
+      ]
+    },
+    {
+      "chunk_en": "The celebrations went on till [the early hours]",
+      "slot_values": [
+        "the early hours",
+        "midnight",
+        "the next day"
+      ]
+    },
+    {
+      "chunk_en": "[The hall] was absolutely packed",
+      "slot_values": [
+        "The hall",
+        "The yard",
+        "The restaurant"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a toast"
+    },
+    {
+      "chunk_en": "a feast"
+    },
+    {
+      "chunk_en": "a speech"
+    },
+    {
+      "chunk_en": "bride and groom"
+    },
+    {
+      "chunk_en": "a dress code"
+    },
+    {
+      "chunk_en": "kyz uzatu"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city"
+    ],
+    "fallback": {
+      "family": "a celebration the student remembers (a wedding, birthday or holiday — or an invented one)",
+      "city": "where celebrations happen in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Celebrations: the student describes a wedding, birthday or holiday celebration they went to (or an invented one) vividly — at least 4 set phrases — and compares a celebration in Kazakhstan with one in another country (Assel plays Tom, who went to his first Kazakh wedding and is amazed). Weddings only as celebrations; no questions about the student's own marriage plans. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Tom: My first Kazakh wedding! The hall was absolutely packed — five hundred people!",
+      "Ellie: And the toasts?",
+      "Tom: Endless. The celebrations went on till the early hours.",
+      "Ellie: Were you tired?",
+      "Tom: I was wide awake until three. The kids were fast asleep under the tables!",
+      "Ellie: And outside? Pitch black and freezing cold, I bet."
+    ],
+    "context_ru": "Том впервые побывал на казахской свадьбе и не может прийти в себя.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a wedding hall with five hundred guests",
+    "endless toasts",
+    "a dance at midnight"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It's absolutely [packed]",
+      "from_lesson": "UIL_UP_01_05"
+    },
+    {
+      "chunk_en": "There may well be [a lot of toasts]",
+      "from_lesson": "UIL_UP_03_03"
+    },
+    {
+      "chunk_en": "It could easily [go on till midnight]",
+      "from_lesson": "UIL_UP_03_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives and describing events.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вы напишете статью о дружбе (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task. Repairs: 'very black' (pitch black), 'strong cold' (freezing cold), 'sleeping fast', 'wide awaken', 'The celebrations went till' (went ON till). Precise word: offer one set phrase per answer."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Люди рядом",
+    "kk": "Жанымыздағы адамдар"
+  }
+}

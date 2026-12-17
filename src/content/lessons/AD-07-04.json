@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_07_04",
+  "lso_module": "AD-07",
+  "lso_lesson": "AD-07-04",
+  "level": "C1",
+  "lesson_number": 304,
+  "title_en": "Strange as It May Seem",
+  "objective_ru": "Вы научитесь выделять главное и подчёркивать эмоцию: «Strange as it may seem,…», «Much as I love…,…», «Try as I might,…», «I did warn you!», «I do love…», «The thing that struck me most was…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Strange as it may seem, [I prefer trains to planes]",
+      "slot_values": [
+        "I prefer trains to planes",
+        "I love long bus rides",
+        "I never take photos on holiday"
+      ],
+      "semantic_note": "Fronting: adjective + as + subject + verb = although it is strange.",
+      "l1_interference": {
+        "ru": "'As strange as it seems it…' — no 'it' twice: Strange as it may seem, I…"
+      }
+    },
+    {
+      "chunk_en": "Much as I love [the mountains], [I need a beach sometimes]",
+      "slot_values": [
+        "the mountains",
+        "my city",
+        "travelling",
+        "I need a beach sometimes",
+        "I'm glad to leave it in summer",
+        "I'm always happy to come home"
+      ]
+    },
+    {
+      "chunk_en": "Try as I might, I couldn't [sleep in the tent]",
+      "slot_values": [
+        "sleep in the tent",
+        "find the path",
+        "understand the guide"
+      ]
+    },
+    {
+      "chunk_en": "I did warn you about [the altitude]!",
+      "slot_values": [
+        "the altitude",
+        "the cold nights",
+        "the traffic"
+      ],
+      "semantic_note": "do / did for emphasis or contrast."
+    },
+    {
+      "chunk_en": "I do love [this place] — [it's so peaceful]",
+      "slot_values": [
+        "this place",
+        "trains",
+        "old towns",
+        "it's so peaceful",
+        "you see everything",
+        "every street has a story"
+      ]
+    },
+    {
+      "chunk_en": "The thing that struck me most was [the silence]",
+      "slot_values": [
+        "the silence",
+        "how friendly people were",
+        "the colour of the lake"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "breathtaking"
+    },
+    {
+      "chunk_en": "awe-inspiring"
+    },
+    {
+      "chunk_en": "remote"
+    },
+    {
+      "chunk_en": "tranquil"
+    },
+    {
+      "chunk_en": "untouched"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "habits"
+    ],
+    "fallback": {
+      "interests": "a place that impressed the student (or an invented one)",
+      "habits": "a surprising travel preference the student has"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Impressions: the student describes a trip or a place that impressed them with emphasis — at least one fronted structure (Strange as it may seem / Much as I love / Try as I might), one do / did for emphasis, and 'the thing that struck me most'. Assel plays Tom, back from his first camping trip with Erik, who 'did warn him'. No risky behaviour encouraged. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: So, how was your first night in a tent?",
+      "Tom: Try as I might, I couldn't sleep. It was freezing!",
+      "Erik: I did warn you about the cold nights!",
+      "Tom: You did. But I do love that lake — it's so peaceful.",
+      "Erik: And the stars?",
+      "Tom: The thing that struck me most was the silence. Strange as it may seem, I want to go again."
+    ],
+    "context_ru": "Том впервые ночевал в палатке с Ериком и под впечатлением от озера.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a first night in a tent by a mountain lake",
+    "freezing nights in the mountains",
+    "the silence of the Kolsai lakes area"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What I really like is [shopping at the bazaar]",
+      "from_lesson": "UIL_UP_09_02"
+    },
+    {
+      "chunk_en": "It's [the quality] that matters, not [the price]",
+      "from_lesson": "UIL_UP_09_02"
+    },
+    {
+      "chunk_en": "It was just [amazing]",
+      "from_lesson": "UIL_UP_04_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about emphasis and cleft sentences.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — презентация об эко-туризме: «a detrimental effect», «of mutual benefit», «by and large».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic. Repairs: 'As strange as it seems it…', 'Much as I love the mountains, but' (no but), 'Try as I might, but', 'I did warned you', 'The thing what struck me'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Путешествия с умом",
+    "kk": "Ақылмен саяхат"
+  }
+}

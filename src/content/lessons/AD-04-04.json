@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_04_04",
+  "lso_module": "AD-04",
+  "lso_lesson": "AD-04-04",
+  "level": "C1",
+  "lesson_number": 284,
+  "title_en": "The House Built in 1936",
+  "objective_ru": "Вы научитесь сокращать определительные придаточные: «The house built in 1936…», «People living near the park…», «Anyone wanting to help…», «The man standing by the door…», «The first woman to open…», «The plans approved last week…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The house built in [1936] is [Zarina's favourite]",
+      "slot_values": [
+        "1936",
+        "the 1950s",
+        "the last century",
+        "Zarina's favourite",
+        "now a museum",
+        "still standing"
+      ],
+      "semantic_note": "Reduced relative: built = which was built (passive).",
+      "l1_interference": {
+        "ru": "'The house which built in 1936' — WHICH WAS built, or just 'built'."
+      }
+    },
+    {
+      "chunk_en": "People living [near the park] [love the changes]",
+      "slot_values": [
+        "near the park",
+        "in old houses",
+        "on our street",
+        "love the changes",
+        "want more benches",
+        "complain about the noise"
+      ],
+      "semantic_note": "Active: living = who live."
+    },
+    {
+      "chunk_en": "Anyone wanting to [help] can [sign up online]",
+      "slot_values": [
+        "help",
+        "join",
+        "take part",
+        "sign up online",
+        "come on Saturday",
+        "call Zarina"
+      ]
+    },
+    {
+      "chunk_en": "The [man] standing [by the door] is [the architect]",
+      "slot_values": [
+        "man",
+        "woman",
+        "girl",
+        "by the door",
+        "next to Zarina",
+        "in the photo",
+        "the architect",
+        "her colleague",
+        "my cousin"
+      ]
+    },
+    {
+      "chunk_en": "[Zarina] was the first [woman] to [open a studio here]",
+      "slot_values": [
+        "Zarina",
+        "She",
+        "Grandma",
+        "woman",
+        "person",
+        "one in the family",
+        "open a studio here",
+        "fix the roof",
+        "go to university"
+      ],
+      "semantic_note": "the first / last / only + to-infinitive."
+    },
+    {
+      "chunk_en": "The plans approved [last week] include [a new playground]",
+      "slot_values": [
+        "last week",
+        "in May",
+        "by residents",
+        "a new playground",
+        "more trees",
+        "a bike lane"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "listed building"
+    },
+    {
+      "chunk_en": "restore"
+    },
+    {
+      "chunk_en": "a facade"
+    },
+    {
+      "chunk_en": "a courtyard"
+    },
+    {
+      "chunk_en": "demolish"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "city": "an old building in the student's town",
+      "home": "the building the student lives in"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A walking tour: Assel plays Zarina, guiding a small group around old buildings in her area (invented details). The student then 'guides' Assel around their own town or street (real or invented), using at least 4 reduced relative clauses and 'the first / only… to'. Buildings and history only — no politics. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: The house built in 1936 is my favourite. Look at the windows!",
+      "Sam: And the people living there?",
+      "Zarina: Six families. The man standing by the door is the oldest resident.",
+      "Sam: Is it being restored?",
+      "Zarina: The plans approved last week include a new roof. Anyone wanting to help can sign up.",
+      "Sam: You were the first architect to open a studio here, weren't you?"
+    ],
+    "context_ru": "Зарина проводит для Сэма экскурсию по старым домам своего района.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a house built in 1936",
+    "a courtyard with six families",
+    "a studio in an old factory area"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[The cup] was presented to [the winners] by [the mayor]",
+      "from_lesson": "UIL_UP_06_02"
+    },
+    {
+      "chunk_en": "Made by hand, [these bowls] are [unique]",
+      "from_lesson": "UIL_UP_09_04"
+    },
+    {
+      "chunk_en": "It's a [lovely] [old] [wooden] [house]",
+      "from_lesson": "UIL_UP_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about relative clauses and the passive.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — дискуссия о переменах в центре города: «To my mind,…», «It all boils down to…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices. Repairs: 'The house which built', 'People who living', 'the first woman who open' (to open), 'the plans approving last week'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Перемены",
+    "kk": "Өзгерістер"
+  }
+}

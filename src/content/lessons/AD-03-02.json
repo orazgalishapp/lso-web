@@ -1,0 +1,196 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_03_02",
+  "lso_module": "AD-03",
+  "lso_lesson": "AD-03-02",
+  "level": "C1",
+  "lesson_number": 276,
+  "title_en": "I've Been Meaning to Tell You",
+  "objective_ru": "Вы научитесь различать результат и процесс: «I've read three chapters» vs «I've been reading all morning», «You've been crying — what's wrong?», «How long have you been…?», «I've known her for…», «I've been meaning to…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've been [reading] all [morning] and I've [finished three chapters]",
+      "slot_values": [
+        "reading",
+        "cleaning",
+        "painting",
+        "morning",
+        "day",
+        "afternoon",
+        "finished three chapters",
+        "done the kitchen",
+        "painted two walls"
+      ],
+      "semantic_note": "Continuous = the activity; simple = the result / how many.",
+      "l1_interference": {
+        "ru": "Russian has one form; English splits process (been reading) vs result (read three chapters)."
+      }
+    },
+    {
+      "chunk_en": "You look [tired] — have you been [working late]?",
+      "slot_values": [
+        "tired",
+        "exhausted",
+        "upset",
+        "working late",
+        "studying",
+        "crying"
+      ]
+    },
+    {
+      "chunk_en": "How long have you been [learning the dombra]?",
+      "slot_values": [
+        "learning the dombra",
+        "living here",
+        "working there"
+      ]
+    },
+    {
+      "chunk_en": "I've known [her] for [ten years]",
+      "slot_values": [
+        "her",
+        "him",
+        "Dana",
+        "ten years",
+        "ages",
+        "as long as I can remember"
+      ],
+      "semantic_note": "State verbs (know, like, have) don't take the continuous.",
+      "l1_interference": {
+        "ru": "'I've been knowing her' — I've KNOWN her."
+      }
+    },
+    {
+      "chunk_en": "I've been meaning to [call you] for [weeks]",
+      "slot_values": [
+        "call you",
+        "say thank you",
+        "visit Grandma",
+        "weeks",
+        "ages",
+        "a month"
+      ]
+    },
+    {
+      "chunk_en": "[She] has [visited us] [three times] this year",
+      "slot_values": [
+        "She",
+        "Grandma",
+        "He",
+        "visited us",
+        "called",
+        "cooked for us",
+        "three times",
+        "twice",
+        "every weekend"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "lately"
+    },
+    {
+      "chunk_en": "recently"
+    },
+    {
+      "chunk_en": "so far"
+    },
+    {
+      "chunk_en": "all along"
+    },
+    {
+      "chunk_en": "keep in touch"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "routine",
+      "family"
+    ],
+    "fallback": {
+      "interests": "something the student has been doing lately",
+      "routine": "what the student has done so far this week",
+      "family": "someone the student has known for a long time"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Catching up with a friend: the student explains what they've been doing lately (process) and what they've done so far (results), asks 'How long have you been…?' and says what they've been meaning to do. Assel plays Madina, tired after a night shift, who has been learning the dombra again. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: You look exhausted — have you been working late?",
+      "Madina: All night. And I've been practising the dombra all week.",
+      "Dana: How long have you been learning it?",
+      "Madina: Since I was eight! I've learned four new songs this month.",
+      "Dana: I've been meaning to tell you — Grandma wants to hear you play.",
+      "Madina: I've known your Grandma for five years and she's never asked!"
+    ],
+    "context_ru": "Мадина после ночной смены; Дана передаёт, что бабушка хочет послушать домбру.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a night shift at a children's hospital",
+    "learning the dombra since age eight",
+    "four new songs this month"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I've been [working at Erik's company] for [six months]",
+      "from_lesson": "UIL_UP_00_04"
+    },
+    {
+      "chunk_en": "I've been meaning to [write to you] for [weeks]",
+      "from_lesson": "UIL_UP_00_06"
+    },
+    {
+      "chunk_en": "[Sam] had been [writing the blog] for [three years] before [it went viral]",
+      "from_lesson": "UIL_UP_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about perfect tenses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — сложные модели глаголов: «suggest doing», «regret telling», «stop to talk».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task. Repairs: 'I've been knowing', 'I read all morning' (have been reading), 'I've been reading three chapters' (have read), 'How long are you learning'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Люди рядом",
+    "kk": "Жанымыздағы адамдар"
+  }
+}

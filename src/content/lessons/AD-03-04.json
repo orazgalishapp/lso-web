@@ -1,0 +1,170 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_03_04",
+  "lso_module": "AD-03",
+  "lso_lesson": "AD-03-04",
+  "level": "C1",
+  "lesson_number": 278,
+  "title_en": "Have We Come to a Decision?",
+  "objective_ru": "Вы научитесь вести переговоры и приходить к решению: «Shall we weigh up the options?», «It's far more practical than…», «I'll go along with that», «Would you be willing to…?», «Let's meet halfway», «Have we come to a decision?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Shall we weigh up the options?",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "[The café] is far more [practical] than [the restaurant]",
+      "slot_values": [
+        "The café",
+        "The park",
+        "Zarina's studio",
+        "practical",
+        "affordable",
+        "convenient",
+        "the restaurant",
+        "the hall",
+        "a hotel"
+      ],
+      "semantic_note": "Comparative phrases: far / considerably / slightly more…; nowhere near as…"
+    },
+    {
+      "chunk_en": "I'll go along with that, as long as [we finish by ten]",
+      "slot_values": [
+        "we finish by ten",
+        "everyone can get there",
+        "Grandma is OK with it"
+      ]
+    },
+    {
+      "chunk_en": "Would you be willing to [do the music] if I [do the food]?",
+      "slot_values": [
+        "do the music",
+        "book the place",
+        "send the invitations",
+        "do the food",
+        "pay for the cake",
+        "organise the games"
+      ]
+    },
+    {
+      "chunk_en": "Let's meet halfway — [you choose the place], [I choose the date]",
+      "slot_values": [
+        "you choose the place",
+        "we invite twenty people",
+        "you choose the place",
+        "I choose the date",
+        "not fifty",
+        "I choose the menu"
+      ]
+    },
+    {
+      "chunk_en": "So, have we come to a decision?",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a compromise"
+    },
+    {
+      "chunk_en": "the pros and cons"
+    },
+    {
+      "chunk_en": "a deal-breaker"
+    },
+    {
+      "chunk_en": "on the whole"
+    },
+    {
+      "chunk_en": "a sticking point"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city"
+    ],
+    "fallback": {
+      "family": "a family celebration the student could plan",
+      "city": "places in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Negotiation: the student and Assel (as Timur) must plan Grandma Gulnar's 75th birthday party together. They have different ideas — place (café / Zarina's studio / a park), size, music. The student weighs up options with comparative phrases, makes and accepts offers, meets halfway and closes with 'have we come to a decision?'. No real prices; no money advice. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Grandma's 75th is next month. Shall we weigh up the options?",
+      "Dana: The café is far more practical than a big restaurant.",
+      "Timur: I'll go along with that, as long as there's music.",
+      "Dana: Would you be willing to do the music if I do the food?",
+      "Timur: Deal. But fifty guests? Let's meet halfway — thirty.",
+      "Dana: Fine. So, have we come to a decision?"
+    ],
+    "context_ru": "Дана и Тимур договариваются о юбилее бабушки: место, гости, музыка.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Grandma Gulnar's 75th birthday",
+    "a café in Shymkent",
+    "thirty guests and a dombra player"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Shall we start by [deciding the date]?",
+      "from_lesson": "UIL_UP_08_05"
+    },
+    {
+      "chunk_en": "So, are we agreed that [Saturday is best]?",
+      "from_lesson": "UIL_UP_08_05"
+    },
+    {
+      "chunk_en": "[This job] is nowhere near as [stressful] as [my last one]",
+      "from_lesson": "UIL_UP_02_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about comparing and negotiating.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — свадьбы и праздники: устойчивые сравнения («bone dry», «pitch black»).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task. Repairs: 'weigh the options up' (fine), 'far practical than' (far MORE), 'I'll go along that', 'Would you be willing doing', 'Have we come to decision'. Register: in a family chat 'Deal?' is fine."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Люди рядом",
+    "kk": "Жанымыздағы адамдар"
+  }
+}

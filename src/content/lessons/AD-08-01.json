@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_08_01",
+  "lso_module": "AD-08",
+  "lso_lesson": "AD-08-01",
+  "level": "C1",
+  "lesson_number": 307,
+  "title_en": "It's Making a Comeback",
+  "objective_ru": "Вы научитесь говорить о моде и трендах: «It's gone out of fashion», «It's making a comeback», «It's all the rage among…», «She has a great sense of style», «It's a bit over the top for…», «I try to steer clear of…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Flared jeans] went out of fashion [years ago]",
+      "slot_values": [
+        "Flared jeans",
+        "Big sunglasses",
+        "Bright tracksuits",
+        "years ago",
+        "in the 2000s",
+        "when I was a kid"
+      ]
+    },
+    {
+      "chunk_en": "Now [they're] making a comeback",
+      "slot_values": [
+        "they're",
+        "it's",
+        "vinyl records are"
+      ],
+      "l1_interference": {
+        "ru": "'They return to fashion' — natural: they're MAKING A COMEBACK / they're BACK IN."
+      }
+    },
+    {
+      "chunk_en": "[Embroidered jackets] are all the rage among [students]",
+      "slot_values": [
+        "Embroidered jackets",
+        "Second-hand clothes",
+        "Old cameras",
+        "students",
+        "teenagers",
+        "people my age"
+      ]
+    },
+    {
+      "chunk_en": "[Zarina] has a great sense of style",
+      "slot_values": [
+        "Zarina",
+        "My aunt",
+        "Grandma"
+      ]
+    },
+    {
+      "chunk_en": "It's a bit over the top for [the office]",
+      "slot_values": [
+        "the office",
+        "a family dinner",
+        "every day"
+      ]
+    },
+    {
+      "chunk_en": "I try to steer clear of [fast fashion]",
+      "slot_values": [
+        "fast fashion",
+        "anything too trendy",
+        "shopping when I'm tired"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "vintage"
+    },
+    {
+      "chunk_en": "a trendsetter"
+    },
+    {
+      "chunk_en": "timeless"
+    },
+    {
+      "chunk_en": "casual"
+    },
+    {
+      "chunk_en": "smart-casual"
+    },
+    {
+      "chunk_en": "dress code"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "how the student chooses clothes",
+      "interests": "a trend the student likes or can't stand"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Style and trends: the student talks about trends that went out of fashion and came back, what's all the rage among people they know, someone with a great sense of style, and what they steer clear of. Assel plays Zarina, who found her mother's 1990s jacket and says it's back in. No comments on bodies or looks; no brands. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: Look — Mum's jacket from the 90s! It's making a comeback.",
+      "Aliya: Embroidered jackets are all the rage among students now.",
+      "Zarina: Flared jeans went out of fashion years ago, and now they're back too.",
+      "Aliya: You have a great sense of style, you know.",
+      "Zarina: Thanks! Is it a bit over the top for the office?",
+      "Aliya: Not at all. And it's not fast fashion — I try to steer clear of that."
+    ],
+    "context_ru": "Зарина нашла мамину куртку из 90-х; Алия говорит, что такие снова в моде.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an embroidered jacket from the 90s",
+    "second-hand markets in Almaty",
+    "a dress code at a studio"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She gave me a [beautiful] [little] [blue] [Kazakh] [bowl]",
+      "from_lesson": "UIL_UP_00_05"
+    },
+    {
+      "chunk_en": "I tend to shop around before [buying anything big]",
+      "from_lesson": "UIL_UP_09_01"
+    },
+    {
+      "chunk_en": "I've gone off [fast food]",
+      "from_lesson": "UIL_UP_06_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about vocabulary and opinions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — модальные глаголы уровня C1: «It can't have been easy», «You should have seen his face!».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so. Repairs: 'went out from fashion', 'it's returning to fashion', 'all the rage between', 'a good feeling of style' (sense), 'over the top to the office' (for)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Мода, еда, поколения",
+    "kk": "Сән, тағам, ұрпақтар"
+  }
+}

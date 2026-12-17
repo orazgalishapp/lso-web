@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_08_02",
+  "lso_module": "AD-08",
+  "lso_lesson": "AD-08-02",
+  "level": "C1",
+  "lesson_number": 308,
+  "title_en": "You Should Have Seen His Face!",
+  "objective_ru": "Вы повторите все модальные глаголы на уровне C1: «It can't have been easy», «He must have been joking», «They may well have…», «You should have seen his face!», «You're not supposed to…», «That'll be the delivery».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It can't have been easy [cooking for forty people]",
+      "slot_values": [
+        "cooking for forty people",
+        "for your grandparents",
+        "moving so far"
+      ],
+      "semantic_note": "Past deduction: can't have / must have / may well have + past participle.",
+      "l1_interference": {
+        "ru": "'It couldn't be easy' about the past — It CAN'T HAVE BEEN easy."
+      }
+    },
+    {
+      "chunk_en": "[He] must have been [joking]",
+      "slot_values": [
+        "He",
+        "She",
+        "Grandma",
+        "joking",
+        "exhausted",
+        "really proud"
+      ]
+    },
+    {
+      "chunk_en": "[They] may well have [sold out by now]",
+      "slot_values": [
+        "They",
+        "The bakery",
+        "Tom",
+        "sold out by now",
+        "closed early",
+        "forgotten"
+      ]
+    },
+    {
+      "chunk_en": "You should have seen [his face] when [he tasted it]!",
+      "slot_values": [
+        "his face",
+        "her reaction",
+        "the kids",
+        "he tasted it",
+        "she opened it",
+        "the cake arrived"
+      ]
+    },
+    {
+      "chunk_en": "You're not supposed to [eat in the museum]",
+      "slot_values": [
+        "eat in the museum",
+        "take photos here",
+        "bring food in"
+      ]
+    },
+    {
+      "chunk_en": "[That]'ll be [the delivery] — [I ordered lunch]",
+      "slot_values": [
+        "That",
+        "That",
+        "That",
+        "the delivery",
+        "Grandma",
+        "Tom",
+        "I ordered lunch",
+        "she always calls at six",
+        "he's always late"
+      ],
+      "semantic_note": "will for a confident guess about the present."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "ought to have"
+    },
+    {
+      "chunk_en": "needn't have"
+    },
+    {
+      "chunk_en": "might as well"
+    },
+    {
+      "chunk_en": "be meant to"
+    },
+    {
+      "chunk_en": "be bound to"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits"
+    ],
+    "fallback": {
+      "family": "a funny food moment in the family (or an invented one)",
+      "habits": "rules the student follows (or breaks)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Deductions and reactions: Assel plays Tom, telling a funny story about cooking Kazakh food for his British parents (invented); the student reacts and guesses with past modals (can't have / must have / may well have), then tells their own short story with 'You should have seen…'. Assel tests certainty: 'Are you 100% sure or 50%?' Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Tom: I cooked beshbarmak for my parents in Manchester!",
+      "Ellie: It can't have been easy without Grandma's help.",
+      "Tom: You should have seen Dad's face when he tasted it.",
+      "Ellie: He must have been really proud of you.",
+      "Tom: Or shocked. The shop may well have sold out of lamb by now — I bought it all!",
+      "Ellie: (doorbell) That'll be the delivery."
+    ],
+    "context_ru": "Том рассказывает, как готовил бешбармак для родителей в Манчестере.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "beshbarmak cooked in Manchester",
+    "Grandma's recipe over video call",
+    "lamb sold out at a local shop"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "You needn't have [brought a present]!",
+      "from_lesson": "UIL_UP_03_05"
+    },
+    {
+      "chunk_en": "I must have [offended him] — [he went quiet]",
+      "from_lesson": "UIL_UP_03_05"
+    },
+    {
+      "chunk_en": "It can't be [true] — [she'd never say that]",
+      "from_lesson": "UIL_UP_03_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modals in the past.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — все значения would: «She wouldn't listen», «I wish you wouldn't…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so. Repairs: 'must had been', 'It couldn't be easy' (about the past), 'may well sold', 'You should see his face' (about the past: should have seen), 'You don't suppose to'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Мода, еда, поколения",
+    "kk": "Сән, тағам, ұрпақтар"
+  }
+}

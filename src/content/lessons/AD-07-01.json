@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_07_01",
+  "lso_module": "AD-07",
+  "lso_lesson": "AD-07-01",
+  "level": "C1",
+  "lesson_number": 301,
+  "title_en": "More of a Pilgrimage Than a Holiday",
+  "objective_ru": "Вы научитесь точно говорить о поездках — от нейтрального до разговорного: «It was more of a pilgrimage than a holiday», «an expedition to…», «a whistle-stop tour of…», «a seasoned traveller», «The station was heaving», «Stop whingeing about…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It was more of a [pilgrimage] than a holiday",
+      "slot_values": [
+        "pilgrimage",
+        "expedition",
+        "work trip"
+      ],
+      "semantic_note": "Synonyms of journey: trip, tour, voyage, expedition, pilgrimage, trek, excursion."
+    },
+    {
+      "chunk_en": "We went on an expedition to [the glacier]",
+      "slot_values": [
+        "the glacier",
+        "the lakes",
+        "the canyon"
+      ]
+    },
+    {
+      "chunk_en": "It was a whistle-stop tour of [three cities in four days]",
+      "slot_values": [
+        "three cities in four days",
+        "the old town",
+        "the south"
+      ]
+    },
+    {
+      "chunk_en": "[Erik] is a seasoned traveller",
+      "slot_values": [
+        "Erik",
+        "My aunt",
+        "Sam"
+      ]
+    },
+    {
+      "chunk_en": "The [station] was absolutely heaving",
+      "slot_values": [
+        "station",
+        "market",
+        "beach"
+      ],
+      "semantic_note": "Informal: heaving = extremely crowded.",
+      "l1_interference": {
+        "ru": "Informal words (heaving, whinge, knackered) — fine in chat, not in an essay."
+      }
+    },
+    {
+      "chunk_en": "Stop whingeing about [the heat] — [we're nearly there]",
+      "slot_values": [
+        "the heat",
+        "the bus",
+        "your backpack",
+        "we're nearly there",
+        "it's only an hour",
+        "you chose this trip"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a trek"
+    },
+    {
+      "chunk_en": "an excursion"
+    },
+    {
+      "chunk_en": "a stopover"
+    },
+    {
+      "chunk_en": "off the beaten track"
+    },
+    {
+      "chunk_en": "knackered"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "a trip the student remembers (or an invented one)",
+      "city": "a place near the student's town worth visiting"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Trips: the student describes 2 trips (real or invented) — one that was more of an expedition or pilgrimage than a holiday, and a whistle-stop tour — using neutral and informal words; Assel points out which words are informal. Assel plays Erik, back from a trip to Turkistan with a group that whinged about the heat. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: The Turkistan tour was more of a pilgrimage than a holiday for some guests.",
+      "Dana: And the rest?",
+      "Erik: A whistle-stop tour of three cities in four days. The station in Shymkent was absolutely heaving.",
+      "Dana: Did anyone complain?",
+      "Erik: One guy kept whingeing about the heat. I told him: we're nearly there!",
+      "Dana: You're a seasoned traveller, Erik. You've heard it all."
+    ],
+    "context_ru": "Ерик вернулся с тура по Туркестану и рассказывает Дане о группе.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a tour to Turkistan",
+    "a heaving station in Shymkent",
+    "an expedition to a glacier above Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It's off the beaten track",
+      "from_lesson": "UIL_UP_04_01"
+    },
+    {
+      "chunk_en": "We set off at [dawn]",
+      "from_lesson": "UIL_UP_04_03"
+    },
+    {
+      "chunk_en": "The [views] are [breathtaking]",
+      "from_lesson": "UIL_UP_04_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about travel vocabulary.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — фразовые глаголы в дороге: «drop me off», «see me off», «run into».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic. Repairs: 'a pilgrim holiday', 'an expedition on the glacier' (to), 'whistle-stopping tour', 'the station was heavy', 'whinging on the heat' (about). Register note: informal words."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Путешествия с умом",
+    "kk": "Ақылмен саяхат"
+  }
+}

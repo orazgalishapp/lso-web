@@ -1,0 +1,170 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_03_06",
+  "lso_module": "AD-03",
+  "lso_lesson": "AD-03-06",
+  "level": "C1",
+  "lesson_number": 280,
+  "title_en": "What Makes a True Friend?",
+  "objective_ru": "Вы напишете статью для сайта (16–20 предложений) «What makes a true friend?»: «We all know someone who…», «At its heart, friendship is about…», «It goes without saying that…», «Take my friend…», «What really matters is…», «So, next time…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We all know someone who [only calls when they need something]",
+      "slot_values": [
+        "only calls when they need something",
+        "is always there for us",
+        "never forgets a birthday"
+      ]
+    },
+    {
+      "chunk_en": "At its heart, friendship is about [trust]",
+      "slot_values": [
+        "trust",
+        "being honest",
+        "turning up"
+      ]
+    },
+    {
+      "chunk_en": "It goes without saying that [a true friend keeps secrets]",
+      "slot_values": [
+        "a true friend keeps secrets",
+        "friends argue sometimes",
+        "time changes people"
+      ]
+    },
+    {
+      "chunk_en": "Take my friend [Ellie], for example: [she crossed the city to help me]",
+      "slot_values": [
+        "Ellie",
+        "Aidar",
+        "Kate",
+        "she crossed the city to help me",
+        "he remembered everything I said",
+        "she told me the truth when no one else would"
+      ]
+    },
+    {
+      "chunk_en": "What really matters is [not how often you meet], but [how you feel afterwards]",
+      "slot_values": [
+        "not how often you meet",
+        "not how long you've known someone",
+        "how you feel afterwards",
+        "how they act when things go wrong"
+      ]
+    },
+    {
+      "chunk_en": "So, next time [a friend calls], [pick up the phone]",
+      "slot_values": [
+        "a friend calls",
+        "you think of someone",
+        "pick up the phone",
+        "tell them"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a catchy title"
+    },
+    {
+      "chunk_en": "address the reader"
+    },
+    {
+      "chunk_en": "a rhetorical question"
+    },
+    {
+      "chunk_en": "an anecdote"
+    },
+    {
+      "chunk_en": "in a nutshell"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a friend the student admires (or an invented one)",
+      "interests": "what the student values in people"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes an article for Aliya's website (16–20 sentences) titled 'What makes a true friend?': a catchy opening or question to the reader, 2–3 qualities with an example (a friend, real or invented), one counter-point, a memorable ending. Assel gives at most 3 corrections and one style note (an article talks to the reader: questions, 'you', a lively title — not a formal essay), then the final version. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: The site wants an article: 'What makes a true friend?' Ellie, you're perfect for it.",
+      "Ellie: OK! 'We all know someone who only calls when they need something.'",
+      "Aliya: Good hook. And then?",
+      "Ellie: 'At its heart, friendship is about turning up. Take my friend Dana, for example: she crossed the city at midnight to help me.'",
+      "Aliya: Ending?",
+      "Ellie: 'What really matters is how you feel afterwards. So, next time a friend calls, pick up the phone.'"
+    ],
+    "context_ru": "Элли пишет для сайта Алии статью о настоящей дружбе.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "crossing Almaty at midnight to help a friend",
+    "an article for a news site",
+    "a friend from a night train"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I do believe that [online friendships can be real]",
+      "from_lesson": "UIL_UP_05_06"
+    },
+    {
+      "chunk_en": "Admittedly, [you can't hug someone online]",
+      "from_lesson": "UIL_UP_05_06"
+    },
+    {
+      "chunk_en": "So next time you [feel tired after work], why not [join a walking group]?",
+      "from_lesson": "UIL_UP_06_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: perfect tenses, verb patterns, collocations.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — новый блок: перемены и условные предложения без if («Had I known…»).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task. Writing: 16–20 sentences, at most 3 corrections plus one style note, then a final version. Repairs: 'In its heart', 'It goes without say', 'What really matters it is', 'friendship is about to trust'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Люди рядом",
+    "kk": "Жанымыздағы адамдар"
+  }
+}

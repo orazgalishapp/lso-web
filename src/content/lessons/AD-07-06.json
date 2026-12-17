@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_07_06",
+  "lso_module": "AD-07",
+  "lso_lesson": "AD-07-06",
+  "level": "C1",
+  "lesson_number": 306,
+  "title_en": "Tucked Away in the Mountains",
+  "objective_ru": "Вы напишете статью о месте для журнала путешествий (16–20 предложений): «Tucked away in… lies…», «Whether you're… or…,…», «No trip to… would be complete without…», «If it's… you're after,…», «Be warned:…», «Take it from me:…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Tucked away in [the mountains] lies [a tiny village]",
+      "slot_values": [
+        "the mountains",
+        "a quiet valley",
+        "the old town",
+        "a tiny village",
+        "a lake few tourists know",
+        "a café with the best tea"
+      ],
+      "semantic_note": "Fronting with inversion of the verb: place + verb + subject (formal, descriptive)."
+    },
+    {
+      "chunk_en": "Whether you're [a keen hiker] or [just want peace and quiet], [you'll love it]",
+      "slot_values": [
+        "a keen hiker",
+        "a family with kids",
+        "a history lover",
+        "just want peace and quiet",
+        "a city person",
+        "here for the food",
+        "you'll love it",
+        "there's something for you",
+        "it's worth the trip"
+      ]
+    },
+    {
+      "chunk_en": "No trip to [Shymkent] would be complete without [trying the local bread]",
+      "slot_values": [
+        "Shymkent",
+        "the valley",
+        "Almaty",
+        "trying the local bread",
+        "a walk along the river",
+        "a cup of tea at the bazaar"
+      ]
+    },
+    {
+      "chunk_en": "If it's [silence] you're after, [this is the place]",
+      "slot_values": [
+        "silence",
+        "adventure",
+        "great food",
+        "this is the place",
+        "come in autumn",
+        "stay a few days"
+      ]
+    },
+    {
+      "chunk_en": "Be warned: [the road is narrow and winding]",
+      "slot_values": [
+        "the road is narrow and winding",
+        "nights are cold even in summer",
+        "there's no phone signal"
+      ]
+    },
+    {
+      "chunk_en": "Take it from me: [you'll want to come back]",
+      "slot_values": [
+        "you'll want to come back",
+        "one day isn't enough",
+        "the view is worth every step"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a hidden gem"
+    },
+    {
+      "chunk_en": "a stone's throw from"
+    },
+    {
+      "chunk_en": "picturesque"
+    },
+    {
+      "chunk_en": "unspoilt"
+    },
+    {
+      "chunk_en": "a must for"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "a place near the student's home worth visiting",
+      "interests": "a place the student loves (or an invented one)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a travel article (16–20 sentences) for a magazine about a place they know (or an invented village): a fronted opening ('Tucked away in…'), who it's for, what to do, food, a warning, a personal recommendation. Assel gives at most 3 corrections and one style note (vivid but not over-the-top; mix of short and long sentences; informal words like 'heaving' fine in a magazine), then the final version. No real prices or businesses. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: The magazine wants a piece about a hidden gem. Any ideas, Dana?",
+      "Dana: 'Tucked away in the mountains lies a tiny village with apricot gardens.'",
+      "Sam: Lovely. Who's it for?",
+      "Dana: 'Whether you're a keen hiker or just want peace and quiet, you'll love it.'",
+      "Sam: Any warnings?",
+      "Dana: 'Be warned: the road is narrow and winding. But take it from me: you'll want to come back.'"
+    ],
+    "context_ru": "Дана помогает Сэму со статьёй о «скрытой жемчужине» — горной деревне с абрикосовыми садами.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a mountain village with apricot gardens",
+    "a narrow winding road",
+    "tea at a village homestay"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "When I first [arrived in Almaty], I had no idea that [people drink so much tea]",
+      "from_lesson": "UIL_UP_03_06"
+    },
+    {
+      "chunk_en": "My top tip for visitors: [never refuse the first cup of tea]",
+      "from_lesson": "UIL_UP_03_06"
+    },
+    {
+      "chunk_en": "It's ideal for [people who love hiking]",
+      "from_lesson": "UIL_UP_04_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: travel words, phrasal verbs, emphasis.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — новый блок: мода, еда и поколения — модальные глаголы и графики.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic. Writing: 16–20 sentences, at most 3 corrections plus one style note, then a final version. Repairs: 'Tucked away in the mountains a tiny village lies' (inversion: lies a tiny village), 'Whether you are hiker', 'would be complete without to try', 'If it's silence what you're after'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Путешествия с умом",
+    "kk": "Ақылмен саяхат"
+  }
+}

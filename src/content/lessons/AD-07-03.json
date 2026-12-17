@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_07_03",
+  "lso_module": "AD-07",
+  "lso_lesson": "AD-07-03",
+  "level": "C1",
+  "lesson_number": 303,
+  "title_en": "It's Well Worth Getting Up For",
+  "objective_ru": "Вы научитесь конструкциям с it и -ing: «It's no use…», «It's well worth…», «It's pointless…», «It was a nightmare finding…», «It's a waste of time…», «It felt strange being…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It's no use [complaining about the weather]",
+      "slot_values": [
+        "complaining about the weather",
+        "rushing",
+        "arguing with the timetable"
+      ],
+      "l1_interference": {
+        "ru": "'It's no use to complain' — It's no use COMPLAINING."
+      }
+    },
+    {
+      "chunk_en": "The sunrise is well worth getting up early for",
+      "slot_values": [],
+      "semantic_note": "worth + -ing; the preposition can come at the end."
+    },
+    {
+      "chunk_en": "It's pointless [taking a car] in [the old town]",
+      "slot_values": [
+        "taking a car",
+        "booking ahead",
+        "bringing a heavy coat",
+        "the old town",
+        "winter",
+        "summer"
+      ]
+    },
+    {
+      "chunk_en": "It was a nightmare finding [somewhere to park]",
+      "slot_values": [
+        "somewhere to park",
+        "a taxi",
+        "the right platform"
+      ]
+    },
+    {
+      "chunk_en": "It's a waste of time [queuing for the cable car] at [noon]",
+      "slot_values": [
+        "queuing for the cable car",
+        "waiting for the bus",
+        "visiting the museum",
+        "noon",
+        "the weekend",
+        "rush hour"
+      ]
+    },
+    {
+      "chunk_en": "It felt strange being [back in my home town]",
+      "slot_values": [
+        "back in my home town",
+        "the only tourist",
+        "in a quiet village after Almaty"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "it's no good"
+    },
+    {
+      "chunk_en": "there's no point in"
+    },
+    {
+      "chunk_en": "it's not worth"
+    },
+    {
+      "chunk_en": "it's a shame"
+    },
+    {
+      "chunk_en": "it's fun"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "tips for a visitor to the student's town",
+      "interests": "a trip with good and bad moments"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Tips for visitors: the student gives a visitor (Assel as Tom's mum, Linda, coming to Almaty for the first time — invented) honest tips about their town or a place they know: what's well worth doing, what's pointless, what's a waste of time, what was a nightmare once, and how it felt being there. Linda asks practical questions. No real prices or business recommendations. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Linda: Tom says the mountains are beautiful. Is it worth going up?",
+      "Tom: Mum, the sunrise is well worth getting up early for.",
+      "Linda: Should I hire a car?",
+      "Tom: It's pointless taking a car in the centre. It was a nightmare finding somewhere to park last time.",
+      "Linda: And the cable car?",
+      "Tom: It's a waste of time queuing at noon. Go early. And it's no use complaining about the cold — bring a coat!"
+    ],
+    "context_ru": "Мама Тома, Линда, впервые едет в Алматы; Том даёт советы.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a sunrise above Almaty",
+    "the cable car in the morning",
+    "parking in the city centre"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It's worth [catching up] more often",
+      "from_lesson": "UIL_UP_00_01"
+    },
+    {
+      "chunk_en": "It's no use [worrying] about [it]",
+      "from_lesson": "UIL_UP_02_04"
+    },
+    {
+      "chunk_en": "My advice is to [travel light] and [book in advance]",
+      "from_lesson": "UIL_UP_04_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about -ing and infinitives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — выделение: «Strange as it may seem…», «Much as I love…», «I did warn you!».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic. Repairs: 'It's no use to complain', 'worth to get up', 'It's pointless to take' (acceptable, but practise -ing), 'It was nightmare to find', 'It felt strange to be' (fine) / 'being'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Путешествия с умом",
+    "kk": "Ақылмен саяхат"
+  }
+}

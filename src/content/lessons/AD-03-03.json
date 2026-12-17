@@ -1,0 +1,180 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_03_03",
+  "lso_module": "AD-03",
+  "lso_lesson": "AD-03-03",
+  "level": "C1",
+  "lesson_number": 277,
+  "title_en": "I Regret Not Telling Her",
+  "objective_ru": "Вы научитесь сложным моделям глаголов, где меняется смысл: «I regret not telling her» / «I regret to say», «I stopped to talk» / «stopped talking», «I'll never forget meeting…», «She suggested meeting…», «I can't help thinking…», «He made me promise…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I regret not [telling her the truth] sooner",
+      "slot_values": [
+        "telling her the truth",
+        "calling him",
+        "saying thank you"
+      ],
+      "semantic_note": "regret + -ing = sorry about the past; regret to say = formal bad news."
+    },
+    {
+      "chunk_en": "I stopped to [talk to an old friend]",
+      "slot_values": [
+        "talk to an old friend",
+        "help a neighbour",
+        "buy flowers"
+      ],
+      "semantic_note": "stop to do = pause in order to; stop doing = no longer do.",
+      "l1_interference": {
+        "ru": "'I stopped talking to him' = no more contact! Different from 'stopped to talk'."
+      }
+    },
+    {
+      "chunk_en": "I'll never forget [meeting Dana] for the first time",
+      "slot_values": [
+        "meeting Dana",
+        "seeing the mountains",
+        "hearing her sing"
+      ]
+    },
+    {
+      "chunk_en": "[She] suggested [meeting halfway]",
+      "slot_values": [
+        "She",
+        "He",
+        "Grandma",
+        "meeting halfway",
+        "going for a walk",
+        "having a picnic"
+      ],
+      "l1_interference": {
+        "ru": "'suggested me to meet' — suggested MEETING / suggested that we meet."
+      }
+    },
+    {
+      "chunk_en": "I can't help thinking [she was right]",
+      "slot_values": [
+        "she was right",
+        "we should have called",
+        "something's wrong"
+      ]
+    },
+    {
+      "chunk_en": "[He] made me promise to [keep it a secret]",
+      "slot_values": [
+        "He",
+        "She",
+        "Grandma",
+        "keep it a secret",
+        "call every Sunday",
+        "come back soon"
+      ],
+      "semantic_note": "make sb do (no 'to'); promise TO do."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "remember to / remember -ing"
+    },
+    {
+      "chunk_en": "try to / try -ing"
+    },
+    {
+      "chunk_en": "go on to"
+    },
+    {
+      "chunk_en": "mean to / mean -ing"
+    },
+    {
+      "chunk_en": "deny -ing"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a small, harmless regret or promise (invented if the student prefers)",
+      "interests": "a friend the student will never forget meeting"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Stories about people: the student tells a short story about a friend using the verb patterns — a moment they'll never forget, a small regret (only harmless ones), a time they stopped to help someone, something a friend suggested or made them promise. Assel plays Tom, who regrets not saying thank you to an old teacher. Assel checks the meaning difference (stop to / stop -ing) with quick questions. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Tom: I regret not saying thank you to my old maths teacher.",
+      "Ellie: It's not too late. Why not write to her?",
+      "Tom: Maybe. I'll never forget meeting her — she made me promise to finish school.",
+      "Ellie: And you did!",
+      "Tom: Yesterday I stopped to talk to a neighbour, and she suggested writing a letter.",
+      "Ellie: I can't help thinking she's right."
+    ],
+    "context_ru": "Том жалеет, что не поблагодарил школьную учительницу; соседка советует написать письмо.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a letter to an old teacher",
+    "a neighbour in an Almaty courtyard",
+    "a promise to finish school"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[She] persuaded me to [come to the reunion]",
+      "from_lesson": "UIL_UP_00_01"
+    },
+    {
+      "chunk_en": "I can't help [laughing] when [I see our old photos]",
+      "from_lesson": "UIL_UP_00_01"
+    },
+    {
+      "chunk_en": "I'm sorry for not [replying sooner]",
+      "from_lesson": "UIL_UP_05_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about verb + -ing / to.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — переговоры: как вместе прийти к решению.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task. Repairs: 'I regret to not tell', 'suggested me to meet', 'made me to promise', 'I can't help to think', 'I'll never forget to meet' (meeting)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Люди рядом",
+    "kk": "Жанымыздағы адамдар"
+  }
+}

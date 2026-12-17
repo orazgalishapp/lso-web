@@ -1,0 +1,161 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_04_05",
+  "lso_module": "AD-04",
+  "lso_lesson": "AD-04-05",
+  "level": "C1",
+  "lesson_number": 285,
+  "title_en": "It All Boils Down To…",
+  "objective_ru": "Вы научитесь уверенно выражать мнение в обсуждении: «To my mind,…», «The way I see it,…», «I'd argue that…», «It all boils down to…», «I take your point, but…», «That's how I see it, anyway».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "To my mind, [the centre should be for people, not cars]",
+      "slot_values": [
+        "the centre should be for people, not cars",
+        "old buildings should be kept",
+        "we need more trees"
+      ]
+    },
+    {
+      "chunk_en": "The way I see it, [a car-free street would bring more visitors]",
+      "slot_values": [
+        "a car-free street would bring more visitors",
+        "shops will suffer at first",
+        "kids need safe places to play"
+      ]
+    },
+    {
+      "chunk_en": "I'd argue that [parking is the real problem]",
+      "slot_values": [
+        "parking is the real problem",
+        "the change is long overdue",
+        "older people need cars"
+      ]
+    },
+    {
+      "chunk_en": "It all boils down to [what kind of city we want]",
+      "slot_values": [
+        "what kind of city we want",
+        "who uses the street",
+        "time and patience"
+      ]
+    },
+    {
+      "chunk_en": "I take your point, but [what about the shop owners]?",
+      "slot_values": [
+        "what about the shop owners",
+        "how will deliveries work",
+        "older people still need to get there"
+      ]
+    },
+    {
+      "chunk_en": "That's how I see it, anyway",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "pedestrianise"
+    },
+    {
+      "chunk_en": "a cycle lane"
+    },
+    {
+      "chunk_en": "green space"
+    },
+    {
+      "chunk_en": "footfall"
+    },
+    {
+      "chunk_en": "a trial period"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "routine"
+    ],
+    "fallback": {
+      "city": "a street in the student's town that could change",
+      "routine": "how the student gets around"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Discussion: 'Should the main street in the centre become car-free?' (an invented plan in an invented town or the student's own). Assel plays Erlan, who drives everywhere and has doubts; the student gives an opinion with reasons, reacts to his points and sums up. Then they swap: the student argues against. City design only — no politics, officials or parties. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: To my mind, the centre should be for people, not cars.",
+      "Erlan: I take your point, but what about older people who need to drive?",
+      "Zarina: The way I see it, a car-free street would bring more visitors.",
+      "Erlan: I'd argue that parking is the real problem.",
+      "Zarina: It all boils down to what kind of city we want.",
+      "Erlan: That's how I see it too, maybe — with a few buses!"
+    ],
+    "context_ru": "Зарина и Ерлан спорят, нужна ли пешеходная улица в центре.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a car-free street in the centre",
+    "buses for older people",
+    "more trees and benches"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "As far as I'm concerned, [it's a good idea]",
+      "from_lesson": "UIL_UP_09_03"
+    },
+    {
+      "chunk_en": "Fair enough, but what if [it rains]?",
+      "from_lesson": "UIL_UP_08_05"
+    },
+    {
+      "chunk_en": "That said, [it might be too tiring for some people]",
+      "from_lesson": "UIL_UP_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about opinions and discussion.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вы напишете предложение (proposal) для города (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices. Repairs: 'On my mind' (to my mind), 'It all boils to', 'I take your point, however' (fine in writing), 'The way how I see it'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Перемены",
+    "kk": "Өзгерістер"
+  }
+}

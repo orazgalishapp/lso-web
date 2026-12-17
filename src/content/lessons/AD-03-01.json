@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_03_01",
+  "lso_module": "AD-03",
+  "lso_lesson": "AD-03-01",
+  "level": "C1",
+  "lesson_number": 275,
+  "title_en": "We Struck Up a Friendship",
+  "objective_ru": "Вы научитесь говорить о дружбе точными сочетаниями: «We struck up a friendship…», «We formed a close bond», «We've grown apart», «She's been a tower of strength», «We're on the same wavelength», «We hit it off straight away».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We struck up a friendship [on a train to Astana]",
+      "slot_values": [
+        "on a train to Astana",
+        "at university",
+        "in a queue"
+      ],
+      "l1_interference": {
+        "ru": "'We started a friendship' — natural: STRUCK UP a friendship."
+      }
+    },
+    {
+      "chunk_en": "We formed a close bond [during the exams]",
+      "slot_values": [
+        "during the exams",
+        "in our first job",
+        "on a long trip"
+      ],
+      "semantic_note": "Collocation: verb + adjective + noun (form a close bond, suffer a major setback)."
+    },
+    {
+      "chunk_en": "We hit it off straight away",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "We're on the same wavelength about [most things]",
+      "slot_values": [
+        "most things",
+        "music",
+        "work"
+      ]
+    },
+    {
+      "chunk_en": "[She]'s been a tower of strength when [I moved cities]",
+      "slot_values": [
+        "She",
+        "He",
+        "My cousin",
+        "I moved cities",
+        "I changed jobs",
+        "things got hard"
+      ]
+    },
+    {
+      "chunk_en": "Sadly, we've grown apart since [school]",
+      "slot_values": [
+        "school",
+        "she moved abroad",
+        "university"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a lifelong friend"
+    },
+    {
+      "chunk_en": "a fair-weather friend"
+    },
+    {
+      "chunk_en": "loyal"
+    },
+    {
+      "chunk_en": "drift apart"
+    },
+    {
+      "chunk_en": "a shoulder to cry on"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a friend or relative the student is close to (or an invented one)",
+      "interests": "what the student and a friend have in common"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Friendship: the student describes 2 friendships — how they struck up, why they hit it off or are on the same wavelength, someone who was a tower of strength, and a friend they've grown apart from (only if they want). Assel plays Ellie, who is telling the story of meeting Dana on a train. No questions about romance. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Dana and I struck up a friendship on a train to Astana, years ago!",
+      "Tom: Really? I didn't know that.",
+      "Ellie: We hit it off straight away. We're on the same wavelength about most things.",
+      "Tom: She's been a tower of strength since you moved here.",
+      "Ellie: Absolutely. We formed a close bond in that first winter.",
+      "Tom: I've grown apart from most of my school friends, sadly."
+    ],
+    "context_ru": "Элли рассказывает Тому, как подружилась с Даной в поезде.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a night train to Astana",
+    "a first winter in Almaty",
+    "an old school friend"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We've drifted apart a bit since [she moved to Astana]",
+      "from_lesson": "UIL_UP_00_01"
+    },
+    {
+      "chunk_en": "I trust [him] completely",
+      "from_lesson": "UIL_UP_05_01"
+    },
+    {
+      "chunk_en": "Deep down, we're very close",
+      "from_lesson": "UIL_UP_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about relationships vocabulary.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I've read» или «I've been reading»: результат или процесс.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and people close to us: never ask about the student's love life, partner, dating, marriage plans or children plans; if the student mentions them, react briefly and kindly and move on. Weddings appear only as celebrations. No advice on how to fix a real relationship; if the student shares a painful situation, say a short kind sentence and return to the language task. Repairs: 'We started a friendship', 'made a close bond' (formed), 'we hit off', 'on one wave' (on the same wavelength), 'grew apart from each other since'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Люди рядом",
+    "kk": "Жанымыздағы адамдар"
+  }
+}

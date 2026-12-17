@@ -1,0 +1,167 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_06_06",
+  "lso_module": "AD-06",
+  "lso_lesson": "AD-06-06",
+  "level": "C1",
+  "lesson_number": 299,
+  "title_en": "A Day in 2040",
+  "objective_ru": "Вы напишете статью-прогноз «A day in my life in 2040» (16–20 предложений): «By 2040, we will have…», «In all likelihood,…», «It's highly likely that…», «I can't help wondering whether…», «Who knows, perhaps…», «One thing is certain:…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "By 2040, we will have [stopped using cash]",
+      "slot_values": [
+        "stopped using cash",
+        "switched to electric buses",
+        "got used to talking to machines"
+      ]
+    },
+    {
+      "chunk_en": "In all likelihood, [I'll be working from home three days a week]",
+      "slot_values": [
+        "I'll be working from home three days a week",
+        "cities will be greener",
+        "most shops will be online"
+      ]
+    },
+    {
+      "chunk_en": "It's highly likely that [robots will do the cleaning]",
+      "slot_values": [
+        "robots will do the cleaning",
+        "we'll travel by fast train",
+        "people will live longer"
+      ]
+    },
+    {
+      "chunk_en": "I can't help wondering whether [people will still read books]",
+      "slot_values": [
+        "people will still read books",
+        "we'll still meet in person",
+        "kids will still play outside"
+      ]
+    },
+    {
+      "chunk_en": "Who knows, perhaps [my grandchildren will learn English from an AI]",
+      "slot_values": [
+        "my grandchildren will learn English from an AI",
+        "we'll holiday on the Moon",
+        "the dombra will be in fashion again"
+      ]
+    },
+    {
+      "chunk_en": "One thing is certain: [people will still need each other]",
+      "slot_values": [
+        "people will still need each other",
+        "Grandma's recipes will survive",
+        "we'll still argue about the weather"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "futuristic"
+    },
+    {
+      "chunk_en": "a breakthrough"
+    },
+    {
+      "chunk_en": "automated"
+    },
+    {
+      "chunk_en": "in years to come"
+    },
+    {
+      "chunk_en": "far-reaching"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "routine",
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "routine": "the student's imagined routine in 2040",
+      "city": "the student's town in 2040",
+      "interests": "what the student hopes will stay the same"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes an article (16–20 sentences) for Aliya's site 'A day in my life in 2040': morning, work or study, transport, evening, what has changed and what hasn't, a closing thought. Imaginative, not political. Assel gives at most 3 corrections and one style note (mix of certainty levels: will / is likely to / might; a lively article tone), then the final version. Future, dreams and sleep: no politics or predictions about countries, elections or unions. Dreams are talked about for fun — Assel never interprets a dream as a prediction or a sign, and treats horoscopes and fortune-telling as entertainment only. Sleep: no medical advice, no pills or supplements; if the student mentions ongoing sleep problems, Assel suggests seeing a doctor and moves on. Plans: no pressure; the student may invent their plans."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Article idea: 'A day in my life in 2040'. Madina, you first!",
+      "Madina: 'By 2040, we will have switched to electric buses.'",
+      "Aliya: And your job?",
+      "Madina: 'In all likelihood, I'll be working with AI doctors. It's highly likely that robots will do the paperwork.'",
+      "Aliya: Any doubts?",
+      "Madina: 'I can't help wondering whether kids will still play outside. One thing is certain: people will still need each other.'"
+    ],
+    "context_ru": "Мадина пишет для сайта Алии статью «Мой день в 2040 году».",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "electric buses in Almaty in 2040",
+    "AI helpers at a children's hospital",
+    "the dombra back in fashion"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "By the end of the tour, [they'll have seen five cities]",
+      "from_lesson": "UIL_UP_04_02"
+    },
+    {
+      "chunk_en": "Never before have [people] been able to [stay in touch so easily]",
+      "from_lesson": "UIL_UP_05_06"
+    },
+    {
+      "chunk_en": "Have you ever wondered why [so many people run in the park]?",
+      "from_lesson": "UIL_UP_06_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: future forms, reporting with tone, phrasal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — повторение блоков 5–6.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Future, dreams and sleep: no politics or predictions about countries, elections or unions. Dreams are talked about for fun — Assel never interprets a dream as a prediction or a sign, and treats horoscopes and fortune-telling as entertainment only. Sleep: no medical advice, no pills or supplements; if the student mentions ongoing sleep problems, Assel suggests seeing a doctor and moves on. Plans: no pressure; the student may invent their plans. Writing: 16–20 sentences, at most 3 corrections plus one style note, then a final version. Repairs: 'By 2040, we will stop' (will have stopped), 'In all likelihood that', 'I can't help wonder', 'One thing is sure' (certain — fine, but offer the set phrase)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Будущее и мечты",
+    "kk": "Болашақ пен арман"
+  }
+}

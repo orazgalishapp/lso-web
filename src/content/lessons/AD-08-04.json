@@ -1,0 +1,172 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_08_04",
+  "lso_module": "AD-08",
+  "lso_lesson": "AD-08-04",
+  "level": "C1",
+  "lesson_number": 310,
+  "title_en": "A Sign of the Times",
+  "objective_ru": "Вы научитесь говорить о поколениях без стереотипов: «In my parents' day,…», «They grew up with…», «The generation gap is narrowing», «It's a sign of the times», «Each generation has its own…», «It's unfair to lump everyone together».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "In my parents' day, [people stayed in one job for life]",
+      "slot_values": [
+        "people stayed in one job for life",
+        "nobody had a mobile",
+        "families ate together every night"
+      ]
+    },
+    {
+      "chunk_en": "[My younger cousins] grew up with [smartphones]",
+      "slot_values": [
+        "My younger cousins",
+        "Kids today",
+        "My parents",
+        "smartphones",
+        "online games",
+        "Soviet cartoons"
+      ]
+    },
+    {
+      "chunk_en": "I think the generation gap is [narrowing]",
+      "slot_values": [
+        "narrowing",
+        "widening",
+        "smaller than people think"
+      ]
+    },
+    {
+      "chunk_en": "[Working from cafés] is a sign of the times",
+      "slot_values": [
+        "Working from cafés",
+        "Grandma having a blog",
+        "Paying by phone"
+      ]
+    },
+    {
+      "chunk_en": "Each generation has its own [music and slang]",
+      "slot_values": [
+        "music and slang",
+        "worries",
+        "way of having fun"
+      ]
+    },
+    {
+      "chunk_en": "It's unfair to lump [all young people] together",
+      "slot_values": [
+        "all young people",
+        "all older people",
+        "everyone"
+      ],
+      "semantic_note": "Pushing back against stereotypes."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Gen Z"
+    },
+    {
+      "chunk_en": "millennials"
+    },
+    {
+      "chunk_en": "baby boomers"
+    },
+    {
+      "chunk_en": "nostalgic"
+    },
+    {
+      "chunk_en": "out of touch"
+    },
+    {
+      "chunk_en": "tech-savvy"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "age"
+    ],
+    "fallback": {
+      "family": "how the student's grandparents' and parents' lives were different",
+      "age": "the student's generation (only if they want to say)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Generations: the student compares three generations in their family or in general (grandparents, parents, their own), says what each grew up with, gives an example of a 'sign of the times', and pushes back on one stereotype. Assel plays Grandma Gulnar, who has a famous cooking blog and says 'In my day…' a lot — with humour. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Gulnar: In my day, nobody had a phone. We wrote letters!",
+      "Aliya: And now you have a cooking blog with fifty thousand followers.",
+      "Gulnar: A sign of the times! Your generation grew up with smartphones.",
+      "Aliya: People say young people are lazy.",
+      "Gulnar: Nonsense. It's unfair to lump everyone together. Each generation has its own worries.",
+      "Aliya: So the generation gap is narrowing?"
+    ],
+    "context_ru": "Бабушка Гульнар даёт интервью подкасту Алии о поколениях.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Grandma's cooking blog",
+    "letters in the 1970s",
+    "a podcast about generations"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Back then, [nobody] would [believe] [a blogger]",
+      "from_lesson": "UIL_UP_01_04"
+    },
+    {
+      "chunk_en": "We didn't use to [have Wi-Fi] in [the village]",
+      "from_lesson": "UIL_UP_01_04"
+    },
+    {
+      "chunk_en": "The [elderly] deserve more [respect]",
+      "from_lesson": "UIL_UP_05_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about comparing past and present.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — графики и статистика: «have rocketed», «slumped», «in the region of».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so. Repairs: 'In my parents' days' (day), 'grew up in smartphones' (with), 'generation gap narrows' (is narrowing — trend), 'sign of time', 'lump together all young people' (fine)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Мода, еда, поколения",
+    "kk": "Сән, тағам, ұрпақтар"
+  }
+}

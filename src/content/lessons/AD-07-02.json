@@ -1,0 +1,189 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_07_02",
+  "lso_module": "AD-07",
+  "lso_lesson": "AD-07-02",
+  "level": "C1",
+  "lesson_number": 302,
+  "title_en": "They Came to See Me Off",
+  "objective_ru": "Вы научитесь фразовым глаголам о поездках: «Could you drop me off at…?», «The whole family came to see me off», «I'll stop by…», «We ran out of…», «We ran into…», «He walked out on…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Could you drop me off at [the station]?",
+      "slot_values": [
+        "the station",
+        "the airport",
+        "the corner"
+      ],
+      "semantic_note": "drop sb off ↔ pick sb up."
+    },
+    {
+      "chunk_en": "The whole family came to see me off at [the airport]",
+      "slot_values": [
+        "the airport",
+        "the station",
+        "the bus stop"
+      ]
+    },
+    {
+      "chunk_en": "I'll stop by [your place] on my way [home]",
+      "slot_values": [
+        "your place",
+        "the office",
+        "Grandma's",
+        "home",
+        "to the airport",
+        "back"
+      ]
+    },
+    {
+      "chunk_en": "We ran out of [water] halfway [up the mountain]",
+      "slot_values": [
+        "water",
+        "petrol",
+        "time",
+        "up the mountain",
+        "to Shymkent",
+        "through the tour"
+      ]
+    },
+    {
+      "chunk_en": "Guess who we ran into in [Turkistan]? [My old teacher]!",
+      "slot_values": [
+        "Turkistan",
+        "the airport",
+        "the market",
+        "My old teacher",
+        "Aliya's cousin",
+        "Tom's boss"
+      ],
+      "l1_interference": {
+        "ru": "'We met by chance' — natural: we RAN INTO."
+      }
+    },
+    {
+      "chunk_en": "[One guest] walked out on [the tour] after [an hour]",
+      "slot_values": [
+        "One guest",
+        "A man",
+        "Our guide",
+        "the tour",
+        "the concert",
+        "the lecture",
+        "an hour",
+        "ten minutes",
+        "the first song"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "set off"
+    },
+    {
+      "chunk_en": "check in"
+    },
+    {
+      "chunk_en": "get round to"
+    },
+    {
+      "chunk_en": "pull over"
+    },
+    {
+      "chunk_en": "run late"
+    },
+    {
+      "chunk_en": "walk away with"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city",
+      "habits"
+    ],
+    "fallback": {
+      "family": "who sees the student off or picks them up",
+      "city": "where the student often stops by",
+      "habits": "a funny travel moment (or an invented one)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Travel stories: the student tells a story of leaving or arriving somewhere (real or invented) — who saw them off, who dropped them off, something they ran out of, someone they ran into — and asks Assel 2 questions. Assel plays Ellie, who is flying home to Manchester for Christmas. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Could you drop me off at the airport on Friday?",
+      "Tom: Of course. Half your class wants to come and see you off!",
+      "Ellie: Ha! Last time we ran out of petrol halfway to the airport.",
+      "Tom: And we ran into your old landlord at the check-in!",
+      "Ellie: Will you stop by my flat to water the plants?",
+      "Tom: I'll stop by on my way home from work."
+    ],
+    "context_ru": "Элли летит на Рождество в Манчестер; Том отвезёт её в аэропорт.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a drive to Almaty airport",
+    "a class that wants to see their teacher off",
+    "plants to water while she's away"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'll call you as soon as [we land]",
+      "from_lesson": "UIL_UP_04_04"
+    },
+    {
+      "chunk_en": "I'll [give you a lift], if you like",
+      "from_lesson": "UIL_UP_00_02"
+    },
+    {
+      "chunk_en": "[A journalist] turned up at [Grandma's door]",
+      "from_lesson": "UIL_UP_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about phrasal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It's no use…», «It's well worth…», «It was a nightmare finding…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic. Repairs: 'drop off me', 'see me out' (= to the door; see me off = at the station), 'stop by to your place', 'ran out water' (of), 'run on an old friend' (into)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Путешествия с умом",
+    "kk": "Ақылмен саяхат"
+  }
+}

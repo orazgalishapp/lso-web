@@ -1,0 +1,170 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_05_05",
+  "lso_module": "AD-05",
+  "lso_lesson": "AD-05-05",
+  "level": "C1",
+  "lesson_number": 292,
+  "title_en": "That Argument Doesn't Hold Water",
+  "objective_ru": "Вы научитесь вести короткую презентацию: «Turning now to…», «Some people argue that…, and I accept that…», «However, that argument doesn't hold water because…», «As I mentioned earlier,…», «Let me come back to…», «That brings me to my final point».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Turning now to [the question of chores]",
+      "slot_values": [
+        "the question of chores",
+        "screen time",
+        "money at home"
+      ],
+      "semantic_note": "Changing the subject in a presentation."
+    },
+    {
+      "chunk_en": "Some people argue that [arguments are always bad], and I accept that [they can hurt]",
+      "slot_values": [
+        "arguments are always bad",
+        "it's better to stay silent",
+        "children shouldn't hear adults disagree",
+        "they can hurt",
+        "silence keeps the peace",
+        "it can upset them"
+      ]
+    },
+    {
+      "chunk_en": "However, that argument doesn't hold water, because [silence doesn't solve anything]",
+      "slot_values": [
+        "silence doesn't solve anything",
+        "problems grow if nobody talks",
+        "children learn from how we disagree"
+      ],
+      "semantic_note": "Dismissing an opposing view politely but firmly."
+    },
+    {
+      "chunk_en": "As I mentioned earlier, [listening is the key]",
+      "slot_values": [
+        "listening is the key",
+        "timing matters",
+        "tone matters more than words"
+      ]
+    },
+    {
+      "chunk_en": "Let me come back to [the point about timing]",
+      "slot_values": [
+        "the point about timing",
+        "what I said about listening",
+        "the first example"
+      ]
+    },
+    {
+      "chunk_en": "That brings me to my final point: [always end with a plan]",
+      "slot_values": [
+        "always end with a plan",
+        "say sorry when you're wrong",
+        "it's OK to agree to disagree"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a slide"
+    },
+    {
+      "chunk_en": "to illustrate"
+    },
+    {
+      "chunk_en": "in summary"
+    },
+    {
+      "chunk_en": "the audience"
+    },
+    {
+      "chunk_en": "Any questions?"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "how disagreements are handled where the student works or studies",
+      "interests": "the student's view on healthy disagreements"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Presentation: the student gives a 2–3 minute talk 'How to disagree without falling out' (for a team or a class): 3 points, one opposing view acknowledged and dismissed, a reference back to an earlier point, a final point. Assel plays Madina, who is preparing a similar talk for her hospital team, and then asks the student 2 questions as the audience. General advice only, no therapy. Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: I'm giving a talk to my team: 'How to disagree without falling out'.",
+      "Dana: Practise on me!",
+      "Madina: 'Some people argue that it's better to stay silent, and I accept that silence keeps the peace.'",
+      "Madina: 'However, that argument doesn't hold water, because problems grow if nobody talks.'",
+      "Dana: Good! And then?",
+      "Madina: 'As I mentioned earlier, listening is the key. That brings me to my final point: always end with a plan.'"
+    ],
+    "context_ru": "Мадина репетирует перед Даной выступление для своей команды в больнице.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a talk for a hospital team",
+    "a practice run in the flat",
+    "slides about listening"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Today I'd like to talk about [fake news]",
+      "from_lesson": "UIL_UP_07_05"
+    },
+    {
+      "chunk_en": "To sum up, [always check the source before you share]",
+      "from_lesson": "UIL_UP_07_05"
+    },
+    {
+      "chunk_en": "Not only that, but [it spread in a few hours]",
+      "from_lesson": "UIL_UP_07_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about presentations and linking.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вы напишете эссе-мнение (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that. Repairs: 'Turning to now', 'I accept that … but however', 'doesn't keep water' (hold water), 'As I mentioned before, that' — fine; 'That brings me to final point'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Спор без ссоры",
+    "kk": "Ұрыссыз дау"
+  }
+}

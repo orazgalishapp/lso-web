@@ -1,0 +1,186 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_04_03",
+  "lso_module": "AD-04",
+  "lso_lesson": "AD-04-03",
+  "level": "C1",
+  "lesson_number": 283,
+  "title_en": "The More, the Better",
+  "objective_ru": "Вы научитесь сравнениям уровня C1: «The more I see of it, the more I like it», «It's getting more and more crowded», «It's by far the best…», «It's not nearly as green as it used to be», «It's considerably quieter than…», «It's a far cry from…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The more [I walk around here], the more [I like it]",
+      "slot_values": [
+        "I walk around here",
+        "I learn about it",
+        "time I spend here",
+        "I like it",
+        "I understand why",
+        "I feel at home"
+      ],
+      "l1_interference": {
+        "ru": "'More I walk, more I like' — THE more…, THE more…"
+      }
+    },
+    {
+      "chunk_en": "It's getting more and more [crowded] [every year]",
+      "slot_values": [
+        "crowded",
+        "expensive to eat out",
+        "popular",
+        "every year",
+        "these days",
+        "at weekends"
+      ]
+    },
+    {
+      "chunk_en": "It's by far the [most beautiful street] in [the city]",
+      "slot_values": [
+        "most beautiful street",
+        "best café",
+        "oldest building",
+        "the city",
+        "the area",
+        "town"
+      ]
+    },
+    {
+      "chunk_en": "[The centre] isn't nearly as [green] as it used to be",
+      "slot_values": [
+        "The centre",
+        "Our street",
+        "The river",
+        "green",
+        "quiet",
+        "clean"
+      ]
+    },
+    {
+      "chunk_en": "[The new park] is considerably [quieter] than [the old square]",
+      "slot_values": [
+        "The new park",
+        "Our district",
+        "This route",
+        "quieter",
+        "safer for kids",
+        "faster",
+        "the old square",
+        "the centre",
+        "the main road"
+      ]
+    },
+    {
+      "chunk_en": "It's a far cry from [the place I grew up in]",
+      "slot_values": [
+        "the place I grew up in",
+        "what it was ten years ago",
+        "a quiet village"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "marginally"
+    },
+    {
+      "chunk_en": "significantly"
+    },
+    {
+      "chunk_en": "a great deal"
+    },
+    {
+      "chunk_en": "every bit as"
+    },
+    {
+      "chunk_en": "the least"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "city": "the student's town then and now",
+      "home": "the student's neighbourhood"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Then and now: the student compares their town or district now with 10 years ago and with another place they know, using at least 4 advanced comparative structures, and says what's better and worse. Assel plays Tom, comparing Almaty with Manchester. No politics, no real prices. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Tom: The more I walk around Almaty, the more I like it.",
+      "Ellie: It's by far the most beautiful city I've lived in.",
+      "Tom: It's getting more and more crowded, though.",
+      "Ellie: Manchester isn't nearly as green as this.",
+      "Tom: And the mountains! It's a far cry from my grey street at home.",
+      "Ellie: The new park is considerably quieter than the old square, too."
+    ],
+    "context_ru": "Том и Элли сравнивают Алматы и Манчестер.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "mountains above Almaty",
+    "a new park in the city",
+    "a grey street in Manchester"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It takes twice as long as [it used to]",
+      "from_lesson": "UIL_UP_02_02"
+    },
+    {
+      "chunk_en": "It's not quite as [bad] as [I expected]",
+      "from_lesson": "UIL_UP_02_02"
+    },
+    {
+      "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+      "from_lesson": "UIL_IN_04_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about comparatives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — короткие определения: «The house built in 1936», «people living nearby».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices. Repairs: 'More I walk, more I like', 'by far most beautiful' (the most), 'not nearly green as' (as green as), 'considerably more quiet' (quieter), 'far cry of'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Перемены",
+    "kk": "Өзгерістер"
+  }
+}

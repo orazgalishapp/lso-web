@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_08_05",
+  "lso_module": "AD-08",
+  "lso_lesson": "AD-08-05",
+  "level": "C1",
+  "lesson_number": 311,
+  "title_en": "Sales Have Rocketed",
+  "objective_ru": "Вы научитесь описывать графики и статистику: «… have rocketed», «… has slumped», «The figure stands at…», «in the region of…», «There was a slight dip in…», «It has levelled off».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Sales of plant milk] have rocketed since [2020]",
+      "slot_values": [
+        "Sales of plant milk",
+        "Interest in home cooking",
+        "Second-hand shopping",
+        "2020",
+        "last year",
+        "the pandemic"
+      ],
+      "semantic_note": "Trend verbs: rocket, soar, climb, rise steadily / slump, plummet, drop, dip, level off."
+    },
+    {
+      "chunk_en": "[Eating out] slumped in [2020]",
+      "slot_values": [
+        "Eating out",
+        "Cinema attendance",
+        "Travel abroad",
+        "2020",
+        "the first year",
+        "winter"
+      ]
+    },
+    {
+      "chunk_en": "The figure now stands at [roughly a third]",
+      "slot_values": [
+        "roughly a third",
+        "just over half",
+        "around 40 per cent"
+      ]
+    },
+    {
+      "chunk_en": "It's in the region of [60 per cent] for [people under 30]",
+      "slot_values": [
+        "60 per cent",
+        "two thirds",
+        "half",
+        "people under 30",
+        "families",
+        "older people"
+      ]
+    },
+    {
+      "chunk_en": "There was a slight dip in [2022], but [it recovered]",
+      "slot_values": [
+        "2022",
+        "the summer",
+        "March",
+        "it recovered",
+        "then it climbed again",
+        "nobody knows why"
+      ]
+    },
+    {
+      "chunk_en": "Since then, it has levelled off",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a pie chart"
+    },
+    {
+      "chunk_en": "a bar chart"
+    },
+    {
+      "chunk_en": "a line graph"
+    },
+    {
+      "chunk_en": "a survey"
+    },
+    {
+      "chunk_en": "respondents"
+    },
+    {
+      "chunk_en": "a significant increase"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits"
+    ],
+    "fallback": {
+      "habits": "the student's own food or shopping habits compared with the chart"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Charts: Assel describes 2 invented charts in words — (1) a line graph of 'cooking at home' 2018–2025 in an invented city; (2) a bar chart of how three age groups get food (markets / supermarkets / delivery). The student describes the trends and figures, gives estimates, suggests reasons and compares with their own habits. Assel says clearly that the data is invented. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Our survey results! (invented data, of course) Home cooking rocketed in 2020.",
+      "Sam: And eating out slumped.",
+      "Aliya: There was a slight dip in 2022, but since then it has levelled off.",
+      "Sam: What about delivery?",
+      "Aliya: For people under 30, it's in the region of 60 per cent.",
+      "Sam: And for Grandma's generation the figure stands at… roughly zero, I'd guess!"
+    ],
+    "context_ru": "Алия показывает Сэму результаты (выдуманного) опроса о том, как люди едят.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an invented survey about food in Almaty",
+    "a bazaar vs delivery",
+    "home cooking since 2020"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Most people who took part said that [they enjoyed it]",
+      "from_lesson": "UIL_UP_08_06"
+    },
+    {
+      "chunk_en": "Due to [high demand], [it sold out]",
+      "from_lesson": "UIL_UP_09_04"
+    },
+    {
+      "chunk_en": "According to [the article], [people throw away a lot of food]",
+      "from_lesson": "UIL_UP_09_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about numbers and trends.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вы напишете отчёт по опросу (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so. Repairs: 'Sales rocketed up', 'it slumped down', 'the figure stands on' (at), 'in the region from' (of), 'it levelled' (levelled OFF)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Мода, еда, поколения",
+    "kk": "Сән, тағам, ұрпақтар"
+  }
+}

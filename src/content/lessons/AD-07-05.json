@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_07_05",
+  "lso_module": "AD-07",
+  "lso_lesson": "AD-07-05",
+  "level": "C1",
+  "lesson_number": 305,
+  "title_en": "Of Mutual Benefit",
+  "objective_ru": "Вы научитесь выступать о плюсах и минусах (эко-туризм): «… can have a detrimental effect on…», «… is of mutual benefit to…», «This inevitably leads to…», «with a view to…», «By and large,…», «To a great extent,…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Mass tourism can have a detrimental effect on [the lakes]",
+      "slot_values": [
+        "the lakes",
+        "small villages",
+        "wildlife"
+      ],
+      "l1_interference": {
+        "ru": "'a detrimental effect for' — ON."
+      }
+    },
+    {
+      "chunk_en": "Small eco-tours are of mutual benefit to [visitors and villages]",
+      "slot_values": [
+        "visitors and villages",
+        "guides and guests",
+        "farmers and tourists"
+      ]
+    },
+    {
+      "chunk_en": "This inevitably leads to [more rubbish on the trails]",
+      "slot_values": [
+        "more rubbish on the trails",
+        "traffic jams in the mountains",
+        "higher prices for locals"
+      ]
+    },
+    {
+      "chunk_en": "We limit groups to [twelve people] with a view to [protecting the trails]",
+      "slot_values": [
+        "twelve people",
+        "ten people",
+        "small numbers",
+        "protecting the trails",
+        "keeping it quiet",
+        "reducing waste"
+      ],
+      "semantic_note": "with a view to + -ing = in order to (purpose)."
+    },
+    {
+      "chunk_en": "By and large, [visitors are respectful]",
+      "slot_values": [
+        "visitors are respectful",
+        "locals welcome tourists",
+        "the changes have worked"
+      ],
+      "semantic_note": "Generalising: by and large, on the whole, to a great extent, as a rule."
+    },
+    {
+      "chunk_en": "To a great extent, [it depends on the guides]",
+      "slot_values": [
+        "it depends on the guides",
+        "the success is down to the villagers",
+        "it's about education"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a carbon footprint"
+    },
+    {
+      "chunk_en": "sustainable"
+    },
+    {
+      "chunk_en": "a homestay"
+    },
+    {
+      "chunk_en": "leave no trace"
+    },
+    {
+      "chunk_en": "an influx of visitors"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "a natural place near the student's town",
+      "interests": "how the student likes to travel"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Presentation: the student gives a 2–3 minute talk 'Eco-friendly tourism: benefits and drawbacks' about a natural place they know (or an invented lake): the problem (cause and result), a solution (with a view to), benefits for whom, a generalisation, a conclusion. Assel plays Erik, practising his talk for a tourism fair first, then asks the student 2 questions. Everyday choices, not politics; no real companies. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: I'm presenting our eco-tours at a tourism fair. Listen:",
+      "Erik: 'Mass tourism can have a detrimental effect on the lakes. This inevitably leads to more rubbish on the trails.'",
+      "Dana: Good start. Your solution?",
+      "Erik: 'We limit groups to twelve people with a view to protecting the trails. Small tours are of mutual benefit to visitors and villages.'",
+      "Dana: And do people follow the rules?",
+      "Erik: 'By and large, visitors are respectful. To a great extent, it depends on the guides.'"
+    ],
+    "context_ru": "Ерик репетирует перед Даной выступление об эко-турах для туристической выставки.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "eco-tours to mountain lakes",
+    "homestays in villages",
+    "groups of twelve with a guide"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[The lake tour] would suit [families] best",
+      "from_lesson": "UIL_UP_04_05"
+    },
+    {
+      "chunk_en": "It's a small step, but it makes a difference",
+      "from_lesson": "UIL_UP_08_01"
+    },
+    {
+      "chunk_en": "Unless [we sort the rubbish], [it all goes to landfill]",
+      "from_lesson": "UIL_UP_08_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about presentations and cause and result.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вы напишете статью о путешествии для журнала (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel: no visa, immigration, customs or legal advice; no real prices; never recommend real hotels, airlines or agencies (Erik's company is invented). Mountains and nature: never encourage risky behaviour; for safety, go with official guides and follow rescue-service advice. Eco-tourism is discussed as everyday choices, not politics. Migration is not discussed as a political topic. Repairs: 'detrimental effect for', 'of mutual benefit for' (to), 'leads to more rubbishes', 'with a view to protect' (protecting), 'By and large that'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Путешествия с умом",
+    "kk": "Ақылмен саяхат"
+  }
+}

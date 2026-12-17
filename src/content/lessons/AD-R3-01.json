@@ -1,0 +1,198 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_R3_01",
+  "lso_module": "AD-R3",
+  "lso_lesson": "AD-R3-01",
+  "level": "C1",
+  "lesson_number": 300,
+  "title_en": "Review 3: Live on the Podcast",
+  "objective_ru": "Повторение блоков 5–6: вы гость в подкасте Алии «Disagree Better». Расскажите о небольшом споре и примирении, перескажите, кто что сказал и каким тоном, и поговорите о планах на будущее.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We had a heated argument about [the holidays], but we cleared the air",
+      "slot_values": [
+        "the holidays",
+        "the washing-up",
+        "a seating plan"
+      ],
+      "semantic_note": "Review of block 5 (lesson 288)."
+    },
+    {
+      "chunk_en": "I'd love to, but [I'm not sure I'm the right person]",
+      "slot_values": [
+        "I'm not sure I'm the right person",
+        "I've only got ten minutes",
+        "I'm terrible at podcasts"
+      ],
+      "semantic_note": "Review of block 5 (lesson 289): ellipsis."
+    },
+    {
+      "chunk_en": "It's important for [both sides] to [feel heard]",
+      "slot_values": [
+        "both sides",
+        "everyone",
+        "kids",
+        "feel heard",
+        "calm down first",
+        "have a say"
+      ],
+      "semantic_note": "Review of block 5 (lesson 290)."
+    },
+    {
+      "chunk_en": "[She] grudgingly admitted that [I was right]",
+      "slot_values": [
+        "She",
+        "He",
+        "My brother",
+        "I was right",
+        "she'd forgotten",
+        "his plan didn't work"
+      ],
+      "semantic_note": "Review of block 6 (lesson 296)."
+    },
+    {
+      "chunk_en": "I've set my sights on [running my own project]",
+      "slot_values": [
+        "running my own project",
+        "a C1 certificate",
+        "a year abroad"
+      ],
+      "semantic_note": "Review of block 6 (lesson 294)."
+    },
+    {
+      "chunk_en": "[My cousin] is on the verge of [opening a café]",
+      "slot_values": [
+        "My cousin",
+        "My friend",
+        "Our team",
+        "opening a café",
+        "finishing her degree",
+        "launching an app"
+      ],
+      "semantic_note": "Review of block 6 (lesson 295)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a guest"
+    },
+    {
+      "chunk_en": "a listener"
+    },
+    {
+      "chunk_en": "on air"
+    },
+    {
+      "chunk_en": "Thanks for having me"
+    },
+    {
+      "chunk_en": "a follow-up question"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a small, harmless disagreement (invented if the student prefers)",
+      "work": "a plan at work or study",
+      "interests": "the student's goals"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A live podcast: Aliya's podcast 'Disagree Better'. Assel plays Aliya (host); the student is a guest. Aliya asks the student to tell a small harmless disagreement and how it ended, to report what people said and in what tone, to say what is important for people to do when they disagree, to react to one listener's opposing comment (presentation phrases), and to talk about their plans (set my sights on, on the verge of). The student answers in 6–10 sentences and asks Aliya one question at the end. No real family conflicts pushed; no violence; no politics; no medical or sleep advice."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Aliya: Welcome to 'Disagree Better'! Today's guest is Timur.",
+      "Timur: Thanks for having me. I'd love to say I never argue, but…",
+      "Aliya: But you had a heated argument about the holidays!",
+      "Timur: We did. Zarina grudgingly admitted the sea was her idea. We cleared the air in the end.",
+      "Aliya: What's your advice?",
+      "Timur: It's important for both sides to feel heard. And now — Zarina is on the verge of opening a second studio, so no more arguments!"
+    ],
+    "context_ru": "Тимур — гость подкаста Алии «Disagree Better»: спор об отпуске и планы на будущее."
+  },
+  "lso_examples_kz": [
+    "a podcast recorded in Almaty",
+    "a holiday argument solved",
+    "a second architecture studio"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Looking back, it was a storm in a teacup",
+      "from_lesson": "UIL_AD_05_01"
+    },
+    {
+      "chunk_en": "There's no need for [you] to [apologise]",
+      "from_lesson": "UIL_AD_05_03"
+    },
+    {
+      "chunk_en": "[He] took offence at [my joke]",
+      "from_lesson": "UIL_AD_05_04"
+    },
+    {
+      "chunk_en": "However, that argument doesn't hold water, because [silence doesn't solve anything]",
+      "from_lesson": "UIL_AD_05_05"
+    },
+    {
+      "chunk_en": "[Sam's second book] is set to [come out in spring]",
+      "from_lesson": "UIL_AD_06_02"
+    },
+    {
+      "chunk_en": "I drifted off in the middle of [the film]",
+      "from_lesson": "UIL_AD_06_04"
+    },
+    {
+      "chunk_en": "Granted, [the second photo looks calmer], but [it's less exciting]",
+      "from_lesson": "UIL_AD_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 5,
+    "max_items": 3,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (idioms for arguments and making up, ellipsis and reduced infinitives, for + noun + infinitive, verb–noun collocations like lose your temper, presentation phrases, future vocabulary, be set to / on the verge of / due to, reporting with tone, phrasal verbs with off, joy idioms and concession) come first.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — новый блок: путешествия с умом — «Strange as it may seem…», «It's worth -ing».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson for blocks 5–6: no new grammar. ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'a hot argument', 'I'd love' (to), 'It's important that kids to', 'lose my nerves', 'She sighed me that', 'on the verge to', 'I saw a dream'. Disagreements: everyday and harmless only; if violence or abuse comes up, stop, say a kind sentence, suggest someone they trust or emergency services. Future: no politics; no fortune-telling; no sleep advice. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Повторение 3: блоки 5–6",
+    "kk": "3-қайталау: 5–6 блоктар"
+  }
+}

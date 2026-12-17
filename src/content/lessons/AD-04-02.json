@@ -1,0 +1,189 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_04_02",
+  "lso_module": "AD-04",
+  "lso_lesson": "AD-04-02",
+  "level": "C1",
+  "lesson_number": 282,
+  "title_en": "Had I Known",
+  "objective_ru": "Вы научитесь условным предложениям уровня C1, включая инверсию без if: «Had I known…, I'd have…», «Should you need…, …», «Were I in your shoes…», «Were it not for…», «Supposing…?», «But for…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Had I known [it would take so long], I'd have [started earlier]",
+      "slot_values": [
+        "it would take so long",
+        "you were coming",
+        "it was so beautiful",
+        "started earlier",
+        "cooked more",
+        "come years ago"
+      ],
+      "semantic_note": "= If I had known… (formal, written).",
+      "l1_interference": {
+        "ru": "'Had I knew' — Had I KNOWN. 'If I would have known' — wrong."
+      }
+    },
+    {
+      "chunk_en": "Should you need [anything], [just call me]",
+      "slot_values": [
+        "anything",
+        "help with the move",
+        "a lift",
+        "just call me",
+        "let me know",
+        "I'm next door"
+      ]
+    },
+    {
+      "chunk_en": "Were I in your shoes, I'd [take the job]",
+      "slot_values": [
+        "take the job",
+        "wait a year",
+        "ask for advice"
+      ]
+    },
+    {
+      "chunk_en": "Were it not for [Zarina], [the old house] would have been [knocked down]",
+      "slot_values": [
+        "Zarina",
+        "the residents",
+        "Grandma",
+        "the old house",
+        "the park",
+        "the tree",
+        "knocked down",
+        "sold",
+        "cut down"
+      ]
+    },
+    {
+      "chunk_en": "Supposing [they close the old market], where would [people] go?",
+      "slot_values": [
+        "they close the old market",
+        "we moved to Astana",
+        "you lost your keys",
+        "people",
+        "we",
+        "you"
+      ]
+    },
+    {
+      "chunk_en": "But for [your help], we'd never have [finished on time]",
+      "slot_values": [
+        "your help",
+        "the neighbours",
+        "Erik's van",
+        "finished on time",
+        "found the place",
+        "got there"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "on condition that"
+    },
+    {
+      "chunk_en": "in case"
+    },
+    {
+      "chunk_en": "even if"
+    },
+    {
+      "chunk_en": "otherwise"
+    },
+    {
+      "chunk_en": "if only"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "city",
+      "habits"
+    ],
+    "fallback": {
+      "work": "a decision at work or study the student would make differently",
+      "city": "a place in the student's town that was saved or changed",
+      "habits": "small 'what if' situations"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Decisions and 'what ifs': the student talks about a decision they'd make differently (had I known…), gives advice with 'Were I in your shoes', imagines changes in their town (supposing…) and thanks someone (but for…, were it not for…). Assel plays Dana, who was offered a job in Astana and asks for advice. Harmless decisions only. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: I've been offered a job in Astana. Were you in my shoes, what would you do?",
+      "Zarina: Were I in your shoes, I'd wait a year.",
+      "Dana: Had I known it would be so hard, I'd never have applied!",
+      "Zarina: Supposing you went, where would you live?",
+      "Dana: With Aliya's cousin. Should I need anything, she's there.",
+      "Zarina: Were it not for you, Erik's eco-tours would never have started. Think about that."
+    ],
+    "context_ru": "Дане предложили работу в Астане; Зарина помогает подумать.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a job offer in Astana",
+    "Erik's eco-tours",
+    "the old house saved by residents"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If I hadn't [volunteered at the hospital], I wouldn't be [a doctor] now",
+      "from_lesson": "UIL_UP_08_04"
+    },
+    {
+      "chunk_en": "Provided that [enough people come], [we'll clean the whole park]",
+      "from_lesson": "UIL_UP_08_02"
+    },
+    {
+      "chunk_en": "Supposing [nobody turns up], what would we do?",
+      "from_lesson": "UIL_UP_08_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about conditionals.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — сравнения уровня C1: «The more…, the more…», «a far cry from…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change in cities and lives: no politics — no parties, elections, officials or government criticism; city changes are discussed as design and everyday life (parks, buildings, traffic). Personal changes: never ask about moving for hard reasons, divorce, job loss or illness; the student chooses which changes to share. No property, rent or money advice; no real prices. Repairs: 'Had I knew', 'If I would have known', 'Should you will need', 'Were I you, I will', 'Were not it for', 'But for you helped' (but for + noun). Register: inversion is formal — in chat 'If I'd known' is fine."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Перемены",
+    "kk": "Өзгерістер"
+  }
+}

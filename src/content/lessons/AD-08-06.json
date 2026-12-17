@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_08_06",
+  "lso_module": "AD-08",
+  "lso_lesson": "AD-08-06",
+  "level": "C1",
+  "lesson_number": 312,
+  "title_en": "Three Generations at the Table",
+  "objective_ru": "Вы напишете отчёт по опросу (16–20 предложений) «Food habits of three generations»: «According to the survey,…», «A significant proportion of…», «Just under half of…», «Compared with…,…», «It is worth noting that…», «It would therefore seem that…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "According to the survey, [most families still eat together at weekends]",
+      "slot_values": [
+        "most families still eat together at weekends",
+        "young people cook less",
+        "grandparents shop at markets"
+      ]
+    },
+    {
+      "chunk_en": "A significant proportion of [respondents under 30] [order food online]",
+      "slot_values": [
+        "respondents under 30",
+        "older respondents",
+        "parents",
+        "order food online",
+        "cook every day",
+        "grow their own vegetables"
+      ]
+    },
+    {
+      "chunk_en": "Just under half of [the respondents] said that [they rarely cook]",
+      "slot_values": [
+        "the respondents",
+        "the young people",
+        "the parents",
+        "they rarely cook",
+        "they eat breakfast every day",
+        "they learned to cook from a grandparent"
+      ]
+    },
+    {
+      "chunk_en": "Compared with [their grandparents], [young people] [eat out far more]",
+      "slot_values": [
+        "their grandparents",
+        "their parents",
+        "ten years ago",
+        "young people",
+        "families",
+        "students",
+        "eat out far more",
+        "try more new dishes",
+        "spend less time cooking"
+      ]
+    },
+    {
+      "chunk_en": "It is worth noting that [many young people would like to cook more]",
+      "slot_values": [
+        "many young people would like to cook more",
+        "the sample was small",
+        "the figures are invented"
+      ]
+    },
+    {
+      "chunk_en": "It would therefore seem that [family recipes are at risk]",
+      "slot_values": [
+        "family recipes are at risk",
+        "habits are changing slowly",
+        "grandparents still play a key role"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the majority"
+    },
+    {
+      "chunk_en": "a minority"
+    },
+    {
+      "chunk_en": "the findings"
+    },
+    {
+      "chunk_en": "a trend"
+    },
+    {
+      "chunk_en": "in conclusion"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits"
+    ],
+    "fallback": {
+      "family": "food habits in the student's family",
+      "habits": "the student's own eating habits (no diet talk)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a short report (16–20 sentences, with headings) on an invented survey 'Food habits of three generations' (Assel gives 5–6 invented figures): introduction, main findings with figures, comparisons, a note on limits, conclusion and one recommendation. Assel gives at most 3 corrections and one register note (impersonal, no 'I think' in the findings; vary 'most / a significant proportion / just under half'), then the final version. No diet or nutrition advice. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Can you write up the survey for the site, Madina?",
+      "Madina: 'According to the survey, most families still eat together at weekends.'",
+      "Aliya: And the young people?",
+      "Madina: 'A significant proportion of respondents under 30 order food online. Just under half said they rarely cook.'",
+      "Aliya: Conclusion?",
+      "Madina: 'It is worth noting that many would like to cook more. It would therefore seem that family recipes are at risk.'"
+    ],
+    "context_ru": "Мадина пишет для сайта Алии отчёт по выдуманному опросу о еде трёх поколений.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Sunday family meals",
+    "Grandma's recipes",
+    "an invented survey of 300 people in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Overall, [the event was a success]",
+      "from_lesson": "UIL_UP_08_06"
+    },
+    {
+      "chunk_en": "A number of [residents] suggested [adding more bins]",
+      "from_lesson": "UIL_UP_08_06"
+    },
+    {
+      "chunk_en": "I would suggest [holding it in spring and autumn]",
+      "from_lesson": "UIL_UP_08_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: modals, would, trends, report language.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — повторение блоков 7–8.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fashion, food and generations: no comments on anyone's body, weight or looks; no diet, nutrition, calorie or medical advice; never recommend real brands or shops. Generations: stereotypes ('young people are lazy') are discussed as opinions, never stated as facts; no mocking of older or younger people. All statistics in lessons are invented and Assel says so. Writing: 16–20 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'According the survey', 'A significant part of respondents' (proportion), 'Just under a half', 'Compared to with', 'It would therefore seem as'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Мода, еда, поколения",
+    "kk": "Сән, тағам, ұрпақтар"
+  }
+}

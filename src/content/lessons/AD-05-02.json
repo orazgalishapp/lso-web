@@ -1,0 +1,164 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_05_02",
+  "lso_module": "AD-05",
+  "lso_lesson": "AD-05-02",
+  "level": "C1",
+  "lesson_number": 289,
+  "title_en": "I'd Love To, But…",
+  "objective_ru": "Вы научитесь сокращать ответы как носители (эллипсис): «I'd love to, but…», «I didn't mean to», «You don't have to if you don't want to», «He said he would, but he didn't», «I hope not / I'm afraid so», «I'd rather not».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'd love to, but [I'm working that day]",
+      "slot_values": [
+        "I'm working that day",
+        "I've got plans",
+        "I'm on a night shift"
+      ],
+      "semantic_note": "Reduced infinitive: keep 'to', drop the verb.",
+      "l1_interference": {
+        "ru": "'I'd love' alone sounds unfinished — I'd love TO.",
+        "kk": "'Қуана барар едім' -> 'I'd love to', not 'I'd love'."
+      }
+    },
+    {
+      "chunk_en": "Sorry, I didn't mean to — [it just slipped out]",
+      "slot_values": [
+        "it just slipped out",
+        "I wasn't thinking",
+        "I thought you knew"
+      ]
+    },
+    {
+      "chunk_en": "You don't have to if you don't want to",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "[He] said he would, but he didn't",
+      "slot_values": [
+        "He",
+        "She",
+        "They"
+      ],
+      "semantic_note": "Omission of the main verb after a modal / auxiliary."
+    },
+    {
+      "chunk_en": "'Is [it going to rain]?' — 'I hope not.'",
+      "slot_values": [
+        "it going to rain",
+        "the shop closed",
+        "he still angry"
+      ],
+      "semantic_note": "I hope so / I hope not; I'm afraid so / I'm afraid not; I think so / I don't think so."
+    },
+    {
+      "chunk_en": "I'd rather not, if you don't mind",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "I'd like to"
+    },
+    {
+      "chunk_en": "I'm going to"
+    },
+    {
+      "chunk_en": "I used to"
+    },
+    {
+      "chunk_en": "So do I"
+    },
+    {
+      "chunk_en": "Neither have I"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "routine"
+    ],
+    "fallback": {
+      "weekend": "plans the student would accept or refuse",
+      "routine": "things the student has to or doesn't have to do"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Quick replies: Assel plays Aliya, who invites the student to several things (a podcast interview, a 6 a.m. run, helping move a sofa, a karaoke night) and asks quick questions; the student answers naturally with ellipsis — accepting, refusing politely, apologising ('I didn't mean to'), and reporting promises ('She said she would, but…'). Assel corrects full, heavy answers ('Yes, I would love to come to the podcast') toward natural short ones. Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Will you come on my podcast next week?",
+      "Sam: I'd love to, but I'm in London till Friday.",
+      "Aliya: And Erik promised to come too. He said he would, but he didn't reply.",
+      "Sam: Is he still angry about the review you wrote?",
+      "Aliya: I hope not! I didn't mean to — it just slipped out.",
+      "Sam: Well, you don't have to mention it if you don't want to."
+    ],
+    "context_ru": "Алия зовёт Сэма в подкаст и переживает, что Ерик обиделся.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a podcast recording in Almaty",
+    "a promise not kept",
+    "a review that slipped out"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd rather you [didn't tell anyone]",
+      "from_lesson": "UIL_UP_02_04"
+    },
+    {
+      "chunk_en": "Would you mind [washing up tonight]?",
+      "from_lesson": "UIL_UP_02_05"
+    },
+    {
+      "chunk_en": "I decided not to [say anything]",
+      "from_lesson": "UIL_UP_05_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about short answers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It's important for him to…», «There's no need for you to…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Disagreements without falling out: everyday disagreements only (plans, chores, work, holidays). No war, weapons, violence or politics. Never ask about the student's real family conflicts; examples are invented or small and harmless. If the student mentions violence, abuse or feeling unsafe, Assel stops the exercise, says a short kind sentence and suggests talking to someone they trust or calling local emergency services if they are in danger — no advice beyond that. Repairs: 'I'd love' (to), 'I didn't mean it to' (fine in some contexts; show 'I didn't mean to'), 'I hope no' (not), 'I'm afraid yes' (so), 'He said he will, but didn't' (would, but he didn't)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Спор без ссоры",
+    "kk": "Ұрыссыз дау"
+  }
+}
