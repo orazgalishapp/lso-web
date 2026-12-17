@@ -1,0 +1,193 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_07_01",
+  "lso_module": "IN-07",
+  "lso_lesson": "IN-07-01",
+  "level": "B1",
+  "lesson_number": 177,
+  "title_en": "Have You Ever Been to an Aitys?",
+  "objective_ru": "Вы научитесь говорить об искусстве и культуре: «There's an exhibition on at the museum», «It was a brilliant performance», «I'm not really into opera», «an aitys — a contest where two poets improvise with dombras».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "There's [an exhibition] on at [the museum] this week",
+      "slot_values": [
+        "an exhibition",
+        "a concert",
+        "a play",
+        "an aitys",
+        "the museum",
+        "the philharmonic",
+        "the theatre",
+        "the university hall"
+      ],
+      "l1_interference": {
+        "ru": "'There is exhibition in the museum' — There's an exhibition ON AT the museum."
+      }
+    },
+    {
+      "chunk_en": "It was a [brilliant] [performance]",
+      "slot_values": [
+        "brilliant",
+        "moving",
+        "disappointing",
+        "unforgettable",
+        "performance",
+        "concert",
+        "show"
+      ]
+    },
+    {
+      "chunk_en": "An aitys is [a contest] where [two poets improvise]",
+      "slot_values": [
+        "a contest",
+        "a competition",
+        "two poets improvise",
+        "akyns answer each other in song"
+      ],
+      "semantic_note": "Explaining Kazakh culture in English (review of where-clauses)."
+    },
+    {
+      "chunk_en": "I'm not really into [opera], but I love [live music]",
+      "slot_values": [
+        "opera",
+        "modern art",
+        "ballet",
+        "live music",
+        "street art",
+        "the theatre"
+      ]
+    },
+    {
+      "chunk_en": "The [audience] [loved it]",
+      "slot_values": [
+        "audience",
+        "crowd",
+        "critics",
+        "loved it",
+        "stood up and clapped",
+        "laughed all the time"
+      ]
+    },
+    {
+      "chunk_en": "Who's your favourite [painter]?",
+      "slot_values": [
+        "painter",
+        "singer",
+        "writer",
+        "band",
+        "akyn"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a gallery"
+    },
+    {
+      "chunk_en": "a sculpture"
+    },
+    {
+      "chunk_en": "a portrait"
+    },
+    {
+      "chunk_en": "a stage"
+    },
+    {
+      "chunk_en": "a performer"
+    },
+    {
+      "chunk_en": "an akyn"
+    },
+    {
+      "chunk_en": "a dombra"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "Madina's dombra concert",
+      "city": "culture in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Art and culture around the student: what's on in their town, the last concert / exhibition / play / aitys they went to, what they're into and not into. The student explains one Kazakh art form (aitys, dombra music, felt making) to Sam, who knows little about it. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Madina, what's an aitys? Everyone at work is talking about it.",
+      "Madina: An aitys is a contest where two poets improvise — they answer each other in song, with dombras.",
+      "Sam: Improvise? Without preparing?",
+      "Madina: Yes! There's one on at the university hall this week. And on Friday I'm playing in a concert.",
+      "Sam: I'm not really into opera, but I love live music. I'll come to both!",
+      "Madina (later): The audience loved it. It was a brilliant performance — the akyns were so funny."
+    ],
+    "context_ru": "Сэм впервые слышит про айтыс; Мадина зовёт его на айтыс и на свой концерт.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an aitys at a university hall",
+    "akyns improvising with dombras",
+    "a student dombra concert"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm really into [board games]",
+      "from_lesson": "UIL_IN_02_01"
+    },
+    {
+      "chunk_en": "What would you recommend?",
+      "from_lesson": "UIL_IN_02_03"
+    },
+    {
+      "chunk_en": "It's the [school] where [my mum works]",
+      "from_lesson": "UIL_IN_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about articles and prepositions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «The dombra is played with…»: пассив в настоящем и прошедшем.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Repairs: 'exhibition in the museum', 'I'm not into the opera', 'the public' (audience), 'a picture' for painting (fine)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Искусство вокруг нас",
+    "kk": "Айналадағы өнер"
+  }
+}

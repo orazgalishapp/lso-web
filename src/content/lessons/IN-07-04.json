@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_07_04",
+  "lso_module": "IN-07",
+  "lso_lesson": "IN-07-04",
+  "level": "B1",
+  "lesson_number": 180,
+  "title_en": "I Had My Dombra Repaired",
+  "objective_ru": "Вы научитесь говорить, когда работу за вас делает кто-то другой: «I had my dombra repaired», «I'm having my hair cut on Friday», «You should get your photos printed», «She had her bag stolen».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I had my [dombra] [repaired]",
+      "slot_values": [
+        "dombra",
+        "phone",
+        "laptop",
+        "repaired",
+        "fixed",
+        "cleaned"
+      ],
+      "semantic_note": "have something done = someone else does it for you.",
+      "l1_interference": {
+        "ru": "'I repaired my dombra' (= I did it myself) — if a master did it: I HAD my dombra repaired.",
+        "kk": "'Домбырамды жөндеттім' -> 'I repaired my dombra'. Model: I had my dombra repaired."
+      }
+    },
+    {
+      "chunk_en": "I'm having my hair [cut] on [Friday]",
+      "slot_values": [
+        "cut",
+        "done",
+        "coloured",
+        "Friday",
+        "Saturday morning",
+        "the day before the concert"
+      ],
+      "l1_interference": {
+        "ru": "'I'm cutting my hair' (= myself) — at a hairdresser's: I'm having my hair cut.",
+        "kk": "'Шашымды алдырамын' -> 'I will cut my hair'. Model: I'm going to have my hair cut."
+      }
+    },
+    {
+      "chunk_en": "You should get your [photos] [printed]",
+      "slot_values": [
+        "photos",
+        "painting",
+        "jacket",
+        "printed",
+        "framed",
+        "cleaned"
+      ],
+      "semantic_note": "get something done = have something done (more informal)."
+    },
+    {
+      "chunk_en": "Where did you have it [made]?",
+      "slot_values": [
+        "made",
+        "framed",
+        "fixed"
+      ]
+    },
+    {
+      "chunk_en": "[She] had her [bag] stolen [at the concert]",
+      "slot_values": [
+        "She",
+        "I",
+        "My friend",
+        "bag",
+        "phone",
+        "wallet",
+        "at the concert",
+        "on the bus"
+      ],
+      "semantic_note": "Also for bad things that happen to you."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a hairdresser's"
+    },
+    {
+      "chunk_en": "a repair shop"
+    },
+    {
+      "chunk_en": "a frame"
+    },
+    {
+      "chunk_en": "a tailor"
+    },
+    {
+      "chunk_en": "a dry cleaner's"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "home",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "Madina getting ready for her concert",
+      "home": "things the student has had done at home",
+      "interests": "services the student uses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Getting ready for an event (a concert, a wedding, an exhibition): what the student does themselves and what they have done by others (hair, clothes, photos, repairs). Then the student talks about services they use and one thing they had done recently. If someone had something stolen, keep it light; real theft now -> rule 3a (112). No prices needed. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Madina, your concert is on Friday! Are you ready?",
+      "Madina: Almost. I had my dombra repaired yesterday — one string was broken.",
+      "Dana: And your hair?",
+      "Madina: I'm having my hair done on Friday morning. And my mum is having my dress made in Taraz.",
+      "Dana: You should get your photo printed for the poster.",
+      "Madina: Good idea. Remember last year? Aliya had her phone stolen at the concert.",
+      "Dana: This time, everyone keeps their phones in their pockets!"
+    ],
+    "context_ru": "Мадина готовится к концерту: что делает сама, а что делают для неё.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dombra string repaired in a music shop",
+    "a concert dress made in Taraz",
+    "a poster for a student concert"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I [cut my finger] while I was [cooking]",
+      "from_lesson": "UIL_IN_03_01"
+    },
+    {
+      "chunk_en": "I'm used to [getting up early]",
+      "from_lesson": "UIL_IN_01_04"
+    },
+    {
+      "chunk_en": "You should have [backed it up]",
+      "from_lesson": "UIL_IN_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about have something done and the passive.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — выбираем, куда пойти вечером: someone, anywhere, enjoy yourselves.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. New grammar: have / get something done. Main KZ/RU trap: active verb with 'my' when someone else did the work ('I cut my hair'). Check the meaning first (R3a): 'Did you do it yourself?'. Repairs: 'I repaired my dombra' (if a master did it), 'I had repaired my dombra' (word order), 'I had my hair cutted'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Искусство вокруг нас",
+    "kk": "Айналадағы өнер"
+  }
+}

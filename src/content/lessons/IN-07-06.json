@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_07_06",
+  "lso_module": "IN-07",
+  "lso_lesson": "IN-07-06",
+  "level": "B1",
+  "lesson_number": 182,
+  "title_en": "Well Worth Seeing",
+  "objective_ru": "Повторение блока и письмо: вы пишете отзыв (8–12 предложений) о концерте, спектакле, выставке, фильме или книге — где и кем, что понравилось, что нет, и стоит ли идти.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The concert] was held at [the university hall] on [Friday]",
+      "slot_values": [
+        "The concert",
+        "The exhibition",
+        "The play",
+        "the university hall",
+        "the city museum",
+        "Friday",
+        "last weekend"
+      ],
+      "semantic_note": "Review of lesson 2 (passive)."
+    },
+    {
+      "chunk_en": "It was [performed] by [a young group from Taraz]",
+      "slot_values": [
+        "performed",
+        "written",
+        "directed",
+        "a young group from Taraz",
+        "students",
+        "a local artist"
+      ]
+    },
+    {
+      "chunk_en": "The highlight was [the aitys at the end]",
+      "slot_values": [
+        "the aitys at the end",
+        "the last song",
+        "the lighting",
+        "the ending"
+      ]
+    },
+    {
+      "chunk_en": "The only thing I didn't like was [the sound]",
+      "slot_values": [
+        "the sound",
+        "the length",
+        "the seats",
+        "the ending"
+      ]
+    },
+    {
+      "chunk_en": "It's well worth [seeing]",
+      "slot_values": [
+        "seeing",
+        "reading",
+        "a visit",
+        "the money"
+      ],
+      "l1_interference": {
+        "ru": "'It's worth to see' — worth + -ING / noun."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a review"
+    },
+    {
+      "chunk_en": "stars out of five"
+    },
+    {
+      "chunk_en": "Highly recommended"
+    },
+    {
+      "chunk_en": "a must-see"
+    },
+    {
+      "chunk_en": "a critic"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "Sam's review of Madina's concert",
+      "city": "an event in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a review (8–12 sentences) of a concert, play, exhibition, film or book they saw or read (real or invented): where and when, who performed / wrote it, what it's about (without spoilers), the highlight, one weakness, a recommendation and stars out of five. Assel reads it as a blog reader, asks one question, gives at most 3 corrections; the student writes the final version. No quoting of real lyrics or long passages. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam's blog: «Dombra Night — ★★★★☆»",
+      "The concert was held at the university hall on Friday.",
+      "It was performed by students from the music club, and my friend Madina played two solos.",
+      "The highlight was the aitys at the end — the audience couldn't stop laughing.",
+      "The only thing I didn't like was the sound at the back of the hall.",
+      "It's well worth seeing — next time, sit at the front!"
+    ],
+    "context_ru": "Сэм пишет отзыв о концерте Мадины для своего блога.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dombra night at a university",
+    "an aitys that made the audience laugh",
+    "a four-star blog review"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "There's [an exhibition] on at [the museum] this week",
+      "from_lesson": "UIL_IN_07_01"
+    },
+    {
+      "chunk_en": "This [carpet] was [made] by hand",
+      "from_lesson": "UIL_IN_07_02"
+    },
+    {
+      "chunk_en": "Tickets must be [booked] [online]",
+      "from_lesson": "UIL_IN_07_03"
+    },
+    {
+      "chunk_en": "I had my [dombra] [repaired]",
+      "from_lesson": "UIL_IN_07_04"
+    },
+    {
+      "chunk_en": "I went [to the exhibition] by myself",
+      "from_lesson": "UIL_IN_07_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Искусство вокруг нас» закончен! Дальше — «Сообщения»: косвенная речь и «He asked where I lived».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Искусство вокруг нас",
+    "kk": "Айналадағы өнер"
+  }
+}

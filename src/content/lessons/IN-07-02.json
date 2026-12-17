@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_07_02",
+  "lso_module": "IN-07",
+  "lso_lesson": "IN-07-02",
+  "level": "B1",
+  "lesson_number": 178,
+  "title_en": "It Was Made by Hand",
+  "objective_ru": "Вы научитесь рассказывать о том, как что-то сделано и когда: «The dombra is played with the fingers», «This carpet was made by hand», «The theatre was built in…», «It's made of felt».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The [dombra] is [played] [with the fingers]",
+      "slot_values": [
+        "dombra",
+        "kobyz",
+        "played",
+        "tuned",
+        "with the fingers",
+        "with a bow",
+        "before every concert"
+      ],
+      "semantic_note": "Present simple passive: am / is / are + past participle.",
+      "l1_interference": {
+        "ru": "'The dombra plays with fingers' — it IS played.",
+        "kk": "'Домбыра саусақпен тартылады' -> 'Dombra plays by fingers'. Model: The dombra is played with the fingers."
+      }
+    },
+    {
+      "chunk_en": "This [carpet] was [made] by hand",
+      "slot_values": [
+        "carpet",
+        "bag",
+        "felt picture",
+        "made",
+        "painted",
+        "sewn"
+      ]
+    },
+    {
+      "chunk_en": "It's made of [felt]",
+      "slot_values": [
+        "felt",
+        "wood",
+        "silver",
+        "leather",
+        "wool"
+      ],
+      "l1_interference": {
+        "ru": "'It's made from wood' (fine for changed materials); 'made by wood' — made OF wood; BY + person."
+      }
+    },
+    {
+      "chunk_en": "[The theatre] was built in [the 1940s]",
+      "slot_values": [
+        "The theatre",
+        "Our museum",
+        "The concert hall",
+        "the 1940s",
+        "1975",
+        "the last century"
+      ],
+      "semantic_note": "Only facts the student knows; invented places are fine."
+    },
+    {
+      "chunk_en": "It was [painted] by [my grandmother]",
+      "slot_values": [
+        "painted",
+        "made",
+        "given to me",
+        "my grandmother",
+        "a local artist",
+        "a friend"
+      ]
+    },
+    {
+      "chunk_en": "Where was it [made]?",
+      "slot_values": [
+        "made",
+        "bought",
+        "found",
+        "painted"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "felt"
+    },
+    {
+      "chunk_en": "embroidery"
+    },
+    {
+      "chunk_en": "a craftsperson"
+    },
+    {
+      "chunk_en": "handmade"
+    },
+    {
+      "chunk_en": "traditional"
+    },
+    {
+      "chunk_en": "a pattern"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "home",
+      "city"
+    ],
+    "fallback": {
+      "family": "Grandma Gulnar's old carpet",
+      "home": "a special object in the student's home",
+      "city": "an old building in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Objects and places with a story: the student describes a special handmade or old object at home (a carpet, a dombra, a painting, jewellery) and an old building in their town — what it's made of, who made it, when, how it's used. Facts about real buildings only if the student knows them; otherwise 'I think it was built…'. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie (video call): Dana, what's that on the wall behind you?",
+      "Dana: It's a tuskiiz — a wall carpet. It was made by hand by my grandmother.",
+      "Ellie: Wow! What's it made of?",
+      "Dana: It's made of felt and wool. It was given to me when I moved into the flat.",
+      "Ellie: And the instrument?",
+      "Dana: That's Madina's dombra. It's played with the fingers — she says it's tuned before every concert, but I think it's tuned every hour!"
+    ],
+    "context_ru": "Элли видит по видео тускииз на стене у Даны и спрашивает, что это.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a tuskiiz wall carpet made by a grandmother",
+    "felt and wool",
+    "a dombra tuned before a concert"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Our school] was built in [the 1970s]",
+      "from_lesson": "UIL_PI_09_02"
+    },
+    {
+      "chunk_en": "It will be [launched] [next month]",
+      "from_lesson": "UIL_PI_09_03"
+    },
+    {
+      "chunk_en": "There used to be [a cinema] here",
+      "from_lesson": "UIL_IN_01_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about the passive.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It's being repaired», «It has been restored»: пассив во всех временах.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Passive was introduced in Pre-Intermediate (present / past / will); here more verbs and natural use. Repairs: 'The dombra plays', 'made by wood', 'It was build', 'was maked'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Искусство вокруг нас",
+    "kk": "Айналадағы өнер"
+  }
+}

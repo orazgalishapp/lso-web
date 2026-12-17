@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_07_05",
+  "lso_module": "IN-07",
+  "lso_lesson": "IN-07-05",
+  "level": "B1",
+  "lesson_number": 181,
+  "title_en": "Enjoy Yourselves!",
+  "objective_ru": "Вы научитесь выбирать, куда пойти вечером, и говорить с местоимениями: «Is there anything on tonight?», «Let's go somewhere new», «Nobody wants to stay in», «I went by myself», «Enjoy yourselves!».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Is there anything on [tonight]?",
+      "slot_values": [
+        "tonight",
+        "this weekend",
+        "on Saturday"
+      ],
+      "l1_interference": {
+        "ru": "'Is there something interesting today?' — questions: anything; 'on' = happening."
+      }
+    },
+    {
+      "chunk_en": "Let's go somewhere [new]",
+      "slot_values": [
+        "new",
+        "quiet",
+        "outside",
+        "cheap"
+      ]
+    },
+    {
+      "chunk_en": "Nobody wants to [stay in]",
+      "slot_values": [
+        "stay in",
+        "go to the cinema again",
+        "drive"
+      ],
+      "l1_interference": {
+        "ru": "'Nobody doesn't want' — nobody is already negative: Nobody wants…"
+      }
+    },
+    {
+      "chunk_en": "I went [to the exhibition] by myself",
+      "slot_values": [
+        "to the exhibition",
+        "to the concert",
+        "to the cinema"
+      ],
+      "semantic_note": "by myself = alone. Reflexives: myself, yourself, himself, herself, ourselves, yourselves, themselves."
+    },
+    {
+      "chunk_en": "Enjoy yourselves!",
+      "l1_interference": {
+        "ru": "'Enjoy!' is fine; 'We enjoyed' needs an object: We enjoyed ourselves / We enjoyed the show.",
+        "kk": "'Жақсы демалдық' -> 'We enjoyed'. Model: We enjoyed ourselves."
+      }
+    },
+    {
+      "chunk_en": "Help yourself to [some tea]",
+      "slot_values": [
+        "some tea",
+        "the cake",
+        "anything in the fridge"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a stand-up show"
+    },
+    {
+      "chunk_en": "an open-air cinema"
+    },
+    {
+      "chunk_en": "a jazz bar"
+    },
+    {
+      "chunk_en": "a quiz night"
+    },
+    {
+      "chunk_en": "stay in"
+    },
+    {
+      "chunk_en": "go out"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "weekend": "the friends' free Saturday evening",
+      "interests": "what the student likes doing in the evening",
+      "city": "evenings out in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Choosing an evening out from 3–4 options Assel gives (a concert, a play, a stand-up show in English, a museum night, a quiz night) for a group with different tastes: the student asks, suggests, compares, rejects politely and agrees — like the speaking exam. Then the student talks about the last time they went out (or stayed in) and enjoyed themselves. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Is there anything on tonight? It's our first free Saturday in a month!",
+      "Dana: Let's go somewhere new. There's a stand-up show in English, or a jazz bar.",
+      "Sam: Nobody wants to sit in a bar on a warm evening. What about outside?",
+      "Madina: There's an open-air cinema in the park. I went by myself last week — it was lovely.",
+      "Aliya: Open-air cinema it is!",
+      "Saule (on the phone): Enjoy yourselves! And come for dinner tomorrow — help yourselves to anything!"
+    ],
+    "context_ru": "У друзей первая свободная суббота за месяц — куда пойти вечером?",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an open-air cinema in an Almaty park",
+    "a stand-up show in English",
+    "Sunday dinner at Dana's parents'"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd rather watch [a comedy]",
+      "from_lesson": "UIL_PI_03_05"
+    },
+    {
+      "chunk_en": "OK, let's go with [the escape room]",
+      "from_lesson": "UIL_IN_02_05"
+    },
+    {
+      "chunk_en": "For me, it has to be [my first teacher]",
+      "from_lesson": "UIL_IN_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about pronouns and suggestions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — пишем отзыв о концерте, фильме или книге.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Speaking lesson: Assel plays a friend with different tastes; R10 during the discussion, then at most 4 errors. Repairs: 'Is there something?', 'nobody doesn't', 'We enjoyed' without an object, 'I went alone myself', 'help you' (help yourself)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Искусство вокруг нас",
+    "kk": "Айналадағы өнер"
+  }
+}
