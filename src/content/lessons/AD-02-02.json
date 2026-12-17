@@ -1,0 +1,187 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_02_02",
+  "lso_module": "AD-02",
+  "lso_lesson": "AD-02-02",
+  "level": "C1",
+  "lesson_number": 269,
+  "title_en": "I Was Going to Call You",
+  "objective_ru": "Вы научитесь говорить о планах в прошлом, которые не сбылись или сбылись: «I was going to…, but…», «I was about to…, when…», «I knew I would…», «We were supposed to…», «By the time…, it had…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I was going to [call you], but [my phone died]",
+      "slot_values": [
+        "call you",
+        "watch it",
+        "finish the book",
+        "my phone died",
+        "I fell asleep",
+        "I got busy"
+      ],
+      "semantic_note": "Future in the past: a plan that didn't happen.",
+      "l1_interference": {
+        "ru": "'I wanted to call' is fine, but 'I was going to' = a real plan. Not 'I was going call'."
+      }
+    },
+    {
+      "chunk_en": "I was about to [leave] when [the phone rang]",
+      "slot_values": [
+        "leave",
+        "go to bed",
+        "press send",
+        "the phone rang",
+        "she walked in",
+        "the lights went out"
+      ]
+    },
+    {
+      "chunk_en": "I knew I would [never forget that day]",
+      "slot_values": [
+        "never forget that day",
+        "regret it",
+        "see her again"
+      ]
+    },
+    {
+      "chunk_en": "We were supposed to [meet at eight], but [the film started late]",
+      "slot_values": [
+        "meet at eight",
+        "film in the park",
+        "fly on Monday",
+        "the film started late",
+        "it rained",
+        "the flight was cancelled"
+      ]
+    },
+    {
+      "chunk_en": "By the time [I got to the cinema], [the film] had [already started]",
+      "slot_values": [
+        "I got to the cinema",
+        "we arrived",
+        "she called back",
+        "the film",
+        "everyone",
+        "the shop",
+        "already started",
+        "gone home",
+        "closed"
+      ]
+    },
+    {
+      "chunk_en": "Little did [she] know that [she would end up in the film]",
+      "slot_values": [
+        "she",
+        "he",
+        "I",
+        "she would end up in the film",
+        "it would change his life",
+        "I would write a book about it"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a twist"
+    },
+    {
+      "chunk_en": "a flashback"
+    },
+    {
+      "chunk_en": "the climax"
+    },
+    {
+      "chunk_en": "it turned out that"
+    },
+    {
+      "chunk_en": "eventually"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "weekend"
+    ],
+    "fallback": {
+      "interests": "a plan the student had that didn't work out (small and everyday)",
+      "weekend": "a weekend that went differently than planned"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Plans that changed: the student tells 2 short true or invented stories — a plan that didn't happen (I was going to…, but…) and a moment that was interrupted (I was about to… when…) — then retells a film scene (invented or the student's) with future in the past. Assel plays Ellie, who was supposed to meet Tom at the cinema and has a funny story. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Sorry! I was going to call you, but my phone died.",
+      "Tom: We were supposed to meet at eight! By the time you got here, the film had already started.",
+      "Ellie: I know. I was about to leave the school when the director walked in.",
+      "Tom: And?",
+      "Ellie: He asked me to be in a short film about teachers! Little did I know that I would end up on screen.",
+      "Tom: Wow. I knew you would be famous one day."
+    ],
+    "context_ru": "Элли опоздала в кино — её позвали сниматься в короткий фильм об учителях.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a cinema in Almaty",
+    "a short film about teachers",
+    "a phone that died at the worst moment"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd been [waiting] for [an hour] when [she finally called]",
+      "from_lesson": "UIL_UP_01_02"
+    },
+    {
+      "chunk_en": "Only later did I find out [that it was April Fool's Day]",
+      "from_lesson": "UIL_UP_07_06"
+    },
+    {
+      "chunk_en": "We'd just [arrived] when [it started to snow]",
+      "from_lesson": "UIL_UP_04_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about narrative tenses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — длинное и простое в рассказе: «We'd been walking for hours when…», «hang out», «skip school».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free. Repairs: 'I was going call', 'I was about leaving', 'I knew I will' (would), 'By the time I got, the film started' (had started), 'Little she knew'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Истории на экране и в книгах",
+    "kk": "Экран мен кітаптағы әңгімелер"
+  }
+}

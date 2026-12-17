@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_02_05",
+  "lso_module": "AD-02",
+  "lso_lesson": "AD-02-05",
+  "level": "C1",
+  "lesson_number": 272,
+  "title_en": "Judging by Their Faces",
+  "objective_ru": "Вы научитесь сравнивать два фото и строить догадки: «It looks as if…», «They could well be…», «I'd imagine…», «Judging by…», «It's hard to tell, but…», «The first photo conveys…, while the second…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It looks as if [they're filming a scene]",
+      "slot_values": [
+        "they're filming a scene",
+        "they've just finished a show",
+        "it's very early in the morning"
+      ]
+    },
+    {
+      "chunk_en": "[They] could well be [rehearsing]",
+      "slot_values": [
+        "They",
+        "She",
+        "The crew",
+        "rehearsing",
+        "waiting for the director",
+        "on a break"
+      ],
+      "semantic_note": "could well be = quite likely."
+    },
+    {
+      "chunk_en": "I'd imagine [it's quite stressful]",
+      "slot_values": [
+        "it's quite stressful",
+        "they've been there all night",
+        "it's freezing"
+      ]
+    },
+    {
+      "chunk_en": "Judging by [their faces], [they're enjoying it]",
+      "slot_values": [
+        "their faces",
+        "the clothes",
+        "the light",
+        "they're enjoying it",
+        "it's winter",
+        "it's late evening"
+      ]
+    },
+    {
+      "chunk_en": "It's hard to tell, but [it might be a festival]",
+      "slot_values": [
+        "it might be a festival",
+        "they could be students",
+        "it may be a rehearsal"
+      ]
+    },
+    {
+      "chunk_en": "The first photo conveys [excitement], while the second [feels calmer]",
+      "slot_values": [
+        "excitement",
+        "tension",
+        "joy",
+        "feels calmer",
+        "is more personal",
+        "shows hard work"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in the foreground"
+    },
+    {
+      "chunk_en": "in the background"
+    },
+    {
+      "chunk_en": "a film set"
+    },
+    {
+      "chunk_en": "behind the scenes"
+    },
+    {
+      "chunk_en": "an audience"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "which situation the student would prefer to be in"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Photo comparison: Assel describes two invented photos in words — (1) a film crew shooting a night scene on a snowy Almaty street; (2) a family watching a film together at home. The student compares them for about a minute and speculates (who, where, how they feel, what happened before), then answers: 'Which is the better way to enjoy a story?' Then Assel describes a second pair (an open-air cinema in summer; a person reading alone on a train). Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Look at this photo from my film day! What do you think?",
+      "Tom: It looks as if they're filming a scene at night.",
+      "Ellie: They were! And this one?",
+      "Tom: Judging by their faces, they're enjoying it. They could well be on a break.",
+      "Ellie: It was freezing.",
+      "Tom: I'd imagine. The first photo conveys excitement, while the second feels calmer — that's us at home!"
+    ],
+    "context_ru": "Элли показывает Тому фото со съёмок; Том строит догадки.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a night shoot on a snowy Almaty street",
+    "an open-air cinema in summer",
+    "a family film night"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "In the first photo, [she] seems [absolutely thrilled], whereas in the second [she looks exhausted]",
+      "from_lesson": "UIL_UP_01_05"
+    },
+    {
+      "chunk_en": "It's hard to say, but I'd guess [it's a TV studio]",
+      "from_lesson": "UIL_UP_01_05"
+    },
+    {
+      "chunk_en": "They're unlikely to [mind]",
+      "from_lesson": "UIL_UP_03_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about speculating and comparing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вы напишете рецензию на фильм или книгу (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free. Repairs: 'It looks like as if', 'They could well rehearse' (be rehearsing for now), 'Judging from their faces' (fine), 'I'd imagine that is stressful' (it's). Precise word: 'conveys' instead of 'shows'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Истории на экране и в книгах",
+    "kk": "Экран мен кітаптағы әңгімелер"
+  }
+}

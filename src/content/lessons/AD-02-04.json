@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_02_04",
+  "lso_module": "AD-02",
+  "lso_lesson": "AD-02-04",
+  "level": "C1",
+  "lesson_number": 271,
+  "title_en": "Unlike My Parents",
+  "objective_ru": "Вы научитесь сравнивать привычки — свои и чужие: «Unlike my parents, I…», «Like most people my age,…», «As a teacher, I…», «I binge-watched…», «There's nothing worth watching», «It's my guilty pleasure».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Unlike [my parents], I [never watch live TV]",
+      "slot_values": [
+        "my parents",
+        "my brother",
+        "most of my friends",
+        "never watch live TV",
+        "prefer books",
+        "watch everything on my phone"
+      ]
+    },
+    {
+      "chunk_en": "Like most people [my age], I [watch series on my phone]",
+      "slot_values": [
+        "my age",
+        "in my family",
+        "I know",
+        "watch series on my phone",
+        "listen to podcasts",
+        "don't have a TV"
+      ],
+      "l1_interference": {
+        "ru": "'As most people' — LIKE most people (similar to). 'As' = in the role of."
+      }
+    },
+    {
+      "chunk_en": "As [a teacher], I [think kids watch too much]",
+      "slot_values": [
+        "a teacher",
+        "a parent",
+        "a student",
+        "think kids watch too much",
+        "use videos in class",
+        "don't have time for TV"
+      ],
+      "semantic_note": "as = in the role of; like = similar to."
+    },
+    {
+      "chunk_en": "I binge-watched [the whole series] in [a weekend]",
+      "slot_values": [
+        "the whole series",
+        "two seasons",
+        "all the episodes",
+        "a weekend",
+        "two days",
+        "one night"
+      ]
+    },
+    {
+      "chunk_en": "There's nothing worth watching on [TV] these days",
+      "slot_values": [
+        "TV",
+        "the news",
+        "Friday nights"
+      ]
+    },
+    {
+      "chunk_en": "[Cooking shows] are my guilty pleasure",
+      "slot_values": [
+        "Cooking shows",
+        "Reality shows",
+        "Old cartoons"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "on demand"
+    },
+    {
+      "chunk_en": "a cliffhanger"
+    },
+    {
+      "chunk_en": "a spin-off"
+    },
+    {
+      "chunk_en": "prime time"
+    },
+    {
+      "chunk_en": "subtitles"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "family",
+      "profession"
+    ],
+    "fallback": {
+      "habits": "what and how the student watches",
+      "family": "how older people in the family watch TV",
+      "profession": "the student's role (as a…)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Screen habits: the student compares their viewing habits with their parents' or friends' (unlike / like / as), talks about binge-watching and a guilty pleasure, and gives an opinion on 'Is too much screen time bad for you?'. Assel plays Saule (a teacher), who watches TV the old way. No medical or psychology advice about screen time. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule: Unlike you young people, I still watch the news at nine.",
+      "Dana: Mum, like most people my age, I watch everything on my phone.",
+      "Saule: As a teacher, I think kids watch too much.",
+      "Dana: I binge-watched 'The Long Road' in a weekend. Guilty!",
+      "Saule: There's nothing worth watching on TV these days anyway.",
+      "Dana: Except Grandma's cooking show — that's your guilty pleasure!"
+    ],
+    "context_ru": "Сауле и Дана спорят о привычках: телевизор в девять или сериалы в телефоне.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the nine o'clock news",
+    "Grandma's cooking blog",
+    "a series watched in one weekend"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm not a big fan of [spicy food]",
+      "from_lesson": "UIL_UP_06_01"
+    },
+    {
+      "chunk_en": "I normally [cycle to work], but this week I'm [taking the bus]",
+      "from_lesson": "UIL_UP_00_02"
+    },
+    {
+      "chunk_en": "I'd rather [stay in] than [go to a party] tonight",
+      "from_lesson": "UIL_UP_02_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about comparing and habits.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — сравнение фото: «It looks as if…», «They could well be…», «Judging by…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free. Repairs: 'As most people', 'Like a teacher, I think' (= as), 'Unlike my parents, I am not watch', 'nothing worth to watch'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Истории на экране и в книгах",
+    "kk": "Экран мен кітаптағы әңгімелер"
+  }
+}

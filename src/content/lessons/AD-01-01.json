@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_01_01",
+  "lso_module": "AD-01",
+  "lso_lesson": "AD-01-01",
+  "level": "C1",
+  "lesson_number": 262,
+  "title_en": "It Brings Back Memories",
+  "objective_ru": "Вы научитесь говорить о воспоминаниях точными словами о чувствах: «I vividly remember…», «It brings back memories of…», «I was completely bewildered», «I felt overawed by…», «It seemed like a never-ending summer», «I feel nostalgic for…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I vividly remember [the smell of Grandma's kitchen]",
+      "slot_values": [
+        "the smell of Grandma's kitchen",
+        "my first day at school",
+        "the snow on our street"
+      ],
+      "l1_interference": {
+        "ru": "'I remember brightly' — I VIVIDLY remember.",
+        "kk": "'Анық есімде' -> 'clearly in my memory'. Model: I vividly remember…"
+      }
+    },
+    {
+      "chunk_en": "[This song] brings back memories of [summers in the village]",
+      "slot_values": [
+        "This song",
+        "The smell of baursaks",
+        "This photo",
+        "summers in the village",
+        "my school years",
+        "our old flat"
+      ]
+    },
+    {
+      "chunk_en": "I was completely bewildered by [the big city]",
+      "slot_values": [
+        "the big city",
+        "the new school",
+        "all the noise"
+      ],
+      "semantic_note": "bewildered = confused and a bit lost; overawed = so impressed that you feel small."
+    },
+    {
+      "chunk_en": "I felt overawed by [the mountains]",
+      "slot_values": [
+        "the mountains",
+        "my grandfather's stories",
+        "the huge stadium"
+      ]
+    },
+    {
+      "chunk_en": "It seemed like a never-ending [summer]",
+      "slot_values": [
+        "summer",
+        "winter",
+        "journey"
+      ]
+    },
+    {
+      "chunk_en": "I feel nostalgic for [the days when we played outside till dark]",
+      "slot_values": [
+        "the days when we played outside till dark",
+        "my old school",
+        "Grandma's house"
+      ],
+      "l1_interference": {
+        "ru": "'I feel nostalgic about' is fine; 'I nostalgic' — I FEEL nostalgic."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "misremember"
+    },
+    {
+      "chunk_en": "underestimate"
+    },
+    {
+      "chunk_en": "a vague memory"
+    },
+    {
+      "chunk_en": "a happy-go-lucky child"
+    },
+    {
+      "chunk_en": "a lifelong friend"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "family": "a happy family memory (invented if the student prefers)",
+      "city": "the place where the student grew up",
+      "home": "a room or house the student remembers"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Memories: the student describes 2–3 childhood memories — a place, a smell or song that brings them back, a moment they felt bewildered or overawed — and says what they feel nostalgic for. Assel plays Sam, who is collecting memories for his second book, and asks follow-up questions ('What exactly did it smell like?'). The student may invent. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: For my new book I'm collecting memories. Grandma Gulnar, what do you vividly remember?",
+      "Gulnar: The smell of my mother's kitchen. Baursaks on Fridays.",
+      "Sam: Does that smell still bring back memories?",
+      "Gulnar: Every time! And the summers — it seemed like a never-ending summer in the village.",
+      "Sam: I was completely bewildered by Almaty when I first came. And I felt overawed by the mountains.",
+      "Gulnar: Now you're nostalgic for Manchester, I suppose? Ha!"
+    ],
+    "context_ru": "Сэм собирает воспоминания для второй книги; бабушка Гульнар рассказывает о детстве.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "baursaks on Fridays",
+    "summers in a village near Shymkent",
+    "the mountains above Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It was a turning point in my life",
+      "from_lesson": "UIL_UP_00_03"
+    },
+    {
+      "chunk_en": "We would [spend hours] [filming silly videos]",
+      "from_lesson": "UIL_UP_01_04"
+    },
+    {
+      "chunk_en": "I can't help [laughing] when [I see our old photos]",
+      "from_lesson": "UIL_UP_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from Upper-Intermediate: past habits, feelings words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — привычки милые и раздражающие: «He'll sit there for hours», «She's forever losing her keys».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect. Repairs: 'I remember brightly', 'it brings me memories', 'I was bewildering' (-ed for feelings), 'never-ended summer'. Precise word: offer 'vivid' instead of 'very clear', 'overawed' instead of 'very impressed'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Память и истоки",
+    "kk": "Жад және тамырлар"
+  }
+}

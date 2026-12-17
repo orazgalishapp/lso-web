@@ -1,0 +1,202 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_02_03",
+  "lso_module": "AD-02",
+  "lso_lesson": "AD-02-03",
+  "level": "C1",
+  "lesson_number": 270,
+  "title_en": "We'd Been Walking for Hours",
+  "objective_ru": "Вы научитесь строить живой рассказ: длительные и простые времена, «We'd been walking for hours when…», «She was standing by the window, watching…» и разговорные сочетания: «hang out with», «skip school», «get kicked out of».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We'd been [walking] for [hours] when [we saw the lights]",
+      "slot_values": [
+        "walking",
+        "driving",
+        "filming",
+        "hours",
+        "ages",
+        "most of the day",
+        "we saw the lights",
+        "the car broke down",
+        "it started to snow"
+      ]
+    },
+    {
+      "chunk_en": "[She] was standing [by the window], [watching the rain]",
+      "slot_values": [
+        "She",
+        "He",
+        "Grandma",
+        "by the window",
+        "at the door",
+        "on the balcony",
+        "watching the rain",
+        "waiting for news",
+        "humming a song"
+      ],
+      "semantic_note": "Continuous + -ing clause sets the scene."
+    },
+    {
+      "chunk_en": "[He] had already [left] by the time [we got there]",
+      "slot_values": [
+        "He",
+        "The bus",
+        "Everyone",
+        "left",
+        "gone",
+        "finished",
+        "we got there",
+        "I woke up",
+        "the police arrived"
+      ]
+    },
+    {
+      "chunk_en": "I used to hang out with [my cousins] [every summer]",
+      "slot_values": [
+        "my cousins",
+        "the kids next door",
+        "my best friend",
+        "every summer",
+        "after school",
+        "at weekends"
+      ]
+    },
+    {
+      "chunk_en": "[They] skipped [school] to [watch the match]",
+      "slot_values": [
+        "They",
+        "We",
+        "He",
+        "school",
+        "class",
+        "practice",
+        "watch the match",
+        "go to the river",
+        "see the film"
+      ],
+      "l1_interference": {
+        "ru": "'missed school on purpose' — skipped school (informal)."
+      }
+    },
+    {
+      "chunk_en": "[He] got kicked out of [the band] for [always being late]",
+      "slot_values": [
+        "He",
+        "She",
+        "My cousin",
+        "the band",
+        "the team",
+        "class",
+        "always being late",
+        "arguing",
+        "talking"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "sneak out"
+    },
+    {
+      "chunk_en": "get away with it"
+    },
+    {
+      "chunk_en": "out of the blue"
+    },
+    {
+      "chunk_en": "all of a sudden"
+    },
+    {
+      "chunk_en": "in the nick of time"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city"
+    ],
+    "fallback": {
+      "family": "a funny story about the student's teenage years (or an invented one)",
+      "city": "where the student hung out as a teenager"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Storytelling: the student tells a story from their teenage years (true or invented, harmless) — setting the scene with continuous forms, background with had been -ing, the main events with past simple, and a twist. Assel plays Erik, who has a story about skipping school and getting caught. Nothing dangerous or illegal is celebrated; Assel keeps it light. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: When I was fifteen, we skipped school to watch the match.",
+      "Dana: Erik! Did you get away with it?",
+      "Erik: We'd been walking for hours when we saw my mum's car.",
+      "Dana: No!",
+      "Erik: She was standing by the bus stop, watching us. By the time we got home, she had already called the school.",
+      "Dana: Classic. And then?"
+    ],
+    "context_ru": "Ерик рассказывает Дане, как в 15 лет прогулял школу ради матча и попался маме.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a football match in Ust-Kamenogorsk",
+    "a bus stop and mum's car",
+    "summers with cousins"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I was [living in a dorm] when [I first met Madina]",
+      "from_lesson": "UIL_UP_00_04"
+    },
+    {
+      "chunk_en": "Suddenly, [the lights went out]",
+      "from_lesson": "UIL_UP_07_06"
+    },
+    {
+      "chunk_en": "[He] always got away with [it]",
+      "from_lesson": "UIL_UP_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about narrative tenses and phrasal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — сериалы и ТВ: «Unlike my parents, I…», «Like most people…», «binge-watch».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free. Repairs: 'We were walking for hours when' (had been), 'She stood watching' (fine — but show continuous for the scene), 'had already leave', 'hang out to', 'skipped from school', 'got kicked from'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Истории на экране и в книгах",
+    "kk": "Экран мен кітаптағы әңгімелер"
+  }
+}

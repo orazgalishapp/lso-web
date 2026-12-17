@@ -1,0 +1,187 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_01_03",
+  "lso_module": "AD-01",
+  "lso_lesson": "AD-01-03",
+  "level": "C1",
+  "lesson_number": 264,
+  "title_en": "Where Words Come From",
+  "objective_ru": "Вы научитесь говорить о том, откуда берутся слова и как меняется язык: «The word … comes from…», «It was borrowed from…», «It was coined in…», «It's caught on», «It's fallen out of use», «It means something slightly different in…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The word [algebra] comes from [Arabic]",
+      "slot_values": [
+        "algebra",
+        "kiosk",
+        "yurt",
+        "Arabic",
+        "Turkish",
+        "Turkic languages"
+      ],
+      "semantic_note": "Only use well-known, safe examples; if unsure, say 'I think' — never invent etymology as fact."
+    },
+    {
+      "chunk_en": "[Kazakh] has borrowed [a lot of words] from [Russian]",
+      "slot_values": [
+        "Kazakh",
+        "English",
+        "Russian",
+        "a lot of words",
+        "some technical words",
+        "words for food",
+        "Russian",
+        "French",
+        "English"
+      ]
+    },
+    {
+      "chunk_en": "The word [selfie] was coined [quite recently]",
+      "slot_values": [
+        "selfie",
+        "podcast",
+        "emoji",
+        "quite recently",
+        "in the 2000s",
+        "by internet users"
+      ]
+    },
+    {
+      "chunk_en": "[This word] has really caught on among [young people]",
+      "slot_values": [
+        "This word",
+        "The phrase",
+        "This slang",
+        "young people",
+        "bloggers",
+        "my students"
+      ],
+      "l1_interference": {
+        "ru": "'caught on' ≠ 'caught'. It means: became popular."
+      }
+    },
+    {
+      "chunk_en": "[That expression] has fallen out of use",
+      "slot_values": [
+        "That expression",
+        "This old word",
+        "My grandma's favourite phrase"
+      ]
+    },
+    {
+      "chunk_en": "It means something slightly different in [British English]",
+      "slot_values": [
+        "British English",
+        "Kazakh",
+        "Russian"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a loanword"
+    },
+    {
+      "chunk_en": "slang"
+    },
+    {
+      "chunk_en": "a dialect"
+    },
+    {
+      "chunk_en": "an abbreviation"
+    },
+    {
+      "chunk_en": "evolve"
+    },
+    {
+      "chunk_en": "coin a word"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "languages",
+      "family"
+    ],
+    "fallback": {
+      "languages": "the languages the student speaks",
+      "family": "a word or phrase older people in the family use"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Words and their history: the student talks about words in their languages — borrowed words, new words that caught on, old words their grandparents use that have fallen out of use, false friends between English and Russian / Kazakh. Assel plays Sam, writing a chapter about language. Assel never states an etymology as fact unless it is very well known; otherwise she says 'I believe' or asks the student. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: For my book I'm writing about words. Did you know 'algebra' comes from Arabic?",
+      "Aliya: Yes! And Kazakh has borrowed a lot of words from Russian — and now from English.",
+      "Sam: Like what?",
+      "Aliya: 'Kontent', 'brend'... 'Selfie' was coined quite recently and it's really caught on.",
+      "Sam: And old words?",
+      "Aliya: Grandma uses words that have fallen out of use. Even I don't know them!"
+    ],
+    "context_ru": "Сэм пишет главу о словах; Алия рассказывает, как казахский заимствует слова.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Kazakh words borrowed from Russian and English",
+    "Grandma's old words",
+    "a podcast about language"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Have you heard? [Aliya's podcast] has [won a prize]!",
+      "from_lesson": "UIL_UP_00_04"
+    },
+    {
+      "chunk_en": "Legend has it that [a snow leopard lives in the old tunnel]",
+      "from_lesson": "UIL_UP_07_03"
+    },
+    {
+      "chunk_en": "[Winking] means something different in [the UK]",
+      "from_lesson": "UIL_UP_03_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about vocabulary and present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — фразовые глаголы уровня C1: «I came across an old photo», «Look it up», «It's been passed down».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect. Repairs: 'The word comes of', 'borrowed it from' / 'borrowed to' (borrow FROM), 'it caught' (caught ON), 'fell out from use'. Never invent etymologies."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Память и истоки",
+    "kk": "Жад және тамырлар"
+  }
+}

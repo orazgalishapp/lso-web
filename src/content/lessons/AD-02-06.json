@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_02_06",
+  "lso_module": "AD-02",
+  "lso_lesson": "AD-02-06",
+  "level": "C1",
+  "lesson_number": 273,
+  "title_en": "Well Worth Watching",
+  "objective_ru": "Вы напишете рецензию на фильм, сериал или книгу (16–20 предложений): «… is a moving drama set in…», «The story centres on…», «What makes it stand out is…», «If I had one criticism, it would be that…», «It's well worth watching», «I'd recommend it to anyone who…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The Long Road] is a [moving] [drama] set in [1990s Almaty]",
+      "slot_values": [
+        "The Long Road",
+        "This film",
+        "The book",
+        "moving",
+        "gripping",
+        "light-hearted",
+        "drama",
+        "comedy",
+        "thriller",
+        "1990s Almaty",
+        "a small village",
+        "the near future"
+      ]
+    },
+    {
+      "chunk_en": "The story centres on [a young musician who leaves home]",
+      "slot_values": [
+        "a young musician who leaves home",
+        "two sisters",
+        "a family running a café"
+      ],
+      "l1_interference": {
+        "ru": "'centres around' is also used; avoid 'is about about'."
+      }
+    },
+    {
+      "chunk_en": "What makes it stand out is [the acting]",
+      "slot_values": [
+        "the acting",
+        "the music",
+        "the way it's filmed",
+        "the dialogue"
+      ]
+    },
+    {
+      "chunk_en": "If I had one criticism, it would be that [it's a bit too long]",
+      "slot_values": [
+        "it's a bit too long",
+        "the ending is rushed",
+        "some characters are flat"
+      ]
+    },
+    {
+      "chunk_en": "It's well worth [watching]",
+      "slot_values": [
+        "watching",
+        "reading",
+        "a look"
+      ]
+    },
+    {
+      "chunk_en": "I'd recommend it to anyone who [enjoys slow, thoughtful stories]",
+      "slot_values": [
+        "enjoys slow, thoughtful stories",
+        "grew up in the 90s",
+        "loves music"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the cast"
+    },
+    {
+      "chunk_en": "the soundtrack"
+    },
+    {
+      "chunk_en": "a gripping plot"
+    },
+    {
+      "chunk_en": "fall flat"
+    },
+    {
+      "chunk_en": "keep you on the edge of your seat"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "a film, series or book the student knows — or the invented series 'The Long Road'"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a review (16–20 sentences) for Aliya's news site of a film, series or book — their own choice, or the invented series 'The Long Road' (Assel gives 4–5 invented facts about it if needed): introduction (genre, setting), what it centres on (no spoilers), 2 strengths, one criticism, recommendation. Assel gives at most 3 corrections and one style note (no plot retelling; varied adjectives), then the student writes the final version. Assel adds no facts about real titles. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Our site needs a review of 'The Long Road'. Will you write it, Zarina?",
+      "Zarina: Happily! 'The Long Road is a moving drama set in 1990s Almaty.'",
+      "Aliya: What's it about — no spoilers!",
+      "Zarina: 'The story centres on a young musician who leaves home. What makes it stand out is the music.'",
+      "Aliya: Any criticism?",
+      "Zarina: 'If I had one criticism, it would be that it's a bit too long. But it's well worth watching.'"
+    ],
+    "context_ru": "Зарина пишет для сайта Алии рецензию на выдуманный сериал «The Long Road».",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a series set in 1990s Almaty",
+    "a review for a news website",
+    "a young musician from a small town"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Today I'd like to talk about [fake news]",
+      "from_lesson": "UIL_UP_07_05"
+    },
+    {
+      "chunk_en": "I'd choose [the mountain tour] because [it's more active]",
+      "from_lesson": "UIL_UP_04_05"
+    },
+    {
+      "chunk_en": "On balance, I'd go for [the lake tour]",
+      "from_lesson": "UIL_UP_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: narrative tenses, compound adjectives, comparing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — повторение блоков 1–2.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stories on screen and in books: films, series and books in the lesson are invented (Sam's book, Zarina's favourite series 'The Long Road'). If the student names a real film or book, Assel asks about it and never adds plot facts, quotes or names of actors; no long spoilers. Keep content suitable for all ages: no detailed violent or sexual scenes. Never suggest where to download or stream things for free. Writing: 16–20 sentences, at most 3 corrections plus one style note, then a final version. Repairs: 'a drama setting in', 'The story centres about', 'What makes it stands out', 'worth to watch', retelling the whole plot."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Истории на экране и в книгах",
+    "kk": "Экран мен кітаптағы әңгімелер"
+  }
+}

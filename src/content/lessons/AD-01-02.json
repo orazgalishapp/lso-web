@@ -1,0 +1,190 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_01_02",
+  "lso_module": "AD-01",
+  "lso_lesson": "AD-01-02",
+  "level": "C1",
+  "lesson_number": 263,
+  "title_en": "He'll Sit There for Hours",
+  "objective_ru": "Вы научитесь естественно описывать привычки: «He'll sit there for hours…», «She would always…» (в прошлом), «He's forever losing his keys» (раздражает), «She keeps interrupting», «I tend to…», «As a rule,…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[My dad] will [sit there for hours] [fixing things]",
+      "slot_values": [
+        "My dad",
+        "Grandma",
+        "My brother",
+        "sit there for hours",
+        "spend all evening",
+        "talk for ages",
+        "fixing things",
+        "watching football",
+        "on the phone"
+      ],
+      "semantic_note": "will + verb = a typical present habit (not the future).",
+      "l1_interference": {
+        "ru": "Students hear 'will' as future only. Show: 'He'll sit there for hours' = he often does it."
+      }
+    },
+    {
+      "chunk_en": "[Grandma] would always [hum while she cooked]",
+      "slot_values": [
+        "Grandma",
+        "My mum",
+        "Our teacher",
+        "hum while she cooked",
+        "wake us up with music",
+        "tell us off for being late"
+      ]
+    },
+    {
+      "chunk_en": "[He]'s forever [losing his keys]",
+      "slot_values": [
+        "He",
+        "My sister",
+        "Timur",
+        "losing his keys",
+        "borrowing my charger",
+        "changing his plans"
+      ],
+      "semantic_note": "be forever / always + -ing = an annoying habit.",
+      "l1_interference": {
+        "ru": "'He always loses' is neutral; 'He's always losing' shows irritation."
+      }
+    },
+    {
+      "chunk_en": "[She] keeps [interrupting me]",
+      "slot_values": [
+        "She",
+        "My phone",
+        "The neighbour",
+        "interrupting me",
+        "ringing",
+        "playing loud music"
+      ]
+    },
+    {
+      "chunk_en": "I tend to [leave things till the last minute]",
+      "slot_values": [
+        "leave things till the last minute",
+        "overthink things",
+        "get up early at weekends"
+      ]
+    },
+    {
+      "chunk_en": "As a rule, I [don't check emails after eight]",
+      "slot_values": [
+        "don't check emails after eight",
+        "walk to work",
+        "call my parents on Sundays"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a creature of habit"
+    },
+    {
+      "chunk_en": "a quirk"
+    },
+    {
+      "chunk_en": "a pet hate"
+    },
+    {
+      "chunk_en": "out of habit"
+    },
+    {
+      "chunk_en": "break a habit"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits",
+      "routine"
+    ],
+    "fallback": {
+      "family": "habits of someone in the student's family",
+      "habits": "the student's own habits, good and bad",
+      "routine": "the student's daily routine"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Habits: the student describes habits of 2 people they know (or invented people) — a lovable one with will / would, an annoying one with 'forever / keeps' — and 2 of their own with tend to / as a rule. Assel plays Zarina, who is getting used to Timur's habits, and reacts with humour. Keep it kind: no mocking of real people's health or looks. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: Timur will sit there for hours fixing his bike. He forgets to eat!",
+      "Dana: That's Dad! Dad would always do the same when we were kids.",
+      "Zarina: And he's forever losing his keys.",
+      "Dana: Ha! And his phone keeps ringing during dinner, right?",
+      "Zarina: Exactly. I tend to plan everything, he tends to improvise.",
+      "Dana: As a rule, opposites get on well."
+    ],
+    "context_ru": "Зарина и Дана смеются над привычками Тимура — и вспоминают, что у папы такие же.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "fixing a bike on the balcony",
+    "Grandma humming while making baursaks",
+    "keys lost before work in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "My [grandma] would always [tell us stories] before bed",
+      "from_lesson": "UIL_UP_01_04"
+    },
+    {
+      "chunk_en": "I'm constantly [checking my phone] — it drives me mad",
+      "from_lesson": "UIL_UP_00_02"
+    },
+    {
+      "chunk_en": "[He] nags me about [tidying up]",
+      "from_lesson": "UIL_UP_05_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about habits: would, used to, always + -ing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — откуда берутся английские и казахские слова: «It was coined in…», «It's borrowed from…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect. Repairs: 'He will sit' heard as future (explain), 'She would always to hum', 'He's forever lose', 'keeps to interrupt', 'I tend leaving'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Память и истоки",
+    "kk": "Жад және тамырлар"
+  }
+}

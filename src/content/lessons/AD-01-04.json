@@ -1,0 +1,187 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_01_04",
+  "lso_module": "AD-01",
+  "lso_lesson": "AD-01-04",
+  "level": "C1",
+  "lesson_number": 265,
+  "title_en": "Passed Down Through Generations",
+  "objective_ru": "Вы научитесь сложным фразовым глаголам, в том числе в пассиве и с инфинитивом: «I came across…», «Look it up», «I take after…», «It's been passed down…», «I was brought up by…», «The tradition seems to have died out».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I came across [an old photo] in [Grandma's drawer]",
+      "slot_values": [
+        "an old photo",
+        "a letter",
+        "my dad's diary",
+        "Grandma's drawer",
+        "a box in the attic",
+        "an old book"
+      ],
+      "semantic_note": "Type 3/4: come across sth — the object goes AFTER the particle."
+    },
+    {
+      "chunk_en": "If you don't know [a word], look it up",
+      "slot_values": [
+        "a word",
+        "the date",
+        "the recipe"
+      ],
+      "semantic_note": "Separable: look it up (pronoun between).",
+      "l1_interference": {
+        "ru": "'look up it' — look IT up.",
+        "kk": "Pronoun goes in the middle: look it up, not look up it."
+      }
+    },
+    {
+      "chunk_en": "I take after my [grandfather]",
+      "slot_values": [
+        "grandfather",
+        "mum",
+        "aunt"
+      ],
+      "l1_interference": {
+        "ru": "'I look like my grandfather in character' — I TAKE AFTER my grandfather."
+      }
+    },
+    {
+      "chunk_en": "[This recipe] has been passed down from [generation to generation]",
+      "slot_values": [
+        "This recipe",
+        "This dombra",
+        "This story",
+        "generation to generation",
+        "my great-grandmother",
+        "father to son"
+      ],
+      "semantic_note": "Phrasal verb in the passive: has been passed down."
+    },
+    {
+      "chunk_en": "I was brought up by [my grandparents] in [Shymkent]",
+      "slot_values": [
+        "my grandparents",
+        "my parents",
+        "my mum",
+        "Shymkent",
+        "a small town",
+        "the city"
+      ]
+    },
+    {
+      "chunk_en": "[That tradition] seems to have died out",
+      "slot_values": [
+        "That tradition",
+        "The custom",
+        "This game"
+      ],
+      "semantic_note": "Infinitive form: seems to have died out = it probably stopped in the past."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "carry on"
+    },
+    {
+      "chunk_en": "hand down"
+    },
+    {
+      "chunk_en": "pass on"
+    },
+    {
+      "chunk_en": "grow up"
+    },
+    {
+      "chunk_en": "die out"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city",
+      "family_members"
+    ],
+    "fallback": {
+      "family": "a family object or recipe (real or invented)",
+      "city": "where the student grew up",
+      "family_members": "the relative the student takes after"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Family heirlooms and traditions: the student talks about something passed down in their family (a recipe, an object, a story — invented if they prefer), who they take after, who brought them up (only if they want) and a tradition that seems to have died out. Assel plays Dana, who just came across an old photo at Grandma's. Never ask about relatives who died. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Look what I came across in Grandma's drawer — a photo from 1972!",
+      "Gulnar: That's my father. You take after him, you know.",
+      "Dana: And this dombra? Has it been passed down from generation to generation?",
+      "Gulnar: From my grandfather. I was brought up by my grandparents, you know.",
+      "Dana: What's this game in the photo?",
+      "Gulnar: Asyk. Sadly, it seems to have died out in the cities."
+    ],
+    "context_ru": "Дана находит старое фото у бабушки; Гульнар рассказывает о домбре и о детстве.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dombra passed down from a great-grandfather",
+    "a photo from 1972",
+    "playing asyk"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[She] turned down [an interview]",
+      "from_lesson": "UIL_UP_01_03"
+    },
+    {
+      "chunk_en": "[Grandma] is bound to [offer you more food]",
+      "from_lesson": "UIL_UP_03_03"
+    },
+    {
+      "chunk_en": "[He] is believed to be [the best coach in the city]",
+      "from_lesson": "UIL_UP_06_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about phrasal verbs and the passive.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — дискуссия: как отвечать, когда с вами не согласны.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Memories and family roots: memories can be painful — never push; the student may pick a happy memory or invent one; never ask about relatives who have died, illness, divorce or hard times; if grief comes up, say a short kind sentence and gently move on (no therapy, no advice). No judgements about ethnicity, religion or which language is 'better'; Kazakh, Russian and English words are all treated with respect. Repairs: 'look up it', 'I take after to my grandfather', 'was passed down by generation', 'seems to die out' about the past (seems to HAVE died out), 'I was grown up'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Память и истоки",
+    "kk": "Жад және тамырлар"
+  }
+}
