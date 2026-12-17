@@ -1,0 +1,160 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_09_03",
+  "lso_module": "AD-09",
+  "lso_lesson": "AD-09-03",
+  "level": "C1",
+  "lesson_number": 316,
+  "title_en": "I'd Take That with a Pinch of Salt",
+  "objective_ru": "Вы научитесь критически проверять утверждения: «Where's the evidence for that?», «That's a sweeping generalisation», «It doesn't stand up to scrutiny», «That's a coincidence, not proof», «Who benefits if people believe it?», «I'd take that with a pinch of salt».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where's the evidence for that?",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "That's a sweeping generalisation",
+      "slot_values": [],
+      "semantic_note": "= a statement about everyone based on a few cases."
+    },
+    {
+      "chunk_en": "[The claim] doesn't stand up to scrutiny",
+      "slot_values": [
+        "The claim",
+        "The story",
+        "That argument"
+      ]
+    },
+    {
+      "chunk_en": "That's a coincidence, not proof",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "Who benefits if people believe [this]?",
+      "slot_values": [
+        "this",
+        "the story",
+        "the advert"
+      ]
+    },
+    {
+      "chunk_en": "I'd take [that] with a pinch of salt",
+      "slot_values": [
+        "that",
+        "anything on that site",
+        "his stories"
+      ],
+      "l1_interference": {
+        "ru": "'with a grain of salt' (US) / 'with a pinch of salt' (UK) — both fine."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a reliable source"
+    },
+    {
+      "chunk_en": "biased"
+    },
+    {
+      "chunk_en": "misleading"
+    },
+    {
+      "chunk_en": "fact-check"
+    },
+    {
+      "chunk_en": "a hoax"
+    },
+    {
+      "chunk_en": "go viral"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "habits"
+    ],
+    "fallback": {
+      "interests": "where the student gets news",
+      "habits": "how the student checks information"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Thinking critically: Assel plays Erlan, who forwards invented, harmless 'amazing facts' from a family chat (a lake that glows every full moon; a shop that only opens when it rains; 'all young people hate reading'). The student questions each politely with the phrases, explains how they'd check it, and talks about why people believe stories like this (as a phenomenon). Assel never presents any real conspiracy theory and avoids health and politics. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erlan: Look what Uncle sent: a lake near Almaty glows every full moon!",
+      "Dana: Dad, where's the evidence for that?",
+      "Erlan: There's a video. And it says all young people hate reading.",
+      "Dana: That's a sweeping generalisation. And the video doesn't stand up to scrutiny — look at the shadows.",
+      "Erlan: But the lake glowed twice when I was there!",
+      "Dana: That's a coincidence, not proof. I'd take it with a pinch of salt."
+    ],
+    "context_ru": "Ерлан пересылает «удивительные факты» из семейного чата; Дана проверяет их.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a family group chat",
+    "a 'glowing lake' video",
+    "an uncle who forwards everything"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "There's no evidence that [it ever happened]",
+      "from_lesson": "UIL_UP_07_03"
+    },
+    {
+      "chunk_en": "It turned out that [it was a big cat]",
+      "from_lesson": "UIL_UP_07_03"
+    },
+    {
+      "chunk_en": "[He]'s very [gullible] — he believes [everything]",
+      "from_lesson": "UIL_UP_07_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about doubt and evidence.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — причастные обороты: «Not knowing what to say…», «Having heard the rumour…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'Where is the evidence of that' (for — both heard; prefer 'for'), 'sweeping generalization' (US spelling fine), 'doesn't stand scrutiny' (up to), 'take it with a salt'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Слухи и доверие",
+    "kk": "Өсек және сенім"
+  }
+}

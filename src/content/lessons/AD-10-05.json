@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_10_05",
+  "lso_module": "AD-10",
+  "lso_lesson": "AD-10-05",
+  "level": "C1",
+  "lesson_number": 324,
+  "title_en": "Or Rather…",
+  "objective_ru": "Вы научитесь в выступлении перефразировать, поправлять себя и не повторяться: «What I mean is…», «To put it more simply,…», «…, or rather,…», «Sorry, let me rephrase that», «That is to say,…», «the former / the latter».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What I mean is, [sleep is part of learning]",
+      "slot_values": [
+        "sleep is part of learning",
+        "timing matters more than hours",
+        "small changes add up"
+      ]
+    },
+    {
+      "chunk_en": "To put it more simply, [tired brains learn less]",
+      "slot_values": [
+        "tired brains learn less",
+        "earlier phones off, better mornings",
+        "we need more data"
+      ]
+    },
+    {
+      "chunk_en": "Most teenagers, or rather [about two thirds of our group], [slept less than seven hours]",
+      "slot_values": [
+        "about two thirds of our group",
+        "most of the boys",
+        "nearly everyone over sixteen",
+        "slept less than seven hours",
+        "used phones in bed",
+        "felt tired at school"
+      ],
+      "semantic_note": "Correcting yourself: or rather, I should say, well, actually."
+    },
+    {
+      "chunk_en": "Sorry, let me rephrase that",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "That is to say, [the results are only a start]",
+      "slot_values": [
+        "the results are only a start",
+        "we can't be sure yet",
+        "more research is needed"
+      ]
+    },
+    {
+      "chunk_en": "We compared [phones] and [books] — the former [kept students awake], the latter [didn't]",
+      "slot_values": [
+        "phones",
+        "early starts",
+        "coffee",
+        "books",
+        "late starts",
+        "tea",
+        "kept students awake",
+        "made them tired",
+        "affected sleep",
+        "didn't",
+        "helped",
+        "had little effect"
+      ],
+      "semantic_note": "Avoiding repetition: the former / the latter, do so, one / ones, this."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "clarify"
+    },
+    {
+      "chunk_en": "in plain terms"
+    },
+    {
+      "chunk_en": "what I'm getting at"
+    },
+    {
+      "chunk_en": "to rephrase"
+    },
+    {
+      "chunk_en": "do so"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "a topic from the student's work or study",
+      "interests": "a topic the student knows a lot about"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Presentation: the student gives a 2–3 minute talk explaining something they know well (from work, study or a hobby) to non-experts — at least 2 rephrasings, 1 self-correction with 'or rather', and the former / the latter. Assel plays Madina, rehearsing the results of her invented sleep study for parents at a school, then asks the student 2 'I don't understand' questions so they must rephrase. No health advice. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: 'Most teenagers, or rather about two thirds of our group, slept less than seven hours.'",
+      "Saule: Too technical for parents, I think.",
+      "Madina: 'Sorry, let me rephrase that. To put it more simply, tired brains learn less.'",
+      "Saule: Better!",
+      "Madina: 'We compared phones and books — the former kept students awake, the latter didn't. That is to say, the results are only a start.'",
+      "Saule: Perfect. What I mean is — parents will understand that."
+    ],
+    "context_ru": "Мадина репетирует перед Сауле, как рассказать родителям о результатах исследования сна.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a parents' evening at an Almaty school",
+    "phones and books at bedtime",
+    "two thirds of a group of forty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "As I mentioned earlier, [listening is the key]",
+      "from_lesson": "UIL_AD_05_05"
+    },
+    {
+      "chunk_en": "That brings me to my final point: [always end with a plan]",
+      "from_lesson": "UIL_AD_05_05"
+    },
+    {
+      "chunk_en": "In other words, [small actions add up]",
+      "from_lesson": "UIL_UP_08_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about presentations.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — последний письменный урок уровня: эссе (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'What I mean that', 'To say more simply', 'or better' (or rather), 'the first … the second' (fine) / the former … the latter, repeating the same noun three times."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Наука и вечные вопросы",
+    "kk": "Ғылым және мәңгілік сұрақтар"
+  }
+}

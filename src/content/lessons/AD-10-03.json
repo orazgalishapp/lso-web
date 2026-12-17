@@ -1,0 +1,172 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_10_03",
+  "lso_module": "AD-10",
+  "lso_lesson": "AD-10-03",
+  "level": "C1",
+  "lesson_number": 322,
+  "title_en": "Which Explains Why…",
+  "objective_ru": "Вы научитесь сложным придаточным: «…, which explains why…» (о целом предложении), «a scientist whose work…», «a system whereby…», «the extent to which…», «Whoever invented this…», «Whatever happens,…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[She stayed up all night], which explains why [she's so tired]",
+      "slot_values": [
+        "She stayed up all night",
+        "The app crashed",
+        "He's a night owl",
+        "she's so tired",
+        "nobody got the results",
+        "he never answers before ten"
+      ],
+      "semantic_note": "which refers to the whole previous clause (comma!).",
+      "l1_interference": {
+        "ru": "'…, what explains' — …, WHICH explains."
+      }
+    },
+    {
+      "chunk_en": "She's a scientist whose work [changed how we think about sleep]",
+      "slot_values": [
+        "changed how we think about sleep",
+        "saved many lives",
+        "nobody believed at first"
+      ]
+    },
+    {
+      "chunk_en": "They use a system whereby [patients get reminders by text]",
+      "slot_values": [
+        "patients get reminders by text",
+        "students share their notes",
+        "everyone votes online"
+      ]
+    },
+    {
+      "chunk_en": "It's hard to measure the extent to which [it helps]",
+      "slot_values": [
+        "it helps",
+        "people change their habits",
+        "the app is accurate"
+      ]
+    },
+    {
+      "chunk_en": "Whoever invented [the dishwasher] was a genius",
+      "slot_values": [
+        "the dishwasher",
+        "Wi-Fi",
+        "the zip"
+      ]
+    },
+    {
+      "chunk_en": "Whatever happens, [we'll publish the results]",
+      "slot_values": [
+        "we'll publish the results",
+        "I'm proud of this project",
+        "we'll learn something"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "whereas"
+    },
+    {
+      "chunk_en": "whereupon"
+    },
+    {
+      "chunk_en": "whichever"
+    },
+    {
+      "chunk_en": "however (much)"
+    },
+    {
+      "chunk_en": "wherever"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "habits"
+    ],
+    "fallback": {
+      "interests": "an invention the student couldn't live without",
+      "habits": "a habit and what it explains"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Inventions and explanations: the student talks about inventions they couldn't live without (whoever invented… was a genius), a person whose work they admire (no invented facts about real people — the student chooses), a system whereby something works at their workplace or school, and explains small facts about people they know with ', which explains why…'. Assel plays Sam, collecting 'everyday genius' stories for his book. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: For my book: which invention couldn't you live without?",
+      "Tom: Whoever invented the dishwasher was a genius.",
+      "Sam: Ha! And at work?",
+      "Tom: We use a system whereby every engineer checks another's work. It's hard to measure the extent to which it helps, but it does.",
+      "Sam: You look tired, by the way.",
+      "Tom: I stayed up watching football, which explains why I'm so tired. Whatever happens, I'm sleeping early tonight!"
+    ],
+    "context_ru": "Сэм собирает истории о «гениальных мелочах» для книги; Том рассказывает о посудомойке и работе.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a dishwasher in an Almaty flat",
+    "engineers checking each other's work",
+    "a late football match"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What I'm most proud of is [giving my first presentation in English]",
+      "from_lesson": "UIL_UP_R5_01"
+    },
+    {
+      "chunk_en": "It was [Erik] who [found the cheap flights]",
+      "from_lesson": "UIL_UP_09_02"
+    },
+    {
+      "chunk_en": "All I want is [a phone that works]",
+      "from_lesson": "UIL_UP_09_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about relative clauses and emphasis.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — дискуссия: «If people lived to 150…», «I'm in two minds about…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: '…, what explains', 'a scientist who's work' (whose), 'a system where by', 'the extent which' (to which), 'Who invented the dishwasher was a genius' (Whoever)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Наука и вечные вопросы",
+    "kk": "Ғылым және мәңгілік сұрақтар"
+  }
+}

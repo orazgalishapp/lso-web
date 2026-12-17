@@ -1,0 +1,166 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_10_04",
+  "lso_module": "AD-10",
+  "lso_lesson": "AD-10-04",
+  "level": "C1",
+  "lesson_number": 323,
+  "title_en": "If People Lived to 150",
+  "objective_ru": "Вы научитесь обсуждать сложные этические вопросы спокойно и взвешенно: «It raises the question of whether…», «I'm in two minds about…», «On a philosophical level,…», «It could have unintended consequences», «If people lived to 150,…», «There's no easy answer».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It raises the question of whether [we should]",
+      "slot_values": [
+        "we should",
+        "it's fair",
+        "people would be happier"
+      ]
+    },
+    {
+      "chunk_en": "I'm in two minds about [this]",
+      "slot_values": [
+        "this",
+        "living much longer",
+        "the idea"
+      ],
+      "l1_interference": {
+        "ru": "'I have two minds' — I'M IN two minds about."
+      }
+    },
+    {
+      "chunk_en": "On a philosophical level, [life might lose some of its meaning]",
+      "slot_values": [
+        "life might lose some of its meaning",
+        "it's fascinating",
+        "it changes what 'old' means"
+      ]
+    },
+    {
+      "chunk_en": "It could have unintended consequences for [cities and jobs]",
+      "slot_values": [
+        "cities and jobs",
+        "families",
+        "the planet"
+      ]
+    },
+    {
+      "chunk_en": "If people lived to 150, [retirement would mean something different]",
+      "slot_values": [
+        "retirement would mean something different",
+        "we'd have several careers",
+        "families would be huge"
+      ]
+    },
+    {
+      "chunk_en": "There's no easy answer, but [I lean towards caution]",
+      "slot_values": [
+        "I lean towards caution",
+        "I'm curious",
+        "I'd say no"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "longevity"
+    },
+    {
+      "chunk_en": "life expectancy"
+    },
+    {
+      "chunk_en": "ageing"
+    },
+    {
+      "chunk_en": "overpopulation"
+    },
+    {
+      "chunk_en": "quality of life"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "the student's view on a big question (in the abstract)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Discussion: 'If science could let people live to 150, should we do it?' — discussed only in the abstract. Assel plays Grandma Gulnar (74), who is curious and funny about it ('Another 76 years of cooking?'). The student gives a balanced view, imagines consequences (conditionals), expresses doubt, and reacts to her points. Never ask about the student's health, age worries or people they have lost; respect religious and personal views. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Grandma, if people lived to 150, would you want to?",
+      "Gulnar: Another 76 years of cooking? I'm in two minds about it!",
+      "Sam: It raises the question of whether we'd be happier.",
+      "Gulnar: On a philosophical level, maybe life would lose some of its meaning.",
+      "Sam: And it could have unintended consequences for jobs and cities.",
+      "Gulnar: There's no easy answer. But I'd like to see my great-grandchildren grow up!"
+    ],
+    "context_ru": "Сэм спрашивает бабушку Гульнар, хотела бы она жить до 150 лет.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Grandma's kitchen in Shymkent",
+    "great-grandchildren",
+    "another 76 years of cooking"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If I hadn't [met you all], I wouldn't be [writing this book] now",
+      "from_lesson": "UIL_UP_R4_01"
+    },
+    {
+      "chunk_en": "Were I in your shoes, I'd [take the job]",
+      "from_lesson": "UIL_AD_04_02"
+    },
+    {
+      "chunk_en": "It all boils down to [what kind of city we want]",
+      "from_lesson": "UIL_AD_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about conditionals and opinions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — презентация: перефразировать и поправить себя.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'I have two minds', 'It raises the question if' (whether — both heard; prefer whether), 'If people would live to 150', 'unexpected consequences' (fine; offer 'unintended')."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Наука и вечные вопросы",
+    "kk": "Ғылым және мәңгілік сұрақтар"
+  }
+}

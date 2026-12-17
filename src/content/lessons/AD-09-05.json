@@ -1,0 +1,170 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_09_05",
+  "lso_module": "AD-09",
+  "lso_lesson": "AD-09-05",
+  "level": "C1",
+  "lesson_number": 318,
+  "title_en": "All the Evidence Points To…",
+  "objective_ru": "Вы научитесь делать выводы и говорить приблизительно: «It would appear that…», «All the evidence points to…», «I'm inclined to think…», «There must be some explanation», «It was sort of blurry, or something», «twenty or so people».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It would appear that [someone has edited the photo]",
+      "slot_values": [
+        "someone has edited the photo",
+        "it was taken in winter",
+        "they're waiting for someone"
+      ]
+    },
+    {
+      "chunk_en": "All the evidence points to [a simple mistake]",
+      "slot_values": [
+        "a simple mistake",
+        "a joke",
+        "an old photo"
+      ]
+    },
+    {
+      "chunk_en": "I'm inclined to think [it was a joke]",
+      "slot_values": [
+        "it was a joke",
+        "it's real",
+        "they know each other"
+      ]
+    },
+    {
+      "chunk_en": "There must be some explanation for [the strange light]",
+      "slot_values": [
+        "the strange light",
+        "the empty street",
+        "the crowd"
+      ]
+    },
+    {
+      "chunk_en": "It was sort of [blurry], or something",
+      "slot_values": [
+        "blurry",
+        "orange",
+        "far away"
+      ],
+      "semantic_note": "Vague language: sort of, kind of, or something, or so, -ish, stuff like that (informal speech)."
+    },
+    {
+      "chunk_en": "There were [twenty] or so [people] [outside]",
+      "slot_values": [
+        "twenty",
+        "fifty",
+        "a dozen",
+        "people",
+        "cars",
+        "kids",
+        "outside",
+        "in the queue",
+        "on the bridge"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in the foreground"
+    },
+    {
+      "chunk_en": "a reflection"
+    },
+    {
+      "chunk_en": "edited"
+    },
+    {
+      "chunk_en": "a crowd"
+    },
+    {
+      "chunk_en": "presumably"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "which explanation the student finds most likely"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Drawing conclusions: Assel describes two invented photos from Aliya's inbox — (1) a strange orange light over a snowy street at night with twenty or so people looking up; (2) the same street the next morning, empty, with a big balloon caught on a lamp post. The student compares them, draws conclusions with evidence, uses vague language naturally, and decides whether Aliya should publish the first photo. Harmless explanations only; nothing supernatural presented as true. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Readers sent this photo: a strange orange light over the street!",
+      "Sam: There were twenty or so people looking up. It was sort of blurry, or something.",
+      "Aliya: And this one is from the next morning.",
+      "Sam: A balloon on a lamp post! All the evidence points to a simple explanation.",
+      "Aliya: So it wasn't a UFO?",
+      "Sam: I'm inclined to think it was a lantern balloon. There must be some explanation — and that's it."
+    ],
+    "context_ru": "Алии прислали фото «странного света» над улицей; Сэм ищет объяснение.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a snowy Almaty street at night",
+    "a lantern balloon on a lamp post",
+    "readers' photos for a news site"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It looks as if [they're filming a scene]",
+      "from_lesson": "UIL_AD_02_05"
+    },
+    {
+      "chunk_en": "[They] could well be [rehearsing]",
+      "from_lesson": "UIL_AD_02_05"
+    },
+    {
+      "chunk_en": "It's hard to say, but I'd guess [it's a TV studio]",
+      "from_lesson": "UIL_UP_01_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about speculating and conclusions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — вы напишете эссе «за и против» о сплетнях (16–20 предложений).",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'It would appear as', 'All evidence points on', 'I'm inclined thinking', 'twenty or so of people'. Register: vague language is for speech, not essays."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Слухи и доверие",
+    "kk": "Өсек және сенім"
+  }
+}

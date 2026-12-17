@@ -1,0 +1,167 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_10_01",
+  "lso_module": "AD-10",
+  "lso_lesson": "AD-10-01",
+  "level": "C1",
+  "lesson_number": 320,
+  "title_en": "A Breakthrough",
+  "objective_ru": "Вы научитесь говорить о науке и открытиях: «Scientists have made a breakthrough in…», «The findings suggest that…», «The research is still in its infancy», «It raises ethical questions», «It's a double-edged sword», «There's a long way to go before…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Scientists have made a breakthrough in [understanding sleep]",
+      "slot_values": [
+        "understanding sleep",
+        "battery technology",
+        "cleaning plastic from rivers"
+      ],
+      "l1_interference": {
+        "ru": "'made a breakthrough of' — a breakthrough IN."
+      }
+    },
+    {
+      "chunk_en": "The findings suggest that [teenagers need more sleep than we thought]",
+      "slot_values": [
+        "teenagers need more sleep than we thought",
+        "small changes make a big difference",
+        "the effect is smaller than expected"
+      ]
+    },
+    {
+      "chunk_en": "The research is still in its infancy",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "It raises [ethical] questions about [privacy]",
+      "slot_values": [
+        "ethical",
+        "serious",
+        "difficult",
+        "privacy",
+        "who controls the data",
+        "what is natural"
+      ]
+    },
+    {
+      "chunk_en": "[AI in medicine] is a double-edged sword",
+      "slot_values": [
+        "AI in medicine",
+        "Social media",
+        "Living longer"
+      ]
+    },
+    {
+      "chunk_en": "There's a long way to go before [it's used in hospitals]",
+      "slot_values": [
+        "it's used in hospitals",
+        "we understand it fully",
+        "it's safe for everyone"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a hypothesis"
+    },
+    {
+      "chunk_en": "a clinical trial"
+    },
+    {
+      "chunk_en": "peer-reviewed"
+    },
+    {
+      "chunk_en": "a sample"
+    },
+    {
+      "chunk_en": "conclusive"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "work"
+    ],
+    "fallback": {
+      "interests": "a science topic the student finds interesting",
+      "work": "how science or technology affects the student's work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Science news: the student talks about a scientific or technological development that interests them (Assel adds no facts about real studies), what the findings might mean, the ethical questions, and why it's a double-edged sword. Assel plays Madina, whose invented research project on teenagers' sleep has early findings. No health advice. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Our project has early results! The findings suggest that teenagers need more sleep than we thought.",
+      "Sam: That's a breakthrough!",
+      "Madina: Not really. The research is still in its infancy. There's a long way to go before schools change anything.",
+      "Sam: And the sleep-tracking apps you used?",
+      "Madina: They raise ethical questions about privacy. Technology is a double-edged sword.",
+      "Sam: Put that in my second book!"
+    ],
+    "context_ru": "Мадина рассказывает Сэму о первых результатах своего (выдуманного) исследования сна.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a small research project at an Almaty hospital",
+    "sleep-tracking apps",
+    "school start times"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It's a small step, but it makes a difference",
+      "from_lesson": "UIL_UP_08_01"
+    },
+    {
+      "chunk_en": "I'm toying with the idea of [learning Kazakh properly]",
+      "from_lesson": "UIL_AD_06_01"
+    },
+    {
+      "chunk_en": "I anticipate [a few problems at the start]",
+      "from_lesson": "UIL_AD_06_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about science vocabulary.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — предлоги в придаточных: «the professor with whom…», «by which time…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'breakthrough of', 'The findings suggest teenagers to need', 'in its childhood' (infancy), 'two-sided sword' (double-edged)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Наука и вечные вопросы",
+    "kk": "Ғылым және мәңгілік сұрақтар"
+  }
+}

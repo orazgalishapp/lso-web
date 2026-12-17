@@ -1,0 +1,166 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_09_06",
+  "lso_module": "AD-09",
+  "lso_lesson": "AD-09-06",
+  "level": "C1",
+  "lesson_number": 319,
+  "title_en": "Is Gossip Always Harmful?",
+  "objective_ru": "Вы напишете эссе «за и против» (16–20 предложений) «Is gossip always harmful?»: «Gossip is widely regarded as…», «Proponents of… maintain that…», «Critics, on the other hand, point out that…», «There is some truth in this, as…», «Weighing up both sides,…», «It is, therefore, a question of…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Gossip is widely regarded as [harmful]",
+      "slot_values": [
+        "harmful",
+        "a waste of time",
+        "a normal part of life"
+      ]
+    },
+    {
+      "chunk_en": "Proponents of [this view] maintain that [gossip helps people bond]",
+      "slot_values": [
+        "this view",
+        "gossip",
+        "the idea",
+        "gossip helps people bond",
+        "it spreads useful warnings",
+        "it's simply human"
+      ]
+    },
+    {
+      "chunk_en": "Critics, on the other hand, point out that [rumours can ruin reputations]",
+      "slot_values": [
+        "rumours can ruin reputations",
+        "it creates distrust",
+        "it is often untrue"
+      ]
+    },
+    {
+      "chunk_en": "There is some truth in this, as [stories change each time they are told]",
+      "slot_values": [
+        "stories change each time they are told",
+        "people rarely check the facts",
+        "the person is not there to explain"
+      ]
+    },
+    {
+      "chunk_en": "Weighing up both sides, [I believe it depends on the intention]",
+      "slot_values": [
+        "I believe it depends on the intention",
+        "the risks seem greater than the benefits",
+        "harmless chat is different from rumours"
+      ]
+    },
+    {
+      "chunk_en": "It is, therefore, a question of [where we draw the line]",
+      "slot_values": [
+        "where we draw the line",
+        "kindness",
+        "checking before we speak"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a reputation"
+    },
+    {
+      "chunk_en": "trust"
+    },
+    {
+      "chunk_en": "malicious"
+    },
+    {
+      "chunk_en": "harmless"
+    },
+    {
+      "chunk_en": "social glue"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "the student's view on gossip"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a for-and-against essay (16–20 sentences) 'Is gossip always harmful?': introduction, arguments for, arguments against, a balanced conclusion with their own view. General examples only — no real people. Assel gives at most 3 corrections and one register note (formal: no contractions, 'it could be argued' rather than 'I think' in the body), then the final version. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Essay competition on the site: 'Is gossip always harmful?' Tom, you know all about rumours now!",
+      "Tom: Ha. 'Gossip is widely regarded as harmful.'",
+      "Aliya: Both sides, please.",
+      "Tom: 'Proponents of gossip maintain that it helps people bond. Critics, on the other hand, point out that rumours can ruin reputations.'",
+      "Aliya: Your view?",
+      "Tom: 'Weighing up both sides, I believe it depends on the intention. It is, therefore, a question of where we draw the line.'"
+    ],
+    "context_ru": "Том после истории со слухом пишет эссе «за и против» о сплетнях.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an essay competition on a news site",
+    "a rumour in a staff room",
+    "where we draw the line"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "While it is true that [arguments can hurt], [they can also clear the air]",
+      "from_lesson": "UIL_AD_05_06"
+    },
+    {
+      "chunk_en": "It could be argued that [avoiding arguments keeps the peace]",
+      "from_lesson": "UIL_AD_05_06"
+    },
+    {
+      "chunk_en": "To put it another way, [children can't always tell an advert from a video]",
+      "from_lesson": "UIL_UP_09_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: passive structures, participle phrases, essay linkers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — последний блок: наука и вечные вопросы, «the person to whom…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Writing: 16–20 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'is widely regarded harmful' (as), 'Proponents maintain gossip to help', 'Critics on the other hand point that' (point OUT that), 'Weighting up both sides'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Слухи и доверие",
+    "kk": "Өсек және сенім"
+  }
+}

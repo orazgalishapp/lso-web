@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_09_02",
+  "lso_module": "AD-09",
+  "lso_lesson": "AD-09-02",
+  "level": "C1",
+  "lesson_number": 315,
+  "title_en": "He Is Thought to Have Left",
+  "objective_ru": "Вы научитесь сложному пассиву для слухов и новостей: «He is thought to have left…», «She is said to be writing…», «There are believed to be…», «It was claimed that…», «The story appears to have been made up», «He is rumoured to be…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The owner] is thought to have [left the country]",
+      "slot_values": [
+        "The owner",
+        "The singer",
+        "The chef",
+        "left the country",
+        "sold the café",
+        "retired"
+      ],
+      "semantic_note": "Perfect infinitive for the past: is thought to HAVE LEFT.",
+      "l1_interference": {
+        "ru": "'He is thought that he left' — He is thought TO HAVE LEFT / It is thought that he left."
+      }
+    },
+    {
+      "chunk_en": "[She] is said to be [writing a book]",
+      "slot_values": [
+        "She",
+        "He",
+        "Grandma",
+        "writing a book",
+        "planning a comeback",
+        "learning Chinese"
+      ],
+      "semantic_note": "Continuous infinitive: to be writing = now."
+    },
+    {
+      "chunk_en": "There are believed to be [over a hundred guests]",
+      "slot_values": [
+        "over a hundred guests",
+        "two versions of the story",
+        "several witnesses"
+      ]
+    },
+    {
+      "chunk_en": "It was claimed that [the photo was fake]",
+      "slot_values": [
+        "the photo was fake",
+        "the video had been edited",
+        "the quote was invented"
+      ]
+    },
+    {
+      "chunk_en": "The story appears to have been [made up]",
+      "slot_values": [
+        "made up",
+        "exaggerated",
+        "copied from another site"
+      ]
+    },
+    {
+      "chunk_en": "[He] is rumoured to be [moving to Astana]",
+      "slot_values": [
+        "He",
+        "She",
+        "The band",
+        "moving to Astana",
+        "getting a new job",
+        "splitting up"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "allegedly"
+    },
+    {
+      "chunk_en": "reportedly"
+    },
+    {
+      "chunk_en": "supposedly"
+    },
+    {
+      "chunk_en": "unconfirmed"
+    },
+    {
+      "chunk_en": "a source close to"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "the kind of news the student follows (no real rumours)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "News editing: Assel plays Aliya, an editor, giving the student 5–6 invented 'rumour' sentences about invented people ('People say the café owner left the country'). The student rewrites each in careful news style with the advanced passive (is thought to have / is said to be / there are believed to be), then says which rumours they would publish and why. Invented people only. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: We can't write 'People say the café owner left the country.'",
+      "Sam: Then: 'The owner is thought to have left the country.'",
+      "Aliya: Better. And the singer?",
+      "Sam: 'She is said to be planning a comeback. There are believed to be two versions of the story.'",
+      "Aliya: And the photo?",
+      "Sam: 'It was claimed that the photo was fake. The story appears to have been made up.'"
+    ],
+    "context_ru": "Алия-редактор учит Сэма писать о слухах осторожным языком новостей.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a news website office in Almaty",
+    "an invented café owner",
+    "an invented singer's comeback"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It is said that [kumis is good for you]",
+      "from_lesson": "UIL_UP_06_03"
+    },
+    {
+      "chunk_en": "[She] is thought to have [broken the record]",
+      "from_lesson": "UIL_UP_06_03"
+    },
+    {
+      "chunk_en": "It has been reported that [the race will be moved]",
+      "from_lesson": "UIL_UP_06_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about the passive.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — критическое мышление: «Where's the evidence?», «I'd take that with a pinch of salt».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'He is thought that he left', 'is thought to leave' (about the past: to have left), 'There is believed to be guests' (are), 'appears to be made up' (to have been)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Слухи и доверие",
+    "kk": "Өсек және сенім"
+  }
+}

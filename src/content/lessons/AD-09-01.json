@@ -1,0 +1,162 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_09_01",
+  "lso_module": "AD-09",
+  "lso_lesson": "AD-09-01",
+  "level": "C1",
+  "lesson_number": 314,
+  "title_en": "Word Has It…",
+  "objective_ru": "Вы научитесь говорить о слухах и секретах: «Word has it that…», «I heard it on the grapevine», «She told me in confidence», «Keep it under your hat», «Don't spread it around», «It's just idle gossip».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Word has it that [Erik is opening a new office]",
+      "slot_values": [
+        "Erik is opening a new office",
+        "the café is closing",
+        "Sam's book is being filmed"
+      ]
+    },
+    {
+      "chunk_en": "I heard it on the grapevine",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'I heard from the radio of the bazaar' — English: I heard it on the grapevine / a little bird told me."
+      }
+    },
+    {
+      "chunk_en": "[She] told me in confidence, so [I can't say more]",
+      "slot_values": [
+        "She",
+        "He",
+        "My friend",
+        "I can't say more",
+        "please don't ask",
+        "it stays between us"
+      ]
+    },
+    {
+      "chunk_en": "Keep it under your hat, OK?",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "Please don't spread it around",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "It's just idle gossip — [nobody knows for sure]",
+      "slot_values": [
+        "nobody knows for sure",
+        "don't believe it",
+        "it changes every day"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a rumour"
+    },
+    {
+      "chunk_en": "a secret"
+    },
+    {
+      "chunk_en": "tittle-tattle"
+    },
+    {
+      "chunk_en": "let the cat out of the bag"
+    },
+    {
+      "chunk_en": "spill the beans"
+    },
+    {
+      "chunk_en": "a busybody"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "habits"
+    ],
+    "fallback": {
+      "work": "how news travels where the student works or studies (no real secrets)",
+      "habits": "the student's attitude to gossip"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Gossip at work: Assel plays Aliya, who heard an invented rumour on the grapevine (Erik is opening an office in Turkistan, Sam's book is being filmed) and isn't sure what to believe. The student reacts, asks how she heard it, tells an invented harmless rumour of their own, and says how they deal with secrets and gossip. No real people; no real secrets. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Word has it that Sam's book is being made into a film!",
+      "Dana: Really? Where did you hear that?",
+      "Aliya: On the grapevine. Erik's friend told me in confidence.",
+      "Dana: Then keep it under your hat.",
+      "Aliya: I know, I know. Please don't spread it around.",
+      "Dana: Anyway, it's probably just idle gossip."
+    ],
+    "context_ru": "Алия слышала слух, что книгу Сэма экранизируют, и не знает, верить ли.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a rumour about a film of Sam's book",
+    "news travelling in an Almaty office",
+    "a secret between friends"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Apparently, [someone saw it last winter]",
+      "from_lesson": "UIL_UP_07_03"
+    },
+    {
+      "chunk_en": "I heard it from a friend of a friend",
+      "from_lesson": "UIL_UP_07_03"
+    },
+    {
+      "chunk_en": "It sounds a bit far-fetched to me",
+      "from_lesson": "UIL_UP_07_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about rumours and reporting.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — сложный пассив: «He is thought to have left…», «There are believed to be…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'Word has that', 'I heard it by the grapevine', 'told me in secret' (fine) / 'in confidence', 'keep it under the hat', 'idle gossips'."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Слухи и доверие",
+    "kk": "Өсек және сенім"
+  }
+}

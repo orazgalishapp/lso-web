@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_09_04",
+  "lso_module": "AD-09",
+  "lso_lesson": "AD-09-04",
+  "level": "C1",
+  "lesson_number": 317,
+  "title_en": "Not Knowing What to Say",
+  "objective_ru": "Вы научитесь причастным оборотам в рассказе: «Not knowing what to say, I…», «Having heard the rumour, she…», «Asked about the photo, he…», «Having been told in confidence, I…», «Seen from a distance, it…», «Feeling guilty, he…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Not knowing what to say, I [just laughed]",
+      "slot_values": [
+        "just laughed",
+        "changed the subject",
+        "nodded"
+      ],
+      "l1_interference": {
+        "ru": "'Don't knowing' — NOT knowing."
+      }
+    },
+    {
+      "chunk_en": "Having heard the rumour, [she] [called me at once]",
+      "slot_values": [
+        "she",
+        "Aliya",
+        "my mum",
+        "called me at once",
+        "checked the facts",
+        "asked Erik directly"
+      ]
+    },
+    {
+      "chunk_en": "Asked about [the photo], [he] refused to comment",
+      "slot_values": [
+        "the photo",
+        "the rumour",
+        "his plans",
+        "he",
+        "she",
+        "the owner"
+      ],
+      "semantic_note": "Past participle = passive meaning (When he was asked…)."
+    },
+    {
+      "chunk_en": "Having been told in confidence, I [kept quiet]",
+      "slot_values": [
+        "kept quiet",
+        "said nothing",
+        "changed the subject"
+      ]
+    },
+    {
+      "chunk_en": "Seen from [a distance], it [looked real]",
+      "slot_values": [
+        "a distance",
+        "the street",
+        "above",
+        "looked real",
+        "looked like a bear",
+        "seemed huge"
+      ]
+    },
+    {
+      "chunk_en": "Feeling [guilty], [he] [apologised]",
+      "slot_values": [
+        "guilty",
+        "embarrassed",
+        "nervous",
+        "he",
+        "she",
+        "Tom",
+        "apologised",
+        "laughed it off",
+        "left early"
+      ],
+      "semantic_note": "Watch the subject: the participle and the main clause need the same subject."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a dangling participle"
+    },
+    {
+      "chunk_en": "while"
+    },
+    {
+      "chunk_en": "upon"
+    },
+    {
+      "chunk_en": "after"
+    },
+    {
+      "chunk_en": "on hearing"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "work"
+    ],
+    "fallback": {
+      "habits": "an awkward moment the student remembers (or an invented one)",
+      "work": "a funny misunderstanding at work or study"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "An awkward moment: Assel plays Tom, telling the story of how he accidentally started a rumour at Ellie's school (invented: he said 'Ellie's leaving' meaning 'leaving for the holidays'). The student retells it and then tells their own awkward moment (real or invented), using at least 5 participle phrases. Assel checks 'Who is doing the action?' to catch dangling participles. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Tom: Not knowing the word for 'holidays' in Russian, I told Ellie's colleague she was leaving!",
+      "Dana: Oh no. And then?",
+      "Tom: Having heard the rumour, the director called Ellie at once.",
+      "Dana: Poor Ellie!",
+      "Tom: Asked about it, she just laughed. Feeling guilty, I bought cakes for the whole staff room.",
+      "Dana: Seen from the outside, it's actually very funny."
+    ],
+    "context_ru": "Том случайно пустил слух, что Элли увольняется, — из-за одного слова.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a staff room in an Almaty school",
+    "a mix-up between 'leaving' and 'holidays'",
+    "cakes as an apology"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Having saved for months, [Dana] finally [bought a laptop]",
+      "from_lesson": "UIL_UP_09_04"
+    },
+    {
+      "chunk_en": "I saw some kids [picking up litter]",
+      "from_lesson": "UIL_UP_08_05"
+    },
+    {
+      "chunk_en": "[She] accused me of [lying]",
+      "from_lesson": "UIL_UP_07_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about participle clauses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — делать выводы по фото: «It would appear that…», «All the evidence points to…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'Don't knowing', 'Having heard the rumour, the phone rang' (dangling), 'Asking about the photo, he refused' (Asked), 'Having told in confidence' (been told)."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Слухи и доверие",
+    "kk": "Өсек және сенім"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_AD_10_02",
+  "lso_module": "AD-10",
+  "lso_lesson": "AD-10-02",
+  "level": "C1",
+  "lesson_number": 321,
+  "title_en": "The Professor With Whom She Works",
+  "objective_ru": "Вы научитесь формальным придаточным с предлогом: «the lab in which she works», «the professor with whom…», «the reason for which…», «by which time…», «all of whom…», «some of which…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The lab in which [she works] is [tiny]",
+      "slot_values": [
+        "she works",
+        "the study was done",
+        "they met",
+        "tiny",
+        "on the top floor",
+        "full of old computers"
+      ],
+      "semantic_note": "Formal: in which / with whom; informal: the lab she works in.",
+      "l1_interference": {
+        "ru": "'the lab in which she works in' — the preposition only once.",
+        "kk": "Preposition goes before 'which / whom', not at the end too."
+      }
+    },
+    {
+      "chunk_en": "The professor with whom [she works] [is from Japan]",
+      "slot_values": [
+        "she works",
+        "I spoke",
+        "we wrote the paper",
+        "is from Japan",
+        "is very patient",
+        "has won prizes"
+      ]
+    },
+    {
+      "chunk_en": "The reason for which [the study was stopped] [is unclear]",
+      "slot_values": [
+        "the study was stopped",
+        "they changed the plan",
+        "the funding ended",
+        "is unclear",
+        "was never explained",
+        "is in the report"
+      ]
+    },
+    {
+      "chunk_en": "We arrived at nine, by which time [the talk had finished]",
+      "slot_values": [
+        "the talk had finished",
+        "everyone had left",
+        "the coffee was gone"
+      ]
+    },
+    {
+      "chunk_en": "[Forty students] took part, all of whom [agreed to be interviewed]",
+      "slot_values": [
+        "Forty students",
+        "Ten families",
+        "Twenty volunteers",
+        "agreed to be interviewed",
+        "slept with a tracker",
+        "finished the study"
+      ]
+    },
+    {
+      "chunk_en": "We got [hundreds of answers], some of which [were surprising]",
+      "slot_values": [
+        "hundreds of answers",
+        "lots of data",
+        "many comments",
+        "were surprising",
+        "made no sense",
+        "were very funny"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "whom"
+    },
+    {
+      "chunk_en": "whose"
+    },
+    {
+      "chunk_en": "of which"
+    },
+    {
+      "chunk_en": "none of whom"
+    },
+    {
+      "chunk_en": "most of which"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "the place where the student works or studies",
+      "interests": "a project the student took part in (or an invented one)"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing a project formally: the student describes a place, team and project they know (work, study or invented) as if for a formal report or a conference — the place in which…, the people with whom…, the reason for which…, participants all of whom… Assel plays Madina, preparing to present her invented study, and helps switch between formal ('with whom I work') and informal ('who I work with'). Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: I need to sound formal at the conference. 'The lab in which I work is tiny.'",
+      "Dana: And the professor?",
+      "Madina: 'The professor with whom I work is from Japan.' Forty students took part, all of whom slept with a tracker.",
+      "Dana: Any surprises?",
+      "Madina: 'We got hundreds of answers, some of which were surprising.'",
+      "Dana: And last year you arrived at nine, by which time the talk had finished!"
+    ],
+    "context_ru": "Мадина готовится к конференции и учится говорить формально о своём проекте.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a tiny lab on the top floor",
+    "a conference in Astana",
+    "forty student volunteers"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "The house built in [1936] is [Zarina's favourite]",
+      "from_lesson": "UIL_AD_04_04"
+    },
+    {
+      "chunk_en": "People living [near the park] [love the changes]",
+      "from_lesson": "UIL_AD_04_04"
+    },
+    {
+      "chunk_en": "[Zarina] was the first [woman] to [open a studio here]",
+      "from_lesson": "UIL_AD_04_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about relative clauses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «which» о целом предложении, «whose», «whereby», «whoever».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'in which she works in', 'with who' (whom), 'all of them agreed' after a comma (all of whom), 'some of them were surprising' (some of which), 'by that time' vs 'by which time'. Register: formal vs everyday."
+  },
+  "lso_course": "advanced",
+  "lso_module_title": {
+    "ru": "Наука и вечные вопросы",
+    "kk": "Ғылым және мәңгілік сұрақтар"
+  }
+}
