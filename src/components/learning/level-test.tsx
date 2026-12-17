@@ -21,7 +21,7 @@ type LevelTest = Schemas["LevelTest"];
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 /**
- * Level test A1–B1 (vault: 02 Ученик/Тест уровня). Intro → questions one by one → result page.
+ * Level test A1–C1 (vault: 02 Ученик/Тест уровня). Intro → questions one by one → result page.
  * The API keeps an unfinished test for 24 hours and allows a new one once in 30 days.
  */
 export function LevelTestScreen({ lang, t }: { lang: Locale; t: Text }) {

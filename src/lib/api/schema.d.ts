@@ -2705,7 +2705,7 @@ export interface components {
         /** @enum {string} */
         Role: "student" | "tutor" | "methodist" | "admin" | "company_hr";
         /** @enum {string} */
-        Level: "A1" | "A2" | "B1";
+        Level: "A1" | "A2" | "B1" | "B2" | "C1";
         /** @description `null` means unlimited. */
         Limits: {
             aiChatSessionsPerDay?: number | null;
@@ -3513,7 +3513,7 @@ export interface components {
         };
         /**
          * @description The level shown: the one the student chose; otherwise the level of their latest course lesson (the next level
-         *     once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate). `total`,
+         *     once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate, B2 → upper-intermediate, C1 → advanced). `total`,
          *     `doneCount` and `next` are for that level; `steps` are all levels.
          */
         CoursePath: {
@@ -3806,7 +3806,7 @@ export interface components {
             } | null;
             result: {
                 /** @enum {string} */
-                level: "A1" | "A2" | "B1";
+                level: "A1" | "A2" | "B1" | "B2" | "C1";
                 /** @description Percent right per section */
                 scores: {
                     [key: string]: number;
