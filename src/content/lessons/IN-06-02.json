@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_06_02",
+  "lso_module": "IN-06",
+  "lso_lesson": "IN-06-02",
+  "level": "B1",
+  "lesson_number": 171,
+  "title_en": "The Teacher Who Changed My Life",
+  "objective_ru": "Вы научитесь уточнять, о ком или о чём речь: «She's the teacher who changed my life», «the school where my mum works», «a doctor whose patients love her», «the book (that) I read last year».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "She's the [teacher] who [changed my life]",
+      "slot_values": [
+        "teacher",
+        "neighbour",
+        "coach",
+        "doctor",
+        "changed my life",
+        "believed in me",
+        "taught me to read"
+      ],
+      "l1_interference": {
+        "ru": "'the teacher which' — people: who (or that); things: which (or that).",
+        "kk": "'Өмірімді өзгерткен мұғалім' -> 'the teacher which changed'. Model: the teacher who changed my life."
+      }
+    },
+    {
+      "chunk_en": "It's the [school] where [my mum works]",
+      "slot_values": [
+        "school",
+        "village",
+        "hospital",
+        "café",
+        "my mum works",
+        "I grew up",
+        "we first met"
+      ]
+    },
+    {
+      "chunk_en": "He's [a doctor] whose [patients] [love him]",
+      "slot_values": [
+        "a doctor",
+        "a writer",
+        "a coach",
+        "patients",
+        "books",
+        "students",
+        "love him",
+        "are famous",
+        "always win"
+      ],
+      "l1_interference": {
+        "ru": "'who's patients' — whose = чей (possession); who's = who is."
+      }
+    },
+    {
+      "chunk_en": "This is the [book] (that) I [read last summer]",
+      "slot_values": [
+        "book",
+        "song",
+        "film",
+        "read last summer",
+        "can't stop listening to",
+        "watched three times"
+      ],
+      "semantic_note": "You can leave out who / which / that when it's the object: the book I read."
+    },
+    {
+      "chunk_en": "Is there anyone who [inspires you]?",
+      "slot_values": [
+        "inspires you",
+        "you'd like to meet",
+        "you'd call a hero"
+      ]
+    },
+    {
+      "chunk_en": "That's the thing that [surprised me most]",
+      "slot_values": [
+        "surprised me most",
+        "I remember best",
+        "made me want to try"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a mentor"
+    },
+    {
+      "chunk_en": "a hero"
+    },
+    {
+      "chunk_en": "influence"
+    },
+    {
+      "chunk_en": "an achievement"
+    },
+    {
+      "chunk_en": "a turning point"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work",
+      "city"
+    ],
+    "fallback": {
+      "family": "the people who inspired Madina",
+      "work": "a mentor at work",
+      "city": "a place in the student's town that means a lot"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "People and places that mattered: the student describes a teacher, coach, relative or neighbour who influenced them, the place where it happened, a book / song / film that changed something. Assel asks follow-up questions with who / where / whose / which so the student uses all of them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Madina, why medicine?",
+      "Madina: Because of Dr Aiman — she's the doctor who looked after me when I was eight.",
+      "Madina: It's the hospital where I work now, actually!",
+      "Aliya: Wow. Is she still there?",
+      "Madina: Yes — she's a doctor whose patients all remember her. And this is the book she gave me then.",
+      "Aliya: That's the thing that surprised me most — you kept it for thirteen years!"
+    ],
+    "context_ru": "Мадина рассказывает в подкасте, почему стала врачом: из-за врача, которая лечила её в детстве.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a children's doctor in Taraz",
+    "a book kept for thirteen years",
+    "working in the hospital you were treated in"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She's [a nurse] and he's [an engineer]",
+      "from_lesson": "UIL_IN_00_04"
+    },
+    {
+      "chunk_en": "I'm really into [board games]",
+      "from_lesson": "UIL_IN_02_01"
+    },
+    {
+      "chunk_en": "He was brought up by [his grandparents]",
+      "from_lesson": "UIL_IN_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about relative pronouns.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «My grandmother, who is 72, …»: дополнительная информация с запятыми.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: defining relative clauses. Repairs: 'the man which', 'who's' for whose, 'the book which I read it' (no extra pronoun), 'the place which I was born' (where)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Люди, которые вдохновляют",
+    "kk": "Шабыттандыратын адамдар"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_06_06",
+  "lso_module": "IN-06",
+  "lso_lesson": "IN-06-06",
+  "level": "B1",
+  "lesson_number": 175,
+  "title_en": "Should Famous People Be Role Models?",
+  "objective_ru": "Повторение блока и письмо: вы пишете эссе «за и против» (8–12 предложений) — «Should famous people be role models?» или похожая тема: обе стороны, свои примеры и вывод.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Some people argue that [famous people should set a good example]",
+      "slot_values": [
+        "famous people should set a good example",
+        "influencers have too much power",
+        "sports stars are good role models"
+      ]
+    },
+    {
+      "chunk_en": "On the one hand, [young people copy them]",
+      "slot_values": [
+        "young people copy them",
+        "they have millions of followers",
+        "they inspire people to work hard"
+      ]
+    },
+    {
+      "chunk_en": "On the other hand, [they are only human]",
+      "slot_values": [
+        "they are only human",
+        "their job is to act or play",
+        "real heroes are often ordinary people"
+      ]
+    },
+    {
+      "chunk_en": "A person who [inspires me] is [my aunt], whose [patience] [is amazing]",
+      "slot_values": [
+        "inspires me",
+        "I really admire",
+        "my aunt",
+        "my coach",
+        "patience",
+        "kindness",
+        "is amazing",
+        "never runs out"
+      ],
+      "semantic_note": "Review of lessons 2–3 (both kinds of relative clauses)."
+    },
+    {
+      "chunk_en": "In conclusion, [I believe real role models are often people we know]",
+      "slot_values": [
+        "I believe real role models are often people we know",
+        "famous people should try to set a good example"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Furthermore"
+    },
+    {
+      "chunk_en": "However"
+    },
+    {
+      "chunk_en": "For instance"
+    },
+    {
+      "chunk_en": "To conclude"
+    },
+    {
+      "chunk_en": "a role model"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "Aliya's essay for her journalism course",
+      "interests": "the student's view on role models"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a for-and-against essay (8–12 sentences) — 'Should famous people be role models?', 'Are influencers good role models?' or 'Are everyday heroes more important than famous ones?': introduction, arguments for, arguments against, a personal example with a relative clause, conclusion. Assel reads it, asks one question, then gives at most 3 corrections; the student writes the final version. No invented facts about real famous people; examples can be general or from the student's life. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (essay): Some people argue that famous people should set a good example.",
+      "On the one hand, young people copy them, and they have millions of followers.",
+      "On the other hand, they are only human, and their job is to act, sing or play.",
+      "A person who really inspires me is my aunt, whose patience never runs out — she has taught village children for thirty years.",
+      "In conclusion, I believe real role models are often people we know."
+    ],
+    "context_ru": "Алия пишет эссе «за и против» для курса журналистики.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a village teacher for thirty years",
+    "a journalism course essay",
+    "role models with millions of followers"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What I admire most about [her] is her [determination]",
+      "from_lesson": "UIL_IN_06_01"
+    },
+    {
+      "chunk_en": "He's [a doctor] whose [patients] [love him]",
+      "from_lesson": "UIL_IN_06_02"
+    },
+    {
+      "chunk_en": "She [learned to swim at 70], which [surprised everyone]",
+      "from_lesson": "UIL_IN_06_03"
+    },
+    {
+      "chunk_en": "[Aliya] came up with [the idea for the podcast]",
+      "from_lesson": "UIL_IN_06_04"
+    },
+    {
+      "chunk_en": "I take your point, but [I'd still choose the doctor]",
+      "from_lesson": "UIL_IN_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Люди, которые вдохновляют» закончен! Дальше — повторение блоков 5–6, а потом «Искусство вокруг нас».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Люди, которые вдохновляют",
+    "kk": "Шабыттандыратын адамдар"
+  }
+}

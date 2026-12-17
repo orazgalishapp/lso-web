@@ -1,0 +1,199 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_06_01",
+  "lso_module": "IN-06",
+  "lso_lesson": "IN-06-01",
+  "level": "B1",
+  "lesson_number": 170,
+  "title_en": "What I Admire Most",
+  "objective_ru": "Вы научитесь описывать характер существительными и прилагательными: «She's very determined — her determination amazes me», «What I admire most about him is his patience», «He showed real courage».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "She's very [determined]",
+      "slot_values": [
+        "determined",
+        "generous",
+        "ambitious",
+        "brave",
+        "patient",
+        "creative",
+        "honest",
+        "confident"
+      ],
+      "semantic_note": "Pairs: determined - determination, generous - generosity, ambitious - ambition, brave - bravery / courage, patient - patience, creative - creativity, honest - honesty, confident - confidence."
+    },
+    {
+      "chunk_en": "What I admire most about [her] is her [determination]",
+      "slot_values": [
+        "her",
+        "him",
+        "my grandmother",
+        "determination",
+        "generosity",
+        "patience",
+        "sense of humour"
+      ],
+      "l1_interference": {
+        "ru": "'What I admire in her most is she is determined' — What I admire most about her is her determination (noun).",
+        "kk": "'Оның табандылығы ұнайды' -> 'I like her determined'. Model: I admire her determination."
+      }
+    },
+    {
+      "chunk_en": "He showed real [courage] when [he spoke up]",
+      "slot_values": [
+        "courage",
+        "patience",
+        "kindness",
+        "he spoke up",
+        "he started again",
+        "he helped a stranger"
+      ]
+    },
+    {
+      "chunk_en": "She's [hard-working] and never [gives up]",
+      "slot_values": [
+        "hard-working",
+        "easy-going",
+        "open-minded",
+        "gives up",
+        "complains",
+        "loses her temper"
+      ],
+      "semantic_note": "Compound adjectives of character."
+    },
+    {
+      "chunk_en": "He's a bit [stubborn], but [in a good way]",
+      "slot_values": [
+        "stubborn",
+        "bossy",
+        "shy",
+        "impatient",
+        "in a good way",
+        "I love him anyway"
+      ]
+    },
+    {
+      "chunk_en": "I'd describe [my mum] as [a really generous person]",
+      "slot_values": [
+        "my mum",
+        "my best friend",
+        "my boss",
+        "a really generous person",
+        "someone who never gives up"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a role model"
+    },
+    {
+      "chunk_en": "admire"
+    },
+    {
+      "chunk_en": "inspire"
+    },
+    {
+      "chunk_en": "a quality"
+    },
+    {
+      "chunk_en": "a personality"
+    },
+    {
+      "chunk_en": "a strength"
+    },
+    {
+      "chunk_en": "a weakness"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "family_members",
+      "work"
+    ],
+    "fallback": {
+      "family": "the person Aliya admires most",
+      "family_members": "an older relative the student admires",
+      "work": "a colleague or teacher the student respects"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing character: the student describes people they admire (family, teachers, friends, colleagues) with adjectives and nouns, gives an example of what they did, and says what they admire most. Assel asks for examples. Real famous people only with widely known facts. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (podcast 'People Who Inspire Us'): Dana, who do you admire most?",
+      "Dana: My mum. She's very determined — she started learning English at fifty!",
+      "Aliya: What do you admire most about her?",
+      "Dana: Her patience. She's a teacher, so she's hard-working and never gives up on her students.",
+      "Aliya: Any weaknesses?",
+      "Dana: She's a bit stubborn, but in a good way. I'd describe her as a really generous person."
+    ],
+    "context_ru": "Алия начинает новую серию подкаста «Люди, которые нас вдохновляют».",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a teacher who learns English at fifty",
+    "a podcast series about inspiring people",
+    "a hard-working mother"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I really look up to [my grandmother]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "[A good guide] has to be [patient]",
+      "from_lesson": "UIL_PI_05_01"
+    },
+    {
+      "chunk_en": "The news was [shocking] — I was really [shocked]",
+      "from_lesson": "UIL_IN_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives and nouns of character.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «the teacher who changed my life»: who, which, where, whose.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Repairs: adjective where a noun is needed ('I admire her generous'), 'brave' vs 'courage' as nouns, 'ambitious' as negative (in English it's often positive)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Люди, которые вдохновляют",
+    "kk": "Шабыттандыратын адамдар"
+  }
+}

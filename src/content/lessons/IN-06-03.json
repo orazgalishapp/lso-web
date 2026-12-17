@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_06_03",
+  "lso_module": "IN-06",
+  "lso_lesson": "IN-06-03",
+  "level": "B1",
+  "lesson_number": 172,
+  "title_en": "My Grandmother, Who Is 72, …",
+  "objective_ru": "Вы научитесь добавлять информацию к предложению: «My grandmother, who is 72, has just started a blog», «Shymkent, where she lives, is very hot in summer», «She learned to swim, which surprised everyone».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "My [grandmother], who is [72], has just [started a blog]",
+      "slot_values": [
+        "grandmother",
+        "uncle",
+        "neighbour",
+        "72",
+        "sixty",
+        "retired",
+        "started a blog",
+        "learned to swim",
+        "run a half-marathon"
+      ],
+      "semantic_note": "Non-defining: extra information between commas; never 'that'.",
+      "l1_interference": {
+        "ru": "'My grandmother that is 72' / no commas — extra information: commas + who / which (not that)."
+      }
+    },
+    {
+      "chunk_en": "[Shymkent], where [she lives], is [very hot in summer]",
+      "slot_values": [
+        "Shymkent",
+        "Taraz",
+        "Semey",
+        "she lives",
+        "I grew up",
+        "very hot in summer",
+        "famous for its parks"
+      ]
+    },
+    {
+      "chunk_en": "She [learned to swim at 70], which [surprised everyone]",
+      "slot_values": [
+        "learned to swim at 70",
+        "went to university at 40",
+        "moved abroad alone",
+        "surprised everyone",
+        "made us all very proud"
+      ],
+      "semantic_note": "which = the whole idea before it.",
+      "l1_interference": {
+        "ru": "', what surprised everyone' — , WHICH surprised everyone.",
+        "kk": "'…бұл бәрін таң қалдырды' -> 'what surprised everyone'. Model: which surprised everyone."
+      }
+    },
+    {
+      "chunk_en": "[Erik], whose [company] is [only a year old], [already has twenty clients]",
+      "slot_values": [
+        "Erik",
+        "My cousin",
+        "company",
+        "café",
+        "only a year old",
+        "tiny",
+        "already has twenty clients",
+        "is always full"
+      ]
+    },
+    {
+      "chunk_en": "My brother, who you met [at the wedding], [is a pilot]",
+      "slot_values": [
+        "at the wedding",
+        "last year",
+        "at my birthday",
+        "is a pilot",
+        "lives in Astana now"
+      ],
+      "semantic_note": "In spoken English 'who' is fine for objects too (whom is formal)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "whom"
+    },
+    {
+      "chunk_en": "a comma"
+    },
+    {
+      "chunk_en": "extra information"
+    },
+    {
+      "chunk_en": "a clause"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "family_members",
+      "city"
+    ],
+    "fallback": {
+      "family": "Grandma Gulnar's surprising year",
+      "family_members": "relatives with surprising stories",
+      "city": "the student's home town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling people about your family and town with extra details: the student introduces relatives, friends and places with who / which / where / whose clauses and adds a surprising fact. Assel plays a new friend asking questions. Then the student writes 3–4 sentences joining two short ones into one with commas. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam's blog: «Meet Gulnar, the coolest grandmother in Kazakhstan»",
+      "Gulnar, who is 72, has just started a cooking blog with Timur's help.",
+      "Shymkent, where she lives, is very hot in summer, so she films early in the morning.",
+      "Last year she learned to swim, which surprised everyone in the family.",
+      "Her granddaughter Dana, whose English is excellent, translates her recipes.",
+      "Her beshbarmak video, which took four hours to film, has 20,000 views!"
+    ],
+    "context_ru": "Сэм пишет в блоге о бабушке Гульнар, которая в 72 года начала вести кулинарный блог.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a 72-year-old grandmother with a cooking blog",
+    "filming early in the Shymkent heat",
+    "a beshbarmak video with 20,000 views"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She retired [ten years ago], but she's still [very active]",
+      "from_lesson": "UIL_IN_01_01"
+    },
+    {
+      "chunk_en": "She's in her [seventies] now",
+      "from_lesson": "UIL_IN_01_01"
+    },
+    {
+      "chunk_en": "[One in five] people [never do any sport]",
+      "from_lesson": "UIL_IN_03_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about relative clauses and commas.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — фразовые глаголы о людях: take after, stand up for, come up with.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: non-defining relative clauses. In speaking, commas are pauses — Assel checks commas only in written answers. Repairs: 'that' in non-defining, ', what surprised', 'who's' for whose, missing second comma."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Люди, которые вдохновляют",
+    "kk": "Шабыттандыратын адамдар"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_06_05",
+  "lso_module": "IN-06",
+  "lso_lesson": "IN-06-05",
+  "level": "B1",
+  "lesson_number": 174,
+  "title_en": "For Me, It Has to Be…",
+  "objective_ru": "Вы научитесь обсуждать, кто достоин уважения: выбрать, обосновать, согласиться и возразить: «For me, it has to be…», «What makes her special is…», «I take your point, but…», «We'll have to agree to disagree».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "For me, it has to be [my first teacher]",
+      "slot_values": [
+        "my first teacher",
+        "the nurse",
+        "my grandfather",
+        "the volunteer"
+      ]
+    },
+    {
+      "chunk_en": "What makes [her] special is [that she never gives up]",
+      "slot_values": [
+        "her",
+        "him",
+        "this person",
+        "that she never gives up",
+        "that he helps everyone",
+        "her honesty"
+      ]
+    },
+    {
+      "chunk_en": "I take your point, but [I'd still choose the doctor]",
+      "slot_values": [
+        "I'd still choose the doctor",
+        "that's true of everyone",
+        "he was just lucky"
+      ],
+      "l1_interference": {
+        "ru": "'I take your opinion' — I take your point / I see your point."
+      }
+    },
+    {
+      "chunk_en": "That's a fair point",
+      "semantic_note": "Agreeing in part."
+    },
+    {
+      "chunk_en": "It's not just about [being famous] — it's about [helping others]",
+      "slot_values": [
+        "being famous",
+        "money",
+        "talent",
+        "helping others",
+        "hard work",
+        "being kind"
+      ]
+    },
+    {
+      "chunk_en": "We'll have to agree to disagree"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a nominee"
+    },
+    {
+      "chunk_en": "an award"
+    },
+    {
+      "chunk_en": "deserve"
+    },
+    {
+      "chunk_en": "an everyday hero"
+    },
+    {
+      "chunk_en": "a vote"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "city",
+      "family"
+    ],
+    "fallback": {
+      "work": "the 'Everyday Hero' award at Timur's company",
+      "city": "people who help others in the student's town",
+      "family": "the student's personal hero"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Like the speaking exam: choosing one person for an 'Everyday Hero' award from 3–4 short invented profiles Assel gives (a nurse, a volunteer, a teacher, a bus driver), then the student nominates someone from their own life. The student compares, justifies, agrees in part and disagrees politely; Assel takes a different view on purpose. Profiles are invented, not real people. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: We're choosing our company's 'Everyday Hero'. Ideas?",
+      "Sam: For me, it has to be Aigerim from reception — she remembers everyone's birthday.",
+      "Timur: I take your point, but what makes Nurlan special is that he stayed all night to fix the server.",
+      "Sam: That's a fair point. But it's not just about work — it's about being kind.",
+      "Timur: Hmm. We'll have to agree to disagree.",
+      "Sam: Or… we give it to both of them!"
+    ],
+    "context_ru": "В компании Тимура выбирают «героя будней»; Тимур и Сэм спорят.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an 'Everyday Hero' award at an IT company",
+    "a receptionist who remembers birthdays",
+    "a colleague who fixed the server overnight"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I see where you're coming from, but [I don't agree]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "I think [a picnic] would suit everyone",
+      "from_lesson": "UIL_IN_02_05"
+    },
+    {
+      "chunk_en": "It's by far the [most convenient] [option]",
+      "from_lesson": "UIL_IN_04_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about opinions and relative clauses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — эссе «за и против»: должны ли знаменитости быть примером?",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Speaking lesson: Assel disagrees on purpose so the student must justify; R10 during the discussion, then at most 4 errors. Repairs: 'I take your opinion', 'What makes her special is she…' (that), 'agree with disagree'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Люди, которые вдохновляют",
+    "kk": "Шабыттандыратын адамдар"
+  }
+}
