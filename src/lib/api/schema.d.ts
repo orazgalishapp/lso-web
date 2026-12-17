@@ -914,6 +914,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/course/me/lessons/{lessonId}/brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        /** Student — Асель's brief before a course lesson; the student's interests, the teacher's topic, and the rule of what may change */
+        get: operations["courseLessonBrief"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/students/{studentId}/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        /** Tutor — the topics I set for this student's lessons */
+        get: operations["studentLessonTopics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/students/{studentId}/topic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Tutor — set the topic of a student's lessons (one lesson, or every lesson with lessonId null); an empty topic removes it */
+        put: operations["setStudentLessonTopic"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/course/me/steps": {
         parameters: {
             query?: never;
@@ -2747,6 +2804,18 @@ export interface components {
          */
         Obstacle: "fear_of_speaking" | "no_time" | "expensive" | "unclear_explanations" | "boring";
         /**
+         * @description What the student likes; Асель builds lesson examples and role-plays around it
+         * @enum {string}
+         */
+        Interest: "football" | "sport" | "music" | "films" | "games" | "cooking" | "travel" | "tech" | "business" | "fashion" | "books" | "science";
+        LessonTopic: {
+            /** @description null = every lesson */
+            lessonId: string | null;
+            topic: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        /**
          * @description 60 means "1 час и больше"
          * @enum {integer}
          */
@@ -2761,6 +2830,9 @@ export interface components {
             minutesPerDay?: components["schemas"]["MinutesPerDay"] | null;
             reminderTime?: components["schemas"]["ReminderTime"];
             pastObstacles?: components["schemas"]["Obstacle"][];
+            interests?: components["schemas"]["Interest"][];
+            /** @description Interests in the student's own words */
+            interestsOther?: string;
             /**
              * @description `beginner` = "Я новичок — начать с нуля": skip the level test, start at A1
              * @default test
@@ -2774,6 +2846,8 @@ export interface components {
             minutesPerDay: components["schemas"]["MinutesPerDay"] | null;
             reminderTime: components["schemas"]["ReminderTime"];
             pastObstacles: components["schemas"]["Obstacle"][];
+            interests: components["schemas"]["Interest"][];
+            interestsOther: string;
             level: components["schemas"]["Level"] | null;
         };
         SessionInfo: {
@@ -3460,12 +3534,16 @@ export interface components {
             updatedAt: string;
         };
         StudentProfile: {
+            /** @description The topics this tutor set for the student's lessons */
+            topics: components["schemas"]["LessonTopic"][];
             student: {
                 /** Format: uuid */
                 id: string;
                 firstName: string;
                 level: string | null;
                 goals: string[];
+                interests: string[];
+                interestsOther: string;
                 sharesMistakes: boolean;
             };
             lessons: {
@@ -5565,6 +5643,120 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    courseLessonBrief: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The brief */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        lesson: {
+                            id: string;
+                            title: string;
+                            level: string;
+                            /** @description The lesson's default role-play situation */
+                            situation: string;
+                        };
+                        interests: string[];
+                        interestsOther: string;
+                        topic: null | {
+                            text: string;
+                            /** @enum {string} */
+                            scope: "lesson" | "all";
+                            /** @description The teacher's first name */
+                            by: string;
+                        };
+                        /** @description What Асель may and may not change (English, for the AI instructions) */
+                        rule: string;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    studentLessonTopics: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Topics */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["LessonTopic"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    setStudentLessonTopic: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                studentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    lessonId?: string | null;
+                    topic: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Topics now */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["LessonTopic"][];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["Unprocessable"];
             429: components["responses"]["TooManyRequests"];

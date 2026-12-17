@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpenIcon, Loader2Icon, RotateCcwIcon, TargetIcon } from "lucide-react";
+import { BookOpenIcon, HeartIcon, Loader2Icon, RotateCcwIcon, SparklesIcon, TargetIcon, XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import type { Schemas } from "@/lib/api/client";
 import { href, type Locale } from "@/i18n/config";
 import { api, type StudentProfile } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
@@ -25,6 +28,17 @@ const T = {
     repeat: "Повторить",
     private: "Ученик не делится ошибками из самостоятельных занятий — видны только ошибки с ваших уроков.",
     noLesson: "Урока на эту тему в курсе пока нет — объясните на уроке.",
+    interests: "Интересы",
+    noInterests: "Ученик пока не указал интересы.",
+    topics: "Тема уроков для Асель",
+    topicsHint: "Асель построит примеры и ролевую игру вокруг этой темы. Грамматика и фразы урока не меняются.",
+    topicPlaceholder: "Например: собеседование на работу",
+    scopeAll: "Все уроки",
+    scopeNext: "Только урок {n}",
+    save: "Сохранить",
+    allLessons: "все уроки",
+    lesson: "урок {id}",
+    remove: "Убрать",
   },
   kk: {
     level: "Деңгей",
@@ -41,6 +55,17 @@ const T = {
     repeat: "Қайталау",
     private: "Оқушы өз бетінше жұмыстағы қателерін бөліспейді — тек сіздің сабақтарыңыздағы қателер көрінеді.",
     noLesson: "Бұл тақырыпқа курста сабақ әзірге жоқ — сабақта түсіндіріңіз.",
+    interests: "Қызығушылықтар",
+    noInterests: "Оқушы әзірге қызығушылықтарын көрсетпеген.",
+    topics: "Әсельге арналған сабақ тақырыбы",
+    topicsHint: "Әсель мысалдар мен рөлдік ойынды осы тақырыптың төңірегінде құрады. Сабақтың грамматикасы мен фразалары өзгермейді.",
+    topicPlaceholder: "Мысалы: жұмысқа сұхбат",
+    scopeAll: "Барлық сабақ",
+    scopeNext: "Тек {n} сабақ",
+    save: "Сақтау",
+    allLessons: "барлық сабақ",
+    lesson: "{id} сабақ",
+    remove: "Алып тастау",
   },
 };
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -77,6 +102,18 @@ export function StudentProfileCard({ lang, studentId }: { lang: Locale; studentI
       <p className="text-muted-foreground">
         {fill(t.study, { min: p.selfStudy.minutesLast4Weeks, games: p.selfStudy.gamesLast4Weeks, words: p.selfStudy.words })}
       </p>
+
+      <p className="flex flex-wrap items-center gap-1.5">
+        <HeartIcon className="size-4 text-brand" />
+        <span className="text-muted-foreground">{t.interests}:</span>
+        {p.student.interests.length === 0 && !p.student.interestsOther ? (
+          <span className="text-muted-foreground">{t.noInterests}</span>
+        ) : (
+          <b>{[...p.student.interests.map((i) => interestName(i, lang)), p.student.interestsOther].filter(Boolean).join(", ")}</b>
+        )}
+      </p>
+
+      <TopicBox lang={lang} studentId={studentId} next={p.course.next?.lesson ?? null} topics={p.topics} />
 
       <div className="rounded-2xl border p-3">
         <p className="flex items-center gap-1.5 font-semibold">
@@ -127,6 +164,80 @@ export function StudentProfileCard({ lang, studentId }: { lang: Locale; studentI
           </ul>
         )}
       </div>
+    </div>
+  );
+}
+
+const INTEREST_NAMES: Record<Locale, Record<string, string>> = {
+  ru: { football: "футбол", sport: "спорт", music: "музыка", films: "фильмы и сериалы", games: "игры", cooking: "кулинария", travel: "путешествия", tech: "IT", business: "бизнес", fashion: "мода", books: "книги", science: "наука" },
+  kk: { football: "футбол", sport: "спорт", music: "музыка", films: "фильмдер", games: "ойындар", cooking: "аспаздық", travel: "саяхат", tech: "IT", business: "бизнес", fashion: "сән", books: "кітаптар", science: "ғылым" },
+};
+const interestName = (code: string, lang: Locale) => INTEREST_NAMES[lang][code] ?? code;
+
+type Topic = Schemas["LessonTopic"];
+
+/** The tutor's topic for the student's lessons: for every lesson, or only the next one. Асель adapts examples to it. */
+function TopicBox({ lang, studentId, next, topics }: { lang: Locale; studentId: string; next: { id: string; position: number } | null; topics: Topic[] }) {
+  const t = T[lang];
+  const [items, setItems] = useState(topics);
+  const [text, setText] = useState("");
+  const [scope, setScope] = useState<"all" | "next">("all");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function put(lessonId: string | null, topic: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await api<{ items: Topic[] }>(`/course/students/${studentId}/topic`, { method: "PUT", body: { lessonId, topic } });
+      setItems(r.items);
+      if (topic) setText("");
+    } catch (err) {
+      setError(errorText(err, lang));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="rounded-2xl border p-3">
+      <p className="flex items-center gap-1.5 font-semibold">
+        <SparklesIcon className="size-4 text-brand" />
+        {t.topics}
+      </p>
+      <p className="mt-0.5 text-xs text-muted-foreground">{t.topicsHint}</p>
+      {items.length > 0 && (
+        <ul className="mt-2 grid gap-1">
+          {items.map((x) => (
+            <li key={x.lessonId ?? ""} className="flex items-center gap-2">
+              <span className="text-muted-foreground">{x.lessonId ? fill(t.lesson, { id: x.lessonId }) : t.allLessons}:</span>
+              <b>{x.topic}</b>
+              <button type="button" aria-label={t.remove} title={t.remove} disabled={busy} className="ml-auto rounded-full p-1 hover:bg-muted" onClick={() => put(x.lessonId, "")}>
+                <XIcon className="size-3.5" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form
+        className="mt-2 flex flex-wrap items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (text.trim()) put(scope === "next" && next ? next.id : null, text.trim());
+        }}
+      >
+        <Input value={text} maxLength={200} placeholder={t.topicPlaceholder} aria-label={t.topics} onChange={(e) => setText(e.target.value)} className="min-w-48 flex-1" />
+        {next && (
+          <select value={scope} onChange={(e) => setScope(e.target.value as "all" | "next")} className="h-9 rounded-md border bg-background px-2 text-sm" aria-label={t.scopeAll}>
+            <option value="all">{t.scopeAll}</option>
+            <option value="next">{fill(t.scopeNext, { n: `${next.position} (${next.id})` })}</option>
+          </select>
+        )}
+        <Button type="submit" size="sm" disabled={busy || !text.trim()}>
+          {t.save}
+        </Button>
+      </form>
+      {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
     </div>
   );
 }
