@@ -1,0 +1,189 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_04_03",
+  "lso_module": "PI-04",
+  "lso_lesson": "PI-04-03",
+  "level": "A2",
+  "lesson_number": 94,
+  "title_en": "Too Hot, Not Warm Enough",
+  "objective_ru": "Вы научитесь говорить «слишком» и «достаточно»: «It's too windy to swim», «The water isn't warm enough», «too many cars», «too much rubbish».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It's too [windy] to [swim]",
+      "slot_values": [
+        "windy",
+        "hot",
+        "cold",
+        "late",
+        "swim",
+        "go hiking",
+        "sit outside",
+        "start now"
+      ],
+      "l1_interference": {
+        "ru": "'too much windy' / 'very windy for swim' — too + adjective + to + verb.",
+        "kk": "'Тым желді' -> 'too much windy'. Model: It's too windy to swim."
+      }
+    },
+    {
+      "chunk_en": "The water isn't [warm] enough",
+      "slot_values": [
+        "warm",
+        "clean",
+        "deep",
+        "calm"
+      ],
+      "l1_interference": {
+        "ru": "'enough warm' — adjective BEFORE enough: warm enough."
+      }
+    },
+    {
+      "chunk_en": "We haven't got enough [water]",
+      "slot_values": [
+        "water",
+        "time",
+        "bags",
+        "chairs",
+        "sun cream"
+      ],
+      "l1_interference": {
+        "ru": "'water enough' — enough BEFORE a noun: enough water."
+      }
+    },
+    {
+      "chunk_en": "There are too many [cars] in [the city]",
+      "slot_values": [
+        "cars",
+        "tourists",
+        "plastic bottles",
+        "people",
+        "the city",
+        "the park",
+        "the beach"
+      ],
+      "l1_interference": {
+        "ru": "'too much cars' — countable: too many."
+      }
+    },
+    {
+      "chunk_en": "There's too much [rubbish] on [the beach]",
+      "slot_values": [
+        "rubbish",
+        "noise",
+        "traffic",
+        "plastic",
+        "the beach",
+        "the street",
+        "the river"
+      ],
+      "l1_interference": {
+        "ru": "'too many rubbish' — uncountable: too much."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "sun cream"
+    },
+    {
+      "chunk_en": "a beach"
+    },
+    {
+      "chunk_en": "a bin"
+    },
+    {
+      "chunk_en": "the shore"
+    },
+    {
+      "chunk_en": "calm"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "weekend"
+    ],
+    "fallback": {
+      "city": "talk about problems in the student's city",
+      "weekend": "talk about a day at Lake Balkhash"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Saying what is too much and not enough: a day at a lake or the beach, a city street, a trip, a room. The student talks about real places — what's too hot, too crowded, not clean enough. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: The water's warm enough to swim!",
+      "Erik: Not today — it's too windy to swim. Look at the waves.",
+      "Dana: OK. Have we got enough water for the tourists?",
+      "Erik: Yes. But look — there's too much rubbish on the beach.",
+      "Dana: And too many plastic bottles. Why don't we ask the tourists to help?",
+      "Erik: Good idea. A clean beach for a free ice cream!"
+    ],
+    "context_ru": "Дана и Ерік ведут группу туристов на озеро Балхаш летом.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a summer tour to Lake Balkhash",
+    "strong wind and waves on the lake",
+    "a beach clean-up with tourists"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We've got a few [snacks]",
+      "from_lesson": "UIL_PI_03_02"
+    },
+    {
+      "chunk_en": "There's only a little [popcorn] left",
+      "from_lesson": "UIL_PI_03_02"
+    },
+    {
+      "chunk_en": "Why don't we [go camping]?",
+      "from_lesson": "UIL_PI_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about much / many and word order.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — догадки: «It must be salty!», «It can't be true!».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Repairs: 'too much windy', 'enough warm', 'water enough', 'too much cars', 'too many rubbish'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Наша планета: Арал и Балхаш",
+    "kk": "Біздің планета: Арал мен Балқаш"
+  }
+}

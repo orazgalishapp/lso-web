@@ -1,0 +1,174 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_04_06",
+  "lso_module": "PI-04",
+  "lso_lesson": "PI-04-06",
+  "level": "A2",
+  "lesson_number": 97,
+  "title_en": "Save the Lake!",
+  "objective_ru": "Повторение блока: эко-клуб готовит уборку берега — сравниваете, что было и что стало, чего слишком много и чего не хватает, делаете выводы и спорите.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Our river] isn't as [clean] as it was",
+      "slot_values": [
+        "Our river",
+        "The lake",
+        "The park",
+        "clean",
+        "quiet",
+        "green"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "There's too much [rubbish] and not enough [bins]",
+      "slot_values": [
+        "rubbish",
+        "plastic",
+        "noise",
+        "bins",
+        "volunteers",
+        "trees"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "It must be [hard] for [the birds]",
+      "slot_values": [
+        "hard",
+        "dangerous",
+        "the birds",
+        "the fish",
+        "the people who live here"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "In my opinion, [we should come every month]",
+      "slot_values": [
+        "we should come every month",
+        "everyone should take their rubbish home",
+        "we need more bins"
+      ],
+      "semantic_note": "Review of lesson 5."
+    },
+    {
+      "chunk_en": "Let's pick up [the bottles] first",
+      "slot_values": [
+        "the bottles",
+        "the bags",
+        "the big things"
+      ],
+      "semantic_note": "pick up — phrasal verb."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a clean-up"
+    },
+    {
+      "chunk_en": "volunteers"
+    },
+    {
+      "chunk_en": "gloves"
+    },
+    {
+      "chunk_en": "a poster"
+    },
+    {
+      "chunk_en": "the shore"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "weekend"
+    ],
+    "fallback": {
+      "city": "plan a clean-up in the student's city",
+      "weekend": "plan Madina's clean-up"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Planning and doing a clean-up of a river bank, a park or a lake shore: comparing now and before, what is too much and not enough, guessing, giving opinions. The student plays a volunteer; Assel plays Madina. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Thanks for coming, everyone! Our river isn't as clean as it was.",
+      "Timur: Wow. There's too much rubbish and not enough bins.",
+      "Dana: Look at all these bottles. It must be hard for the birds.",
+      "Madina: In my opinion, we should come every month.",
+      "Erik: I see your point, but people need bins first.",
+      "Madina: Then let's write to the akimat later. Now let's pick up the bottles first!"
+    ],
+    "context_ru": "Эко-клуб Мадины убирает берег реки в Алматы; приходят Дана, Тимур и Ерік.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a river bank clean-up in Almaty",
+    "volunteers with gloves and bags",
+    "asking the akimat for more bins"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It's too [windy] to [swim]",
+      "from_lesson": "UIL_PI_04_03"
+    },
+    {
+      "chunk_en": "It can't be [true]",
+      "from_lesson": "UIL_PI_04_04"
+    },
+    {
+      "chunk_en": "[Astana] is much [colder] than [Almaty]",
+      "from_lesson": "UIL_PI_04_02"
+    },
+    {
+      "chunk_en": "I see your point, but [it's too expensive]",
+      "from_lesson": "UIL_PI_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Наша планета» закончен! Дальше — повторение блоков 3–4, а потом «Мечты и профессии».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Наша планета: Арал и Балхаш",
+    "kk": "Біздің планета: Арал мен Балқаш"
+  }
+}

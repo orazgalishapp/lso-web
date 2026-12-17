@@ -1,0 +1,165 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_04_05",
+  "lso_module": "PI-04",
+  "lso_lesson": "PI-04-05",
+  "level": "A2",
+  "lesson_number": 96,
+  "title_en": "I See Your Point, But…",
+  "objective_ru": "Вы научитесь высказывать мнение и вежливо спорить: «In my opinion, we should recycle more», «I see your point, but…», «We should cut down on plastic bags».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "In my opinion, [we should recycle more]",
+      "slot_values": [
+        "we should recycle more",
+        "cars are the biggest problem",
+        "people should walk more",
+        "schools should teach ecology"
+      ],
+      "l1_interference": {
+        "ru": "'In my opinion, I think…' — one is enough. 'On my opinion' -> In my opinion.",
+        "kk": "'Менің ойымша' -> 'On my opinion'. Model: In my opinion, …"
+      }
+    },
+    {
+      "chunk_en": "I see your point, but [it's too expensive]",
+      "slot_values": [
+        "it's too expensive",
+        "it isn't easy",
+        "people are busy",
+        "there aren't enough bins"
+      ]
+    },
+    {
+      "chunk_en": "I totally agree",
+      "l1_interference": {
+        "ru": "'I am totally agree' — agree is a verb: I totally agree."
+      }
+    },
+    {
+      "chunk_en": "We should cut down on [plastic bags]",
+      "slot_values": [
+        "plastic bags",
+        "driving",
+        "water",
+        "fast fashion"
+      ],
+      "semantic_note": "cut down on = use less of (phrasal verb)."
+    },
+    {
+      "chunk_en": "Let's turn off [the lights] when we leave",
+      "slot_values": [
+        "the lights",
+        "the tap",
+        "the TV",
+        "the air conditioner"
+      ],
+      "semantic_note": "turn off / turn on; recycles Let's (Elementary)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "recycle"
+    },
+    {
+      "chunk_en": "reuse"
+    },
+    {
+      "chunk_en": "a reusable bag"
+    },
+    {
+      "chunk_en": "a debate"
+    },
+    {
+      "chunk_en": "pollution"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "city": "debate a problem in the student's city",
+      "home": "talk about saving water and energy at home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A friendly debate about everyday ecology: plastic, cars, saving water and energy at home, recycling. The student gives real opinions; Assel sometimes disagrees so the student can argue — never about politics, governments or blame. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: In my opinion, we should cut down on plastic bags.",
+      "Timur: I see your point, but they're very useful.",
+      "Madina: Use a reusable bag! And let's turn off the lights when we leave the room.",
+      "Timur: OK, I totally agree with the lights.",
+      "Madina: And cars? We should walk more.",
+      "Timur: I see your point, but it's minus thirty in Astana!"
+    ],
+    "context_ru": "Мадина спорит с Тимуром на встрече эко-клуба о пакетах, свете и машинах.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an eco club meeting at a university",
+    "reusable bags at the bazaar",
+    "walking in minus thirty in Astana"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I [disagree] with you",
+      "from_lesson": "UIL_PI_03_04"
+    },
+    {
+      "chunk_en": "You should [be on time]",
+      "from_lesson": "UIL_EL_10_04"
+    },
+    {
+      "chunk_en": "I'd rather watch [a comedy]",
+      "from_lesson": "UIL_PI_03_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about should and agree / disagree.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «Save the Lake!»: эко-клуб готовит акцию.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Speaking lesson. Repairs: 'On my opinion', 'In my opinion I think', 'I am agree', 'cut down plastic' (missing on)."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Наша планета: Арал и Балхаш",
+    "kk": "Біздің планета: Арал мен Балқаш"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_04_04",
+  "lso_module": "PI-04",
+  "lso_lesson": "PI-04-04",
+  "level": "A2",
+  "lesson_number": 95,
+  "title_en": "It Must Be Salty!",
+  "objective_ru": "Вы научитесь делать выводы: «It must be salty» (наверняка), «It can't be true» (не может быть), «You must be tired».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It must be [salty]",
+      "slot_values": [
+        "salty",
+        "very old",
+        "cold up there",
+        "expensive",
+        "Erik's hat"
+      ],
+      "l1_interference": {
+        "ru": "Here must = «наверняка, точно» (вывод), not «обязан».",
+        "kk": "'Тұзды болуы керек' — here 'керек' is a guess, not a duty. Model: It must be salty."
+      }
+    },
+    {
+      "chunk_en": "It can't be [true]",
+      "slot_values": [
+        "true",
+        "salty",
+        "Sam",
+        "that expensive",
+        "far"
+      ],
+      "l1_interference": {
+        "ru": "'It mustn't be true' — the opposite of must (deduction) is can't: It can't be true."
+      }
+    },
+    {
+      "chunk_en": "You must be [tired]",
+      "slot_values": [
+        "tired",
+        "hungry",
+        "joking",
+        "Sam's mum",
+        "freezing"
+      ],
+      "semantic_note": "Guess about a person from what you see or hear."
+    },
+    {
+      "chunk_en": "There must be [a village] near here",
+      "slot_values": [
+        "a village",
+        "a lot of fish",
+        "a road",
+        "a shop"
+      ]
+    },
+    {
+      "chunk_en": "Why do you think so?",
+      "semantic_note": "Ask for the reason of a guess; answer 'Because…'."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "fresh water"
+    },
+    {
+      "chunk_en": "salty water"
+    },
+    {
+      "chunk_en": "a guess"
+    },
+    {
+      "chunk_en": "evidence"
+    },
+    {
+      "chunk_en": "the east / the west"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "guessing game with photos and sounds",
+      "city": "guess things about places"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Guessing from evidence: a photo, a sound, a strange fact, a person's face after a trip. Assel describes things; the student guesses with must / can't and explains why. The student can also make Assel guess about their life. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: This water tastes strange. It must be salty!",
+      "Dana: It can't be salty here — this is the west part of Lake Balkhash. Here the water is fresh.",
+      "Sam: Fresh? But you said Balkhash is salty!",
+      "Dana: The east part is salty. One lake — two kinds of water.",
+      "Sam: You must be joking!",
+      "Dana: I'm not. Ask Erik — there must be a book about it in the office."
+    ],
+    "context_ru": "Сэм впервые на Балхаше; Дана рассказывает ему, что в западной части озера вода пресная, а в восточной — солёная.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Lake Balkhash: fresh in the west, salty in the east",
+    "guessing a city from a photo",
+    "a fisherman's village on the lake"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "You mustn't [talk during the film]",
+      "from_lesson": "UIL_PI_03_03"
+    },
+    {
+      "chunk_en": "I think [it's a good idea]",
+      "from_lesson": "UIL_PI_00_02"
+    },
+    {
+      "chunk_en": "I [know] what you mean",
+      "from_lesson": "UIL_PI_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — своё мнение и спор: «In my opinion…», «I see your point, but…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Main trap: must = deduction here, and its opposite is can't (not mustn't). If the student uses 'mustn't be', check the meaning first (R3a). Repairs: 'It mustn't be true', 'It must to be', 'It must is'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Наша планета: Арал и Балхаш",
+    "kk": "Біздің планета: Арал мен Балқаш"
+  }
+}
