@@ -217,7 +217,7 @@
     "duration_min": 15,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review lesson for blocks 0–2: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast): the student talks freely; Assel keeps the flow (R10) and reviews 3–4 distinct errors after it (R11 T2). Prioritise the student's own repeated errors from these blocks over the checklist order. Collect 2–3 errors for closing_memory."
+    "notes": "Review lesson for blocks 0–2: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast): the student talks freely; Assel keeps the flow (R10) and reviews at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Prioritise the student's own repeated errors from these blocks over the checklist order. Collect 2–3 errors for closing_memory."
   },
   "lso_course": "pre-intermediate",
   "lso_module_title": {
