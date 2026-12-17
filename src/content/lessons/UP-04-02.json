@@ -1,0 +1,193 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_04_02",
+  "lso_module": "UP-04",
+  "lso_lesson": "UP-04-02",
+  "level": "B2",
+  "lesson_number": 223,
+  "title_en": "This Time Tomorrow",
+  "objective_ru": "Вы научитесь говорить о будущем точно: «This time tomorrow we'll be flying to Turkistan», «By Friday Erik will have booked the guides», «By June I'll have been working here for a year», «Will you be using the van?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "This time tomorrow, we'll be [flying to Turkistan]",
+      "slot_values": [
+        "flying to Turkistan",
+        "walking in the old town",
+        "sleeping in a yurt"
+      ],
+      "semantic_note": "Future continuous: an action in progress at a future moment."
+    },
+    {
+      "chunk_en": "By [Friday], [Erik] will have [booked all the guides]",
+      "slot_values": [
+        "Friday",
+        "the weekend",
+        "May",
+        "Erik",
+        "Dana",
+        "we",
+        "booked all the guides",
+        "planned the route",
+        "sent the tickets"
+      ],
+      "semantic_note": "Future perfect: completed before a future moment."
+    },
+    {
+      "chunk_en": "By [June], I'll have been [working here] for [a year]",
+      "slot_values": [
+        "June",
+        "the summer",
+        "next month",
+        "working here",
+        "living in Almaty",
+        "learning Kazakh",
+        "a year",
+        "six months",
+        "two years"
+      ],
+      "semantic_note": "Future perfect continuous: duration up to a future moment.",
+      "l1_interference": {
+        "ru": "'By June I will work here one year' — I'll HAVE BEEN working here FOR a year.",
+        "kk": "'Маусымда мұнда жұмыс істегеніме бір жыл болады' -> 'In June I work here one year'. Model: By June I'll have been working here for a year."
+      }
+    },
+    {
+      "chunk_en": "Will you be [using the van] [tomorrow]?",
+      "slot_values": [
+        "using the van",
+        "going past the office",
+        "seeing Erik",
+        "tomorrow",
+        "this evening",
+        "at the weekend"
+      ],
+      "semantic_note": "Future continuous for polite questions about plans."
+    },
+    {
+      "chunk_en": "By the end of the tour, [they'll have seen five cities]",
+      "slot_values": [
+        "they'll have seen five cities",
+        "we'll have driven a thousand kilometres",
+        "she'll have tried every dish"
+      ]
+    },
+    {
+      "chunk_en": "We won't have [finished] by [then]",
+      "slot_values": [
+        "finished",
+        "arrived",
+        "decided",
+        "then",
+        "Monday",
+        "six o'clock"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an itinerary"
+    },
+    {
+      "chunk_en": "a schedule"
+    },
+    {
+      "chunk_en": "a deadline"
+    },
+    {
+      "chunk_en": "on track"
+    },
+    {
+      "chunk_en": "behind schedule"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "routine",
+      "interests"
+    ],
+    "fallback": {
+      "work": "the student's plans at work",
+      "routine": "where the student will be at different times this week",
+      "interests": "a trip the student is planning"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Planning a busy week: the student and Assel (as Dana) compare their schedules — what they'll be doing at certain times, what they'll have done by certain days, how long they'll have been doing something by a date, and ask each other polite questions with 'Will you be…?'. The student may use their real week or invent a trip. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Erik, this time tomorrow we'll be flying to Turkistan with twelve tourists!",
+      "Erik: I know. By Friday I'll have booked all the guides.",
+      "Dana: Will you be using the van tomorrow morning?",
+      "Erik: No, take it. By the end of the tour, they'll have seen five cities.",
+      "Dana: And by June, I'll have been working here for a year.",
+      "Erik: We won't have finished the new website by then, though!"
+    ],
+    "context_ru": "Дана и Ерик готовят первый большой тур по Югу Казахстана.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a tour to Turkistan with twelve tourists",
+    "five cities in one week",
+    "a company van"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "This time next [week] I'll be [lying on a beach]",
+      "from_lesson": "UIL_IN_03_04"
+    },
+    {
+      "chunk_en": "By [June] I'll have [finished my internship]",
+      "from_lesson": "UIL_IN_03_04"
+    },
+    {
+      "chunk_en": "We're [flying to Shymkent] on [Friday] — it's all booked",
+      "from_lesson": "UIL_UP_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about future forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — путешествие мечты: «We set off at dawn», «It was just amazing».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: 'By June I will work here a year', 'by Friday Erik will book', 'will you use the van' (fine, but show the polite future continuous)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Туризм Ерика",
+    "kk": "Еріктің туризмі"
+  }
+}

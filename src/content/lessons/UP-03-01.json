@@ -1,0 +1,194 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_03_01",
+  "lso_module": "UP-03",
+  "lso_lesson": "UP-03-01",
+  "level": "B2",
+  "lesson_number": 216,
+  "title_en": "Body Language",
+  "objective_ru": "Вы научитесь говорить о жестах и звуках: «people shake hands when they meet», «He nodded», «She sighed», «Pointing at people is considered rude», «What does it mean when someone raises their eyebrows?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "In [Kazakhstan], many people [shake hands] when [they meet]",
+      "slot_values": [
+        "Kazakhstan",
+        "the UK",
+        "Japan",
+        "shake hands",
+        "kiss on the cheek",
+        "bow",
+        "they meet",
+        "they say goodbye"
+      ]
+    },
+    {
+      "chunk_en": "[He] [nodded] to show [he agreed]",
+      "slot_values": [
+        "He",
+        "She",
+        "The teacher",
+        "nodded",
+        "shrugged",
+        "frowned",
+        "he agreed",
+        "she didn't know",
+        "he wasn't happy"
+      ],
+      "semantic_note": "Gestures: nod, shake your head, shrug, frown, wink, wave, raise your eyebrows."
+    },
+    {
+      "chunk_en": "[She] [sighed] because [she was bored]",
+      "slot_values": [
+        "She",
+        "He",
+        "Everyone",
+        "sighed",
+        "yawned",
+        "giggled",
+        "gasped",
+        "she was bored",
+        "he was tired",
+        "it was funny",
+        "they were shocked"
+      ],
+      "semantic_note": "Human sounds: sigh, yawn, giggle, gasp, groan, sniff."
+    },
+    {
+      "chunk_en": "Here, [pointing at people] is considered rude",
+      "slot_values": [
+        "pointing at people",
+        "whistling indoors",
+        "showing the soles of your feet"
+      ],
+      "l1_interference": {
+        "ru": "'is considered as rude' — no AS: is considered rude."
+      }
+    },
+    {
+      "chunk_en": "What does it mean when someone [raises their eyebrows]?",
+      "slot_values": [
+        "raises their eyebrows",
+        "taps their nose",
+        "crosses their arms"
+      ]
+    },
+    {
+      "chunk_en": "[Winking] means something different in [the UK]",
+      "slot_values": [
+        "Winking",
+        "A thumbs up",
+        "Nodding",
+        "the UK",
+        "Greece",
+        "Bulgaria"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "body language"
+    },
+    {
+      "chunk_en": "eye contact"
+    },
+    {
+      "chunk_en": "a gesture"
+    },
+    {
+      "chunk_en": "a handshake"
+    },
+    {
+      "chunk_en": "personal space"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "family",
+      "languages"
+    ],
+    "fallback": {
+      "city": "gestures in the student's town",
+      "family": "how the student's family greets guests",
+      "languages": "gestures that differ between languages the student knows"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Gestures and sounds across cultures: the student explains to Assel (playing Ellie, new in Almaty) common gestures and greetings where they live, what is considered rude, what sounds people make and why, and asks Ellie about gestures in the UK. Always 'many people', never 'all'. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Dana, at the school today a boy put his hand on his heart when he said hello. What does it mean?",
+      "Dana: It's a sign of respect. Many people do it with elders and guests.",
+      "Ellie: And when I pointed at the board with my finger, the class giggled!",
+      "Dana: Here, pointing at people is considered a bit rude. Maybe someone was standing there?",
+      "Ellie: Oh! And Grandma Gulnar sighed when I said no to tea…",
+      "Dana: Ha! Saying no to tea is a big deal. You'll learn!"
+    ],
+    "context_ru": "Элли преподаёт английский в Алматы и спрашивает Дану о жестах и привычках, которые её удивили.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a hand on the heart as a greeting",
+    "refusing tea at Grandma's",
+    "a classroom in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It looks as if [they're celebrating]",
+      "from_lesson": "UIL_IN_08_05"
+    },
+    {
+      "chunk_en": "[Aliya] comes across as [confident], but [she's actually quite shy]",
+      "from_lesson": "UIL_UP_01_01"
+    },
+    {
+      "chunk_en": "I felt [utterly] [overwhelmed] after [the meeting]",
+      "from_lesson": "UIL_UP_02_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present simple for customs and describing people.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «You mustn't wear shoes inside»: что нужно, нельзя и не обязательно делать в гостях.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: 'is considered as rude', 'he made a nod', 'she breathed' (sighed), 'all Kazakhs do' -> many people."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Обычаи и этикет",
+    "kk": "Салт-дәстүр және әдеп"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_02_01",
+  "lso_module": "UP-02",
+  "lso_lesson": "UP-02-01",
+  "level": "B2",
+  "lesson_number": 209,
+  "title_en": "It Drives Me Crazy",
+  "objective_ru": "Вы научитесь говорить о чувствах ярче: «Traffic jams drive me crazy», «I was over the moon», «I've been on edge all week», «Loud music gets on my nerves», «What really stresses me out is…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Traffic jams] drive me crazy",
+      "slot_values": [
+        "Traffic jams",
+        "Slow internet",
+        "People who are late"
+      ],
+      "l1_interference": {
+        "ru": "'Traffic jams make me crazy' — they DRIVE me crazy."
+      }
+    },
+    {
+      "chunk_en": "I was over the moon when [I got the job]",
+      "slot_values": [
+        "I got the job",
+        "she called",
+        "I passed my driving test"
+      ],
+      "semantic_note": "Idioms for feelings: over the moon, on edge, down in the dumps, at the end of my tether."
+    },
+    {
+      "chunk_en": "I've been on edge all week because of [the exams]",
+      "slot_values": [
+        "the exams",
+        "the deadline",
+        "the move"
+      ]
+    },
+    {
+      "chunk_en": "[Loud music] gets on my nerves",
+      "slot_values": [
+        "Loud music",
+        "My neighbour's dog",
+        "Group chats"
+      ]
+    },
+    {
+      "chunk_en": "I felt [utterly] [overwhelmed] after [the meeting]",
+      "slot_values": [
+        "utterly",
+        "a bit",
+        "rather",
+        "overwhelmed",
+        "frustrated",
+        "relieved",
+        "the meeting",
+        "my first shift",
+        "the call"
+      ]
+    },
+    {
+      "chunk_en": "What really stresses me out is [deadlines]",
+      "slot_values": [
+        "deadlines",
+        "public speaking",
+        "flying"
+      ],
+      "l1_interference": {
+        "ru": "'What stresses me it is deadlines' — no extra IT: What stresses me out IS deadlines.",
+        "kk": "'Мені ең көп мазалайтыны — дедлайн' -> 'What stresses me, it is deadlines'. Model: What really stresses me out is deadlines."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "down in the dumps"
+    },
+    {
+      "chunk_en": "at the end of my tether"
+    },
+    {
+      "chunk_en": "a weight off my shoulders"
+    },
+    {
+      "chunk_en": "chilled out"
+    },
+    {
+      "chunk_en": "wound up"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "work": "what stresses the student at work or study",
+      "habits": "little things that annoy the student",
+      "interests": "what makes the student happy"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Small things, big feelings: the student talks about what drives them crazy, what gets on their nerves, a moment they were over the moon and a week they were on edge — light, everyday topics. Assel plays Madina after a long week and reacts with her own examples. If anything serious comes up, follow rule 3a. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Madina, you look like you've been on edge all week.",
+      "Madina: I have! Night shifts drive me crazy. And the beeping machines get on my nerves.",
+      "Dana: What really stresses you out?",
+      "Madina: Honestly? Talking to worried parents. I felt utterly overwhelmed after my first week.",
+      "Dana: But you love it, right?",
+      "Madina: Yes! I was over the moon when a little boy drew me a picture yesterday."
+    ],
+    "context_ru": "Дана и Мадина снимают квартиру вместе; Мадина после тяжёлой недели в детской больнице.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "night shifts at a children's hospital",
+    "a drawing from a little patient",
+    "a flat shared by two friends"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I felt [anxious] about [the interview]",
+      "from_lesson": "UIL_IN_00_03"
+    },
+    {
+      "chunk_en": "[Madina] is fed up with [the dorm]",
+      "from_lesson": "UIL_IN_04_03"
+    },
+    {
+      "chunk_en": "[He]'s [easy-going] and [open-minded]",
+      "from_lesson": "UIL_UP_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives for feelings.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «nowhere near as stressful as my last job»: сравнения на новом уровне.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Repairs: 'make me crazy', 'on the edge', 'gets on my nerve', 'What stresses me it is'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Нервы и стресс",
+    "kk": "Жүйке және стресс"
+  }
+}

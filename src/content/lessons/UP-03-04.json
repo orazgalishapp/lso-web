@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_03_04",
+  "lso_module": "UP-03",
+  "lso_lesson": "UP-03-04",
+  "level": "B2",
+  "lesson_number": 219,
+  "title_en": "Formal or Informal?",
+  "objective_ru": "Вы научитесь выбирать нужный тон: «Excuse me, would it be possible to…?», «Sorry to bother you, but…», «Any chance you could…?», «How should I address…?», «Is it OK if I call you…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Excuse me, would it be possible to [change the date]?",
+      "slot_values": [
+        "change the date",
+        "speak to the manager",
+        "leave a bit early"
+      ],
+      "semantic_note": "Formal request."
+    },
+    {
+      "chunk_en": "Sorry to bother you, but [could you help me with this form]?",
+      "slot_values": [
+        "could you help me with this form",
+        "is this seat free",
+        "do you know where room 5 is"
+      ]
+    },
+    {
+      "chunk_en": "Hey, any chance you could [lend me your charger]?",
+      "slot_values": [
+        "lend me your charger",
+        "give me a lift",
+        "send me the photos"
+      ],
+      "semantic_note": "Informal request — only with friends."
+    },
+    {
+      "chunk_en": "How should I address [your grandfather]?",
+      "slot_values": [
+        "your grandfather",
+        "the director",
+        "your teacher"
+      ]
+    },
+    {
+      "chunk_en": "Is it OK if I call you [by your first name]?",
+      "slot_values": [
+        "by your first name",
+        "Aunt Saule",
+        "tomorrow"
+      ]
+    },
+    {
+      "chunk_en": "I'm afraid I don't quite follow",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'I don't understand you' sounds blunt — I'm afraid I don't quite follow."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "formal"
+    },
+    {
+      "chunk_en": "informal"
+    },
+    {
+      "chunk_en": "a title"
+    },
+    {
+      "chunk_en": "Mr / Mrs / Ms"
+    },
+    {
+      "chunk_en": "apartment (US) / flat (UK)"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "languages",
+      "family"
+    ],
+    "fallback": {
+      "work": "formal situations at the student's work",
+      "languages": "polite forms in the student's languages",
+      "family": "how the student addresses older relatives"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Register role-play: Assel gives 4 quick situations — asking a school director to change a meeting, asking a stranger on a bus, asking a close friend, meeting your friend's grandfather — and the student chooses formal or informal language for each. Then the student explains how people address elders in their language (apai, aga, by name and patronymic) vs English. Note one American vs British word if it comes up (flat/apartment). Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Dana, I need to ask the school director to move my lesson. Can I say 'Hey, any chance…'?",
+      "Dana: No! 'Excuse me, would it be possible to change the date?'",
+      "Ellie: And Saule? Is it OK if I call her by her first name?",
+      "Dana: Many young people say 'Saule apai'. It's respectful and warm.",
+      "Ellie: Apai… And how should I address your grandfather?",
+      "Dana: 'Ata'. He'll love it. And with me — 'Hey, any chance you could…' is fine!"
+    ],
+    "context_ru": "Элли учится выбирать тон: с директором школы, со старшими, с друзьями.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "'apai' and 'aga' for elders",
+    "a request to a school director",
+    "a casual message to a friend"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Could you tell me where [the station] is?",
+      "from_lesson": "UIL_IN_08_03"
+    },
+    {
+      "chunk_en": "Would you mind [washing up tonight]?",
+      "from_lesson": "UIL_UP_02_05"
+    },
+    {
+      "chunk_en": "I don't want to sound [rude], but [the kitchen is a mess]",
+      "from_lesson": "UIL_UP_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite requests and indirect questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «You needn't have brought anything!»: модальные глаголы о прошлом.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. This lesson's register note is the main point. Repairs: 'would it be possible that you change', 'sorry for bother', 'how should I call him' (address)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Обычаи и этикет",
+    "kk": "Салт-дәстүр және әдеп"
+  }
+}

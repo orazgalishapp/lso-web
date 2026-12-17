@@ -1,0 +1,182 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_01_05",
+  "lso_module": "UP-01",
+  "lso_lesson": "UP-01-05",
+  "level": "B2",
+  "lesson_number": 207,
+  "title_en": "Two Photos, Two Lives",
+  "objective_ru": "Вы научитесь сравнивать две фотографии и строить догадки: «Both photos show…», «In the first photo she seems absolutely thrilled, whereas in the second…», «It's hard to say, but I'd guess…», «Personally, I'd rather…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Both photos show [people who are in the public eye]",
+      "slot_values": [
+        "people who are in the public eye",
+        "people at work",
+        "a celebration"
+      ]
+    },
+    {
+      "chunk_en": "In the first photo, [she] seems [absolutely thrilled], whereas in the second [she looks exhausted]",
+      "slot_values": [
+        "she",
+        "the man",
+        "the crowd",
+        "absolutely thrilled",
+        "really relaxed",
+        "under pressure",
+        "she looks exhausted",
+        "he looks bored",
+        "they look nervous"
+      ],
+      "semantic_note": "whereas / while for contrast; extreme adjectives with absolutely."
+    },
+    {
+      "chunk_en": "It's hard to say, but I'd guess [it's a TV studio]",
+      "slot_values": [
+        "it's a TV studio",
+        "they're at a festival",
+        "it's early morning"
+      ]
+    },
+    {
+      "chunk_en": "[She] might be about to [go on stage]",
+      "slot_values": [
+        "She",
+        "He",
+        "They",
+        "go on stage",
+        "give an interview",
+        "start filming"
+      ]
+    },
+    {
+      "chunk_en": "It's absolutely [packed]",
+      "slot_values": [
+        "packed",
+        "freezing",
+        "boiling",
+        "enormous",
+        "exhausting"
+      ],
+      "l1_interference": {
+        "ru": "'It's very enormous' / 'absolutely big' — extreme adjectives: ABSOLUTELY enormous, VERY big."
+      }
+    },
+    {
+      "chunk_en": "Personally, I'd rather be [the person in the first photo] because [it looks more fun]",
+      "slot_values": [
+        "the person in the first photo",
+        "the one behind the camera",
+        "it looks more fun",
+        "I prefer a quiet life",
+        "I like being creative"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in the background"
+    },
+    {
+      "chunk_en": "a crowd"
+    },
+    {
+      "chunk_en": "a red carpet"
+    },
+    {
+      "chunk_en": "a selfie"
+    },
+    {
+      "chunk_en": "behind the scenes"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "work"
+    ],
+    "fallback": {
+      "interests": "the student's view of fame",
+      "work": "work in front of or behind a camera"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Photo comparison (exam-style speaking): Assel describes two imagined photos in words — 1) a young blogger filming in a busy street, 2) a TV presenter alone in a dressing room late at night — and asks the student to compare them for about a minute (similarities, differences, guesses about feelings), then answer 'Which life would you prefer and why?'. Then swap: the student imagines two photos for Assel. No real famous people. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: OK, practice for my interview. Look at these two photos.",
+      "Aliya: Both photos show people who are in the public eye.",
+      "Aliya: In the first, the blogger seems absolutely thrilled, whereas in the second the presenter looks exhausted.",
+      "Madina: It's hard to say, but I'd guess it's late at night in the second one. She might be about to go home.",
+      "Aliya: The street in the first photo is absolutely packed.",
+      "Madina: Personally, I'd rather be the person behind the camera. Less stress!"
+    ],
+    "context_ru": "Алия готовится к собеседованию на телевидении; Мадина помогает тренировать описание фото.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a blogger filming on Arbat street in Almaty",
+    "a TV dressing room late at night",
+    "practising for a job interview"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "In the [foreground] I can see [a group of friends]",
+      "from_lesson": "UIL_IN_08_05"
+    },
+    {
+      "chunk_en": "It looks as if [they're celebrating]",
+      "from_lesson": "UIL_IN_08_05"
+    },
+    {
+      "chunk_en": "It's a [lovely] [old] [wooden] [house]",
+      "from_lesson": "UIL_UP_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about describing pictures and comparing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — официальное письмо в редакцию: «I am writing with regard to your article…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Repairs: 'very enormous', 'on the first photo' (IN the first photo), 'I'd rather to be', 'she might to go'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Слава и блоги",
+    "kk": "Атақ және блогтар"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_02_04",
+  "lso_module": "UP-02",
+  "lso_lesson": "UP-02-04",
+  "level": "B2",
+  "lesson_number": 212,
+  "title_en": "I'd Rather Stay In",
+  "objective_ru": "Вы научитесь говорить о предпочтениях и советах: «I'd rather stay in than go out», «I'd sooner walk», «I'd rather you didn't tell anyone», «You'd better get some sleep», «It's no use worrying».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'd rather [stay in] than [go to a party] tonight",
+      "slot_values": [
+        "stay in",
+        "cook at home",
+        "read",
+        "go to a party",
+        "eat out",
+        "watch TV"
+      ],
+      "semantic_note": "would rather / would sooner + infinitive without to.",
+      "l1_interference": {
+        "ru": "'I'd rather to stay' / 'I'd prefer stay' — I'd rather STAY (no to); I'd prefer TO stay.",
+        "kk": "'Үйде қалғанды жөн көремін' -> 'I'd rather to stay'. Model: I'd rather stay in."
+      }
+    },
+    {
+      "chunk_en": "I'd sooner [walk] than [take the crowded bus]",
+      "slot_values": [
+        "walk",
+        "cycle",
+        "wait",
+        "take the crowded bus",
+        "drive in traffic",
+        "rush"
+      ]
+    },
+    {
+      "chunk_en": "I'd rather you [didn't tell anyone]",
+      "slot_values": [
+        "didn't tell anyone",
+        "called me first",
+        "came a bit later"
+      ],
+      "semantic_note": "would rather + another person + past simple (present meaning)."
+    },
+    {
+      "chunk_en": "You'd better [get some sleep]",
+      "slot_values": [
+        "get some sleep",
+        "leave now",
+        "not be late"
+      ],
+      "l1_interference": {
+        "ru": "'You'd better to sleep' — You'd better SLEEP; negative: You'd better NOT."
+      }
+    },
+    {
+      "chunk_en": "I don't mind [working late], but I refuse to [work every weekend]",
+      "slot_values": [
+        "working late",
+        "cooking",
+        "helping",
+        "work every weekend",
+        "clean up after everyone",
+        "lend money"
+      ]
+    },
+    {
+      "chunk_en": "It's no use [worrying] about [it]",
+      "slot_values": [
+        "worrying",
+        "crying",
+        "complaining",
+        "it",
+        "the past",
+        "the exam"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a night in"
+    },
+    {
+      "chunk_en": "recharge"
+    },
+    {
+      "chunk_en": "switch off"
+    },
+    {
+      "chunk_en": "a lie-in"
+    },
+    {
+      "chunk_en": "me time"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "routine",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "how the student relaxes",
+      "routine": "the student's ideal evening",
+      "interests": "what the student prefers on a free day"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Choices and advice: Assel plays a stressed friend (Timur before a big presentation) who asks what to do this weekend. The student says what they'd rather or sooner do, what they don't mind and what they refuse to do, gives 'you'd better' advice, and says 'I'd rather you…' about something the friend does. No medical advice: sleep and rest are fine as everyday words. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Zarina, Erik's invited us to a party tonight. Shall we go?",
+      "Zarina: Honestly, I'd rather stay in than go to a party. I've had a crazy week.",
+      "Timur: Me too. I'd sooner walk in the park tomorrow morning.",
+      "Zarina: And I'd rather you didn't check work emails all weekend!",
+      "Timur: I don't mind answering one or two, but I refuse to work on Sunday.",
+      "Zarina: Good. It's no use worrying about Monday's presentation now. You'd better get some sleep."
+    ],
+    "context_ru": "Тимур и Зарина после тяжёлой недели решают, как провести выходные.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a quiet weekend in an Almaty flat",
+    "a morning walk in the park",
+    "a big presentation on Monday"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I regret [not bringing a warmer jacket]",
+      "from_lesson": "UIL_IN_09_03"
+    },
+    {
+      "chunk_en": "I managed to [find a job I love]",
+      "from_lesson": "UIL_UP_00_01"
+    },
+    {
+      "chunk_en": "I can't help [laughing] when [I see our old photos]",
+      "from_lesson": "UIL_UP_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about infinitive vs -ing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «We're supposed to take turns, aren't we?»: как говорить дипломатично.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Repairs: 'I'd rather to stay', 'I'd rather you don't', 'you'd better to', 'it's no use to worry'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Нервы и стресс",
+    "kk": "Жүйке және стресс"
+  }
+}

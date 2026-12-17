@@ -1,0 +1,182 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_04_04",
+  "lso_module": "UP-04",
+  "lso_lesson": "UP-04-04",
+  "level": "B2",
+  "lesson_number": 225,
+  "title_en": "As Soon As We Land",
+  "objective_ru": "Вы научитесь говорить о будущем с «когда», «как только», «к тому времени как»: «I'll call you as soon as we land», «By the time you get here, we'll have left», «If it rains, we'll visit the museum instead».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'll call you as soon as [we land]",
+      "slot_values": [
+        "we land",
+        "I get to the hotel",
+        "the tour ends"
+      ],
+      "semantic_note": "After when / as soon as / before / until / by the time — present, not will.",
+      "l1_interference": {
+        "ru": "'as soon as we will land' — no WILL in the time clause: as soon as we LAND.",
+        "kk": "'Қонған бойда хабарласамын' -> 'as soon as we will land'. Model: I'll call you as soon as we land."
+      }
+    },
+    {
+      "chunk_en": "By the time [you get here], [we'll have left]",
+      "slot_values": [
+        "you get here",
+        "the group arrives",
+        "the sun comes up",
+        "we'll have left",
+        "we'll have set up the yurts",
+        "we'll be on the road"
+      ]
+    },
+    {
+      "chunk_en": "When [the group arrives], [we'll take them to the hotel]",
+      "slot_values": [
+        "the group arrives",
+        "we get to Shymkent",
+        "it gets dark",
+        "we'll take them to the hotel",
+        "we'll have lunch",
+        "we'll light a fire"
+      ]
+    },
+    {
+      "chunk_en": "If [it rains], [we'll visit the museum instead]",
+      "slot_values": [
+        "it rains",
+        "the road is closed",
+        "someone feels ill",
+        "we'll visit the museum instead",
+        "we'll take the other road",
+        "we'll call 112 straight away"
+      ]
+    },
+    {
+      "chunk_en": "Before [we set off], [I'll check the van]",
+      "slot_values": [
+        "we set off",
+        "you pack",
+        "they arrive",
+        "I'll check the van",
+        "check the weather",
+        "I'll send the plan"
+      ]
+    },
+    {
+      "chunk_en": "Stay at the hotel until [you hear from me]",
+      "slot_values": [
+        "you hear from me",
+        "the guide comes",
+        "the snow stops"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a backup plan"
+    },
+    {
+      "chunk_en": "in case"
+    },
+    {
+      "chunk_en": "a meeting point"
+    },
+    {
+      "chunk_en": "a transfer"
+    },
+    {
+      "chunk_en": "on arrival"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "a plan the student must organise",
+      "interests": "a trip the student is planning"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Making a plan B: Assel (as Erik) and the student plan the first day of a tour — what happens when the group arrives, as soon as they land, before they set off, if something goes wrong, by the time it gets dark. The student gives at least 6 sentences with time clauses and never uses 'will' after when / as soon as / before / until. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: The group lands at six. I'll call you as soon as they land.",
+      "Dana: When they arrive, we'll take them to the hotel for breakfast.",
+      "Erik: Before we set off for the canyon, I'll check the van.",
+      "Dana: If the road is closed, we'll visit the museum instead.",
+      "Erik: By the time we get there, it'll be too hot!",
+      "Dana: Then stay at the hotel until you hear from me."
+    ],
+    "context_ru": "Ерик и Дана составляют план первого дня тура — с запасными вариантами.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a 6 am arrival at Almaty airport",
+    "a backup plan if the canyon road is closed",
+    "a tour van checked before every trip"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If you don't [rest it], it'll [get worse]",
+      "from_lesson": "UIL_IN_03_02"
+    },
+    {
+      "chunk_en": "By the time [you get this], I'll have [left]",
+      "from_lesson": "UIL_IN_03_04"
+    },
+    {
+      "chunk_en": "Remember to [bring snacks]",
+      "from_lesson": "UIL_IN_09_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about future time clauses and first conditional.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — выбрать тур и объяснить почему: «What appeals to me most is…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: will after when / as soon as / before / until / by the time / if."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Туризм Ерика",
+    "kk": "Еріктің туризмі"
+  }
+}

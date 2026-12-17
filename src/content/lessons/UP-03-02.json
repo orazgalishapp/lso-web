@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_03_02",
+  "lso_module": "UP-03",
+  "lso_lesson": "UP-03-02",
+  "level": "B2",
+  "lesson_number": 217,
+  "title_en": "You Mustn't Wear Shoes Inside",
+  "objective_ru": "Вы научитесь объяснять правила гостеприимства: «You mustn't wear shoes inside», «You don't have to bring anything», «Guests are expected to…», «You ought to stand up when…», «It's not polite to refuse tea».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "You mustn't [wear shoes] inside",
+      "slot_values": [
+        "wear shoes",
+        "sit with your back to the elders",
+        "step over the bread"
+      ],
+      "semantic_note": "mustn't = it's not allowed; don't have to = it's not necessary.",
+      "l1_interference": {
+        "ru": "'You don't have to wear shoes' ≠ 'You mustn't wear shoes'. Не нужно ≠ нельзя.",
+        "kk": "'Аяқ киіммен кіруге болмайды' -> 'you don't have to'. Model: You mustn't wear shoes inside."
+      }
+    },
+    {
+      "chunk_en": "You don't have to [bring anything], but [people usually do]",
+      "slot_values": [
+        "bring anything",
+        "eat everything",
+        "speak Kazakh",
+        "people usually do",
+        "it's nice to try",
+        "they'll love it if you try"
+      ]
+    },
+    {
+      "chunk_en": "Guests are expected to [try everything]",
+      "slot_values": [
+        "try everything",
+        "stay for tea",
+        "say a toast"
+      ]
+    },
+    {
+      "chunk_en": "You ought to [stand up] when [an elder comes in]",
+      "slot_values": [
+        "stand up",
+        "say hello first",
+        "offer your seat",
+        "an elder comes in",
+        "the host speaks",
+        "someone older arrives"
+      ]
+    },
+    {
+      "chunk_en": "You need to [take off your shoes] at [the door]",
+      "slot_values": [
+        "take off your shoes",
+        "wash your hands",
+        "leave your bag",
+        "the door",
+        "the entrance",
+        "the start"
+      ]
+    },
+    {
+      "chunk_en": "It's not polite to [refuse tea]",
+      "slot_values": [
+        "refuse tea",
+        "leave early",
+        "start eating before the host"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a dastarkhan"
+    },
+    {
+      "chunk_en": "the place of honour"
+    },
+    {
+      "chunk_en": "a host"
+    },
+    {
+      "chunk_en": "an elder"
+    },
+    {
+      "chunk_en": "slippers"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "home",
+      "city"
+    ],
+    "fallback": {
+      "family": "rules for guests in the student's family",
+      "home": "the student's home rules",
+      "city": "what people do in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Rules for guests: Ellie (played by Assel) is invited to a family dinner for the first time. The student explains what she must, mustn't, doesn't have to, ought to and needs to do — using the student's own family customs. Ellie asks 'Do I have to…?' and the student explains the difference between mustn't and don't have to. Always 'many families', never 'all'. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Saule invited me for dinner on Sunday! What do I need to know?",
+      "Dana: First, you need to take off your shoes at the door — you mustn't wear shoes inside.",
+      "Ellie: Do I have to bring a present?",
+      "Dana: You don't have to bring anything, but people usually do. Sweets are perfect.",
+      "Ellie: And at the table?",
+      "Dana: Guests are expected to try everything. And it's not polite to refuse tea — just say 'enough' when you're full."
+    ],
+    "context_ru": "Мама Даны Сауле пригласила Элли на семейный ужин; Дана объясняет правила.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a Sunday dinner at Saule's",
+    "sweets as a present for the host",
+    "tea poured again and again"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Tickets must be [booked] [online]",
+      "from_lesson": "UIL_IN_07_03"
+    },
+    {
+      "chunk_en": "Photos can't be [taken] inside",
+      "from_lesson": "UIL_IN_07_03"
+    },
+    {
+      "chunk_en": "We're supposed to [take turns with the cleaning], aren't we?",
+      "from_lesson": "UIL_UP_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modals of obligation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Grandma is bound to offer you more food»: насколько что-то вероятно.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: mustn't ↔ don't have to, 'you must to', 'it's not polite refuse', 'you ought stand up'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Обычаи и этикет",
+    "kk": "Салт-дәстүр және әдеп"
+  }
+}

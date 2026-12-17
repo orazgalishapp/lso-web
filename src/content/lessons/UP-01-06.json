@@ -1,0 +1,167 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_01_06",
+  "lso_module": "UP-01",
+  "lso_lesson": "UP-01-06",
+  "level": "B2",
+  "lesson_number": 208,
+  "title_en": "A Letter to the Editor",
+  "objective_ru": "Вы напишете официальное письмо в редакцию (12–16 предложений): «Dear Sir or Madam», «I am writing with regard to your article…», «I would like to point out that…», «I would be grateful if you could…», «Yours faithfully».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Dear Sir or Madam,",
+      "slot_values": [],
+      "semantic_note": "Formal opening when you don't know the name -> Yours faithfully."
+    },
+    {
+      "chunk_en": "I am writing with regard to [your article of 5 March]",
+      "slot_values": [
+        "your article of 5 March",
+        "the story published on your website",
+        "your recent report"
+      ],
+      "l1_interference": {
+        "ru": "'I write you about…' — formal: I AM WRITING WITH REGARD TO…"
+      }
+    },
+    {
+      "chunk_en": "I would like to point out that [several facts are incorrect]",
+      "slot_values": [
+        "several facts are incorrect",
+        "the quote was taken out of context",
+        "she never gave an interview"
+      ]
+    },
+    {
+      "chunk_en": "Furthermore, [the photo was used without permission]",
+      "slot_values": [
+        "the photo was used without permission",
+        "nobody contacted the family",
+        "the headline is misleading"
+      ]
+    },
+    {
+      "chunk_en": "I would be grateful if you could [publish a correction]",
+      "slot_values": [
+        "publish a correction",
+        "remove the photo",
+        "contact me"
+      ]
+    },
+    {
+      "chunk_en": "Yours faithfully,",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'Dear Sir or Madam … Yours sincerely' — with no name: Yours FAITHFULLY."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a correction"
+    },
+    {
+      "chunk_en": "an apology"
+    },
+    {
+      "chunk_en": "misleading"
+    },
+    {
+      "chunk_en": "inaccurate"
+    },
+    {
+      "chunk_en": "with regard to"
+    },
+    {
+      "chunk_en": "consent"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "a news story the student disagreed with",
+      "city": "a local newspaper or website"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a formal letter (12–16 sentences) to the editor of a newspaper or website about an article that was inaccurate or used a photo without permission (invented story, no real people or real media named): reason for writing, the problems (point out, furthermore), what they want (I would be grateful if…), formal ending. Assel gives at most 3 corrections and one register note (no contractions, no 'Hi', no 'thanks a lot' in a formal letter), then the student writes the final version. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: I'm writing to the website about Grandma's story. Is 'Hi guys' OK?",
+      "Dana: No way! 'Dear Sir or Madam' — you don't know the editor's name.",
+      "Sam: 'I am writing with regard to your article of 5 March. I would like to point out that Mrs Gulnar never gave an interview.'",
+      "Dana: Good. 'Furthermore, the photo was used without permission.'",
+      "Sam: 'I would be grateful if you could publish a correction.' And then 'Cheers, Sam'?",
+      "Dana: 'Yours faithfully, Sam Carter.' No 'cheers'!"
+    ],
+    "context_ru": "Сэм пишет официальное письмо в редакцию сайта, исказившего слова бабушки Гүлнар; Дана следит за стилем.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a formal letter about a grandmother's misquoted words",
+    "a photo used without permission",
+    "a request for a correction"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I would be grateful if you could [refund the cost of the hotel]",
+      "from_lesson": "UIL_IN_09_06"
+    },
+    {
+      "chunk_en": "The story was blown out of proportion",
+      "from_lesson": "UIL_UP_01_03"
+    },
+    {
+      "chunk_en": "I've been meaning to [write to you] for [weeks]",
+      "from_lesson": "UIL_UP_00_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: past perfect, used to / would, media words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — блок «Нервы и стресс»: «nowhere near as stressful as…» и «I'd rather stay at home».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. No legal advice about defamation — only the language of a polite complaint. Repairs: contractions in a formal letter, 'I write you', 'Yours sincerely' with 'Dear Sir or Madam'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Слава и блоги",
+    "kk": "Атақ және блогтар"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_02_02",
+  "lso_module": "UP-02",
+  "lso_lesson": "UP-02-02",
+  "level": "B2",
+  "lesson_number": 210,
+  "title_en": "Nowhere Near as Stressful",
+  "objective_ru": "Вы научитесь сравнивать точнее: «nowhere near as stressful as», «far more tiring than», «not quite as bad as I expected», «almost as noisy as», «twice as long as».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[This job] is nowhere near as [stressful] as [my last one]",
+      "slot_values": [
+        "This job",
+        "The new flat",
+        "My course",
+        "stressful",
+        "noisy",
+        "expensive",
+        "my last one",
+        "the old one",
+        "I thought"
+      ],
+      "l1_interference": {
+        "ru": "'nowhere near so stressful like' — nowhere near AS stressful AS."
+      }
+    },
+    {
+      "chunk_en": "[Night shifts] are far [more tiring] than [day shifts]",
+      "slot_values": [
+        "Night shifts",
+        "Online classes",
+        "Big cities",
+        "more tiring",
+        "harder",
+        "more stressful",
+        "day shifts",
+        "normal ones",
+        "villages"
+      ],
+      "l1_interference": {
+        "ru": "'far more tireder' / 'more better' — one comparative only: far more tiring, much better."
+      }
+    },
+    {
+      "chunk_en": "It's not quite as [bad] as [I expected]",
+      "slot_values": [
+        "bad",
+        "difficult",
+        "scary",
+        "I expected",
+        "people say",
+        "it looks"
+      ]
+    },
+    {
+      "chunk_en": "[The new office] is almost as [noisy] as [the old one]",
+      "slot_values": [
+        "The new office",
+        "My brother",
+        "This winter",
+        "noisy",
+        "tall",
+        "cold",
+        "the old one",
+        "my dad",
+        "last year"
+      ]
+    },
+    {
+      "chunk_en": "It takes twice as long as [it used to]",
+      "slot_values": [
+        "it used to",
+        "it should",
+        "the bus"
+      ]
+    },
+    {
+      "chunk_en": "It's by no means [the worst job in the world]",
+      "slot_values": [
+        "the worst job in the world",
+        "easy",
+        "perfect"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "considerably"
+    },
+    {
+      "chunk_en": "slightly"
+    },
+    {
+      "chunk_en": "marginally"
+    },
+    {
+      "chunk_en": "a great deal"
+    },
+    {
+      "chunk_en": "by far"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "city",
+      "routine"
+    ],
+    "fallback": {
+      "work": "the student's job or study now vs before",
+      "city": "life in the student's town vs a bigger city",
+      "routine": "the student's day now vs a year ago"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Comparing then and now, here and there: the student compares their job or study now with before, two places they know, and how long things take now vs before, using at least three different structures (nowhere near, far, not quite, almost, twice as). Assel plays Dana, who has also changed jobs, and pushes for precise comparisons. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Dana, is your new job stressful?",
+      "Dana: It's nowhere near as stressful as my university exams! But it's far more tiring than I thought.",
+      "Ellie: And the office?",
+      "Dana: It's almost as noisy as a market — Erik is always on the phone.",
+      "Ellie: Ha! My classes are not quite as bad as I expected. But marking takes twice as long as it used to.",
+      "Dana: Teaching is by no means easy."
+    ],
+    "context_ru": "Дана и Элли сравнивают новую работу: туристическая фирма Ерика и уроки английского.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a busy tour office in Almaty",
+    "marking homework in the evening",
+    "a job vs university exams"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+      "from_lesson": "UIL_IN_04_02"
+    },
+    {
+      "chunk_en": "It's not nearly as [bright] as [the other one]",
+      "from_lesson": "UIL_IN_04_02"
+    },
+    {
+      "chunk_en": "It wasn't as [relaxing] as I'd expected",
+      "from_lesson": "UIL_IN_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about comparatives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I'm good under pressure»: что делать в стрессовой ситуации.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Repairs: 'more better', 'nowhere near so … like', 'two times longer as', 'by no means the worse'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Нервы и стресс",
+    "kk": "Жүйке және стресс"
+  }
+}

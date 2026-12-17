@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_04_03",
+  "lso_module": "UP-04",
+  "lso_lesson": "UP-04-03",
+  "level": "B2",
+  "lesson_number": 224,
+  "title_en": "Trip of a Lifetime",
+  "objective_ru": "Вы научитесь рассказывать о поездке живо: «We set off at dawn», «We went off the beaten track», «It was just amazing», «We'd just arrived when…», «It's just round the corner», «travel light».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We set off at [dawn]",
+      "slot_values": [
+        "dawn",
+        "six",
+        "sunrise"
+      ],
+      "l1_interference": {
+        "ru": "'We went out at dawn' (from home) — for a journey: we SET OFF."
+      }
+    },
+    {
+      "chunk_en": "We [went sightseeing] in [the old town]",
+      "slot_values": [
+        "went sightseeing",
+        "went on a guided tour",
+        "went for a walk",
+        "the old town",
+        "Turkistan",
+        "the bazaar"
+      ]
+    },
+    {
+      "chunk_en": "It was just [amazing]",
+      "slot_values": [
+        "amazing",
+        "perfect",
+        "unforgettable"
+      ],
+      "semantic_note": "Uses of just: = really (just amazing), = a moment ago (had just arrived), = only (just a few), = exactly (just round the corner)."
+    },
+    {
+      "chunk_en": "We'd just [arrived] when [it started to snow]",
+      "slot_values": [
+        "arrived",
+        "sat down",
+        "left the hotel",
+        "it started to snow",
+        "the guide called",
+        "the bus broke down"
+      ]
+    },
+    {
+      "chunk_en": "It's just [round the corner]",
+      "slot_values": [
+        "round the corner",
+        "a short walk away",
+        "next to the mosque"
+      ]
+    },
+    {
+      "chunk_en": "My advice is to [travel light] and [book in advance]",
+      "slot_values": [
+        "travel light",
+        "go in spring",
+        "pack layers",
+        "book in advance",
+        "learn a few words",
+        "take your time"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a journey"
+    },
+    {
+      "chunk_en": "a trip"
+    },
+    {
+      "chunk_en": "a guided tour"
+    },
+    {
+      "chunk_en": "a souvenir"
+    },
+    {
+      "chunk_en": "jet lag"
+    },
+    {
+      "chunk_en": "a stopover"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "the best trip the student has had",
+      "city": "a trip near the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Storytelling: the student tells the story of their best (or most surprising) trip — real or invented — with travel collocations and at least three different uses of 'just', and gives advice to someone who wants to go. Assel plays Tom, who is about to visit Kazakhstan, and asks for details. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Tom: Ellie said your Turkistan tour was the trip of a lifetime!",
+      "Dana: It was just amazing. We set off at dawn and went sightseeing in the old town.",
+      "Dana: We'd just arrived at the mausoleum when it started to snow — in April!",
+      "Tom: No way! Is the hotel far from the centre?",
+      "Dana: It's just round the corner. My advice is to travel light and book in advance.",
+      "Tom: I'll remember that."
+    ],
+    "context_ru": "Том собирается в Казахстан; Дана рассказывает о туре в Туркестан.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "snow in April in Turkistan",
+    "the old town at dawn",
+    "a hotel round the corner from the mausoleum"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Our [flight] was [delayed] by [three hours]",
+      "from_lesson": "UIL_IN_09_01"
+    },
+    {
+      "chunk_en": "Having [missed the bus], we [took a taxi]",
+      "from_lesson": "UIL_IN_09_04"
+    },
+    {
+      "chunk_en": "I've just [got back from Manchester]",
+      "from_lesson": "UIL_UP_00_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past tenses in stories and travel words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I'll call you as soon as we land»: придаточные времени о будущем.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: 'we went out at dawn', 'we did sightseeing', 'we just had arrived', 'travel easy' (light)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Туризм Ерика",
+    "kk": "Еріктің туризмі"
+  }
+}

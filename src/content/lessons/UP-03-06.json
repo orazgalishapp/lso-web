@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_03_06",
+  "lso_module": "UP-03",
+  "lso_lesson": "UP-03-06",
+  "level": "B2",
+  "lesson_number": 221,
+  "title_en": "Customs I Didn't Expect",
+  "objective_ru": "Вы напишете блог-пост (12–16 предложений) о традиции или обычае, который вас удивил: «When I first arrived…, I had no idea that…», «At first…, but…», «It wasn't until… that I realised…», «Looking back…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "When I first [arrived in Almaty], I had no idea that [people drink so much tea]",
+      "slot_values": [
+        "arrived in Almaty",
+        "visited my wife's family",
+        "went to Turkey",
+        "people drink so much tea",
+        "guests sit in a special place",
+        "shops close for lunch"
+      ]
+    },
+    {
+      "chunk_en": "At first, [I found it strange], but [now I love it]",
+      "slot_values": [
+        "I found it strange",
+        "I felt awkward",
+        "I didn't get it",
+        "now I love it",
+        "I got used to it",
+        "it makes sense to me"
+      ]
+    },
+    {
+      "chunk_en": "As soon as [I walked in], [someone offered me tea]",
+      "slot_values": [
+        "I walked in",
+        "we sat down",
+        "the music started",
+        "someone offered me tea",
+        "everyone stood up",
+        "people started dancing"
+      ]
+    },
+    {
+      "chunk_en": "It wasn't until [my third visit] that I realised [why]",
+      "slot_values": [
+        "my third visit",
+        "the end of the evening",
+        "much later",
+        "why",
+        "it was a compliment",
+        "I'd made a mistake"
+      ],
+      "l1_interference": {
+        "ru": "'Only on the third visit I realised' — It WASN'T UNTIL my third visit THAT I realised.",
+        "kk": "'Үшінші рет барғанда ғана түсіндім' -> 'Only third visit I understood'. Model: It wasn't until my third visit that I realised."
+      }
+    },
+    {
+      "chunk_en": "Looking back, [it was one of the best evenings of my life]",
+      "slot_values": [
+        "it was one of the best evenings of my life",
+        "I was too shy",
+        "I'm glad I said yes"
+      ]
+    },
+    {
+      "chunk_en": "My top tip for visitors: [never refuse the first cup of tea]",
+      "slot_values": [
+        "never refuse the first cup of tea",
+        "learn a few words",
+        "bring something sweet"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "hospitality"
+    },
+    {
+      "chunk_en": "a tradition"
+    },
+    {
+      "chunk_en": "a custom"
+    },
+    {
+      "chunk_en": "eye-opening"
+    },
+    {
+      "chunk_en": "culture shock"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "city": "customs in the student's town",
+      "family": "a family tradition",
+      "interests": "a trip where something surprised the student"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a blog post (12–16 sentences) about a custom that surprised them — at a friend's home, in another city or country, or a custom from home that surprises visitors (real or invented): when it happened, first reaction, what happened next, when they understood, what they think now, a tip for readers. Assel gives at most 3 corrections and one register note (a blog can be chatty, but avoid text-speak like 'u' and 'lol'), then the student writes the final version. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: My school wants me to write a blog for the parents: 'Customs I Didn't Expect'.",
+      "Dana: Start with your first day! 'When I first arrived in Almaty, I had no idea that…'",
+      "Ellie: '…people drink so much tea!' At first I found it strange, but now I love it.",
+      "Dana: And the shoes story!",
+      "Ellie: 'It wasn't until my third visit that I realised why the hall is full of slippers.'",
+      "Dana: Perfect. And end with a tip."
+    ],
+    "context_ru": "Школа просит Элли написать блог для родителей учеников — о том, что её удивило в Казахстане.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a blog for parents at an Almaty school",
+    "a hall full of slippers",
+    "tea at every visit"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I've been living in [Almaty] for [three years]",
+      "from_lesson": "UIL_IN_02_06"
+    },
+    {
+      "chunk_en": "You mustn't [wear shoes] inside",
+      "from_lesson": "UIL_UP_03_02"
+    },
+    {
+      "chunk_en": "You needn't have [brought a present]!",
+      "from_lesson": "UIL_UP_03_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: modals, past tenses in a story.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — блок «Туризм Ерика»: «This time tomorrow we'll be flying to Turkistan».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'only on the third visit I realised', 'I had no idea about that people', 'as soon as I will walk'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Обычаи и этикет",
+    "kk": "Салт-дәстүр және әдеп"
+  }
+}

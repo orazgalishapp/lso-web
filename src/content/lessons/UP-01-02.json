@@ -1,0 +1,201 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_01_02",
+  "lso_module": "UP-01",
+  "lso_lesson": "UP-01-02",
+  "level": "B2",
+  "lesson_number": 204,
+  "title_en": "Before It Went Viral",
+  "objective_ru": "Вы научитесь рассказывать, что происходило до какого-то момента в прошлом: «Sam had been writing the blog for three years before it went viral», «I'd been waiting for an hour when…», «By then, the video had got a million views».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Sam] had been [writing the blog] for [three years] before [it went viral]",
+      "slot_values": [
+        "Sam",
+        "Grandma",
+        "She",
+        "writing the blog",
+        "filming",
+        "practising",
+        "three years",
+        "months",
+        "ages",
+        "it went viral",
+        "anyone noticed",
+        "she got her first job"
+      ],
+      "semantic_note": "Past perfect continuous: an activity that lasted up to a past moment.",
+      "l1_interference": {
+        "ru": "'Sam wrote the blog three years before…' — duration up to a past moment: HAD BEEN writing FOR three years.",
+        "kk": "'Сэм үш жыл блог жазып жүрген еді' -> 'Sam was writing three years'. Model: Sam had been writing the blog for three years."
+      }
+    },
+    {
+      "chunk_en": "I'd been [waiting] for [an hour] when [she finally called]",
+      "slot_values": [
+        "waiting",
+        "driving",
+        "working",
+        "an hour",
+        "ages",
+        "ten minutes",
+        "she finally called",
+        "the car broke down",
+        "the lights went out"
+      ]
+    },
+    {
+      "chunk_en": "[She] was exhausted because she'd been [filming all day]",
+      "slot_values": [
+        "She",
+        "He",
+        "I",
+        "filming all day",
+        "working nights",
+        "travelling"
+      ]
+    },
+    {
+      "chunk_en": "By then, [the video] had [got a million views]",
+      "slot_values": [
+        "the video",
+        "the post",
+        "the story",
+        "got a million views",
+        "been shared everywhere",
+        "reached the news"
+      ],
+      "semantic_note": "Past perfect simple: a completed result before a past moment."
+    },
+    {
+      "chunk_en": "How long had you been [working there] when [you left]?",
+      "slot_values": [
+        "working there",
+        "living in Astana",
+        "learning English",
+        "you left",
+        "you moved",
+        "you got the job"
+      ]
+    },
+    {
+      "chunk_en": "I'd [met him] [twice] before [that interview]",
+      "slot_values": [
+        "met him",
+        "been there",
+        "seen her",
+        "twice",
+        "once",
+        "a few times",
+        "that interview",
+        "the wedding",
+        "last year"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "go viral"
+    },
+    {
+      "chunk_en": "a follower"
+    },
+    {
+      "chunk_en": "a views count"
+    },
+    {
+      "chunk_en": "a breakthrough"
+    },
+    {
+      "chunk_en": "overnight"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "something the student had been doing for a long time before a change",
+      "interests": "a hobby the student had been doing before they got good at it"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling the story behind a success or a change: the student tells Assel what they (or someone they know) had been doing for a long time before a breakthrough, what had already happened by then, and how they felt. Assel plays Sam's editor asking 'How long had you been…?'. The story can be invented. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Editor: Sam, your post about Grandma Gulnar went viral overnight. How did it happen?",
+      "Sam: I'd been writing the blog for three years before anyone noticed it.",
+      "Sam: That day I was exhausted because I'd been filming in Shymkent all day.",
+      "Sam: I posted the video at midnight. By the morning, it had got a million views!",
+      "Editor: Had you met Gulnar before?",
+      "Sam: I'd met her twice before — at Timur's wedding and at her birthday."
+    ],
+    "context_ru": "Пост Сэма о бабушке Гүлнар стал вирусным; редактор издательства расспрашивает его.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a viral video filmed in Shymkent",
+    "a blog that took three years to grow",
+    "a wedding where Sam met Gulnar"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+      "from_lesson": "UIL_IN_01_02"
+    },
+    {
+      "chunk_en": "I've been [working at Erik's company] for [six months]",
+      "from_lesson": "UIL_UP_00_04"
+    },
+    {
+      "chunk_en": "I was [living in a dorm] when [I first met Madina]",
+      "from_lesson": "UIL_UP_00_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past perfect and past continuous.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — журналисты у дверей бабушки: «The story was blown out of proportion».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Repairs: 'I was waiting one hour when', 'I had been knowing him' (state verb: had known), 'by then it got a million'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Слава и блоги",
+    "kk": "Атақ және блогтар"
+  }
+}

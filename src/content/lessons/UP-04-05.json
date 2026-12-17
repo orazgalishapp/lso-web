@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_04_05",
+  "lso_module": "UP-04",
+  "lso_lesson": "UP-04-05",
+  "level": "B2",
+  "lesson_number": 226,
+  "title_en": "Choosing a Tour",
+  "objective_ru": "Вы научитесь выбирать и объяснять выбор: «I'd choose… because…», «The main reason I'd rule out… is that…», «…would suit families best», «What appeals to me most is…», «That said,…», «On balance,…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'd choose [the mountain tour] because [it's more active]",
+      "slot_values": [
+        "the mountain tour",
+        "the city tour",
+        "the lake tour",
+        "it's more active",
+        "there's more culture",
+        "it's more relaxing"
+      ]
+    },
+    {
+      "chunk_en": "The main reason I'd rule out [the city tour] is that [it's too crowded]",
+      "slot_values": [
+        "the city tour",
+        "the camping trip",
+        "the long drive",
+        "it's too crowded",
+        "it's too basic",
+        "it takes too long"
+      ]
+    },
+    {
+      "chunk_en": "[The lake tour] would suit [families] best",
+      "slot_values": [
+        "The lake tour",
+        "The city tour",
+        "The horse trek",
+        "families",
+        "older people",
+        "adventurous people"
+      ],
+      "l1_interference": {
+        "ru": "'would suit for families' — SUIT someone (no for)."
+      }
+    },
+    {
+      "chunk_en": "What appeals to me most is [the chance to ride horses]",
+      "slot_values": [
+        "the chance to ride horses",
+        "the local food",
+        "sleeping under the stars"
+      ]
+    },
+    {
+      "chunk_en": "That said, [it might be too tiring for some people]",
+      "slot_values": [
+        "it might be too tiring for some people",
+        "the weather can change quickly",
+        "it's a long way"
+      ]
+    },
+    {
+      "chunk_en": "On balance, I'd go for [the lake tour]",
+      "slot_values": [
+        "the lake tour",
+        "the mountain tour",
+        "a mix of both"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "appeal to"
+    },
+    {
+      "chunk_en": "rule out"
+    },
+    {
+      "chunk_en": "a drawback"
+    },
+    {
+      "chunk_en": "an advantage"
+    },
+    {
+      "chunk_en": "suitable"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "family"
+    ],
+    "fallback": {
+      "interests": "the kind of trip the student enjoys",
+      "family": "a trip for the student's family"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Exam-style discussion: Assel (as Erik) offers 3 tours for a group of visitors — a city tour of Almaty, a horse trek in the mountains, a relaxed lake tour — and a description of the group (e.g. a family with a grandmother and two kids). The student chooses one, rules out another with reasons, says who each would suit, and answers 2 follow-up questions ('Is tourism good for small villages?'). No prices. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: A family from Korea: grandparents, parents, two kids. City, horses or lake?",
+      "Dana: I'd choose the lake tour because it's more relaxing.",
+      "Erik: Not the horse trek? What appeals to me most is the adventure!",
+      "Dana: The main reason I'd rule out the trek is that the grandparents might find it too tiring.",
+      "Erik: The city tour?",
+      "Dana: That would suit the parents, but the kids would be bored. On balance, I'd go for the lake."
+    ],
+    "context_ru": "Ерик и Дана выбирают тур для семьи из Кореи с бабушкой, дедушкой и двумя детьми.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a family from Korea",
+    "a horse trek in the mountains",
+    "a relaxed lake tour"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+      "from_lesson": "UIL_IN_02_05"
+    },
+    {
+      "chunk_en": "I think [a picnic] would suit everyone",
+      "from_lesson": "UIL_IN_02_05"
+    },
+    {
+      "chunk_en": "[This job] is nowhere near as [stressful] as [my last one]",
+      "from_lesson": "UIL_UP_02_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about giving opinions and comparing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — официальная жалоба: «I insist that the company review its rules».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: 'suit for', 'what appeals me', 'rule off', 'in balance'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Туризм Ерика",
+    "kk": "Еріктің туризмі"
+  }
+}

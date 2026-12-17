@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_02_03",
+  "lso_module": "UP-02",
+  "lso_lesson": "UP-02-03",
+  "level": "B2",
+  "lesson_number": 211,
+  "title_en": "Keep Calm",
+  "objective_ru": "Вы научитесь говорить о том, как вы ведёте себя в трудной ситуации: «I'm good under pressure», «by mistake, not on purpose», «in such a hurry that…», «Stay calm — panicking won't help».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm [good] under pressure",
+      "slot_values": [
+        "good",
+        "not great",
+        "calm"
+      ],
+      "semantic_note": "Preposition + noun phrases: under pressure, by mistake, on purpose, in a hurry, at risk, in charge.",
+      "l1_interference": {
+        "ru": "'I'm good in pressure' — UNDER pressure."
+      }
+    },
+    {
+      "chunk_en": "I [deleted the file] by mistake, not on purpose",
+      "slot_values": [
+        "deleted the file",
+        "sent the message",
+        "took your keys"
+      ],
+      "l1_interference": {
+        "ru": "'by accident' and 'by mistake' are fine; 'in purpose' — ON purpose.",
+        "kk": "'Әдейі емес' -> 'not specially'. Model: not on purpose."
+      }
+    },
+    {
+      "chunk_en": "I was in such a hurry that [I forgot my phone]",
+      "slot_values": [
+        "I forgot my phone",
+        "I got on the wrong bus",
+        "I left the door open"
+      ]
+    },
+    {
+      "chunk_en": "The first thing I'd do is [call for help]",
+      "slot_values": [
+        "call for help",
+        "check everyone is OK",
+        "turn off the gas"
+      ]
+    },
+    {
+      "chunk_en": "Take a deep breath and [count to ten]",
+      "slot_values": [
+        "count to ten",
+        "think",
+        "start again"
+      ]
+    },
+    {
+      "chunk_en": "Stay calm — panicking won't help",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in charge"
+    },
+    {
+      "chunk_en": "at risk"
+    },
+    {
+      "chunk_en": "keep your head"
+    },
+    {
+      "chunk_en": "freeze"
+    },
+    {
+      "chunk_en": "think on your feet"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "habits"
+    ],
+    "fallback": {
+      "work": "a stressful moment at work",
+      "habits": "how the student reacts to pressure"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Are you good in a crisis? Assel describes 3 short everyday situations (the lights go out in a lift; you send a message to the wrong group; your friend cuts their hand while cooking) and the student says what they'd do first and how they react under pressure; then the student tells a real or invented story of a time they were in a hurry or did something by mistake. Real emergencies: call 112 / 103 — Assel never gives first-aid instructions beyond 'call for help'. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: Dana, the bus with twenty tourists has broken down near Charyn!",
+      "Dana: OK. Stay calm — panicking won't help. Is everyone OK?",
+      "Erik: Yes, everyone's fine. But I was in such a hurry this morning that I didn't check the bus!",
+      "Dana: Take a deep breath. The first thing I'd do is call the other driver.",
+      "Erik: You're good under pressure.",
+      "Dana: I've had practice. You sent me your mum's birthday photos by mistake last week!"
+    ],
+    "context_ru": "Автобус с туристами Ерика сломался у Чарына; Дана спокойно решает проблему.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a tour bus broken down near Charyn Canyon",
+    "twenty tourists waiting on the road",
+    "a manager who stays calm"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[She] was exhausted because she'd been [filming all day]",
+      "from_lesson": "UIL_UP_01_02"
+    },
+    {
+      "chunk_en": "I've been on edge all week because of [the exams]",
+      "from_lesson": "UIL_UP_02_01"
+    },
+    {
+      "chunk_en": "Try [opening the window] — it might help",
+      "from_lesson": "UIL_IN_09_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about prepositions and second conditional.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I'd rather stay in tonight»: инфинитив и -ing.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Never give first-aid or medical instructions — only 'call 112 / 103 / for help'. Repairs: 'in pressure', 'in purpose', 'so hurry that', 'panic won't help'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Нервы и стресс",
+    "kk": "Жүйке және стресс"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_03_05",
+  "lso_module": "UP-03",
+  "lso_lesson": "UP-03-05",
+  "level": "B2",
+  "lesson_number": 220,
+  "title_en": "You Needn't Have Brought Anything!",
+  "objective_ru": "Вы научитесь говорить о прошлом с модальными глаголами: «You needn't have brought a present!» (принесли зря), «I didn't need to take a taxi» (и не взял), «I should have…», «You could have told me!», «I must have offended him».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "You needn't have [brought a present]!",
+      "slot_values": [
+        "brought a present",
+        "cooked so much",
+        "come so early"
+      ],
+      "semantic_note": "needn't have done = you did it, but it wasn't necessary.",
+      "l1_interference": {
+        "ru": "'You didn't need to bring' (=and you didn't) ≠ 'You needn't have brought' (=you did, unnecessarily)."
+      }
+    },
+    {
+      "chunk_en": "I didn't need to [take a taxi], so [I walked]",
+      "slot_values": [
+        "take a taxi",
+        "buy a ticket",
+        "call him",
+        "I walked",
+        "I saved the money",
+        "I texted"
+      ],
+      "semantic_note": "didn't need to = it wasn't necessary (and usually you didn't do it)."
+    },
+    {
+      "chunk_en": "I should have [taken off my shoes]",
+      "slot_values": [
+        "taken off my shoes",
+        "stood up",
+        "said thank you"
+      ]
+    },
+    {
+      "chunk_en": "[She] shouldn't have [refused the tea]",
+      "slot_values": [
+        "She",
+        "I",
+        "He",
+        "refused the tea",
+        "left so early",
+        "sat there"
+      ]
+    },
+    {
+      "chunk_en": "You could have [told me]!",
+      "slot_values": [
+        "told me",
+        "warned me",
+        "called"
+      ],
+      "l1_interference": {
+        "ru": "'You could tell me!' (past criticism) — You could HAVE told me!",
+        "kk": "'Айтсаң болар еді ғой!' -> 'you could tell me'. Model: You could have told me!"
+      }
+    },
+    {
+      "chunk_en": "I must have [offended him] — [he went quiet]",
+      "slot_values": [
+        "offended him",
+        "said something wrong",
+        "made a mistake",
+        "he went quiet",
+        "she looked surprised",
+        "everyone laughed"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a faux pas"
+    },
+    {
+      "chunk_en": "embarrassed"
+    },
+    {
+      "chunk_en": "apologise"
+    },
+    {
+      "chunk_en": "make up for it"
+    },
+    {
+      "chunk_en": "no harm done"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits"
+    ],
+    "fallback": {
+      "family": "a visit to relatives",
+      "habits": "a time the student did something unnecessary"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "After the dinner: Ellie (played by Assel) tells the student about her mistakes at the family dinner, and the student reacts (you needn't have…, you should have…, you could have…, he must have…). Then the student tells a story of their own small faux pas or unnecessary effort (real or invented), using didn't need to vs needn't have correctly. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Saule said, 'Oh Ellie, you needn't have brought a present!' But she looked happy.",
+      "Dana: She always says that. Did you take a taxi?",
+      "Ellie: No, I didn't need to take a taxi — Timur gave me a lift. But I think I should have taken off my shoes earlier. I walked into the hall in them!",
+      "Dana: Ha! You could have asked me. And Grandpa?",
+      "Ellie: I said 'Ata' and he went quiet. I must have said it wrong!",
+      "Dana: No — he must have been very touched. He told Mum you're 'a real guest'."
+    ],
+    "context_ru": "После ужина у Сауле Элли рассказывает Дане о своих маленьких ошибках.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a present for the host",
+    "walking into the hall in shoes",
+    "an 'Ata' that touched Grandpa"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "You should have [backed it up]",
+      "from_lesson": "UIL_IN_05_04"
+    },
+    {
+      "chunk_en": "I needn't have [worried] — [it was fine]",
+      "from_lesson": "UIL_IN_05_04"
+    },
+    {
+      "chunk_en": "It must have been [the update]",
+      "from_lesson": "UIL_IN_05_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modals in the past.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — блог-пост «Customs I Didn't Expect».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: needn't have ↔ didn't need to, 'you could tell me', 'he must offended', 'I should took'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Обычаи и этикет",
+    "kk": "Салт-дәстүр және әдеп"
+  }
+}

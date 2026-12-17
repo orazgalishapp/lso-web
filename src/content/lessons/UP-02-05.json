@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_02_05",
+  "lso_module": "UP-02",
+  "lso_lesson": "UP-02-05",
+  "level": "B2",
+  "lesson_number": 213,
+  "title_en": "We're Supposed to Take Turns",
+  "objective_ru": "Вы научитесь решать бытовые споры дипломатично: «We're supposed to take turns, aren't we?», «I don't want to sound rude, but…», «Would you mind…?», «Maybe we could…», «That sounds fair».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We're supposed to [take turns with the cleaning], aren't we?",
+      "slot_values": [
+        "take turns with the cleaning",
+        "split the bills",
+        "keep the noise down"
+      ],
+      "semantic_note": "be supposed to = what was agreed / expected; question tags to sound softer.",
+      "l1_interference": {
+        "ru": "'We supposed to' / 'isn't it?' — We'RE supposed to…, AREN'T we?"
+      }
+    },
+    {
+      "chunk_en": "I don't want to sound [rude], but [the kitchen is a mess]",
+      "slot_values": [
+        "rude",
+        "picky",
+        "bossy",
+        "the kitchen is a mess",
+        "the music was very loud",
+        "it's your turn"
+      ]
+    },
+    {
+      "chunk_en": "Would you mind [washing up tonight]?",
+      "slot_values": [
+        "washing up tonight",
+        "turning it down",
+        "taking the rubbish out"
+      ],
+      "l1_interference": {
+        "ru": "'Would you mind to wash' — would you mind WASHING."
+      }
+    },
+    {
+      "chunk_en": "Maybe we could [make a rota]?",
+      "slot_values": [
+        "make a rota",
+        "take turns",
+        "get a cleaner once a month"
+      ]
+    },
+    {
+      "chunk_en": "I see what you mean, but [I've been working nights]",
+      "slot_values": [
+        "I've been working nights",
+        "I did it last week",
+        "I'm hardly ever here"
+      ]
+    },
+    {
+      "chunk_en": "That sounds fair",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a rota"
+    },
+    {
+      "chunk_en": "household chores"
+    },
+    {
+      "chunk_en": "compromise"
+    },
+    {
+      "chunk_en": "meet halfway"
+    },
+    {
+      "chunk_en": "fair enough"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "lives_with"
+    ],
+    "fallback": {
+      "home": "a shared flat or family home",
+      "lives_with": "the people the student lives with"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Role-play: the student and Assel share a flat (Assel plays Madina, tired after night shifts). The student raises a problem (cleaning, noise, bills, guests) diplomatically, uses 'supposed to' and a question tag, listens to Madina's side, and they agree on a fair solution. Keep it friendly; no money amounts or real bills needed. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Madina, I don't want to sound picky, but the kitchen is a mess again.",
+      "Madina: Sorry! I see what you mean, but I've been working nights all week.",
+      "Dana: I know. We're supposed to take turns with the cleaning, aren't we?",
+      "Madina: Yes, you're right. Would you mind doing it this week? I'll do the next two.",
+      "Dana: Maybe we could make a rota and put it on the fridge?",
+      "Madina: That sounds fair."
+    ],
+    "context_ru": "Дана и Мадина спорят о кухне — мягко и с юмором.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a rota on the fridge",
+    "a flat shared by a manager and a doctor",
+    "night shifts vs office hours"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I see where you're coming from, but [I don't agree]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "I wish [Madina] wouldn't [leave her shoes everywhere]",
+      "from_lesson": "UIL_IN_04_05"
+    },
+    {
+      "chunk_en": "I'd rather [stay in] than [go to a party] tonight",
+      "from_lesson": "UIL_UP_02_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite requests and question tags.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — эссе «за и против»: provided that, even if, even though.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Register note: 'You must clean!' sounds rude — show a diplomatic version. Repairs: 'would you mind to', 'we supposed to', 'isn't it?' as a universal tag."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Нервы и стресс",
+    "kk": "Жүйке және стресс"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_04_06",
+  "lso_module": "UP-04",
+  "lso_lesson": "UP-04-06",
+  "level": "B2",
+  "lesson_number": 227,
+  "title_en": "A Letter of Complaint",
+  "objective_ru": "Вы напишете официальную жалобу (12–16 предложений): «I am writing to complain about…», «Firstly…», «To make matters worse…», «I insist that the company review…», «It is essential that guides be trained…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I am writing to complain about [the tour I took on 12 May]",
+      "slot_values": [
+        "the tour I took on 12 May",
+        "my stay at your guesthouse",
+        "the trip to the lakes"
+      ]
+    },
+    {
+      "chunk_en": "Firstly, [the guide arrived two hours late]",
+      "slot_values": [
+        "the guide arrived two hours late",
+        "the room was not as described",
+        "the bus had no seat belts"
+      ]
+    },
+    {
+      "chunk_en": "To make matters worse, [nobody answered the phone]",
+      "slot_values": [
+        "nobody answered the phone",
+        "the trip was cut short",
+        "we were not told about the change"
+      ]
+    },
+    {
+      "chunk_en": "I insist that [the company] [refund part of the cost]",
+      "slot_values": [
+        "the company",
+        "your manager",
+        "the organisers",
+        "refund part of the cost",
+        "contact me",
+        "apologise in writing"
+      ],
+      "semantic_note": "Subjunctive after insist / suggest / recommend / it is essential that: base form for every person (that he refund, that she be).",
+      "l1_interference": {
+        "ru": "'I insist that the company refunds / should to refund' — formal: that the company REFUND."
+      }
+    },
+    {
+      "chunk_en": "It is essential that [guides] [be trained properly]",
+      "slot_values": [
+        "guides",
+        "drivers",
+        "all staff",
+        "be trained properly",
+        "check the weather",
+        "speak to guests politely"
+      ],
+      "l1_interference": {
+        "ru": "'It is essential that guides are trained' (ok in BrE) — formal: that guides BE trained.",
+        "kk": "'Гидтер дұрыс оқытылуы маңызды' -> 'essential that guides must be'. Model: It is essential that guides be trained properly."
+      }
+    },
+    {
+      "chunk_en": "I look forward to receiving [your reply]",
+      "slot_values": [
+        "your reply",
+        "an explanation",
+        "a full refund"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "unacceptable"
+    },
+    {
+      "chunk_en": "compensation"
+    },
+    {
+      "chunk_en": "misleading"
+    },
+    {
+      "chunk_en": "a refund"
+    },
+    {
+      "chunk_en": "dissatisfied"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "a trip or service that went wrong",
+      "city": "a local tour or hotel"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a formal letter of complaint (12–16 sentences) about a tour, hotel or trip that went wrong (invented; no real company names): reason for writing, 2–3 problems (firstly, to make matters worse), what they want (I insist that…, I suggest that…, It is essential that…), formal ending. Assel gives at most 3 corrections and one register note (no contractions, no emotional words like 'terrible!!!' — 'unacceptable' instead), then the student writes the final version. No legal advice and no real amounts. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Erik, we got a complaint letter. Listen: 'I am writing to complain about the tour I took on 12 May.'",
+      "Erik: Oh no. What happened?",
+      "Dana: 'Firstly, the guide arrived two hours late. To make matters worse, nobody answered the phone.'",
+      "Erik: That was the day the van broke down…",
+      "Dana: 'I insist that the company refund part of the cost. It is essential that guides be trained properly.'",
+      "Erik: Fair enough. Let's reply today — and apologise."
+    ],
+    "context_ru": "Фирма Ерика получила официальную жалобу от туриста; Дана зачитывает письмо.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a late guide on a tour to the lakes",
+    "a complaint letter to a tour company",
+    "an apology from a small business"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am writing to complain about [the delay on 12 July]",
+      "from_lesson": "UIL_IN_09_06"
+    },
+    {
+      "chunk_en": "I am writing with regard to [your article of 5 March]",
+      "from_lesson": "UIL_UP_01_06"
+    },
+    {
+      "chunk_en": "I would like to point out that [several facts are incorrect]",
+      "from_lesson": "UIL_UP_01_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: future forms, time clauses, formal language.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — повторение блоков 3–4: первый тур Тома по Казахстану.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'insist that the company refunds', 'essential that guides must be', contractions in a formal letter."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Туризм Ерика",
+    "kk": "Еріктің туризмі"
+  }
+}

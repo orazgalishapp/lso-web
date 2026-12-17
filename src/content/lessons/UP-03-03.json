@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_03_03",
+  "lso_module": "UP-03",
+  "lso_lesson": "UP-03-03",
+  "level": "B2",
+  "lesson_number": 218,
+  "title_en": "She's Bound to Offer You More",
+  "objective_ru": "Вы научитесь говорить о вероятности: «She's bound to offer you more food», «They're likely to serve beshbarmak», «There may well be a lot of toasts», «It can't be true», «They're unlikely to mind».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Grandma] is bound to [offer you more food]",
+      "slot_values": [
+        "Grandma",
+        "Saule",
+        "Everyone",
+        "offer you more food",
+        "ask about your family",
+        "love you"
+      ],
+      "semantic_note": "Certainty about the future: be bound to = definitely will.",
+      "l1_interference": {
+        "ru": "'She is bound offer' — bound TO offer."
+      }
+    },
+    {
+      "chunk_en": "They're likely to [serve beshbarmak]",
+      "slot_values": [
+        "serve beshbarmak",
+        "start late",
+        "sing"
+      ]
+    },
+    {
+      "chunk_en": "There may well be [a lot of toasts]",
+      "slot_values": [
+        "a lot of toasts",
+        "fifty guests",
+        "dancing"
+      ]
+    },
+    {
+      "chunk_en": "It can't be [true] — [she'd never say that]",
+      "slot_values": [
+        "true",
+        "Erik",
+        "midnight already",
+        "she'd never say that",
+        "he's in the mountains",
+        "we've only just arrived"
+      ]
+    },
+    {
+      "chunk_en": "They're unlikely to [mind]",
+      "slot_values": [
+        "mind",
+        "notice",
+        "be late"
+      ],
+      "l1_interference": {
+        "ru": "'It's unlikely that they will mind' is fine; 'they are unlikely mind' — unlikely TO mind.",
+        "kk": "'Олар қарсы болмас' -> 'they will unlikely mind'. Model: They're unlikely to mind."
+      }
+    },
+    {
+      "chunk_en": "It could easily [go on till midnight]",
+      "slot_values": [
+        "go on till midnight",
+        "rain",
+        "take three hours"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a toi"
+    },
+    {
+      "chunk_en": "an elder's blessing"
+    },
+    {
+      "chunk_en": "a toast"
+    },
+    {
+      "chunk_en": "certain"
+    },
+    {
+      "chunk_en": "doubtful"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a family celebration the student knows",
+      "interests": "an event the student is going to"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Predicting an event: Ellie (played by Assel) is going to her first toi (a big family celebration). The student predicts what is bound to, likely to, may well, could easily and is unlikely to happen, and reacts to Ellie's worries ('It can't be that bad!'). The student may compare with celebrations they know. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Timur's cousin's wedding is on Saturday. What will it be like?",
+      "Timur: Grandma is bound to offer you more food — three times at least.",
+      "Zarina: They're likely to serve beshbarmak. And there may well be two hundred guests.",
+      "Ellie: Two hundred? It can't be true!",
+      "Timur: It could easily go on till midnight. Don't worry if you leave early — they're unlikely to mind.",
+      "Ellie: I'm excited and a bit scared!"
+    ],
+    "context_ru": "Элли идёт на свадьбу двоюродного брата Тимура — свой первый той.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a wedding with two hundred guests",
+    "a toi that goes on till midnight",
+    "toasts from the elders"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It [might] be [a sprain]",
+      "from_lesson": "UIL_IN_03_02"
+    },
+    {
+      "chunk_en": "You'll [definitely] [be fine] by [Friday]",
+      "from_lesson": "UIL_IN_03_02"
+    },
+    {
+      "chunk_en": "You must be [joking]!",
+      "from_lesson": "UIL_IN_05_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modals of probability.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — формально и неформально: «Sorry to bother you, but…» и «Any chance you could…?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: 'bound offer', 'they will unlikely', 'it mustn't be true' (can't be), 'may well to be'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Обычаи и этикет",
+    "kk": "Салт-дәстүр және әдеп"
+  }
+}
