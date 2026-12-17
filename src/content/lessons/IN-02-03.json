@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_02_03",
+  "lso_module": "IN-02",
+  "lso_lesson": "IN-02-03",
+  "level": "B1",
+  "lesson_number": 146,
+  "title_en": "What Would You Recommend?",
+  "objective_ru": "Вы научитесь уверенно вести себя в кафе и описывать еду: «Could we have a table by the window?», «What would you recommend?», «It's quite spicy», «It was nothing special».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Could we have [a table by the window]?",
+      "slot_values": [
+        "a table by the window",
+        "a table for four",
+        "the menu in English",
+        "some more bread"
+      ],
+      "l1_interference": {
+        "ru": "'Give us a table' — too direct: Could we have…?"
+      }
+    },
+    {
+      "chunk_en": "What would you recommend?",
+      "semantic_note": "Also: What's the dish of the day?"
+    },
+    {
+      "chunk_en": "Is it [spicy]?",
+      "slot_values": [
+        "spicy",
+        "very filling",
+        "suitable for vegetarians",
+        "made with nuts"
+      ],
+      "semantic_note": "For allergies: ask the staff — Assel never says what is safe to eat."
+    },
+    {
+      "chunk_en": "It's [quite spicy] but really [tasty]",
+      "slot_values": [
+        "quite spicy",
+        "a bit bland",
+        "rich",
+        "light",
+        "tasty",
+        "filling",
+        "fresh"
+      ],
+      "l1_interference": {
+        "ru": "'very tasty' is fine; 'delicious' is already 'very' — not 'very delicious'."
+      }
+    },
+    {
+      "chunk_en": "It was [a bit special] / It was nothing special",
+      "slot_values": [
+        "a bit special",
+        "unforgettable",
+        "better than I'd expected"
+      ]
+    },
+    {
+      "chunk_en": "Could we have the bill, please?",
+      "l1_interference": {
+        "ru": "'Give the check' — the bill (UK) / the check (US)."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a starter"
+    },
+    {
+      "chunk_en": "a main course"
+    },
+    {
+      "chunk_en": "a side dish"
+    },
+    {
+      "chunk_en": "medium / well done"
+    },
+    {
+      "chunk_en": "a tip"
+    },
+    {
+      "chunk_en": "a booking"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "habits"
+    ],
+    "fallback": {
+      "city": "a restaurant evening in Almaty",
+      "habits": "the student's favourite place to eat out"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Eating out: Assel plays the waiter or a friend; the student books, orders, asks for a recommendation, describes the food and asks for the bill. Then the student describes a real favourite café or a memorable meal. Prices are made up. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Waiter: Good evening! Do you have a booking?",
+      "Sam: Yes, Carter, for two. Could we have a table by the window?",
+      "Sam: What would you recommend?",
+      "Waiter: The lagman — it's quite spicy but really tasty. And the samsa from the tandoor.",
+      "Madina: Is the soup suitable for vegetarians?",
+      "Waiter: I'm afraid not — it's made with meat stock.",
+      "Sam (later): That lagman was a bit special!",
+      "Madina: The soup was nothing special. Could we have the bill, please?"
+    ],
+    "context_ru": "Сэм ведёт Мадину в новый ресторан — он пишет обзор для своего блога.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "lagman and tandoor samsa",
+    "a new restaurant in Almaty",
+    "a vegetarian in a meat-loving country"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I would like [a cup of tea] with [milk]",
+      "from_lesson": "UIL_EL_08_05"
+    },
+    {
+      "chunk_en": "This [soup] tastes [amazing]",
+      "from_lesson": "UIL_IN_00_02"
+    },
+    {
+      "chunk_en": "Can I pay [by card]?",
+      "from_lesson": "UIL_PI_07_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite requests and food words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I've been learning English for two years»: как долго это продолжается.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'Give us…', 'very delicious', 'the check' (accept, show 'the bill'), 'Is it vegetarian food?' (fine)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_02_06",
+  "lso_module": "IN-02",
+  "lso_lesson": "IN-02-06",
+  "level": "B1",
+  "lesson_number": 149,
+  "title_en": "Weekends in My City",
+  "objective_ru": "Повторение блока и письмо: вы пишете пост для блога о свободном времени в своём городе — что вы давно делаете, что недавно попробовали и что советуете.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've been living in [Almaty] for [three years]",
+      "slot_values": [
+        "Almaty",
+        "Astana",
+        "this city",
+        "three years",
+        "most of my life"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "I've recently taken up [climbing]",
+      "slot_values": [
+        "climbing",
+        "yoga",
+        "the dombra",
+        "cycling"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "One of my favourite places is [a small café near the park]",
+      "slot_values": [
+        "a small café near the park",
+        "the lake outside the city",
+        "the old market"
+      ],
+      "l1_interference": {
+        "ru": "'One of my favourite place' — one of + plural: places."
+      }
+    },
+    {
+      "chunk_en": "If you've never tried [lagman], you should",
+      "slot_values": [
+        "lagman",
+        "skating at Medeu",
+        "a sunset hike"
+      ],
+      "semantic_note": "Review of lessons 2–3."
+    },
+    {
+      "chunk_en": "Have you ever [been there]? Let me know in the comments!",
+      "slot_values": [
+        "been there",
+        "tried it",
+        "done anything like this"
+      ],
+      "semantic_note": "Blog ending."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a blog post"
+    },
+    {
+      "chunk_en": "followers"
+    },
+    {
+      "chunk_en": "a tip"
+    },
+    {
+      "chunk_en": "hidden gem"
+    },
+    {
+      "chunk_en": "must-see"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "city": "Sam's blog about Almaty",
+      "weekend": "a perfect weekend in the student's city",
+      "interests": "the student's hobbies"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a blog post (8–12 sentences) about free time in their city or village: how long they've lived there, what they do, something they've recently taken up, a favourite place, a recommendation, a question to readers. Assel reads it as a follower, comments, then gives at most 3 corrections; the student writes the final version. No home address."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam's blog: «Weekends in Almaty — by a Mancunian»",
+      "I've been living in Almaty for three years, and I still find something new every weekend.",
+      "I've recently taken up climbing — there's a great wall near my office.",
+      "One of my favourite places is a small café near the park, where the lagman is a bit special.",
+      "If you've never tried skating at Medeu, you should!",
+      "Have you ever been there? Let me know in the comments!"
+    ],
+    "context_ru": "Сэм пишет новый пост для своего блога о жизни в Казахстане.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a blog about Almaty written by a Brit",
+    "skating at Medeu",
+    "a favourite small café"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I go [swimming] at the weekend",
+      "from_lesson": "UIL_IN_02_01"
+    },
+    {
+      "chunk_en": "Yes, I've been [twice]. I went [last winter]",
+      "from_lesson": "UIL_IN_02_02"
+    },
+    {
+      "chunk_en": "What would you recommend?",
+      "from_lesson": "UIL_IN_02_03"
+    },
+    {
+      "chunk_en": "How long have you been [playing the dombra]?",
+      "from_lesson": "UIL_IN_02_04"
+    },
+    {
+      "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+      "from_lesson": "UIL_IN_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Свободное время» закончен! Дальше — повторение блоков 0–2, а потом «Тело и здоровье».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

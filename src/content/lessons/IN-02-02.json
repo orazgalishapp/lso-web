@@ -1,0 +1,172 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_02_02",
+  "lso_module": "IN-02",
+  "lso_lesson": "IN-02-02",
+  "level": "B1",
+  "lesson_number": 145,
+  "title_en": "Have You Ever Tried It?",
+  "objective_ru": "Вы научитесь рассказывать об опыте и тут же добавлять подробности: «Have you ever been skiing?» — «Yes, I've been twice. I went last winter», «I've done three marathons — the last one was in May».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Have you ever been [skiing]?",
+      "slot_values": [
+        "skiing",
+        "rafting",
+        "horse riding",
+        "ice skating at Medeu"
+      ],
+      "l1_interference": {
+        "ru": "'Did you ever go skiing?' (US) is OK; for life experience here: Have you ever been skiing?"
+      }
+    },
+    {
+      "chunk_en": "Yes, I've been [twice]. I went [last winter]",
+      "slot_values": [
+        "twice",
+        "once",
+        "a few times",
+        "last winter",
+        "in 2023",
+        "with my school"
+      ],
+      "semantic_note": "Experience (present perfect) -> details with a time (past simple).",
+      "l1_interference": {
+        "ru": "'I've been last winter' — with a finished time: I went last winter.",
+        "kk": "'Былтыр қыста бардым' -> 'I have been last winter'. Model: I went last winter."
+      }
+    },
+    {
+      "chunk_en": "I've done [three marathons] — the last one was [in May]",
+      "slot_values": [
+        "three marathons",
+        "two big hikes",
+        "a cooking course",
+        "in May",
+        "last year",
+        "in Turkey"
+      ]
+    },
+    {
+      "chunk_en": "When did you first [try it]?",
+      "slot_values": [
+        "try it",
+        "go there",
+        "take it up"
+      ],
+      "l1_interference": {
+        "ru": "'When have you first tried it?' — When…? -> past simple."
+      }
+    },
+    {
+      "chunk_en": "How did you find it?",
+      "semantic_note": "= What did you think of it? (not 'how did you look for it')."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a once-in-a-lifetime experience"
+    },
+    {
+      "chunk_en": "a bucket list"
+    },
+    {
+      "chunk_en": "an adrenaline rush"
+    },
+    {
+      "chunk_en": "terrifying"
+    },
+    {
+      "chunk_en": "exhilarating"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "weekend"
+    ],
+    "fallback": {
+      "interests": "Erik's adventures",
+      "weekend": "the student's most exciting weekend"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Swapping experiences: the student and Assel ask 'Have you ever…?' about sports, food, places and adventures, then ask for details (when, with whom, how did you find it). The student talks about real experiences or ones on their wish list. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Erik, have you ever been rafting?",
+      "Erik: Yes, I've been about twenty times. I went last week with a group from Korea.",
+      "Timur: When did you first try it?",
+      "Erik: When I was sixteen, on the Katun River. How about you — have you ever been skiing?",
+      "Timur: Once. I went to Shymbulak last winter.",
+      "Erik: How did you find it?",
+      "Timur: Terrifying! I've done three marathons, but skiing — never again."
+    ],
+    "context_ru": "Тимур и Ерік сравнивают, кто что пробовал из экстремальных развлечений.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "rafting in the Altai",
+    "skiing at Shymbulak",
+    "ice skating at Medeu"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Have you ever been to [England]?",
+      "from_lesson": "UIL_PI_06_02"
+    },
+    {
+      "chunk_en": "I went there [last year]",
+      "from_lesson": "UIL_PI_06_04"
+    },
+    {
+      "chunk_en": "I've never [flown alone]",
+      "from_lesson": "UIL_PI_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect vs past simple.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — в кафе: заказать, спросить совет и описать вкус.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Pre-Intermediate already contrasted the two tenses; here push for the natural pattern: experience question -> short answer -> past-simple details -> follow-up. Repairs: 'I've been last winter', 'When have you…?', 'How did you find it?' misunderstood as 'look for' (explain once)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

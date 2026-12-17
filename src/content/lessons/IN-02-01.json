@@ -1,0 +1,198 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_02_01",
+  "lso_module": "IN-02",
+  "lso_lesson": "IN-02-01",
+  "level": "B1",
+  "lesson_number": 144,
+  "title_en": "Do, Play or Go?",
+  "objective_ru": "Вы научитесь говорить о хобби и спорте без ошибок: «I do yoga», «I play volleyball», «I go swimming», «I took up climbing last year», «I'm really into board games».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I do [yoga] twice a week",
+      "slot_values": [
+        "yoga",
+        "karate",
+        "gymnastics",
+        "exercise",
+        "ballet"
+      ],
+      "semantic_note": "do + activities without a ball / non-team sports.",
+      "l1_interference": {
+        "ru": "'I play yoga' / 'I make sport' — do yoga, do sport (or play sport).",
+        "kk": "'Йогамен айналысамын' -> 'I play yoga'. Model: I do yoga."
+      }
+    },
+    {
+      "chunk_en": "I play [volleyball] with [my colleagues]",
+      "slot_values": [
+        "volleyball",
+        "football",
+        "chess",
+        "togyzkumalak",
+        "basketball",
+        "my colleagues",
+        "friends from school"
+      ],
+      "semantic_note": "play + games and ball sports (no 'the')."
+    },
+    {
+      "chunk_en": "I go [swimming] at the weekend",
+      "slot_values": [
+        "swimming",
+        "cycling",
+        "hiking",
+        "skiing",
+        "fishing"
+      ],
+      "l1_interference": {
+        "ru": "'I go to swimming' / 'I go to the swim' — go + -ing, no 'to'."
+      }
+    },
+    {
+      "chunk_en": "I took up [climbing] [last year]",
+      "slot_values": [
+        "climbing",
+        "the dombra",
+        "running",
+        "photography",
+        "last year",
+        "a few months ago"
+      ],
+      "semantic_note": "take up = start a new hobby."
+    },
+    {
+      "chunk_en": "I'm really into [board games]",
+      "slot_values": [
+        "board games",
+        "cooking",
+        "old films",
+        "football"
+      ],
+      "l1_interference": {
+        "ru": "'I'm interested about' — interested IN; informal: I'm into…"
+      }
+    },
+    {
+      "chunk_en": "I gave up [football] when [I hurt my knee]",
+      "slot_values": [
+        "football",
+        "the piano",
+        "running",
+        "I hurt my knee",
+        "I started work",
+        "I moved"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a gym membership"
+    },
+    {
+      "chunk_en": "a team"
+    },
+    {
+      "chunk_en": "a coach"
+    },
+    {
+      "chunk_en": "train"
+    },
+    {
+      "chunk_en": "a tournament"
+    },
+    {
+      "chunk_en": "a beginner"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "weekend",
+      "habits"
+    ],
+    "fallback": {
+      "interests": "the friends' hobbies",
+      "weekend": "a typical weekend",
+      "habits": "hobbies the student has tried"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about hobbies and sport: what you do, play and go; what you took up and gave up and why. A quick quiz both ways ('What do you need for…?', 'Do, play or go?'). The student talks about their real free time. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (podcast): Today — your free time! Erik, you first.",
+      "Erik: I go hiking almost every weekend, of course. And I took up climbing last year.",
+      "Madina: I do yoga twice a week after my shifts — it helps me relax.",
+      "Timur: I play volleyball with my colleagues on Thursdays. I gave up football when I hurt my knee.",
+      "Aliya: And Sam?",
+      "Sam: I'm really into board games — and I'm learning togyzkumalak!"
+    ],
+    "context_ru": "Алия записывает выпуск подкаста про свободное время: друзья рассказывают о своих хобби.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "togyzkumalak, the Kazakh board game",
+    "volleyball with colleagues",
+    "climbing near Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I enjoy [shopping online]",
+      "from_lesson": "UIL_PI_07_04"
+    },
+    {
+      "chunk_en": "I'm interested in [history]",
+      "from_lesson": "UIL_PI_01_02"
+    },
+    {
+      "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+      "from_lesson": "UIL_IN_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about do / play / go and prepositions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — опыт: «Have you ever tried…?» и когда это было.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'play yoga', 'make sport', 'go to swimming', 'interested about', 'play the football'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

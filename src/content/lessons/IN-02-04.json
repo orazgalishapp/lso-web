@@ -1,0 +1,198 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_02_04",
+  "lso_module": "IN-02",
+  "lso_lesson": "IN-02-04",
+  "level": "B1",
+  "lesson_number": 147,
+  "title_en": "I've Been Learning English for Two Years",
+  "objective_ru": "Вы научитесь говорить о том, что началось в прошлом и продолжается: «I've been learning English for two years», «since September», «How long have you been…?», «I've known her since school».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've been [learning English] for [two years]",
+      "slot_values": [
+        "learning English",
+        "playing the dombra",
+        "working here",
+        "living in Almaty",
+        "two years",
+        "six months",
+        "ages"
+      ],
+      "l1_interference": {
+        "ru": "'I am learning English for two years' / 'I learn English two years' — started in the past and still going: I've been learning… for…",
+        "kk": "'Екі жылдан бері ағылшын үйреніп жүрмін' -> 'I learn English since two years'. Model: I've been learning English for two years."
+      }
+    },
+    {
+      "chunk_en": "I've been [waiting] since [six o'clock]",
+      "slot_values": [
+        "waiting",
+        "training",
+        "working on it",
+        "six o'clock",
+        "September",
+        "Monday",
+        "I was a child"
+      ],
+      "l1_interference": {
+        "ru": "'since two years' — for + a period (two years), since + a starting point (2023, Monday)."
+      }
+    },
+    {
+      "chunk_en": "How long have you been [playing the dombra]?",
+      "slot_values": [
+        "playing the dombra",
+        "doing yoga",
+        "studying here",
+        "learning to drive"
+      ],
+      "l1_interference": {
+        "ru": "'How long do you play…?' / 'How long are you playing…?' — How long have you been playing…?"
+      }
+    },
+    {
+      "chunk_en": "I've known [her] since [school]",
+      "slot_values": [
+        "her",
+        "him",
+        "Timur",
+        "school",
+        "2019",
+        "we were kids"
+      ],
+      "semantic_note": "State verbs (know, have, like, be) -> present perfect simple, not continuous.",
+      "l1_interference": {
+        "ru": "'I've been knowing her' — know is a state verb: I've known."
+      }
+    },
+    {
+      "chunk_en": "I've been [training] a lot lately, so I'm [exhausted]",
+      "slot_values": [
+        "training",
+        "working",
+        "studying",
+        "exhausted",
+        "tired",
+        "fitter than ever"
+      ],
+      "semantic_note": "Recent activity with a result you can see now."
+    },
+    {
+      "chunk_en": "I've [read three books] this month",
+      "slot_values": [
+        "read three books",
+        "played five matches",
+        "learned forty new words"
+      ],
+      "semantic_note": "How many / how much (finished results) -> present perfect simple."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "lately"
+    },
+    {
+      "chunk_en": "recently"
+    },
+    {
+      "chunk_en": "all day"
+    },
+    {
+      "chunk_en": "ages"
+    },
+    {
+      "chunk_en": "so far"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "work",
+      "languages"
+    ],
+    "fallback": {
+      "interests": "Madina and her dombra",
+      "work": "how long the student has been in their job",
+      "languages": "how long the student has been learning English"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "How long? Talking about things that started in the past and continue: studies, jobs, hobbies, friendships, learning English, waiting for something. The student answers about their real life with for / since; Assel asks 'How long have you been…?' and 'How many … have you…?'."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Madina, how long have you been playing the dombra?",
+      "Madina: I've been playing since I was seven — so fourteen years.",
+      "Aliya: And you play with Dana's cousin, right?",
+      "Madina: Yes, I've known her since school. We've been practising a lot lately for a concert.",
+      "Aliya: You look tired.",
+      "Madina: I've been working nights at the hospital all week, so I'm exhausted. But I've learned two new pieces this month!"
+    ],
+    "context_ru": "Алия расспрашивает Мадину о домбре перед студенческим концертом.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "playing the dombra since childhood",
+    "a student concert",
+    "a week of night shifts"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm getting used to [living alone]",
+      "from_lesson": "UIL_IN_01_04"
+    },
+    {
+      "chunk_en": "She retired [ten years ago], but she's still [very active]",
+      "from_lesson": "UIL_IN_01_01"
+    },
+    {
+      "chunk_en": "I've already [seen the stadium], but I haven't [been on a canal boat] yet",
+      "from_lesson": "UIL_PI_06_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect and for / since.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — выбрать занятие для всей компании: предложить, сравнить, договориться.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: present perfect continuous + for / since (first taught here; in Pre-Intermediate it was only accepted). Main trap for KZ/RU: present tense for 'started and still going'. Repairs: 'I am learning for two years', 'since two years', 'How long do you…?', 'I've been knowing'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}

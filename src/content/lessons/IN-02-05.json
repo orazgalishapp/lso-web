@@ -1,0 +1,190 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_02_05",
+  "lso_module": "IN-02",
+  "lso_lesson": "IN-02-05",
+  "level": "B1",
+  "lesson_number": 148,
+  "title_en": "Let's Go with the Climbing Wall",
+  "objective_ru": "Вы научитесь вместе выбирать, чем заняться: предложить, сравнить варианты, учесть всех и договориться: «I'd go for…», «It's a good option, but…», «It would suit everyone», «Let's go with…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+      "slot_values": [
+        "the climbing wall",
+        "a picnic",
+        "the escape room",
+        "a two-hour hike",
+        "it's something new",
+        "it's cheap",
+        "everyone can join"
+      ],
+      "l1_interference": {
+        "ru": "'I choose…' (sounds final) — when discussing: I'd go for…"
+      }
+    },
+    {
+      "chunk_en": "[The cinema] is a good option, but [it's not very social]",
+      "slot_values": [
+        "The cinema",
+        "Karaoke",
+        "The picnic",
+        "it's not very social",
+        "it depends on the weather",
+        "not everyone likes singing"
+      ]
+    },
+    {
+      "chunk_en": "What about [the escape room]?",
+      "slot_values": [
+        "the escape room",
+        "bowling",
+        "a cooking class"
+      ]
+    },
+    {
+      "chunk_en": "I think [a picnic] would suit everyone",
+      "slot_values": [
+        "a picnic",
+        "bowling",
+        "a short walk"
+      ],
+      "l1_interference": {
+        "ru": "'would suit for everyone' — suit + person (no for)."
+      }
+    },
+    {
+      "chunk_en": "It's a [two-hour] [hike], so [Grandma can't come]",
+      "slot_values": [
+        "two-hour",
+        "three-day",
+        "ten-minute",
+        "hike",
+        "trip",
+        "drive",
+        "Grandma can't come",
+        "we need to start early"
+      ],
+      "semantic_note": "Compound adjectives: number + noun (no -s): a two-hour hike.",
+      "l1_interference": {
+        "ru": "'a two-hours hike' — no plural in compound adjectives."
+      }
+    },
+    {
+      "chunk_en": "OK, let's go with [the escape room]",
+      "slot_values": [
+        "the escape room",
+        "the picnic",
+        "your idea"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an escape room"
+    },
+    {
+      "chunk_en": "a climbing wall"
+    },
+    {
+      "chunk_en": "karaoke"
+    },
+    {
+      "chunk_en": "a team-building day"
+    },
+    {
+      "chunk_en": "outdoorsy"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests",
+      "work"
+    ],
+    "fallback": {
+      "weekend": "a Saturday for the whole group",
+      "interests": "choosing an activity for friends",
+      "work": "a team-building day at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Choosing one activity for a group (friends of different ages, a team-building day, a family weekend) from 3–4 options Assel offers — like the speaking exam's 'stimulus-based discussion'. The student compares, considers everyone, disagrees politely and agrees on one option with reasons. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Team-building on Saturday — I need ideas! Twelve people, ages 22 to 50.",
+      "Erik: I'd go for the climbing wall because it's something new.",
+      "Sam: It's a good option, but our boss is afraid of heights.",
+      "Dana: What about a picnic in the mountains? I think it would suit everyone.",
+      "Erik: It's a two-hour drive, so we'd need to start early.",
+      "Timur: Hmm. Escape room in the city?",
+      "All: OK, let's go with the escape room!"
+    ],
+    "context_ru": "Тимур выбирает, чем занять команду на тимбилдинге, и спрашивает друзей.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a team-building day for an IT company",
+    "an escape room in Almaty",
+    "a picnic two hours from the city"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd rather watch [a comedy]",
+      "from_lesson": "UIL_PI_03_05"
+    },
+    {
+      "chunk_en": "Why don't we [go camping]?",
+      "from_lesson": "UIL_PI_02_05"
+    },
+    {
+      "chunk_en": "I see where you're coming from, but [I don't agree]",
+      "from_lesson": "UIL_IN_01_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about suggestions and opinions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — пост для блога: свободное время в вашем городе.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Speaking lesson: Assel offers 3–4 options and plays a friend who keeps raising problems, so the student must compare and justify; R10 during the discussion, then at most 4 errors. Repairs: 'I choose', 'suit for', 'a two-hours hike'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
+  }
+}
