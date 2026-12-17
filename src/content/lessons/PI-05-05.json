@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_05_05",
+  "lso_module": "PI-05",
+  "lso_lesson": "PI-05-05",
+  "level": "A2",
+  "lesson_number": 103,
+  "title_en": "I'm Writing to Apply…",
+  "objective_ru": "Вы научитесь выбирать работу и писать короткое письмо-заявку: «I'm writing to apply for…», «I have experience in…», «I look forward to hearing from you».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'd choose [the job in Almaty] because [it's closer to home]",
+      "slot_values": [
+        "the job in Almaty",
+        "the summer camp",
+        "the part-time job",
+        "it's closer to home",
+        "it's better paid",
+        "I love children"
+      ],
+      "semantic_note": "Choosing between two jobs and giving a reason."
+    },
+    {
+      "chunk_en": "I'm writing to apply for [the job of camp assistant]",
+      "slot_values": [
+        "the job of camp assistant",
+        "the summer internship",
+        "the job of tour guide",
+        "the volunteer programme"
+      ],
+      "l1_interference": {
+        "ru": "'I write to apply' — I'm writing to… (letter opening).",
+        "kk": "'Өтініш жазып отырмын' -> 'I write for apply'. Model: I'm writing to apply for…"
+      }
+    },
+    {
+      "chunk_en": "I have experience in [working with children]",
+      "slot_values": [
+        "working with children",
+        "customer service",
+        "first aid",
+        "working with tourists"
+      ],
+      "l1_interference": {
+        "ru": "'I have experience of work with' — experience in + -ing / noun."
+      }
+    },
+    {
+      "chunk_en": "I'm available [from June]",
+      "slot_values": [
+        "from June",
+        "at weekends",
+        "immediately",
+        "for the whole summer"
+      ]
+    },
+    {
+      "chunk_en": "I look forward to hearing from you",
+      "l1_interference": {
+        "ru": "'I look forward to hear from you' — to + -ing (to is a preposition here)."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Dear Sir or Madam"
+    },
+    {
+      "chunk_en": "Yours faithfully"
+    },
+    {
+      "chunk_en": "a CV"
+    },
+    {
+      "chunk_en": "a reference"
+    },
+    {
+      "chunk_en": "a cover letter"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "profession"
+    ],
+    "fallback": {
+      "work": "help Madina write her letter",
+      "profession": "write a letter for a summer job"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Choosing between two jobs and writing a short application email (5–6 sentences): who you are, why this job, experience, when you're available, a polite ending. The student writes for a real or dream job; Assel reads it like an employer and gives feedback. No real personal data in the letter: first name only. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: There are two summer jobs: a camp near Burabay and a café in Almaty.",
+      "Dana: Which one would you choose?",
+      "Madina: I'd choose the camp because I love children. Can you help with the letter?",
+      "Dana: Sure. Start: 'Dear Sir or Madam, I'm writing to apply for the job of camp assistant.'",
+      "Madina: 'I have experience in working with children — I volunteer at a children's hospital.'",
+      "Dana: Good! 'I'm available from June. I look forward to hearing from you.'"
+    ],
+    "context_ru": "Мадина, будущий детский врач, выбирает летнюю работу и пишет письмо в детский лагерь; Дана помогает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a children's summer camp near Burabay",
+    "a café job in Almaty",
+    "an email in English to an international company"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I would like this job because [I love meeting people]",
+      "from_lesson": "UIL_EL_10_05"
+    },
+    {
+      "chunk_en": "I can start [on Monday]",
+      "from_lesson": "UIL_EL_10_05"
+    },
+    {
+      "chunk_en": "If I get [the job], I'll [buy a car]",
+      "from_lesson": "UIL_PI_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about letter phrases and prepositions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «Dreams for the Future»: ваши планы и мечты целиком.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Writing lesson: the student writes 5–6 sentences in the chat (or says them in voice); Assel gives at most 3 corrections, then the student writes the final version. Personal data: first name only — no phone, address or real employer details (rule 2). Repairs: 'I write to apply', 'experience of work with', 'look forward to hear'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Мечты и профессии",
+    "kk": "Арман және мамандықтар"
+  }
+}

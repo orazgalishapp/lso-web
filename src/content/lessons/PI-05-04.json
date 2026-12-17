@@ -1,0 +1,182 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_05_04",
+  "lso_module": "PI-05",
+  "lso_lesson": "PI-05-04",
+  "level": "A2",
+  "lesson_number": 102,
+  "title_en": "If I Get the Job, I'll…",
+  "objective_ru": "Вы научитесь говорить о реальных условиях в будущем: «If I get the job, I'll buy a car», «What will you do if you don't get it?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "If I get [the job], I'll [buy a car]",
+      "slot_values": [
+        "the job",
+        "the internship",
+        "the visa",
+        "a bonus",
+        "buy a car",
+        "move to Almaty",
+        "celebrate",
+        "learn to drive"
+      ],
+      "l1_interference": {
+        "ru": "'If I will get the job' — after if: present simple; will only in the other part.",
+        "kk": "'Жұмысқа тұрсам' -> 'If I will get'. Model: If I get the job, I'll…"
+      }
+    },
+    {
+      "chunk_en": "If it rains [tomorrow], we won't [go hiking]",
+      "slot_values": [
+        "tomorrow",
+        "on Saturday",
+        "go hiking",
+        "have a picnic",
+        "drive to the lake"
+      ],
+      "l1_interference": {
+        "ru": "'If it will rain' — present simple after if."
+      }
+    },
+    {
+      "chunk_en": "What will you do if [you don't get it]?",
+      "slot_values": [
+        "you don't get it",
+        "it rains",
+        "the train is late",
+        "they say no"
+      ],
+      "l1_interference": {
+        "ru": "'What you will do if you won't get it?' — What will you do if you don't…?"
+      }
+    },
+    {
+      "chunk_en": "I'll [try again] if [I don't get it]",
+      "slot_values": [
+        "try again",
+        "look for another job",
+        "stay at home",
+        "I don't get it",
+        "it rains",
+        "they say no"
+      ],
+      "semantic_note": "If-part second: no comma."
+    },
+    {
+      "chunk_en": "If you don't [hurry], you'll [miss the bus]",
+      "slot_values": [
+        "hurry",
+        "sleep",
+        "practise",
+        "miss the bus",
+        "be tired",
+        "forget it"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a condition"
+    },
+    {
+      "chunk_en": "a result"
+    },
+    {
+      "chunk_en": "unless"
+    },
+    {
+      "chunk_en": "a backup plan"
+    },
+    {
+      "chunk_en": "a bonus"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "profession"
+    ],
+    "fallback": {
+      "work": "talk about Dana's plans",
+      "profession": "talk about plans after exams"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Real plans with conditions: a job, an exam, a visa, the weather for a trip, a backup plan. The student talks about real possible situations in their life and what they will do. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: What will you do if you get the internship?",
+      "Dana: If I get it, I'll stay in Manchester for the summer too!",
+      "Madina: And if you don't get it?",
+      "Dana: I'll try again next year if I don't get it. And I'll work for Erik in the Altai.",
+      "Madina: If you go to the Altai, I'll come with you!",
+      "Dana: Deal. But if you don't hurry with your exams, you won't have time!"
+    ],
+    "context_ru": "Мадина и Дана в общежитии обсуждают, что будет, если Дане дадут — или не дадут — стажировку в Манчестере.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an internship abroad",
+    "a summer job in the Altai",
+    "exams before the summer"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'll probably [stay at home]",
+      "from_lesson": "UIL_PI_05_03"
+    },
+    {
+      "chunk_en": "Are you going to [apply for the job]?",
+      "from_lesson": "UIL_EL_10_02"
+    },
+    {
+      "chunk_en": "Why don't we [go camping]?",
+      "from_lesson": "UIL_PI_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about will and present simple.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — письмо-заявка: «I'm writing to apply for…», «I look forward to hearing from you».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Main trap: will after if. Repairs: 'If I will get', 'If it will rain', 'What you will do', a comma when the if-part is second (only mention, don't drill)."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Мечты и профессии",
+    "kk": "Арман және мамандықтар"
+  }
+}

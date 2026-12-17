@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_05_01",
+  "lso_module": "PI-05",
+  "lso_lesson": "PI-05-01",
+  "level": "A2",
+  "lesson_number": 99,
+  "title_en": "A Good Guide Has to Be Patient",
+  "objective_ru": "Вы научитесь говорить о профессиях и качествах: «A good guide has to be patient», «I'm flexible and hard-working», «I'd like to work with people».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[A good guide] has to be [patient]",
+      "slot_values": [
+        "A good guide",
+        "A doctor",
+        "A teacher",
+        "A programmer",
+        "A manager",
+        "patient",
+        "flexible",
+        "honest",
+        "creative",
+        "calm",
+        "good with people"
+      ],
+      "l1_interference": {
+        "ru": "'A good guide must patient' / 'has to patient' — has to BE + adjective.",
+        "kk": "'Гид шыдамды болуы керек' -> 'A guide must patient'. Model: A good guide has to be patient."
+      }
+    },
+    {
+      "chunk_en": "I'm [flexible] and [hard-working]",
+      "slot_values": [
+        "flexible",
+        "hard-working",
+        "organised",
+        "reliable",
+        "friendly",
+        "creative"
+      ],
+      "l1_interference": {
+        "ru": "'I'm hard-work' / 'I'm hardworker' — hard-working (adjective) or a hard worker (noun)."
+      }
+    },
+    {
+      "chunk_en": "I'd like to work [with people]",
+      "slot_values": [
+        "with people",
+        "outdoors",
+        "from home",
+        "in a team",
+        "with children",
+        "abroad"
+      ],
+      "l1_interference": {
+        "ru": "'with peoples' — people is already plural."
+      }
+    },
+    {
+      "chunk_en": "What does [a guide] do?",
+      "slot_values": [
+        "a guide",
+        "an engineer",
+        "a nurse",
+        "a designer",
+        "an accountant"
+      ],
+      "l1_interference": {
+        "ru": "'What does a guide does?' — does + do."
+      }
+    },
+    {
+      "chunk_en": "[A guide] [shows tourists around]",
+      "slot_values": [
+        "A guide",
+        "A nurse",
+        "An accountant",
+        "A designer",
+        "shows tourists around",
+        "looks after patients",
+        "works with numbers",
+        "creates logos and websites"
+      ],
+      "semantic_note": "Answer to 'What does … do?': he / she -s."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "skills"
+    },
+    {
+      "chunk_en": "qualities"
+    },
+    {
+      "chunk_en": "reliable"
+    },
+    {
+      "chunk_en": "a team player"
+    },
+    {
+      "chunk_en": "a job interview"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "profession"
+    ],
+    "fallback": {
+      "work": "talk about the characters' jobs",
+      "profession": "talk about a dream job"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about jobs and the qualities they need: the student's own job or studies, a dream job, a job in the family. The student describes what people do and what qualities they need — and their own strong points. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Erik, the company needs a new guide for the summer. What qualities does a good guide need?",
+      "Erik: A good guide has to be patient. Tourists ask the same question ten times!",
+      "Dana: And flexible?",
+      "Erik: Yes — plans change every day in the mountains. And honest: if the weather is bad, you say it.",
+      "Dana: What does a guide do in the evening?",
+      "Erik: A guide shows tourists around the camp, cooks, and tells stories. I'd like to work with people — that's why I love it."
+    ],
+    "context_ru": "Туркомпании Даны нужен новый летний гид; Дана расспрашивает Еріка, каким должен быть хороший гид.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a summer job as a mountain guide",
+    "a job fair at a university in Almaty",
+    "an accountant in a family business"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am going to be [a doctor]",
+      "from_lesson": "UIL_EL_10_01"
+    },
+    {
+      "chunk_en": "I am good at [talking to people]",
+      "from_lesson": "UIL_EL_10_05"
+    },
+    {
+      "chunk_en": "He's [friendly] but [a bit chaotic]",
+      "from_lesson": "UIL_PI_00_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about have to and adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — рабочие сочетания: take a day off, work long hours, well-paid.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Repairs: 'must patient', 'has to patient', 'hard-work', 'with peoples', 'What does he does'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Мечты и профессии",
+    "kk": "Арман және мамандықтар"
+  }
+}

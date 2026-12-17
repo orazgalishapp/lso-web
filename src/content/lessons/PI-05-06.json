@@ -1,0 +1,174 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_05_06",
+  "lso_module": "PI-05",
+  "lso_lesson": "PI-05-06",
+  "level": "A2",
+  "lesson_number": 104,
+  "title_en": "Dreams for the Future",
+  "objective_ru": "Повторение блока: друзья рассказывают о мечтах и планах — какая работа, какие качества нужны, что будет «если…», и что вы, вероятно, будете делать через пять лет.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'll probably [be a doctor] in [five years]",
+      "slot_values": [
+        "be a doctor",
+        "have my own business",
+        "live abroad",
+        "five years",
+        "ten years"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "If I [pass my exams], I'll [move to Astana]",
+      "slot_values": [
+        "pass my exams",
+        "get the job",
+        "save enough money",
+        "move to Astana",
+        "travel",
+        "buy a flat"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "A good [nurse] has to be [patient]",
+      "slot_values": [
+        "nurse",
+        "manager",
+        "guide",
+        "patient",
+        "organised",
+        "calm"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "I'm going to take [a course] next year",
+      "slot_values": [
+        "a course",
+        "a year off",
+        "an exam"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "I definitely won't [work in an office]",
+      "slot_values": [
+        "work in an office",
+        "stop learning English",
+        "work long hours"
+      ],
+      "semantic_note": "Review of lesson 3."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a dream"
+    },
+    {
+      "chunk_en": "a goal"
+    },
+    {
+      "chunk_en": "a five-year plan"
+    },
+    {
+      "chunk_en": "own business"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "profession",
+      "interests"
+    ],
+    "fallback": {
+      "work": "the characters' dreams",
+      "profession": "the student's dream job",
+      "interests": "plans for the next five years"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A café talk about dreams and plans: what each person will probably do in five years, which job they want and why, what qualities it needs, plans with 'if'. The student talks about their real dreams; Assel plays a friend. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: So — five years from now. Madina?",
+      "Madina: I'll probably be a doctor in a children's hospital. A good doctor has to be patient — I'm learning!",
+      "Timur: If I save enough money, I'll have my own IT company.",
+      "Dana: I definitely won't work in an office. If I get the internship, I'll work in tourism abroad for a year.",
+      "Erik: And I'm going to take a course next year — first aid in the mountains.",
+      "Madina: And Sam?",
+      "Sam: I'll probably still be in Kazakhstan — speaking perfect Kazakh!"
+    ],
+    "context_ru": "Друзья сидят в кафе в Алматы и рассказывают, где видят себя через пять лет.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a café evening in Almaty",
+    "opening your own IT company",
+    "a first aid course for mountain guides"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm looking for [a part-time job]",
+      "from_lesson": "UIL_PI_05_02"
+    },
+    {
+      "chunk_en": "I'm writing to apply for [the job of camp assistant]",
+      "from_lesson": "UIL_PI_05_05"
+    },
+    {
+      "chunk_en": "Do you think [Dana] will [get the job]?",
+      "from_lesson": "UIL_PI_05_03"
+    },
+    {
+      "chunk_en": "I'm thinking about [changing my job]",
+      "from_lesson": "UIL_PI_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Мечты и профессии» закончен! Дальше — «Дана в Манчестере»: Present Perfect — «Have you ever been to…?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Мечты и профессии",
+    "kk": "Арман және мамандықтар"
+  }
+}

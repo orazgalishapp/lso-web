@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_05_02",
+  "lso_module": "PI-05",
+  "lso_lesson": "PI-05-02",
+  "level": "A2",
+  "lesson_number": 100,
+  "title_en": "Take a Day Off!",
+  "objective_ru": "Вы научитесь говорить о работе как носители: «take a day off», «work long hours», «Is it well-paid?», «I'm looking for a part-time job».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm going to take [a day off] on Friday",
+      "slot_values": [
+        "a day off",
+        "a week off",
+        "a short break"
+      ],
+      "l1_interference": {
+        "ru": "'make a day off' / 'take a weekend' — take a day off.",
+        "kk": "'Демалыс алу' -> 'take a rest day'. Model: take a day off."
+      }
+    },
+    {
+      "chunk_en": "She works [long hours]",
+      "slot_values": [
+        "long hours",
+        "shifts",
+        "at weekends",
+        "overtime",
+        "nine to five"
+      ],
+      "l1_interference": {
+        "ru": "'She works much hours' — long hours."
+      }
+    },
+    {
+      "chunk_en": "Is it [well-paid]?",
+      "slot_values": [
+        "well-paid",
+        "a full-time job",
+        "interesting",
+        "stressful"
+      ],
+      "semantic_note": "Asking about a job in general — never ask the student's salary."
+    },
+    {
+      "chunk_en": "It's [well-paid], but [it's stressful]",
+      "slot_values": [
+        "well-paid",
+        "interesting",
+        "badly paid",
+        "it's stressful",
+        "the hours are long",
+        "it's far from home"
+      ]
+    },
+    {
+      "chunk_en": "I'm looking for [a part-time job]",
+      "slot_values": [
+        "a part-time job",
+        "a summer job",
+        "an internship",
+        "a job with more free time"
+      ],
+      "l1_interference": {
+        "ru": "'I'm looking a job' / 'I search a job' — look FOR."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a salary"
+    },
+    {
+      "chunk_en": "a promotion"
+    },
+    {
+      "chunk_en": "a deadline"
+    },
+    {
+      "chunk_en": "full-time / part-time"
+    },
+    {
+      "chunk_en": "burnout"
+    },
+    {
+      "chunk_en": "an internship"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "profession"
+    ],
+    "fallback": {
+      "work": "talk about Timur's long hours",
+      "profession": "talk about student jobs"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about working life: hours, days off, part-time and summer jobs, good and bad sides of a job. The student talks about their real work or study life. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur, you look tired.",
+      "Timur: I work long hours this month — the project deadline is next week.",
+      "Sam: Is it well-paid, at least?",
+      "Timur: It's well-paid, but it's stressful.",
+      "Sam: Take a day off! Go hiking.",
+      "Timur: OK. I'm going to take a day off on Friday. And Dana is looking for a part-time job — any ideas?"
+    ],
+    "context_ru": "Сэм видит, что Тимур (тимлид в IT-компании в Астане) устал от переработок.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "long hours before a deadline in an IT company",
+    "student part-time jobs in Almaty",
+    "a summer internship"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I usually [work in the office]",
+      "from_lesson": "UIL_PI_00_01"
+    },
+    {
+      "chunk_en": "You should [be on time]",
+      "from_lesson": "UIL_EL_10_04"
+    },
+    {
+      "chunk_en": "I don't watch much [TV]",
+      "from_lesson": "UIL_PI_03_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about collocations and going to.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — прогнозы: «I'll probably…», «It's definitely going to…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Repairs: 'make a day off', 'much hours', 'looking a job', 'I search a job'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Мечты и профессии",
+    "kk": "Арман және мамандықтар"
+  }
+}

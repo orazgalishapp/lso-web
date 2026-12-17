@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_05_03",
+  "lso_module": "PI-05",
+  "lso_lesson": "PI-05-03",
+  "level": "A2",
+  "lesson_number": 101,
+  "title_en": "I'll Probably Stay at Home",
+  "objective_ru": "Вы научитесь делать прогнозы: «I'll probably stay at home», «She definitely won't be late», «Look — it's going to rain», «Do you think she'll get the job?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'll probably [stay at home]",
+      "slot_values": [
+        "stay at home",
+        "get a new job",
+        "move to Astana",
+        "study abroad",
+        "be late"
+      ],
+      "l1_interference": {
+        "ru": "'I will probably to stay' / 'I probably will stay' — will + probably + verb, no to.",
+        "kk": "'Мүмкін үйде қаламын' -> 'Maybe I will to stay'. Model: I'll probably stay at home."
+      }
+    },
+    {
+      "chunk_en": "[She] definitely won't [be late]",
+      "slot_values": [
+        "She",
+        "He",
+        "Timur",
+        "be late",
+        "forget",
+        "say no"
+      ],
+      "l1_interference": {
+        "ru": "'She won't definitely' — definitely BEFORE won't (but after will: will definitely)."
+      }
+    },
+    {
+      "chunk_en": "Look at the sky — it's going to [rain]",
+      "slot_values": [
+        "rain",
+        "snow",
+        "be a stormy night"
+      ],
+      "semantic_note": "Evidence you can see now -> going to."
+    },
+    {
+      "chunk_en": "Do you think [Dana] will [get the job]?",
+      "slot_values": [
+        "Dana",
+        "Timur",
+        "your team",
+        "get the job",
+        "like Manchester",
+        "win"
+      ],
+      "l1_interference": {
+        "ru": "'Do you think will Dana get…?' — Do you think Dana will…?"
+      }
+    },
+    {
+      "chunk_en": "I don't think [she] will",
+      "slot_values": [
+        "she",
+        "he",
+        "they",
+        "it"
+      ],
+      "l1_interference": {
+        "ru": "'I think she won't' is possible, but more natural: I don't think she will."
+      }
+    },
+    {
+      "chunk_en": "In ten years, [robots] will [do a lot of jobs]",
+      "slot_values": [
+        "robots",
+        "people",
+        "cars",
+        "do a lot of jobs",
+        "work from home more",
+        "drive themselves"
+      ],
+      "semantic_note": "Predictions about the future: will."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "definitely"
+    },
+    {
+      "chunk_en": "probably"
+    },
+    {
+      "chunk_en": "a prediction"
+    },
+    {
+      "chunk_en": "AI"
+    },
+    {
+      "chunk_en": "in the future"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "predict the characters' futures",
+      "interests": "predict life in ten years"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Making predictions: the weather, a friend's interview, the student's own next year, jobs and life in ten years. The student predicts with probably / definitely and gives reasons. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Do you think I'll get the internship in Manchester?",
+      "Erik: Definitely! Your English is great.",
+      "Dana: I don't think I will. Fifty students applied.",
+      "Erik: OK — you'll probably get it. And you definitely won't be late for the interview — you're never late!",
+      "Dana: Look at the sky — it's going to rain. Bad sign!",
+      "Erik: In ten years, robots will do a lot of jobs. But not yours — tourists like people!"
+    ],
+    "context_ru": "Дана ждёт ответа о стажировке в Манчестере и делится сомнениями с Еріком.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "waiting for an internship answer",
+    "robots and AI in Kazakh companies",
+    "the weather before an important day"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I think it will be [great]",
+      "from_lesson": "UIL_EL_10_03"
+    },
+    {
+      "chunk_en": "You will [get the job]",
+      "from_lesson": "UIL_EL_10_03"
+    },
+    {
+      "chunk_en": "There's going to be [a storm]",
+      "from_lesson": "UIL_PI_04_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about will and going to.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «If I get the job, I'll…»: условие и результат.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'will probably to', 'won't definitely', 'Do you think will…', 'I think she won't' (accept; suggest the natural form once)."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Мечты и профессии",
+    "kk": "Арман және мамандықтар"
+  }
+}
