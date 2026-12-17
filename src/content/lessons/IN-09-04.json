@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_09_04",
+  "lso_module": "IN-09",
+  "lso_lesson": "IN-09-04",
+  "level": "B1",
+  "lesson_number": 192,
+  "title_en": "Feeling Tired, We Went to Bed",
+  "objective_ru": "Вы научитесь рассказывать короче и красивее: «Feeling tired, we went to bed early», «Having missed the bus, we took a taxi», «Walking through the old town, I saw…», «Not knowing the way, we asked a local».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Feeling [tired], we [went to bed early]",
+      "slot_values": [
+        "tired",
+        "hungry",
+        "lost",
+        "went to bed early",
+        "stopped at a café",
+        "called Dana"
+      ],
+      "semantic_note": "Participle clause = Because we felt tired, …; the subject must be the same.",
+      "l1_interference": {
+        "ru": "'Feeling tired, the hotel was quiet' — the subject after the comma must be the one who felt (we)."
+      }
+    },
+    {
+      "chunk_en": "Having [missed the bus], we [took a taxi]",
+      "slot_values": [
+        "missed the bus",
+        "lost our map",
+        "finished the tour",
+        "took a taxi",
+        "asked a local",
+        "went for lunch"
+      ],
+      "semantic_note": "Having + past participle = after / because we had done it.",
+      "l1_interference": {
+        "ru": "'Having miss the bus' — having + V3: having missed."
+      }
+    },
+    {
+      "chunk_en": "Walking through [the old town], I saw [a beautiful mosque]",
+      "slot_values": [
+        "the old town",
+        "the market",
+        "the park",
+        "a beautiful mosque",
+        "a street musician",
+        "an old caravanserai"
+      ],
+      "semantic_note": "-ing clause = while I was walking."
+    },
+    {
+      "chunk_en": "Not knowing [the way], we [asked a local]",
+      "slot_values": [
+        "the way",
+        "any Kazakh",
+        "the time",
+        "asked a local",
+        "followed the crowd",
+        "used a map"
+      ]
+    },
+    {
+      "chunk_en": "[Built in the 14th century], [the mausoleum] is [amazing]",
+      "slot_values": [
+        "Built in the 14th century",
+        "Made of stone",
+        "the mausoleum",
+        "the building",
+        "amazing",
+        "huge"
+      ],
+      "semantic_note": "Past participle clause (passive meaning). Use only facts the student is sure about."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a mausoleum"
+    },
+    {
+      "chunk_en": "a pilgrim"
+    },
+    {
+      "chunk_en": "a tour guide"
+    },
+    {
+      "chunk_en": "a souvenir"
+    },
+    {
+      "chunk_en": "ancient"
+    },
+    {
+      "chunk_en": "a dome"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "a walk through the student's town",
+      "interests": "Ellie and Tom in Turkistan"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a trip story in a more 'written' style: the student joins two short sentences into one with participle clauses (Assel gives pairs), then tells a real or invented day of sightseeing in a Kazakh city using 3–4 participle clauses. Real places only with widely known facts; respect for religious sites, no judgements. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie (travel blog): Turkistan, day 1.",
+      "Feeling tired after the train, we went to the hotel and slept until noon.",
+      "Walking through the old town, I saw the huge blue dome of the mausoleum.",
+      "Not knowing any Kazakh, Tom asked a local in English — and a boy of ten answered him perfectly!",
+      "Having finished the tour, we went for lunch and tried shashlik.",
+      "Tom: Built hundreds of years ago, and still so beautiful. Amazing."
+    ],
+    "context_ru": "Элли пишет блог о путешествии: день в Туркестане.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the mausoleum in Turkistan",
+    "a ten-year-old boy who speaks English",
+    "shashlik after a tour"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "When we arrived, everyone was [dancing]",
+      "from_lesson": "UIL_IN_01_02"
+    },
+    {
+      "chunk_en": "[The theatre] was built in [the 1940s]",
+      "from_lesson": "UIL_IN_07_02"
+    },
+    {
+      "chunk_en": "I'm not really into [opera], but I love [live music]",
+      "from_lesson": "UIL_IN_07_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about participles and joining sentences.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — решаем проблему в дороге: «Is there any way you could…?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: participle clauses — mostly for writing and stories; in conversation accept simple sentences too. Repairs: dangling participles ('Walking in the park, the rain started'), 'Having miss', 'Felt tired, we…'. The mausoleum of Khoja Ahmed Yasawi is widely known; don't add dates or details you're not sure of."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Путешествие Элли и Тома",
+    "kk": "Элли мен Томның саяхаты"
+  }
+}

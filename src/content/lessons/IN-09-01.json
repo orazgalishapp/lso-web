@@ -1,0 +1,188 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_09_01",
+  "lso_module": "IN-09",
+  "lso_lesson": "IN-09-01",
+  "level": "B1",
+  "lesson_number": 189,
+  "title_en": "We Missed Our Connection",
+  "objective_ru": "Вы научитесь рассказывать о проблемах в дороге: «Our flight was delayed», «We missed our connection», «Our luggage got lost», «We were stuck in Istanbul for six hours», «The bus broke down».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Our [flight] was [delayed] by [three hours]",
+      "slot_values": [
+        "flight",
+        "train",
+        "bus",
+        "delayed",
+        "cancelled",
+        "three hours",
+        "half a day"
+      ],
+      "l1_interference": {
+        "ru": "'The flight was late on three hours' — delayed BY three hours."
+      }
+    },
+    {
+      "chunk_en": "We missed our connection in [Istanbul]",
+      "slot_values": [
+        "Istanbul",
+        "Moscow",
+        "Astana",
+        "Tashkent"
+      ]
+    },
+    {
+      "chunk_en": "Our [luggage] got lost",
+      "slot_values": [
+        "luggage",
+        "suitcase",
+        "bag"
+      ],
+      "l1_interference": {
+        "ru": "'Our luggages were lost' — luggage is uncountable: our luggage / two suitcases.",
+        "kk": "'Жүктеріміз жоғалды' -> 'our luggages'. Model: our luggage got lost."
+      }
+    },
+    {
+      "chunk_en": "We were stuck [at the airport] for [six hours]",
+      "slot_values": [
+        "at the airport",
+        "on the train",
+        "at the border",
+        "six hours",
+        "the whole night"
+      ]
+    },
+    {
+      "chunk_en": "The [bus] broke down [in the middle of nowhere]",
+      "slot_values": [
+        "bus",
+        "car",
+        "minibus",
+        "in the middle of nowhere",
+        "near Taraz",
+        "on the way back"
+      ]
+    },
+    {
+      "chunk_en": "In the end we [got a hotel for the night]",
+      "slot_values": [
+        "got a hotel for the night",
+        "took a taxi",
+        "caught the next train"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a boarding pass"
+    },
+    {
+      "chunk_en": "a gate"
+    },
+    {
+      "chunk_en": "check in"
+    },
+    {
+      "chunk_en": "a platform"
+    },
+    {
+      "chunk_en": "a puncture"
+    },
+    {
+      "chunk_en": "a breakdown"
+    },
+    {
+      "chunk_en": "overbooked"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "Ellie and Tom's journey to Almaty",
+      "city": "travelling to and from the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Travel problems: the student tells the story of a trip that went wrong (real or invented): delays, missed connections, lost luggage, breakdowns, where they got stuck and how it ended. Assel plays a friend asking questions. No real prices or timetables needed. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Ellie! Tom! You're finally here! What happened?",
+      "Ellie: Our flight from Manchester was delayed by three hours, so we missed our connection in Istanbul.",
+      "Tom: We were stuck at the airport for six hours. And our luggage got lost.",
+      "Dana: Oh no! Where is it now?",
+      "Tom: Somewhere between Istanbul and Almaty, I hope.",
+      "Ellie: In the end we got a hotel for the night. But we're here — and I've already seen the mountains!"
+    ],
+    "context_ru": "Элли и Том наконец прилетели в Алматы (Дана звала их ещё в блоке 4) — с приключениями.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "arriving in Almaty after a missed connection",
+    "luggage lost between Istanbul and Almaty",
+    "seeing the mountains for the first time"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Have you ever been [skiing]?",
+      "from_lesson": "UIL_IN_02_02"
+    },
+    {
+      "chunk_en": "We got cut off [in the tunnel]",
+      "from_lesson": "UIL_IN_08_01"
+    },
+    {
+      "chunk_en": "It wasn't as [relaxing] as I'd expected",
+      "from_lesson": "UIL_IN_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past tenses and travel words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «If we'd left earlier, we wouldn't have missed it»: третий тип условных.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Repairs: 'late on three hours', 'our luggages', 'we lost the connection' (missed), 'the bus broke' (broke down)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Путешествие Элли и Тома",
+    "kk": "Элли мен Томның саяхаты"
+  }
+}

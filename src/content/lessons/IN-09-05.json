@@ -1,0 +1,158 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_09_05",
+  "lso_module": "IN-09",
+  "lso_lesson": "IN-09-05",
+  "level": "B1",
+  "lesson_number": 193,
+  "title_en": "Is There Any Way You Could…?",
+  "objective_ru": "Вы научитесь решать проблему в дороге вежливо и настойчиво: «I'm afraid there's a problem with my booking», «Is there any way you could…?», «What are my options?», «Could you put that in writing?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm afraid there's a problem with [my booking]",
+      "slot_values": [
+        "my booking",
+        "my luggage",
+        "our room",
+        "the tickets"
+      ]
+    },
+    {
+      "chunk_en": "Is there any way you could [change the date]?",
+      "slot_values": [
+        "change the date",
+        "find us another room",
+        "send the bag to our hotel"
+      ],
+      "l1_interference": {
+        "ru": "'Can you to change' / 'Is there a way to you change' — Is there any way you COULD change…?"
+      }
+    },
+    {
+      "chunk_en": "What are my options?"
+    },
+    {
+      "chunk_en": "I understand, but [we booked it a month ago]",
+      "slot_values": [
+        "we booked it a month ago",
+        "it's not our fault",
+        "we have a train at six"
+      ]
+    },
+    {
+      "chunk_en": "Could you put that in writing, please?",
+      "semantic_note": "Also: Could I have a reference number?"
+    },
+    {
+      "chunk_en": "Thanks — I really appreciate your help"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a refund"
+    },
+    {
+      "chunk_en": "a voucher"
+    },
+    {
+      "chunk_en": "a reference number"
+    },
+    {
+      "chunk_en": "a manager"
+    },
+    {
+      "chunk_en": "compensation"
+    },
+    {
+      "chunk_en": "overbooked"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "Ellie and Tom's hotel problem in Shymkent"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Role-play at a desk (a hotel reception, an airport lost-luggage desk, a train ticket office): Assel plays a polite but unhelpful clerk; the student explains the problem, stays calm, asks for options, insists politely and asks for a written reference. Two short role-plays. Compensation and rights: 'check the company's official rules' — no legal advice. No real booking or passport numbers. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Clerk: Good evening. How can I help?",
+      "Tom: Hi. I'm afraid there's a problem with our booking — you've given our room to someone else.",
+      "Clerk: I'm sorry, the hotel is overbooked tonight.",
+      "Tom: I understand, but we booked it a month ago. What are my options?",
+      "Clerk: There's a room at our partner hotel across the street.",
+      "Tom: Is there any way you could pay for the taxi? We have heavy bags.",
+      "Clerk: …Yes, we can do that.",
+      "Tom: Could you put that in writing, please? Thanks — I really appreciate your help."
+    ],
+    "context_ru": "В Шымкенте отель отдал номер Элли и Тома другим гостям; Том решает проблему (а вечером их ждёт бабушка Гульнар).",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an overbooked hotel in Shymkent",
+    "a partner hotel across the street",
+    "a taxi paid by the hotel"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Could you tell me where [the station] is?",
+      "from_lesson": "UIL_IN_08_03"
+    },
+    {
+      "chunk_en": "Could you walk me through it?",
+      "from_lesson": "UIL_IN_05_05"
+    },
+    {
+      "chunk_en": "I take your point, but [I'd still choose the doctor]",
+      "from_lesson": "UIL_IN_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite requests.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — официальное письмо-жалоба.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Role-play lesson: Assel's clerk says 'no' twice before offering something, so the student practises insisting politely; R10 during the role-plays, then at most 4 errors. Repairs: 'Can you to change', 'I want my money back now' (too direct — show softer options), 'What variants do I have?' (options)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Путешествие Элли и Тома",
+    "kk": "Элли мен Томның саяхаты"
+  }
+}

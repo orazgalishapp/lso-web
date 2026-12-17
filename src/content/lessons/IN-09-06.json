@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_09_06",
+  "lso_module": "IN-09",
+  "lso_lesson": "IN-09-06",
+  "level": "B1",
+  "lesson_number": 194,
+  "title_en": "I Am Writing to Complain",
+  "objective_ru": "Повторение блока и письмо: вы пишете официальное письмо-жалобу (10–14 предложений) — что случилось, что пошло не так, что было бы, если бы…, и чего вы просите.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I am writing to complain about [the delay on 12 July]",
+      "slot_values": [
+        "the delay on 12 July",
+        "my lost luggage",
+        "the service at your hotel"
+      ],
+      "semantic_note": "Formal: no contractions (I am, I would)."
+    },
+    {
+      "chunk_en": "Having waited for [six hours], we [missed our connection]",
+      "slot_values": [
+        "six hours",
+        "three hours",
+        "the whole night",
+        "missed our connection",
+        "had to pay for a hotel"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "If [your staff] had [informed us], we would have [booked another flight]",
+      "slot_values": [
+        "your staff",
+        "the driver",
+        "the hotel",
+        "informed us",
+        "told us earlier",
+        "answered the phone",
+        "booked another flight",
+        "taken the train",
+        "found another hotel"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "I would be grateful if you could [refund the cost of the hotel]",
+      "slot_values": [
+        "refund the cost of the hotel",
+        "send my luggage to Almaty",
+        "explain what happened"
+      ],
+      "l1_interference": {
+        "ru": "'I will be grateful if you will refund' — I WOULD be grateful if you COULD…"
+      }
+    },
+    {
+      "chunk_en": "I look forward to hearing from you",
+      "l1_interference": {
+        "ru": "'I look forward to hear from you' — to + -ING: hearing."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Dear Sir or Madam"
+    },
+    {
+      "chunk_en": "Yours faithfully"
+    },
+    {
+      "chunk_en": "Furthermore"
+    },
+    {
+      "chunk_en": "In addition"
+    },
+    {
+      "chunk_en": "unacceptable"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "Tom's complaint to the airline"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a formal complaint (10–14 sentences) to a transport company or hotel about a real or invented problem: what happened, the consequences, what would have helped (third conditional), what they ask for, a polite ending. Assel reads it as the company, replies with one question, then gives at most 3 corrections; the student writes the final version. No real booking or passport numbers; no legal claims or amounts as facts. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Tom (email): Dear Sir or Madam,",
+      "I am writing to complain about the delay of flight 254 from Manchester on 12 July.",
+      "Having waited for three hours, we missed our connection in Istanbul and had to pay for a hotel.",
+      "Furthermore, our luggage arrived in Almaty two days later.",
+      "If your staff had informed us earlier, we would have booked another flight.",
+      "I would be grateful if you could refund the cost of the hotel. I look forward to hearing from you.",
+      "Yours faithfully, Tom Baker"
+    ],
+    "context_ru": "После поездки Том пишет авиакомпании официальную жалобу — про задержку из урока 189.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a complaint after a trip to Kazakhstan",
+    "a hotel night in Istanbul",
+    "luggage that arrived two days late"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Our [luggage] got lost",
+      "from_lesson": "UIL_IN_09_01"
+    },
+    {
+      "chunk_en": "If we'd [left earlier], we wouldn't have [missed the train]",
+      "from_lesson": "UIL_IN_09_02"
+    },
+    {
+      "chunk_en": "I'll never forget [seeing the steppe at sunrise]",
+      "from_lesson": "UIL_IN_09_03"
+    },
+    {
+      "chunk_en": "Not knowing [the way], we [asked a local]",
+      "from_lesson": "UIL_IN_09_04"
+    },
+    {
+      "chunk_en": "Is there any way you could [change the date]?",
+      "from_lesson": "UIL_IN_09_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Путешествие Элли и Тома» закончен! Дальше — два последних повторения уровня.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Formal style: point out contractions and informal words once. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Путешествие Элли и Тома",
+    "kk": "Элли мен Томның саяхаты"
+  }
+}

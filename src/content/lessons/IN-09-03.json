@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_09_03",
+  "lso_module": "IN-09",
+  "lso_lesson": "IN-09-03",
+  "level": "B1",
+  "lesson_number": 191,
+  "title_en": "Remember to Bring Snacks",
+  "objective_ru": "Вы научитесь не путать глаголы с -ing и to: «Remember to bring snacks» / «I remember seeing the steppe», «We stopped to buy water» / «Stop worrying!», «Try opening the window» / «I tried to sleep».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Remember to [bring snacks]",
+      "slot_values": [
+        "bring snacks",
+        "charge your phone",
+        "buy water",
+        "lock the door"
+      ],
+      "semantic_note": "remember / forget TO do = something you need to do (future)."
+    },
+    {
+      "chunk_en": "I'll never forget [seeing the steppe at sunrise]",
+      "slot_values": [
+        "seeing the steppe at sunrise",
+        "meeting Dana's grandmother",
+        "my first train journey"
+      ],
+      "semantic_note": "remember / forget -ING = a memory of the past.",
+      "l1_interference": {
+        "ru": "'I remember to see the steppe' (memory) — I remember SEEING.",
+        "kk": "'Даланы көргенім есімде' -> 'I remember to see the steppe'. Model: I remember seeing the steppe."
+      }
+    },
+    {
+      "chunk_en": "We stopped to [buy water]",
+      "slot_values": [
+        "buy water",
+        "take photos",
+        "stretch our legs"
+      ],
+      "semantic_note": "stop TO do = stop in order to do something else."
+    },
+    {
+      "chunk_en": "Stop [worrying]! / I've stopped [eating meat]",
+      "slot_values": [
+        "worrying",
+        "checking your phone",
+        "eating meat",
+        "drinking coffee"
+      ],
+      "semantic_note": "stop -ING = not do it any more."
+    },
+    {
+      "chunk_en": "Try [opening the window] — it might help",
+      "slot_values": [
+        "opening the window",
+        "drinking some tea",
+        "lying down"
+      ],
+      "semantic_note": "try -ING = do it as an experiment; try TO = make an effort (I tried to sleep, but…)."
+    },
+    {
+      "chunk_en": "I regret [not bringing a warmer jacket]",
+      "slot_values": [
+        "not bringing a warmer jacket",
+        "not learning more Russian",
+        "eating so much"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an overnight train"
+    },
+    {
+      "chunk_en": "a compartment"
+    },
+    {
+      "chunk_en": "a bunk"
+    },
+    {
+      "chunk_en": "a conductor"
+    },
+    {
+      "chunk_en": "a station stop"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "habits"
+    ],
+    "fallback": {
+      "interests": "Ellie and Tom's overnight train to Turkistan",
+      "habits": "the student's travel habits"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A long journey by train or bus: before (reminders: remember to…, don't forget to…), during (we stopped to…, try -ing…) and after (I'll never forget -ing…, I regret -ing…). The student plans and tells about a real or imagined long journey in Kazakhstan. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Your overnight train to Turkistan leaves at eight. Remember to bring snacks!",
+      "Ellie: And remember to charge your phone, Tom.",
+      "Tom (on the train): I can't sleep. I tried to sleep, but the bunk is too short.",
+      "Ellie: Try lying the other way. And stop worrying about the football score!",
+      "Tom: We stopped to buy water at a tiny station at 3 am — a woman was selling hot baursaks!",
+      "Ellie (next day): I'll never forget seeing the steppe at sunrise. I only regret not bringing a warmer jacket."
+    ],
+    "context_ru": "Элли (она обожает поезда) и Том едут ночным поездом в Туркестан.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an overnight train to Turkistan",
+    "hot baursaks at a small station at night",
+    "the steppe at sunrise from a train window"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[He] reminded me to [bring my passport]",
+      "from_lesson": "UIL_IN_08_04"
+    },
+    {
+      "chunk_en": "I'm used to [getting up early]",
+      "from_lesson": "UIL_IN_01_04"
+    },
+    {
+      "chunk_en": "Try [logging out] and [in] again",
+      "from_lesson": "UIL_IN_05_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about verb patterns.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Feeling tired, we went to bed»: причастные обороты.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: verbs that change meaning with -ing / to (remember, forget, stop, try, regret). Check meaning before correcting (R3a): 'Is it a memory, or something you need to do?'. Repairs: 'remember to see' (memory), 'stopped to smoke' (when meaning quit), 'regret to not'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Путешествие Элли и Тома",
+    "kk": "Элли мен Томның саяхаты"
+  }
+}
