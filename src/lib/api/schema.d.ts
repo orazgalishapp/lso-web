@@ -3242,7 +3242,7 @@ export interface components {
             /** @example EL-02-04 */
             id: string;
             /** @enum {string} */
-            course: "elementary" | "pre-intermediate" | "intermediate";
+            course: "elementary" | "pre-intermediate" | "intermediate" | "upper-intermediate";
             /** @enum {string} */
             level: "A1" | "A2" | "B1" | "B2" | "C1";
             /** @example EL-02 */
@@ -3513,7 +3513,7 @@ export interface components {
         };
         /**
          * @description The level shown: the one the student chose; otherwise the level of their latest course lesson (the next level
-         *     once it is all done); otherwise by their level (A1 → elementary, A2/B1 → pre-intermediate). `total`,
+         *     once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate). `total`,
          *     `doneCount` and `next` are for that level; `steps` are all levels.
          */
         CoursePath: {
@@ -3524,13 +3524,13 @@ export interface components {
             };
             course: {
                 /** @enum {string} */
-                id: "elementary" | "pre-intermediate" | "intermediate";
+                id: "elementary" | "pre-intermediate" | "intermediate" | "upper-intermediate";
                 /** @description The student picked it (otherwise picked by level and progress). */
                 chosen: boolean;
             };
             courses: {
                 /** @enum {string} */
-                id: "elementary" | "pre-intermediate" | "intermediate";
+                id: "elementary" | "pre-intermediate" | "intermediate" | "upper-intermediate";
                 title: components["schemas"]["CourseText"];
                 total: number;
                 doneCount: number;
@@ -5616,7 +5616,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @enum {string|null} */
-                    course: "elementary" | "pre-intermediate" | "intermediate" | null;
+                    course: "elementary" | "pre-intermediate" | "intermediate" | "upper-intermediate" | null;
                 };
             };
         };

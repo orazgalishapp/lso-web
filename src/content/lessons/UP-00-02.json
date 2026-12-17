@@ -1,0 +1,186 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_00_02",
+  "lso_module": "UP-00",
+  "lso_lesson": "UP-00-02",
+  "level": "B2",
+  "lesson_number": 198,
+  "title_en": "I'm Constantly Checking My Phone",
+  "objective_ru": "Вы научитесь точно говорить о настоящем и будущем: «I'm constantly checking my phone» (раздражает), «My train leaves at 7.40», «We're flying on Friday — it's booked», «I'm going to…» (решено) и «I'll…» (решаю сейчас).",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm constantly [checking my phone] — it drives me mad",
+      "slot_values": [
+        "checking my phone",
+        "losing my keys",
+        "forgetting passwords"
+      ],
+      "semantic_note": "always / constantly + present continuous for an annoying habit."
+    },
+    {
+      "chunk_en": "I normally [cycle to work], but this week I'm [taking the bus]",
+      "slot_values": [
+        "cycle to work",
+        "work from home",
+        "cook at home",
+        "taking the bus",
+        "working in the office",
+        "eating out"
+      ]
+    },
+    {
+      "chunk_en": "My [train] leaves at [7.40] tomorrow",
+      "slot_values": [
+        "train",
+        "flight",
+        "class",
+        "7.40",
+        "noon",
+        "half past six"
+      ],
+      "semantic_note": "Present simple for timetables.",
+      "l1_interference": {
+        "ru": "'My train will leave at 7.40' — timetables: present simple, My train LEAVES."
+      }
+    },
+    {
+      "chunk_en": "We're [flying to Shymkent] on [Friday] — it's all booked",
+      "slot_values": [
+        "flying to Shymkent",
+        "meeting the architect",
+        "moving",
+        "Friday",
+        "the 3rd",
+        "next weekend"
+      ],
+      "semantic_note": "Present continuous for arrangements."
+    },
+    {
+      "chunk_en": "I'm going to [ask for a promotion] — I've made up my mind",
+      "slot_values": [
+        "ask for a promotion",
+        "learn to drive",
+        "start running"
+      ]
+    },
+    {
+      "chunk_en": "I'll [give you a lift], if you like",
+      "slot_values": [
+        "give you a lift",
+        "book the table",
+        "call him"
+      ],
+      "l1_interference": {
+        "ru": "'I give you a lift' (offer) — I'LL give you a lift.",
+        "kk": "'Сені апарып тастаймын' -> 'I give you a lift'. Model: I'll give you a lift, if you like."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a habit"
+    },
+    {
+      "chunk_en": "an arrangement"
+    },
+    {
+      "chunk_en": "a timetable"
+    },
+    {
+      "chunk_en": "make up your mind"
+    },
+    {
+      "chunk_en": "on the spur of the moment"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "routine",
+      "habits"
+    ],
+    "fallback": {
+      "work": "the student's week",
+      "routine": "the student's normal week vs this week",
+      "habits": "a habit that annoys the student"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Planning the next few days: the student and Assel (as a friend) compare their normal routine with this week, one annoying habit, a timetable, arrangements already made, a firm decision and a spontaneous offer. The student must choose the right form and may explain why if asked. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Zarina, you're constantly checking your phone!",
+      "Zarina: Sorry — the client's changing the plans again. I normally don't work at weekends, but this month I'm finishing a big project.",
+      "Timur: We're flying to Shymkent on Friday. Grandma's expecting us.",
+      "Zarina: I know. Our flight leaves at 7.40, right?",
+      "Timur: Yes. And I'm going to ask Grandma for her beshbarmak recipe — I've made up my mind.",
+      "Zarina: Good luck! I'll pack the bags tonight, if you like."
+    ],
+    "context_ru": "Тимур и Зарина собираются к бабушке Гүлнар в Шымкент; у Зарины горит проект.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an early flight to Shymkent",
+    "Grandma Gulnar's beshbarmak recipe",
+    "a work project at the weekend"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+      "from_lesson": "UIL_IN_00_02"
+    },
+    {
+      "chunk_en": "I'm going to [move] [next month]",
+      "from_lesson": "UIL_IN_00_05"
+    },
+    {
+      "chunk_en": "This time next [week] I'll be [lying on a beach]",
+      "from_lesson": "UIL_IN_03_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present and future forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Since we last met, Timur has got married»: важные события в жизни.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a. Repairs: 'my train will leave', 'I give you a lift' (offer), 'I always check my phone' when annoyance is meant (ok, but show constantly + -ing), 'I will fly on Friday' for an arrangement."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Снова вместе",
+    "kk": "Қайта бірге"
+  }
+}

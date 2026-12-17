@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_00_06",
+  "lso_module": "UP-00",
+  "lso_lesson": "UP-00-06",
+  "level": "B2",
+  "lesson_number": 202,
+  "title_en": "It's Been Ages!",
+  "objective_ru": "Вы напишете письмо другу, с которым давно не общались (12–16 предложений): «It's been ages since we last spoke», «So much has happened», «I've been meaning to write», «I'm thinking of visiting».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It's been ages since [we last spoke]!",
+      "slot_values": [
+        "we last spoke",
+        "I last wrote",
+        "we saw each other"
+      ],
+      "l1_interference": {
+        "ru": "'Long time we didn't speak' — It's been ages since we last spoke."
+      }
+    },
+    {
+      "chunk_en": "So much has happened since [the summer]",
+      "slot_values": [
+        "the summer",
+        "your visit",
+        "we graduated"
+      ]
+    },
+    {
+      "chunk_en": "I've been meaning to [write to you] for [weeks]",
+      "slot_values": [
+        "write to you",
+        "call you",
+        "send you the photos",
+        "weeks",
+        "months",
+        "ages"
+      ]
+    },
+    {
+      "chunk_en": "These days I'm [working on a new project]",
+      "slot_values": [
+        "working on a new project",
+        "learning to drive",
+        "doing a lot of sport"
+      ]
+    },
+    {
+      "chunk_en": "I'm thinking of [visiting you in spring]",
+      "slot_values": [
+        "visiting you in spring",
+        "changing jobs",
+        "taking a course"
+      ],
+      "l1_interference": {
+        "ru": "'I think to visit you' — I'm thinking OF visiting."
+      }
+    },
+    {
+      "chunk_en": "Let's not leave it so long next time!",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "drop me a line"
+    },
+    {
+      "chunk_en": "keep me posted"
+    },
+    {
+      "chunk_en": "give my love to"
+    },
+    {
+      "chunk_en": "all the best"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "family": "news about the student's family",
+      "work": "the student's year at work or study",
+      "interests": "a new hobby"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a catch-up email (12–16 sentences) to a friend they haven't spoken to for a long time — real or invented: apology for the silence, news since they last spoke, what they're doing these days, one plan, a question to the friend, a friendly ending. Assel gives at most 3 corrections, one note on register (informal email: contractions and phrases like 'Guess what!' are fine), then the student writes the final version. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Dana, I'm writing to Tom. How do I start? It's been ages since we last spoke.",
+      "Dana: Start with that! Then 'So much has happened since the summer…'",
+      "Ellie: 'I've been meaning to write to you for weeks, but…'",
+      "Dana: Tell him about your class. And that you're thinking of visiting Manchester at New Year.",
+      "Ellie: And the end?",
+      "Dana: 'Let's not leave it so long next time!' And 'Give my love to your mum.'"
+    ],
+    "context_ru": "Элли пишет Тому в Манчестер — они давно не переписывались; Дана помогает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an email from Almaty to Manchester",
+    "news about a teaching job",
+    "a visit planned for New Year"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Guess what — we've finally [moved]!",
+      "from_lesson": "UIL_IN_04_06"
+    },
+    {
+      "chunk_en": "I managed to [find a job I love]",
+      "from_lesson": "UIL_UP_00_01"
+    },
+    {
+      "chunk_en": "I'd never [spoken English on the phone] before [that job]",
+      "from_lesson": "UIL_UP_00_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: verb patterns, tenses, adjective order.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — блок «Слава и блоги»: «I'd been working there for years» и «we would spend hours…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a. Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'long time we didn't speak', 'I think to visit', 'I mean to write you since weeks'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Снова вместе",
+    "kk": "Қайта бірге"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_00_01",
+  "lso_module": "UP-00",
+  "lso_lesson": "UP-00-01",
+  "level": "B2",
+  "lesson_number": 197,
+  "title_en": "Long Time No See",
+  "objective_ru": "Вы научитесь говорить о друзьях и встречах после долгой разлуки: «We've kept in touch since university», «We've drifted apart», «I managed to…», «I can't help laughing», «She persuaded me to come».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "We've kept in touch since [university]",
+      "slot_values": [
+        "university",
+        "school",
+        "the trip to Turkistan"
+      ],
+      "l1_interference": {
+        "ru": "'We keep contact since…' — We've KEPT IN TOUCH since…"
+      }
+    },
+    {
+      "chunk_en": "We've drifted apart a bit since [she moved to Astana]",
+      "slot_values": [
+        "she moved to Astana",
+        "he got married",
+        "I changed jobs"
+      ]
+    },
+    {
+      "chunk_en": "I managed to [find a job I love]",
+      "slot_values": [
+        "find a job I love",
+        "save for a car",
+        "finish my thesis"
+      ],
+      "semantic_note": "Verb patterns: manage / decide / refuse / afford + to.",
+      "l1_interference": {
+        "ru": "'I managed finding' / 'I could to' — managed TO find."
+      }
+    },
+    {
+      "chunk_en": "I can't help [laughing] when [I see our old photos]",
+      "slot_values": [
+        "laughing",
+        "smiling",
+        "feeling nostalgic",
+        "I see our old photos",
+        "I hear that song"
+      ],
+      "semantic_note": "Verb patterns: can't help / can't stand / avoid / miss + -ing."
+    },
+    {
+      "chunk_en": "[She] persuaded me to [come to the reunion]",
+      "slot_values": [
+        "She",
+        "Dana",
+        "My brother",
+        "come to the reunion",
+        "try climbing",
+        "apply for the job"
+      ],
+      "semantic_note": "Verb + object + to: persuade / encourage / allow / expect someone to do.",
+      "l1_interference": {
+        "ru": "'She persuaded me that I come' — persuaded ME TO come.",
+        "kk": "'Ол мені келуге көндірді' -> 'she persuaded me come'. Model: She persuaded me to come."
+      }
+    },
+    {
+      "chunk_en": "It's worth [catching up] more often",
+      "slot_values": [
+        "catching up",
+        "meeting",
+        "calling each other"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a close friend"
+    },
+    {
+      "chunk_en": "an acquaintance"
+    },
+    {
+      "chunk_en": "a reunion"
+    },
+    {
+      "chunk_en": "catch up"
+    },
+    {
+      "chunk_en": "reliable"
+    },
+    {
+      "chunk_en": "lose touch"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "family": "an old friend of the student",
+      "interests": "what the student and their friends do together",
+      "city": "where the student's old friends live now"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A reunion after a long time: the student meets an old friend (Assel plays one) and talks about the people they've kept in touch with or drifted apart from, what they managed to do, what they can't help doing, who persuaded them to do something. The student asks follow-up questions and keeps the conversation going for 5–8 sentences at a time. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Sam! Long time no see! You've grown a beard!",
+      "Sam: Dana! Ellie persuaded me to come — she said I'd regret it otherwise.",
+      "Dana: She's right. Hey, I'd like you to meet Zarina — Timur's wife. They got married in the summer.",
+      "Zarina: Hi Sam! I've read your blog. I can't help laughing at your stories about Kazakh weddings.",
+      "Sam: Ha! And Madina? We've kept in touch, but I haven't seen her for ages.",
+      "Dana: She managed to get the night off. She'll be here at eight!"
+    ],
+    "context_ru": "Год спустя: Дана собирает всех друзей у себя. Сэм видит Зарину — жену Тимура — впервые.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a reunion party in an Almaty flat",
+    "an old friend who moved to Astana",
+    "a wedding in the summer"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Did you do anything [exciting] over the summer?",
+      "from_lesson": "UIL_IN_00_01"
+    },
+    {
+      "chunk_en": "I get on well with [my sister]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "I wish I'd [started earlier]",
+      "from_lesson": "UIL_IN_R5_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about verb patterns (-ing / to) and present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I'm constantly checking my phone»: настоящие и будущие времена на новом уровне.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a. Repairs: 'we keep contact', 'managed finding', 'persuaded me that I come', 'it's worth to catch up'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Снова вместе",
+    "kk": "Қайта бірге"
+  }
+}

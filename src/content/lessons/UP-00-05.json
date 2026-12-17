@@ -1,0 +1,206 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_00_05",
+  "lso_module": "UP-00",
+  "lso_lesson": "UP-00-05",
+  "level": "B2",
+  "lesson_number": 201,
+  "title_en": "A Lovely Old Wooden House",
+  "objective_ru": "Вы научитесь описывать вещи и места точно и естественно: «a lovely old wooden house», «a beautiful little blue Kazakh bowl», «something unusual», «a ten-minute walk», «the best option available».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It's a [lovely] [old] [wooden] [house]",
+      "slot_values": [
+        "lovely",
+        "beautiful",
+        "strange",
+        "old",
+        "modern",
+        "wooden",
+        "brick",
+        "house",
+        "building",
+        "table"
+      ],
+      "semantic_note": "Order: opinion – size – age – shape – colour – origin – material – noun.",
+      "l1_interference": {
+        "ru": "'a wooden old lovely house' — opinion first: a lovely old wooden house."
+      }
+    },
+    {
+      "chunk_en": "She gave me a [beautiful] [little] [blue] [Kazakh] [bowl]",
+      "slot_values": [
+        "beautiful",
+        "lovely",
+        "little",
+        "big",
+        "blue",
+        "white",
+        "Kazakh",
+        "Uzbek",
+        "bowl",
+        "carpet"
+      ]
+    },
+    {
+      "chunk_en": "Something [unusual] happened [last week]",
+      "slot_values": [
+        "unusual",
+        "funny",
+        "strange",
+        "last week",
+        "at work",
+        "on the way here"
+      ],
+      "semantic_note": "something / anything / nothing + adjective.",
+      "l1_interference": {
+        "ru": "'Unusual something happened' — SOMETHING unusual.",
+        "kk": "'Бір қызық нәрсе болды' -> 'a funny something'. Model: Something funny happened."
+      }
+    },
+    {
+      "chunk_en": "It's a [ten]-minute [walk] from [here]",
+      "slot_values": [
+        "ten",
+        "five",
+        "two-hour",
+        "walk",
+        "drive",
+        "flight",
+        "here",
+        "the metro",
+        "the centre"
+      ],
+      "l1_interference": {
+        "ru": "'a ten minutes walk' — no -s: a ten-MINUTE walk."
+      }
+    },
+    {
+      "chunk_en": "It's the best [option] available",
+      "slot_values": [
+        "option",
+        "room",
+        "flat"
+      ]
+    },
+    {
+      "chunk_en": "The [house] looks [completely different] now",
+      "slot_values": [
+        "house",
+        "kitchen",
+        "street",
+        "completely different",
+        "much brighter",
+        "amazing"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "renovate"
+    },
+    {
+      "chunk_en": "a beam"
+    },
+    {
+      "chunk_en": "a courtyard"
+    },
+    {
+      "chunk_en": "antique"
+    },
+    {
+      "chunk_en": "handmade"
+    },
+    {
+      "chunk_en": "spacious"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "city"
+    ],
+    "fallback": {
+      "home": "a building or room the student likes",
+      "city": "a place in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing places and things: the student describes a building they love, an object with a story (a present, something old), and a place nearby (how far, what it looks like now). Assel plays Zarina, an architect, asking for details. No real addresses needed. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: Look — this is the project I'm working on. It's a lovely old wooden house near the Green Bazaar.",
+      "Sam: It's beautiful! How far is it from here?",
+      "Zarina: It's a ten-minute walk. Something unusual happened there last week — we found old photos under the floor!",
+      "Sam: No way! And what's this?",
+      "Zarina: Grandma Gulnar gave me a beautiful little blue Kazakh bowl for the wedding. It's for the new kitchen.",
+      "Sam: The house will look completely different when you finish."
+    ],
+    "context_ru": "Зарина — архитектор — показывает Сэму свой проект: реставрацию старого деревянного дома.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an old wooden house near the Green Bazaar",
+    "a blue Kazakh bowl as a wedding present",
+    "old photos under the floor"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It's made of [felt]",
+      "from_lesson": "UIL_IN_07_02"
+    },
+    {
+      "chunk_en": "It's a bit [cramped], but [cosy]",
+      "from_lesson": "UIL_IN_04_01"
+    },
+    {
+      "chunk_en": "Since we last met, [Timur] has [got married]",
+      "from_lesson": "UIL_UP_00_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives and describing places.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — письмо старому другу: «It's been ages since we last spoke!»",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a. Never ask for the student's address. Repairs: adjective order, 'a ten minutes walk', 'unusual something', 'looks completely differently'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Снова вместе",
+    "kk": "Қайта бірге"
+  }
+}

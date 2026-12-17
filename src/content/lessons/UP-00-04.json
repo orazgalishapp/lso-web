@@ -1,0 +1,189 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_00_04",
+  "lso_module": "UP-00",
+  "lso_lesson": "UP-00-04",
+  "level": "B2",
+  "lesson_number": 200,
+  "title_en": "What Happened While I Was Away",
+  "objective_ru": "Вы научитесь рассказывать историю всеми прошедшими временами и present perfect: «I've just got back», «I was living in a dorm when I met…», «I'd never… before», «I've been working there for six months».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've just [got back from Manchester]",
+      "slot_values": [
+        "got back from Manchester",
+        "finished my exams",
+        "started a new job"
+      ]
+    },
+    {
+      "chunk_en": "I was [living in a dorm] when [I first met Madina]",
+      "slot_values": [
+        "living in a dorm",
+        "working in a café",
+        "studying in Astana",
+        "I first met Madina",
+        "I got the offer",
+        "the pandemic started"
+      ]
+    },
+    {
+      "chunk_en": "I'd never [spoken English on the phone] before [that job]",
+      "slot_values": [
+        "spoken English on the phone",
+        "been abroad",
+        "cooked for twenty people",
+        "that job",
+        "that trip",
+        "the wedding"
+      ],
+      "l1_interference": {
+        "ru": "'I never spoke before that job' — about earlier past: I'D NEVER spoken."
+      }
+    },
+    {
+      "chunk_en": "I've been [working at Erik's company] for [six months]",
+      "slot_values": [
+        "working at Erik's company",
+        "teaching English",
+        "living here",
+        "six months",
+        "a year",
+        "since June"
+      ]
+    },
+    {
+      "chunk_en": "I've [visited Turkistan] three times, but the first time was [in 2019]",
+      "slot_values": [
+        "visited Turkistan",
+        "been to London",
+        "seen the Charyn Canyon",
+        "in 2019",
+        "as a child",
+        "with my school"
+      ],
+      "l1_interference": {
+        "ru": "'I have visited it first time in 2019' — a finished time: the first time WAS in 2019.",
+        "kk": "'2019 жылы бірінші рет бардым' -> 'I have been first in 2019'. Model: The first time was in 2019."
+      }
+    },
+    {
+      "chunk_en": "Have you heard? [Aliya's podcast] has [won a prize]!",
+      "slot_values": [
+        "Aliya's podcast",
+        "Grandma's blog",
+        "Erik's company",
+        "won a prize",
+        "gone viral",
+        "got 10,000 followers"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "meanwhile"
+    },
+    {
+      "chunk_en": "by then"
+    },
+    {
+      "chunk_en": "so far"
+    },
+    {
+      "chunk_en": "lately"
+    },
+    {
+      "chunk_en": "at that time"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "work": "the student's last year at work or study",
+      "city": "places the student has been",
+      "interests": "news from the student's friends"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "The student tells Assel (a friend who has been away for a year) what happened: what they've just done, what they were doing when something changed, what they had never done before, how long they've been doing something, places they've been, and one piece of news. Mix the tenses naturally; 5–8 sentences at a time. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Sorry I'm late! I've just finished a twelve-hour shift.",
+      "Ellie: Madina! You look tired but happy. How long have you been working at the hospital?",
+      "Madina: I've been working there for six months. I'd never worked night shifts before — it was hard at first.",
+      "Ellie: I remember — you were living in the dorm when I first visited!",
+      "Madina: Yes! And have you heard? Aliya's podcast has won a prize!",
+      "Ellie: No way! I've listened to it three times this week."
+    ],
+    "context_ru": "Мадина — уже молодой врач — приходит на встречу после смены.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a junior doctor's night shift",
+    "a podcast that won a prize",
+    "a dorm in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+      "from_lesson": "UIL_IN_01_02"
+    },
+    {
+      "chunk_en": "I've been [learning English] for [two years]",
+      "from_lesson": "UIL_IN_02_04"
+    },
+    {
+      "chunk_en": "Yes, I've been [twice]. I went [last winter]",
+      "from_lesson": "UIL_IN_02_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple / continuous / perfect and present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «a lovely old wooden house»: порядок прилагательных.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a. Repairs: 'I have visited in 2019', 'I never worked before that' (I'd never worked), 'I work there six months', 'I was living when I met' is right — praise it."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Снова вместе",
+    "kk": "Қайта бірге"
+  }
+}

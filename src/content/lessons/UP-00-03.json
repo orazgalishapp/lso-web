@@ -1,0 +1,182 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_00_03",
+  "lso_module": "UP-00",
+  "lso_lesson": "UP-00-03",
+  "level": "B2",
+  "lesson_number": 199,
+  "title_en": "Since We Last Met",
+  "objective_ru": "Вы научитесь говорить о важных событиях в жизни: «Since we last met, Timur has got married», «She's settled down», «He got promoted», «It was a turning point», «I'm at the stage where…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Since we last met, [Timur] has [got married]",
+      "slot_values": [
+        "Timur",
+        "my sister",
+        "Erik",
+        "got married",
+        "graduated",
+        "moved abroad"
+      ],
+      "l1_interference": {
+        "ru": "'Since we met last time Timur married' — Since we last met, Timur HAS GOT married."
+      }
+    },
+    {
+      "chunk_en": "[She]'s settled down in [Almaty]",
+      "slot_values": [
+        "She",
+        "He",
+        "My cousin",
+        "Almaty",
+        "a small town",
+        "Canada"
+      ]
+    },
+    {
+      "chunk_en": "[He] got promoted [last spring]",
+      "slot_values": [
+        "He",
+        "My dad",
+        "Zarina",
+        "last spring",
+        "in May",
+        "after two years"
+      ]
+    },
+    {
+      "chunk_en": "I'm at the stage where [I want something more stable]",
+      "slot_values": [
+        "I want something more stable",
+        "I need a new challenge",
+        "I'd like to travel more"
+      ]
+    },
+    {
+      "chunk_en": "[Erik] went through a difficult time when [the business nearly failed]",
+      "slot_values": [
+        "Erik",
+        "My friend",
+        "My family",
+        "the business nearly failed",
+        "he lost his job",
+        "we moved"
+      ]
+    },
+    {
+      "chunk_en": "It was a turning point in my life",
+      "slot_values": [],
+      "semantic_note": "Fixed phrase."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a milestone"
+    },
+    {
+      "chunk_en": "a promotion"
+    },
+    {
+      "chunk_en": "settle down"
+    },
+    {
+      "chunk_en": "grow up"
+    },
+    {
+      "chunk_en": "retire"
+    },
+    {
+      "chunk_en": "leave home"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work",
+      "city"
+    ],
+    "fallback": {
+      "family": "life events in a friend's family",
+      "work": "a change at work",
+      "city": "moving to a new city"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Catching up on a year of news: the student tells what has changed for them and for people they know (graduations, moves, new jobs, weddings, a difficult time), and names one turning point. Assel plays a friend back from abroad. The student may invent. Never ask about pregnancy, divorce, health or money. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: So, Dana — what's happened since we last met?",
+      "Dana: Loads! Timur has got married — you met Zarina. And I've graduated!",
+      "Ellie: Congratulations! And Erik?",
+      "Dana: Erik went through a difficult time when the business nearly failed in winter. But now he's opened an office in Almaty.",
+      "Ellie: Wow. And you've settled down here?",
+      "Dana: I'm at the stage where I want something more stable. This job was a turning point in my life."
+    ],
+    "context_ru": "Элли вернулась в Алматы на год — преподавать английский; Дана рассказывает новости за год.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a graduation in Almaty",
+    "a new tour office",
+    "a year teaching English abroad"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "She retired [ten years ago], but she's still [very active]",
+      "from_lesson": "UIL_IN_01_01"
+    },
+    {
+      "chunk_en": "[Erik] set up [his own company] [last year]",
+      "from_lesson": "UIL_IN_06_04"
+    },
+    {
+      "chunk_en": "We've kept in touch since [university]",
+      "from_lesson": "UIL_UP_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect vs past simple.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I was living in a dorm when I first met Madina»: все прошедшие времена вместе.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Friends and life events: never take sides in a falling-out and give no relationship advice; never ask about pregnancy, divorce, health or money; if the student mentions a loss, respond warmly and ask nothing more; loneliness or danger -> rule 3a. Repairs: 'Timur married' (has got married / got married to), 'he was promoted on the last spring', 'it was a turn point'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Снова вместе",
+    "kk": "Қайта бірге"
+  }
+}

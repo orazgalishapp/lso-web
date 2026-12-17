@@ -26,6 +26,7 @@ const LEVEL_NAMES: Record<string, string> = {
   elementary: "Elementary",
   "pre-intermediate": "Pre-Intermediate",
   intermediate: "Intermediate",
+  "upper-intermediate": "Upper-Intermediate",
 };
 
 const T = {
