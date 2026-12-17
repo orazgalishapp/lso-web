@@ -1,0 +1,162 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_06_04",
+  "lso_module": "PI-06",
+  "lso_lesson": "PI-06-04",
+  "level": "A2",
+  "lesson_number": 108,
+  "title_en": "I Went There Last Year",
+  "objective_ru": "Вы научитесь выбирать между Present Perfect и Past Simple: «I've been to London» (опыт) — «I went there last year» (когда — прошлое).",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've been to [London]",
+      "slot_values": [
+        "London",
+        "Istanbul",
+        "Turkistan",
+        "a festival"
+      ],
+      "semantic_note": "Experience, no time said -> present perfect."
+    },
+    {
+      "chunk_en": "I went there [last year]",
+      "slot_values": [
+        "last year",
+        "in 2023",
+        "two weeks ago",
+        "when I was ten"
+      ],
+      "l1_interference": {
+        "ru": "'I have been in London last year' — with a finished time (last year, ago, in 2023): past simple.",
+        "kk": "'Былтыр бардым' -> 'I have been last year'. Model: I went there last year."
+      }
+    },
+    {
+      "chunk_en": "When did you go there?",
+      "l1_interference": {
+        "ru": "'When have you been there?' — When asks about a time -> past simple."
+      }
+    },
+    {
+      "chunk_en": "What did you think of it?",
+      "semantic_note": "Follow-up after a past trip: past simple."
+    },
+    {
+      "chunk_en": "I've already [seen the stadium], but I haven't [been on a canal boat] yet",
+      "slot_values": [
+        "seen the stadium",
+        "visited the museum",
+        "tried fish and chips",
+        "been on a canal boat",
+        "seen the sea",
+        "been to Liverpool"
+      ],
+      "semantic_note": "already / yet (Elementary) in Manchester."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a canal boat"
+    },
+    {
+      "chunk_en": "a football stadium"
+    },
+    {
+      "chunk_en": "a tram"
+    },
+    {
+      "chunk_en": "the city centre"
+    },
+    {
+      "chunk_en": "a market"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "Dana's first weeks in Manchester",
+      "interests": "the student's trips: experience and dates"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about trips: first the experience (Have you been to…?), then the details (When did you go? What did you think?). The student talks about real trips; Assel asks follow-up questions. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Have you been to Old Trafford yet?",
+      "Dana: Yes, I've been there! I went there last Saturday with my flatmates.",
+      "Sam: When did you go to Liverpool?",
+      "Dana: I haven't been to Liverpool yet. I've already seen the stadium, but I haven't been on a canal boat yet.",
+      "Sam: What did you think of the stadium?",
+      "Dana: It was huge! I've never seen so many red shirts."
+    ],
+    "context_ru": "Сэм расспрашивает Дану о первых неделях в Манчестере.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a first visit to a big football stadium",
+    "a trip to Istanbul last year",
+    "a school trip to Turkistan"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I went to [Turkey] [last year]",
+      "from_lesson": "UIL_EL_07_01"
+    },
+    {
+      "chunk_en": "How was [the trip]?",
+      "from_lesson": "UIL_PI_01_03"
+    },
+    {
+      "chunk_en": "I've never [flown alone]",
+      "from_lesson": "UIL_PI_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect vs past simple.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — спланировать поездку: пригласить, согласиться, отказаться и переспросить.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Main trap: present perfect with a finished time. Repairs: 'I have been there last year', 'When have you been…?', 'I was in London' as experience (accept; show 'I've been to London' once)."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Дана в Манчестере",
+    "kk": "Дана Манчестерде"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_06_05",
+  "lso_module": "PI-06",
+  "lso_lesson": "PI-06-05",
+  "level": "A2",
+  "lesson_number": 109,
+  "title_en": "Sorry, What Do You Mean?",
+  "objective_ru": "Вы научитесь планировать поездку с другом: пригласить («Would you like to…?»), согласиться («I'd love to!»), отказаться («I'm afraid I can't») и переспросить («What do you mean by…?»).",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Would you like to [go to Liverpool] on Saturday?",
+      "slot_values": [
+        "go to Liverpool",
+        "see a match",
+        "visit the Lake District",
+        "go to a concert"
+      ],
+      "l1_interference": {
+        "ru": "'Do you want go…?' — polite invitation: Would you like to…?"
+      }
+    },
+    {
+      "chunk_en": "I'd love to!",
+      "l1_interference": {
+        "ru": "'I'd love!' — I'd love to."
+      }
+    },
+    {
+      "chunk_en": "I'm afraid I can't — [I've got an exam]",
+      "slot_values": [
+        "I've got an exam",
+        "I'm working",
+        "I've already got plans",
+        "it's too expensive for me"
+      ],
+      "semantic_note": "Polite refusal + reason."
+    },
+    {
+      "chunk_en": "Sorry, what do you mean by [a day return]?",
+      "slot_values": [
+        "a day return",
+        "a railcard",
+        "the Lakes",
+        "off-peak"
+      ],
+      "l1_interference": {
+        "ru": "'What means a day return?' — What do you mean by…? / What does … mean?",
+        "kk": "'Бұл не деген сөз?' -> 'What means it?'. Model: What do you mean by…?"
+      }
+    },
+    {
+      "chunk_en": "Could you say that again, please?",
+      "semantic_note": "When you didn't hear or understand — also useful with fast native speakers."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a day return"
+    },
+    {
+      "chunk_en": "a railcard"
+    },
+    {
+      "chunk_en": "off-peak"
+    },
+    {
+      "chunk_en": "a platform"
+    },
+    {
+      "chunk_en": "Count me in!"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "plan a weekend trip with Dana's flatmates",
+      "interests": "plan a trip the student would like"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Planning a day trip with friends abroad: inviting, accepting, refusing politely, and asking what words mean. Assel plays a British flatmate who uses a few local words; the student must ask what they mean. Real prices and times: don't invent them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie (Dana's flatmate): Would you like to go to Liverpool on Saturday?",
+      "Dana: I'd love to! How do we get there?",
+      "Ellie: By train — we'll get a day return, off-peak.",
+      "Dana: Sorry, what do you mean by a day return?",
+      "Ellie: A ticket there and back on the same day.",
+      "Tom (flatmate): I'm afraid I can't — I've got an exam on Monday.",
+      "Ellie: Next time, then!"
+    ],
+    "context_ru": "Соседи Даны по квартире в Манчестере — Элли и Том — зовут её в Ливерпуль на выходные.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a first weekend trip abroad",
+    "British words you don't know yet",
+    "a train trip between two English cities"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Why don't we [go camping]?",
+      "from_lesson": "UIL_PI_02_05"
+    },
+    {
+      "chunk_en": "I'd rather watch [a comedy]",
+      "from_lesson": "UIL_PI_03_05"
+    },
+    {
+      "chunk_en": "That's a great idea, but [it's too cold in May]",
+      "from_lesson": "UIL_PI_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about invitations and polite phrases.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «My First Month in Manchester»: видео-письмо домой.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. New characters only in this lesson: Ellie and Tom, Dana's flatmates in Manchester (British students). Speaking lesson: Assel deliberately uses 2–3 unknown local words so the student practises asking. Repairs: 'Do you want go', 'I'd love!', 'What means…?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Дана в Манчестере",
+    "kk": "Дана Манчестерде"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_06_03",
+  "lso_module": "PI-06",
+  "lso_lesson": "PI-06-03",
+  "level": "A2",
+  "lesson_number": 107,
+  "title_en": "She's Gone to Manchester",
+  "objective_ru": "Вы научитесь различать been и gone: «Dana has gone to Manchester» (она там), «I've been to Manchester twice» (съездил и вернулся).",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Dana] has gone to [Manchester]",
+      "slot_values": [
+        "Dana",
+        "My brother",
+        "Sam's parents",
+        "Manchester",
+        "Astana",
+        "the shop",
+        "work"
+      ],
+      "l1_interference": {
+        "ru": "has gone = уехал(а) и сейчас там; has been = съездил(а) и вернулся(ась).",
+        "kk": "'Манчестерге кетті' -> 'has been to'. Model: has gone (she is there now)."
+      }
+    },
+    {
+      "chunk_en": "I've been to [Manchester] [twice]",
+      "slot_values": [
+        "Manchester",
+        "Almaty",
+        "Turkey",
+        "twice",
+        "three times",
+        "once"
+      ],
+      "semantic_note": "been = went and came back (experience)."
+    },
+    {
+      "chunk_en": "Has she gone [home]?",
+      "slot_values": [
+        "home",
+        "to work",
+        "shopping",
+        "to the airport"
+      ]
+    },
+    {
+      "chunk_en": "No, she's just been [to the shop]",
+      "slot_values": [
+        "to the shop",
+        "to the gym",
+        "out for a coffee"
+      ],
+      "semantic_note": "She went and is back now."
+    },
+    {
+      "chunk_en": "How many times have you been to [Almaty]?",
+      "slot_values": [
+        "Almaty",
+        "the cinema this month",
+        "the mountains",
+        "abroad"
+      ],
+      "l1_interference": {
+        "ru": "'How many times you were in Almaty?' — How many times have you been to…?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "once / twice / three times"
+    },
+    {
+      "chunk_en": "abroad"
+    },
+    {
+      "chunk_en": "back home"
+    },
+    {
+      "chunk_en": "away"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "weekend"
+    ],
+    "fallback": {
+      "family": "where the student's family members have gone",
+      "weekend": "places the student has been to"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Who is where: family and friends who have gone somewhere (and are there now) and places people have been to (and came back). The student talks about real people and places; Assel asks 'Has she gone…?' / 'How many times have you been…?'."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule (Dana's mum): Madina, is Dana there?",
+      "Madina: No — she's gone to Manchester! She's there for a semester.",
+      "Saule: Oh, of course. And Timur? He's in Almaty this week. Has he gone home?",
+      "Madina: No, he's just been to the shop — he's here, helping me with my laptop.",
+      "Saule: I've been to Astana many times, but never to England.",
+      "Madina: Sam's parents have been to Kazakhstan twice now!"
+    ],
+    "context_ru": "Мама Даны, Сауле, звонит в общежитие и путается, кто где: Дана уже улетела в Манчестер.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a call to a student dormitory",
+    "a parent who has never been abroad",
+    "British guests who have been to Kazakhstan twice"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Have you ever been to [England]?",
+      "from_lesson": "UIL_PI_06_02"
+    },
+    {
+      "chunk_en": "Where were you [last night]?",
+      "from_lesson": "UIL_EL_06_02"
+    },
+    {
+      "chunk_en": "Can I speak to [Timur], please?",
+      "from_lesson": "UIL_EL_06_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I've been to London» или «I went there last year»?",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: been vs gone. When the student says 'has been to' about someone who is still away, check the meaning (R3a): 'Is she there now, or is she back?'. Repairs: 'has been' for someone still away, 'How many times you were…?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Дана в Манчестере",
+    "kk": "Дана Манчестерде"
+  }
+}

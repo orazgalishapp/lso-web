@@ -1,0 +1,165 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_06_06",
+  "lso_module": "PI-06",
+  "lso_lesson": "PI-06-06",
+  "level": "A2",
+  "lesson_number": 110,
+  "title_en": "My First Month in Manchester",
+  "objective_ru": "Повторение блока: Дана записывает видео-письмо домой — где уже была, чего ещё не делала, кто куда уехал, что случилось в аэропорту и какие планы.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've never [seen so much rain]!",
+      "slot_values": [
+        "seen so much rain",
+        "eaten so many chips",
+        "spoken English all day"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "Last weekend I [went to Liverpool]",
+      "slot_values": [
+        "went to Liverpool",
+        "saw a match",
+        "visited a museum"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "Have you ever [tried fish and chips]?",
+      "slot_values": [
+        "tried fish and chips",
+        "been on a double-decker bus",
+        "seen a football match live"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "[Sam's parents] have gone to [Scotland] for a week",
+      "slot_values": [
+        "Sam's parents",
+        "Ellie",
+        "My flatmates",
+        "Scotland",
+        "London",
+        "the seaside"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "I'd love to [show you the city]",
+      "slot_values": [
+        "show you the city",
+        "come back next year",
+        "meet your family"
+      ],
+      "semantic_note": "Review of lesson 5."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a video message"
+    },
+    {
+      "chunk_en": "homesick"
+    },
+    {
+      "chunk_en": "flatmates"
+    },
+    {
+      "chunk_en": "I miss you"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "weekend"
+    ],
+    "fallback": {
+      "family": "a video message to the student's family",
+      "weekend": "Dana's month in Manchester"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A video message home after a month in a new place (another city or country): what you've done and haven't done yet, a story from last weekend, who has gone where, and an invitation. The student records their own message — real or imagined; Assel plays the family and asks questions. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Hi, Mum, hi, Dad! I've been here for a month now — and I've never seen so much rain!",
+      "Dana: Last weekend I went to Liverpool with Ellie. We went there and back on the same day.",
+      "Dana: Dad, have you ever tried fish and chips? You must try it when you come!",
+      "Dana: Sam's parents have gone to Scotland for a week, so I'm cooking alone.",
+      "Dana: Mum, I'd love to show you the city. Please come in May!"
+    ],
+    "context_ru": "Дана записывает видео-письмо родителям после первого месяца в Манчестере.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a video message to parents in Almaty",
+    "missing mum's beshbarmak abroad",
+    "inviting parents to visit"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Sorry, what do you mean by [a day return]?",
+      "from_lesson": "UIL_PI_06_05"
+    },
+    {
+      "chunk_en": "I went there [last year]",
+      "from_lesson": "UIL_PI_06_04"
+    },
+    {
+      "chunk_en": "Where's [the check-in desk]?",
+      "from_lesson": "UIL_PI_06_01"
+    },
+    {
+      "chunk_en": "If I get [the job], I'll [buy a car]",
+      "from_lesson": "UIL_PI_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Дана в Манчестере» закончен! Дальше — повторение блоков 5–6, а потом «Деньги и покупки».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar ('I've been here for a month' appears only in the episode — don't teach 'for/since' yet; accept it if the student uses it). PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Homesickness is normal lesson material; real distress → rule 3a. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Дана в Манчестере",
+    "kk": "Дана Манчестерде"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_06_01",
+  "lso_module": "PI-06",
+  "lso_lesson": "PI-06-01",
+  "level": "A2",
+  "lesson_number": 105,
+  "title_en": "At the Airport",
+  "objective_ru": "Вы научитесь справляться в аэропорту и самолёте: «Where's the check-in desk?», «Can I take this in my hand luggage?», «My flight is delayed».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Where's [the check-in desk]?",
+      "slot_values": [
+        "the check-in desk",
+        "gate twelve",
+        "passport control",
+        "baggage reclaim",
+        "the exit"
+      ],
+      "l1_interference": {
+        "ru": "'Where is registration?' (регистрация) — check-in.",
+        "kk": "'Тіркеу қайда?' -> 'Where is registration?'. Model: Where's the check-in desk?"
+      }
+    },
+    {
+      "chunk_en": "Can I take [this bottle] in my hand luggage?",
+      "slot_values": [
+        "this bottle",
+        "my laptop",
+        "this knife",
+        "a power bank"
+      ],
+      "l1_interference": {
+        "ru": "'hand bag' = дамская сумочка; ручная кладь — hand luggage. 'luggages' — uncountable."
+      }
+    },
+    {
+      "chunk_en": "My flight is [delayed]",
+      "slot_values": [
+        "delayed",
+        "cancelled",
+        "on time",
+        "boarding now"
+      ]
+    },
+    {
+      "chunk_en": "I've got [a window seat]",
+      "slot_values": [
+        "a window seat",
+        "an aisle seat",
+        "a connecting flight in Istanbul",
+        "two bags"
+      ]
+    },
+    {
+      "chunk_en": "Please fasten your seat belt",
+      "l1_interference": {
+        "ru": "'Close your belt' / 'Put on the belt' — fasten your seat belt."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a boarding pass"
+    },
+    {
+      "chunk_en": "a departure board"
+    },
+    {
+      "chunk_en": "customs"
+    },
+    {
+      "chunk_en": "a connecting flight"
+    },
+    {
+      "chunk_en": "turbulence"
+    },
+    {
+      "chunk_en": "the cabin crew"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "Dana's first flight to Manchester",
+      "interests": "the student's own trip by plane"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "At the airport and on the plane: check-in, hand luggage, delays, seats, gates, a connecting flight. The student plays a passenger (Assel plays airport staff or a neighbour), or tells about a real flight. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Excuse me, where's the check-in desk for Istanbul?",
+      "Staff: Over there, desk five. Any bags?",
+      "Dana: One bag. Can I take this bottle in my hand luggage?",
+      "Staff: No, sorry — no liquids. You've got a window seat. Your flight is delayed by thirty minutes.",
+      "Dana: Oh no — I've got a connecting flight in Istanbul!",
+      "Staff: Don't worry, you've got time.",
+      "Pilot: Ladies and gentlemen, please fasten your seat belts."
+    ],
+    "context_ru": "Дана впервые летит одна — из Алматы через Стамбул в Манчестер на семестр по обмену.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "Almaty airport at night",
+    "a connecting flight in Istanbul",
+    "the first flight alone"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "A [single] ticket to [Almaty], please",
+      "from_lesson": "UIL_EL_09_05"
+    },
+    {
+      "chunk_en": "Have you [packed your bag] yet?",
+      "from_lesson": "UIL_EL_09_02"
+    },
+    {
+      "chunk_en": "I was [a bit] [nervous]",
+      "from_lesson": "UIL_PI_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about travel words and questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Have you ever been to…?»: о жизненном опыте.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Repairs: 'registration', 'hand bag', 'luggages', 'close your belt'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Дана в Манчестере",
+    "kk": "Дана Манчестерде"
+  }
+}

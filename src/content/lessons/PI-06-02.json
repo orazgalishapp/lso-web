@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_06_02",
+  "lso_module": "PI-06",
+  "lso_lesson": "PI-06-02",
+  "level": "A2",
+  "lesson_number": 106,
+  "title_en": "Have You Ever Been to England?",
+  "objective_ru": "Вы научитесь говорить об опыте: «Have you ever been to England?», «I've never flown alone», «It's the best city I've ever seen».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Have you ever been to [England]?",
+      "slot_values": [
+        "England",
+        "Turkistan",
+        "the Altai",
+        "a football match",
+        "a concert"
+      ],
+      "l1_interference": {
+        "ru": "'Have you ever been in England?' / 'Were you ever in England?' — life experience: Have you ever been TO…?",
+        "kk": "'Англияда болып па едің?' -> 'Were you in England?'. Model: Have you ever been to England?"
+      }
+    },
+    {
+      "chunk_en": "Yes, I have. / No, I haven't.",
+      "semantic_note": "Short answers — no 'Yes, I have been'."
+    },
+    {
+      "chunk_en": "I've never [flown alone]",
+      "slot_values": [
+        "flown alone",
+        "seen the sea",
+        "eaten fish and chips",
+        "ridden a horse",
+        "tried kumys"
+      ],
+      "l1_interference": {
+        "ru": "'I never flew alone' about your whole life — I've never flown. Check the 3rd form: flown, eaten, ridden, seen."
+      }
+    },
+    {
+      "chunk_en": "Has [Sam] ever [tried kurt]?",
+      "slot_values": [
+        "Sam",
+        "your mum",
+        "your best friend",
+        "tried kurt",
+        "ridden a horse",
+        "been to Turkistan"
+      ]
+    },
+    {
+      "chunk_en": "It's the [best] [city] I've ever [seen]",
+      "slot_values": [
+        "best",
+        "most beautiful",
+        "strangest",
+        "city",
+        "food",
+        "film",
+        "seen",
+        "eaten",
+        "watched"
+      ],
+      "l1_interference": {
+        "ru": "'the best city I ever saw' — after a superlative: I've ever + 3rd form."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "experience"
+    },
+    {
+      "chunk_en": "in my life"
+    },
+    {
+      "chunk_en": "once"
+    },
+    {
+      "chunk_en": "fish and chips"
+    },
+    {
+      "chunk_en": "a double-decker bus"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "weekend"
+    ],
+    "fallback": {
+      "interests": "compare Dana's and Sam's experiences",
+      "weekend": "talk about places the student has been to"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about life experience: places you've been to, food you've tried, things you've never done. A game: 'Have you ever…?' questions both ways. The student answers about their real life. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam (on video): So — have you ever been to England before?",
+      "Dana: No, I haven't! I've never flown alone before this trip.",
+      "Sam: And have you ever eaten fish and chips?",
+      "Dana: Yes, today! It's the best fish I've ever eaten.",
+      "Sam: Ha! My mum asks — has Dana ever seen so much rain?",
+      "Dana: Never! But Manchester is beautiful."
+    ],
+    "context_ru": "Дана в первый день в Манчестере созванивается с Сэмом — для него это родной город.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "kumys and kurt for a British friend",
+    "a first trip abroad",
+    "a video call from Manchester to Astana"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I have just [arrived]",
+      "from_lesson": "UIL_EL_09_01"
+    },
+    {
+      "chunk_en": "I have already [bought the tickets]",
+      "from_lesson": "UIL_EL_09_03"
+    },
+    {
+      "chunk_en": "It's [freezing] today",
+      "from_lesson": "UIL_PI_04_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect and irregular verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — been или gone: «She's gone to Manchester» — значит, её здесь нет!",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Repairs: 'been in England', 'Were you ever…', 'I never flew' (experience), wrong 3rd forms (flied, eated, rided)."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Дана в Манчестере",
+    "kk": "Дана Манчестерде"
+  }
+}
