@@ -1,0 +1,193 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_03_02",
+  "lso_module": "PI-03",
+  "lso_lesson": "PI-03-02",
+  "level": "A2",
+  "lesson_number": 87,
+  "title_en": "A Few Snacks and a Little Time",
+  "objective_ru": "Вы научитесь говорить о количестве: «a lot of ads», «a few snacks», «a little popcorn», «not much TV», «How many episodes?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "There are a lot of [ads] on [TV]",
+      "slot_values": [
+        "ads",
+        "good series",
+        "cartoons",
+        "channels",
+        "TV",
+        "this app",
+        "YouTube"
+      ],
+      "semantic_note": "a lot of — with both countable and uncountable; normal in positive sentences."
+    },
+    {
+      "chunk_en": "We've got a few [snacks]",
+      "slot_values": [
+        "snacks",
+        "friends",
+        "free evenings",
+        "tickets",
+        "biscuits"
+      ],
+      "l1_interference": {
+        "ru": "'a little snacks' — a few + plural (countable); a little + uncountable.",
+        "kk": "'Бірнеше' -> 'a little friends'. Model: a few friends (can count), a little time (can't count)."
+      }
+    },
+    {
+      "chunk_en": "There's only a little [popcorn] left",
+      "slot_values": [
+        "popcorn",
+        "time",
+        "juice",
+        "money",
+        "tea"
+      ],
+      "l1_interference": {
+        "ru": "'a few popcorn' / 'a little friends' — a little + uncountable."
+      }
+    },
+    {
+      "chunk_en": "I don't watch much [TV]",
+      "slot_values": [
+        "TV",
+        "news",
+        "sport",
+        "anime"
+      ],
+      "l1_interference": {
+        "ru": "'I watch much TV' — much is natural in negatives and questions; in positive sentences: a lot of. 'much people' -> many people."
+      }
+    },
+    {
+      "chunk_en": "How many [episodes] are there?",
+      "slot_values": [
+        "episodes",
+        "seasons",
+        "people",
+        "tickets"
+      ],
+      "l1_interference": {
+        "ru": "'How much episodes' — countable: How many."
+      }
+    },
+    {
+      "chunk_en": "How much [time] have we got?",
+      "slot_values": [
+        "time",
+        "money",
+        "popcorn",
+        "juice"
+      ],
+      "l1_interference": {
+        "ru": "'How many time' — uncountable: How much."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "countable"
+    },
+    {
+      "chunk_en": "uncountable"
+    },
+    {
+      "chunk_en": "left"
+    },
+    {
+      "chunk_en": "a season"
+    },
+    {
+      "chunk_en": "binge-watch"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "home"
+    ],
+    "fallback": {
+      "interests": "plan a movie night with the characters",
+      "home": "talk about a movie night at home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Planning a movie night or a series evening: snacks, time, how many episodes, how many people, how much TV people watch. The student talks about their real habits and plans an evening. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Let's watch the new series tonight! How many episodes are there?",
+      "Dana: Ten. But we've got a little time — I have an exam tomorrow.",
+      "Madina: OK, just a few episodes. How much popcorn have we got?",
+      "Dana: There's only a little popcorn left. But we've got a few biscuits.",
+      "Madina: Fine! I don't watch much TV, but this series is great.",
+      "Dana: There are a lot of good series this year."
+    ],
+    "context_ru": "Мадина и Дана, соседки по общежитию в Алматы, планируют вечер с новым сериалом накануне экзамена Даны.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a movie night in a student dormitory",
+    "a streaming app with Kazakh series",
+    "popcorn from a shop near the dorm"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "How much [meat] do we need?",
+      "from_lesson": "UIL_EL_08_03"
+    },
+    {
+      "chunk_en": "How many [onions] do we need?",
+      "from_lesson": "UIL_EL_08_03"
+    },
+    {
+      "chunk_en": "Not much. / Not many.",
+      "from_lesson": "UIL_EL_08_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about countable and uncountable nouns.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — правила: «You mustn't talk during the film» и «You don't have to come early» — это совсем разное!",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'a little friends', 'a few popcorn', 'much people', 'How much episodes', 'How many time'. Do not over-correct 'much' in positive sentences — suggest 'a lot of' once."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Кино и сериалы",
+    "kk": "Кино және сериалдар"
+  }
+}

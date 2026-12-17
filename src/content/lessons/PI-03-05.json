@@ -1,0 +1,165 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_03_05",
+  "lso_module": "PI-03",
+  "lso_lesson": "PI-03-05",
+  "level": "A2",
+  "lesson_number": 90,
+  "title_en": "I'd Rather Watch a Comedy",
+  "objective_ru": "Вы научитесь договариваться, что смотреть: «What do you fancy watching?», «I'd rather watch a comedy», «I don't really feel like a horror film», «OK, let's go for the comedy».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What do you fancy watching?",
+      "l1_interference": {
+        "ru": "'What do you fancy to watch?' — fancy + -ing (informal British)."
+      }
+    },
+    {
+      "chunk_en": "I'd rather watch [a comedy]",
+      "slot_values": [
+        "a comedy",
+        "something short",
+        "a documentary",
+        "the new series"
+      ],
+      "l1_interference": {
+        "ru": "'I'd rather to watch' — I'd rather + verb (no to).",
+        "kk": "'Комедия көргенім дұрыс' -> 'I'd better watch'. Model: I'd rather watch a comedy."
+      }
+    },
+    {
+      "chunk_en": "I don't really feel like [a horror film]",
+      "slot_values": [
+        "a horror film",
+        "watching anything long",
+        "going out",
+        "a sad film"
+      ],
+      "l1_interference": {
+        "ru": "'I don't feel like to watch' — feel like + -ing or a noun."
+      }
+    },
+    {
+      "chunk_en": "Shall we [watch the first episode]?",
+      "slot_values": [
+        "watch the first episode",
+        "order pizza",
+        "start at eight",
+        "watch it in English"
+      ],
+      "semantic_note": "Suggestion; recycles 'Where shall we meet?' (Elementary)."
+    },
+    {
+      "chunk_en": "OK, let's go for [the comedy]",
+      "slot_values": [
+        "the comedy",
+        "the documentary",
+        "your idea",
+        "the short one"
+      ],
+      "semantic_note": "Agreeing on a choice."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Either is fine"
+    },
+    {
+      "chunk_en": "I'm not fussed"
+    },
+    {
+      "chunk_en": "a compromise"
+    },
+    {
+      "chunk_en": "Up to you!"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "home"
+    ],
+    "fallback": {
+      "interests": "choose a film with the characters",
+      "home": "plan an evening at home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Choosing together what to watch: friends on a video call, a family evening, a date at the cinema. The student states preferences, refuses politely, suggests and agrees. Assel plays a friend with different taste. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: So, what do you fancy watching tonight?",
+      "Madina: I'd rather watch a comedy. It was a long day.",
+      "Dana: There's a new horror film…",
+      "Madina: I don't really feel like a horror film. Sorry!",
+      "Sam: Shall we watch the first episode of that Kazakh series?",
+      "Dana: OK, let's go for the series!"
+    ],
+    "context_ru": "Дана, Мадина и Сэм выбирают, что посмотреть вместе по видеосвязи.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "watching a series together on a video call",
+    "a family film evening on Saturday",
+    "a student discount at the cinema"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Why don't we [go camping]?",
+      "from_lesson": "UIL_PI_02_05"
+    },
+    {
+      "chunk_en": "That's a great idea, but [it's too cold in May]",
+      "from_lesson": "UIL_PI_02_05"
+    },
+    {
+      "chunk_en": "Where shall we meet? / Let's meet [at the cafe] at [seven]",
+      "from_lesson": "UIL_EL_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about suggestions and verb patterns (-ing / to).",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «Movie Night»: всё вместе.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Speaking lesson. Repairs: 'fancy to watch', 'I'd rather to watch', 'feel like to watch'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Кино и сериалы",
+    "kk": "Кино және сериалдар"
+  }
+}

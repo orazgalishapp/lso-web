@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_03_03",
+  "lso_module": "PI-03",
+  "lso_lesson": "PI-03-03",
+  "level": "A2",
+  "lesson_number": 88,
+  "title_en": "You Mustn't Talk During the Film",
+  "objective_ru": "Вы научитесь говорить о правилах: «You must switch off your phone», «You mustn't talk» (нельзя), и «You don't have to come early» (не обязательно).",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "You must [switch off your phone]",
+      "slot_values": [
+        "switch off your phone",
+        "be quiet",
+        "show your ticket",
+        "wear the 3D glasses"
+      ],
+      "l1_interference": {
+        "ru": "'You must to switch off' — must + verb, no to."
+      }
+    },
+    {
+      "chunk_en": "You mustn't [talk during the film]",
+      "slot_values": [
+        "talk during the film",
+        "record the film",
+        "put your feet on the seat",
+        "use your phone"
+      ],
+      "l1_interference": {
+        "ru": "mustn't = НЕЛЬЗЯ (запрещено), not «не обязан».",
+        "kk": "'Міндетті емес' -> 'mustn't'. mustn't = болмайды (тыйым), not 'міндетті емес'."
+      }
+    },
+    {
+      "chunk_en": "You don't have to [come early]",
+      "slot_values": [
+        "come early",
+        "print the ticket",
+        "watch the ads",
+        "pay for me"
+      ],
+      "l1_interference": {
+        "ru": "'You mustn't come early' (= запрещено приходить рано!) — не обязательно: You don't have to come early.",
+        "kk": "'Ерте келудің қажеті жоқ' -> 'You mustn't come early'. Model: You don't have to come early."
+      }
+    },
+    {
+      "chunk_en": "Do we have to [book seats]?",
+      "slot_values": [
+        "book seats",
+        "pay now",
+        "show our passports",
+        "be there at seven"
+      ],
+      "semantic_note": "Questions about rules: Do we have to…? ('Must we…?' is rare and formal)."
+    },
+    {
+      "chunk_en": "You needn't [bring anything]",
+      "slot_values": [
+        "bring anything",
+        "worry",
+        "pay for me",
+        "dress up"
+      ],
+      "semantic_note": "needn't = don't have to (a bit more British). Contrast again with mustn't."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a rule"
+    },
+    {
+      "chunk_en": "allowed"
+    },
+    {
+      "chunk_en": "forbidden"
+    },
+    {
+      "chunk_en": "a seat"
+    },
+    {
+      "chunk_en": "the trailers"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "work"
+    ],
+    "fallback": {
+      "interests": "talk about cinema rules",
+      "work": "talk about rules at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Explaining rules and what is not necessary: at the cinema, at a concert, in a dormitory, at work, at a family event. The student explains real rules from their life — what you must do, mustn't do and don't have to do."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Helen: Sam, it's our first time in a cinema here! Do we have to book seats?",
+      "Sam: Yes, I did it online. You don't have to print the tickets — they're on my phone.",
+      "David: Must I switch off my phone?",
+      "Sam: Yes, you must switch off your phone. And Dad — you mustn't talk during the film!",
+      "David: I never talk!",
+      "Helen: Ha! You needn't worry, Sam. I'll watch him."
+    ],
+    "context_ru": "Сэм ведёт родителей, Хелен и Дэвида, в кинотеатр в Астане на казахстанский фильм с английскими субтитрами.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a cinema in a mall in Astana",
+    "a Kazakh film with English subtitles",
+    "e-tickets on a phone"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I have to [study a lot]",
+      "from_lesson": "UIL_EL_03_05"
+    },
+    {
+      "chunk_en": "I do not have to [work on Saturdays]",
+      "from_lesson": "UIL_EL_03_05"
+    },
+    {
+      "chunk_en": "You should [be on time]",
+      "from_lesson": "UIL_EL_10_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — un-, im-, dis-: «The ending was unexpected», «I disagree».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: mustn't (forbidden) vs don't have to / needn't (not necessary). When the student says 'mustn't' about something optional, check the meaning first (R3a): 'Is it forbidden, or just not necessary?'. Repairs: 'must to', 'mustn't' for 'not necessary'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Кино и сериалы",
+    "kk": "Кино және сериалдар"
+  }
+}

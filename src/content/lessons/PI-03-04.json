@@ -1,0 +1,174 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_03_04",
+  "lso_module": "PI-03",
+  "lso_lesson": "PI-03-04",
+  "level": "A2",
+  "lesson_number": 89,
+  "title_en": "The Ending Was Unexpected",
+  "objective_ru": "Вы научитесь давать оценку фильму с приставками un-, im-, dis-: «The ending was unexpected», «He's dishonest», «I disagree».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The ending was [unexpected]",
+      "slot_values": [
+        "unexpected",
+        "unhappy",
+        "unbelievable",
+        "impossible",
+        "unclear"
+      ],
+      "l1_interference": {
+        "ru": "'non-expected' / 'not expected' — un-expected.",
+        "kk": "'Күтпеген соңы' -> 'not expected end'. Model: The ending was unexpected."
+      }
+    },
+    {
+      "chunk_en": "The main character is [dishonest]",
+      "slot_values": [
+        "dishonest",
+        "impatient",
+        "unkind",
+        "unfriendly",
+        "impolite",
+        "unlucky"
+      ],
+      "l1_interference": {
+        "ru": "'unhonest', 'unpatient' — dis-honest, im-patient, im-polite (im- before p / m)."
+      }
+    },
+    {
+      "chunk_en": "I [disagree] with you",
+      "slot_values": [
+        "disagree",
+        "agree",
+        "completely disagree",
+        "partly agree"
+      ],
+      "l1_interference": {
+        "ru": "'I am disagree' / 'I am agree' — agree is a verb: I agree, I disagree (no am)."
+      }
+    },
+    {
+      "chunk_en": "Was the story [realistic]?",
+      "slot_values": [
+        "realistic",
+        "believable",
+        "predictable",
+        "interesting"
+      ]
+    },
+    {
+      "chunk_en": "No, it was a bit [unrealistic]",
+      "slot_values": [
+        "unrealistic",
+        "unbelievable",
+        "predictable",
+        "boring"
+      ],
+      "semantic_note": "Answer to 'Was the story realistic?'."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a prefix"
+    },
+    {
+      "chunk_en": "a plot"
+    },
+    {
+      "chunk_en": "a twist"
+    },
+    {
+      "chunk_en": "a review"
+    },
+    {
+      "chunk_en": "overrated"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "argue about a film the characters watched"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Giving opinions about a film or series and disagreeing politely: the ending, the characters, how realistic it was. The student talks about a real film they saw; Assel disagrees sometimes so the student can practise. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: That sci-fi film was great! The ending was unexpected.",
+      "Erik: Unexpected? I disagree. It was a bit predictable.",
+      "Timur: But the main character — he was dishonest from the start, and nobody knew!",
+      "Erik: I knew! And the story was unrealistic. A spaceship from Baikonur to Mars in a week? Impossible!",
+      "Timur: It's a film, Erik!",
+      "Erik: OK, OK. I partly agree — the music was amazing."
+    ],
+    "context_ru": "Тимур и Ерік вышли из кино после научно-фантастического фильма и спорят о нём.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a sci-fi film with Baikonur in it",
+    "arguing about a film after the cinema",
+    "film reviews on social media"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "The [film] was [boring]",
+      "from_lesson": "UIL_PI_01_02"
+    },
+    {
+      "chunk_en": "I think [it's a good idea]",
+      "from_lesson": "UIL_PI_00_02"
+    },
+    {
+      "chunk_en": "That sounds [scary]",
+      "from_lesson": "UIL_PI_01_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — договориться, что смотреть: «I'd rather watch a comedy», «I don't really feel like a horror film».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details. Assel may disagree to make the student argue, but kindly and only about the film. Repairs: 'unhonest', 'unpatient', 'I am disagree', 'non-expected'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Кино и сериалы",
+    "kk": "Кино және сериалдар"
+  }
+}

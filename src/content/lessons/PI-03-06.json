@@ -1,0 +1,170 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_03_06",
+  "lso_module": "PI-03",
+  "lso_lesson": "PI-03-06",
+  "level": "A2",
+  "lesson_number": 91,
+  "title_en": "Movie Night",
+  "objective_ru": "Повторение блока: вы организуете вечер кино — сколько людей и еды, какие правила, что смотреть — и обсуждаете фильм после.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "How many [people] are coming?",
+      "slot_values": [
+        "people",
+        "friends",
+        "guests"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "We've only got a little [juice], but a lot of [snacks]",
+      "slot_values": [
+        "juice",
+        "time",
+        "pizza",
+        "snacks",
+        "chairs",
+        "popcorn"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "You don't have to [bring anything]",
+      "slot_values": [
+        "bring anything",
+        "come early",
+        "pay"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "I'd rather watch [something funny]",
+      "slot_values": [
+        "something funny",
+        "a Kazakh film",
+        "a documentary"
+      ],
+      "semantic_note": "Review of lesson 5."
+    },
+    {
+      "chunk_en": "The ending was [unexpected], but I [disagree] about [the music]",
+      "slot_values": [
+        "unexpected",
+        "unbelievable",
+        "disagree",
+        "agree",
+        "the music",
+        "the actors"
+      ],
+      "semantic_note": "Review of lesson 4."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a host"
+    },
+    {
+      "chunk_en": "an invitation"
+    },
+    {
+      "chunk_en": "a group chat"
+    },
+    {
+      "chunk_en": "Bring your own snacks"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "home"
+    ],
+    "fallback": {
+      "interests": "plan Madina's movie night",
+      "home": "plan a movie night at home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Organising a movie night and talking about the film after it: guests, food, rules, choosing the film, opinions. The student plays the host (or a guest); Assel plays a friend. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: I'm having a movie night on Friday! You don't have to bring anything.",
+      "Erik: How many people are coming?",
+      "Madina: Six. We've only got a little juice, but a lot of snacks.",
+      "Erik: What are we watching?",
+      "Madina: Dana wants a thriller, but I'd rather watch something funny.",
+      "Erik (after the film): The ending was unexpected!",
+      "Dana: I agree. But I disagree about the music — it was too loud."
+    ],
+    "context_ru": "Мадина устраивает вечер кино в общежитии и зовёт Дану и Еріка.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a movie night in a dorm common room",
+    "a group chat invitation",
+    "snacks from the corner shop"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "How much [time] have we got?",
+      "from_lesson": "UIL_PI_03_02"
+    },
+    {
+      "chunk_en": "You mustn't [talk during the film]",
+      "from_lesson": "UIL_PI_03_03"
+    },
+    {
+      "chunk_en": "What do you fancy watching?",
+      "from_lesson": "UIL_PI_03_05"
+    },
+    {
+      "chunk_en": "I'm [bored]",
+      "from_lesson": "UIL_PI_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Кино и сериалы» закончен! Дальше — «Наша планета: Арал и Балхаш»: сравнения, too и enough.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Кино и сериалы",
+    "kk": "Кино және сериалдар"
+  }
+}

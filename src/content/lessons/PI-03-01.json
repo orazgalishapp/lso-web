@@ -1,0 +1,189 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_03_01",
+  "lso_module": "PI-03",
+  "lso_lesson": "PI-03-01",
+  "level": "A2",
+  "lesson_number": 86,
+  "title_en": "What Kind of Films Do You Watch?",
+  "objective_ru": "Вы научитесь говорить о фильмах и сериалах: «I usually watch comedies», «It's a film about two friends», «It's set in Almaty».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "What kind of [films] do you watch?",
+      "slot_values": [
+        "films",
+        "series",
+        "TV shows",
+        "cartoons",
+        "videos"
+      ],
+      "l1_interference": {
+        "ru": "'What films kind' / 'Which kind of films you watch?' — What kind of films do you watch?",
+        "kk": "'Қандай фильм көресің?' -> 'What film you watch?'. Model: What kind of films do you watch?"
+      }
+    },
+    {
+      "chunk_en": "I usually watch [comedies]",
+      "slot_values": [
+        "comedies",
+        "thrillers",
+        "documentaries",
+        "cartoons",
+        "romantic films",
+        "sci-fi films",
+        "horror films",
+        "historical films"
+      ],
+      "l1_interference": {
+        "ru": "'I watch comedy' — genres in general: plural (comedies, thrillers)."
+      }
+    },
+    {
+      "chunk_en": "It's a film about [two friends]",
+      "slot_values": [
+        "two friends",
+        "a family in Almaty",
+        "a football team",
+        "life in space",
+        "a young doctor"
+      ],
+      "l1_interference": {
+        "ru": "'It's a film which about' / 'It's about of' — It's a film about…"
+      }
+    },
+    {
+      "chunk_en": "It's set in [Almaty]",
+      "slot_values": [
+        "Almaty",
+        "the future",
+        "a small village",
+        "London",
+        "the 1990s"
+      ],
+      "l1_interference": {
+        "ru": "'The action happens in Almaty' (действие происходит) — natural: It's set in Almaty."
+      }
+    },
+    {
+      "chunk_en": "Who's in it?",
+      "semantic_note": "= Which actors play in it? Answer: 'A young actor from Almaty is in it' / 'I don't know the actors'."
+    },
+    {
+      "chunk_en": "[A young actor from Shymkent] is in it",
+      "slot_values": [
+        "A young actor from Shymkent",
+        "My favourite actress",
+        "Nobody famous"
+      ],
+      "l1_interference": {
+        "ru": "'In it plays a young actor' — word order: A young actor is in it."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a genre"
+    },
+    {
+      "chunk_en": "a series / a season / an episode"
+    },
+    {
+      "chunk_en": "the main character"
+    },
+    {
+      "chunk_en": "subtitles"
+    },
+    {
+      "chunk_en": "a streaming app"
+    },
+    {
+      "chunk_en": "dubbed"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests"
+    ],
+    "fallback": {
+      "interests": "talk about the films and series the characters like"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about films and series you really watch: genres, what a film is about, where it's set, who's in it. The student talks about a real film or series they like (they tell the plot — Assel does not). Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: What kind of films do you watch, Dana?",
+      "Dana: I usually watch comedies. And Kazakh series — there are some great new ones.",
+      "Sam: What's your favourite one about?",
+      "Dana: It's a series about a family in Almaty. It's set in the 1990s.",
+      "Sam: Who's in it?",
+      "Dana: A young actor from Shymkent is in it. He's really funny. Why don't we watch it with subtitles?"
+    ],
+    "context_ru": "Дана и Сэм (британец, второй год в Астане) обсуждают, какие фильмы и сериалы они смотрят; Дана советует Сэму казахстанский сериал.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "new Kazakh-language series",
+    "watching with English subtitles",
+    "a cinema in a mall in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I can't stand [horror films]",
+      "from_lesson": "UIL_PI_00_03"
+    },
+    {
+      "chunk_en": "What do you think of [board games]?",
+      "from_lesson": "UIL_PI_00_03"
+    },
+    {
+      "chunk_en": "She watches [TV]",
+      "from_lesson": "UIL_EL_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present simple and word order in questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — сколько: a few, a little, much, many, a lot of.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details. Repairs: 'What films kind', 'I watch comedy', 'a film which about', 'In it plays…'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Кино и сериалы",
+    "kk": "Кино және сериалдар"
+  }
+}
