@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_09_06",
+  "lso_module": "PI-09",
+  "lso_lesson": "PI-09-06",
+  "level": "A2",
+  "lesson_number": 129,
+  "title_en": "The Best Invention Ever",
+  "objective_ru": "Повторение блока: какое изобретение самое важное — из чего сделано, для чего используется, кем и когда придумано (если знаете), и что бы вы изобрели сами.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "In my opinion, the best invention is [the phone]",
+      "slot_values": [
+        "the phone",
+        "the internet",
+        "the fridge",
+        "the washing machine",
+        "the bike"
+      ],
+      "semantic_note": "Review of block 4 opinions."
+    },
+    {
+      "chunk_en": "It's used by [millions of people] every day",
+      "slot_values": [
+        "millions of people",
+        "everyone in my family",
+        "doctors",
+        "students"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "It was invented [a long time ago]",
+      "slot_values": [
+        "a long time ago",
+        "in the last century",
+        "quite recently"
+      ],
+      "semantic_note": "Review of lesson 2 — no exact dates unless sure."
+    },
+    {
+      "chunk_en": "It has been [improved] a lot",
+      "slot_values": [
+        "improved",
+        "changed",
+        "made smaller"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "If I could invent anything, I'd invent [a robot that cooks]",
+      "slot_values": [
+        "a robot that cooks",
+        "a car that flies",
+        "a phone that never dies",
+        "a pen that writes in English"
+      ],
+      "semantic_note": "Review of block 7 (second conditional)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an invention"
+    },
+    {
+      "chunk_en": "an inventor"
+    },
+    {
+      "chunk_en": "life-changing"
+    },
+    {
+      "chunk_en": "useful / useless"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "home"
+    ],
+    "fallback": {
+      "interests": "the friends' debate about inventions",
+      "home": "the most useful thing in the student's home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A friendly debate: which invention is the most important? Each person describes one (what it's made of, what it's used for, how it has changed) and says what they would invent. The student defends their choice; Assel plays a friend with a different opinion. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: OK, team — the best invention ever. Madina?",
+      "Madina: In my opinion, the best invention is the fridge. It's used by millions of people every day!",
+      "Timur: The internet. It was invented a long time ago, but it has been improved a lot.",
+      "Erik: The bike. It's made of metal and rubber — and it never needs a charger!",
+      "Sam: If I could invent anything, I'd invent a phone that never dies.",
+      "Timur: Then it would be designed by my team!"
+    ],
+    "context_ru": "Друзья у костра спорят, какое изобретение самое важное.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a campfire debate in the mountains",
+    "the internet in a village",
+    "a bike in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It's used for [charging phones]",
+      "from_lesson": "UIL_PI_09_01"
+    },
+    {
+      "chunk_en": "[The app] was designed by [Timur's team]",
+      "from_lesson": "UIL_PI_09_02"
+    },
+    {
+      "chunk_en": "It hasn't been [fixed] yet",
+      "from_lesson": "UIL_PI_09_03"
+    },
+    {
+      "chunk_en": "It depends on [the battery]",
+      "from_lesson": "UIL_PI_09_04"
+    },
+    {
+      "chunk_en": "In my opinion, [we should recycle more]",
+      "from_lesson": "UIL_PI_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Изобретения и гаджеты» закончен! Дальше — два итоговых повторения уровня Pre-Intermediate.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Изобретения и гаджеты",
+    "kk": "Өнертабыстар мен гаджеттер"
+  }
+}

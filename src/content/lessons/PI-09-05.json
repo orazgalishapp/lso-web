@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_09_05",
+  "lso_module": "PI-09",
+  "lso_lesson": "PI-09-05",
+  "level": "A2",
+  "lesson_number": 128,
+  "title_en": "There's a Problem with My Laptop",
+  "objective_ru": "Вы научитесь вежливо жаловаться в сервисе или магазине: «There's a problem with my laptop», «It keeps switching off», «Can you fix it?», «It's still under warranty».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "There's a problem with [my laptop]",
+      "slot_values": [
+        "my laptop",
+        "my phone",
+        "the screen",
+        "my order"
+      ],
+      "l1_interference": {
+        "ru": "'I have a problem in my laptop' — a problem WITH.",
+        "kk": "'Ноутбугымда ақау бар' -> 'problem in'. Model: There's a problem with…"
+      }
+    },
+    {
+      "chunk_en": "It keeps [switching off]",
+      "slot_values": [
+        "switching off",
+        "freezing",
+        "crashing",
+        "making a noise"
+      ],
+      "l1_interference": {
+        "ru": "'It keeps to switch off' — keep + -ing = again and again."
+      }
+    },
+    {
+      "chunk_en": "I bought it [two weeks ago]",
+      "slot_values": [
+        "two weeks ago",
+        "last month",
+        "in May"
+      ]
+    },
+    {
+      "chunk_en": "It's still under warranty",
+      "semantic_note": "Useful fixed phrase; 'guarantee' is also understood."
+    },
+    {
+      "chunk_en": "Can you [fix it] or [give me a new one]?",
+      "slot_values": [
+        "fix it",
+        "repair it",
+        "check it",
+        "give me a new one",
+        "give me a refund",
+        "replace it"
+      ]
+    },
+    {
+      "chunk_en": "How long will it take?",
+      "l1_interference": {
+        "ru": "'How much time it will take?' — How long will it take?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a service centre"
+    },
+    {
+      "chunk_en": "a refund"
+    },
+    {
+      "chunk_en": "a repair"
+    },
+    {
+      "chunk_en": "the screen is cracked"
+    },
+    {
+      "chunk_en": "I'm afraid…"
+    },
+    {
+      "chunk_en": "a receipt"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "work"
+    ],
+    "fallback": {
+      "habits": "Madina's laptop problem",
+      "work": "a problem with a device at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A polite complaint at a service centre or shop: explain the problem, when you bought it, ask for a repair, a new one or a refund, ask how long it will take. Assel plays the staff; then the student can play the staff. Stay polite even if the staff says no. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Hello. There's a problem with my laptop. It keeps switching off.",
+      "Staff: I see. When did you buy it?",
+      "Madina: I bought it two weeks ago. It's still under warranty — here's the receipt.",
+      "Staff: OK. We need to check it first.",
+      "Madina: Can you fix it or give me a new one?",
+      "Staff: If it can't be fixed, you'll get a new one.",
+      "Madina: How long will it take?",
+      "Staff: About three days."
+    ],
+    "context_ru": "У Мадины ноутбук выключается сам по себе прямо перед экзаменом — она идёт в сервисный центр.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a service centre in Almaty",
+    "a laptop before an exam",
+    "a warranty and a receipt"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd like to return [these shoes]",
+      "from_lesson": "UIL_PI_07_02"
+    },
+    {
+      "chunk_en": "[It] doesn't fit",
+      "from_lesson": "UIL_PI_07_02"
+    },
+    {
+      "chunk_en": "Here's the receipt",
+      "from_lesson": "UIL_PI_07_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite requests.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «The Best Invention Ever»: спор о лучших изобретениях.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. Speaking lesson: polite complaint. The student must stay polite and clear; Assel's staff can say 'I'm afraid we can't…' once so the student practises a polite second request. Repairs: 'problem in', 'keeps to switch off', 'How much time it will take?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Изобретения и гаджеты",
+    "kk": "Өнертабыстар мен гаджеттер"
+  }
+}

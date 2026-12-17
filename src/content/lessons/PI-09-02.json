@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_09_02",
+  "lso_module": "PI-09",
+  "lso_lesson": "PI-09-02",
+  "level": "A2",
+  "lesson_number": 125,
+  "title_en": "It Was Designed by Timur's Team",
+  "objective_ru": "Вы научитесь говорить, кем и когда что-то было сделано (пассив в прошлом): «It was designed by Timur's team», «It was built in the 1970s», «Who was it invented by?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The app] was designed by [Timur's team]",
+      "slot_values": [
+        "The app",
+        "This building",
+        "The logo",
+        "Timur's team",
+        "a student",
+        "a famous architect"
+      ],
+      "l1_interference": {
+        "ru": "'was design by' / 'was designed from' — was + 3rd form + BY.",
+        "kk": "'Тимурдың командасы жасаған' -> 'was designed from Timur's team'. Model: was designed by…"
+      }
+    },
+    {
+      "chunk_en": "[Our school] was built in [the 1970s]",
+      "slot_values": [
+        "Our school",
+        "This bridge",
+        "My grandparents' house",
+        "the 1970s",
+        "2010",
+        "the last century"
+      ]
+    },
+    {
+      "chunk_en": "When was it [made]?",
+      "slot_values": [
+        "made",
+        "built",
+        "invented",
+        "painted"
+      ],
+      "l1_interference": {
+        "ru": "'When it was made?' — When was it made?"
+      }
+    },
+    {
+      "chunk_en": "Who was it [invented] by?",
+      "slot_values": [
+        "invented",
+        "written",
+        "designed",
+        "built"
+      ],
+      "l1_interference": {
+        "ru": "'By whom it was invented?' — Who was it invented by? (by at the end)."
+      }
+    },
+    {
+      "chunk_en": "It wasn't [made] here",
+      "slot_values": [
+        "made",
+        "built",
+        "designed"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "design"
+    },
+    {
+      "chunk_en": "invent"
+    },
+    {
+      "chunk_en": "build — built"
+    },
+    {
+      "chunk_en": "an architect"
+    },
+    {
+      "chunk_en": "a century"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "work"
+    ],
+    "fallback": {
+      "city": "buildings in the student's city",
+      "work": "Timur's team and their app"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Who made what and when: the student's city (a building, a bridge, a school), things at home, Timur's tourist app. If the student asks about real inventions, Assel answers only what she is sure of — or asks the student. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana (video call): Timur, our company has got a new app for tourists!",
+      "Timur: I know — it was designed by my team.",
+      "Dana: Really? When was it made?",
+      "Timur: Last spring. And the logo was drawn by Sam!",
+      "Dana: Erik says the map in the app wasn't made here.",
+      "Timur: It was — it was made by Erik himself, in the Altai!"
+    ],
+    "context_ru": "Компания Даны запустила приложение для туристов — Тимур признаётся, что его сделала его команда.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a tourist app for the Altai",
+    "an old school built in the 1970s",
+    "a bridge in the student's city"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Who's in it?",
+      "from_lesson": "UIL_PI_03_01"
+    },
+    {
+      "chunk_en": "I went there [last year]",
+      "from_lesson": "UIL_PI_06_04"
+    },
+    {
+      "chunk_en": "He said (that) he was [tired]",
+      "from_lesson": "UIL_PI_08_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple and questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It has been downloaded…», «It will be launched…»: пассив в других временах.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. New grammar: past simple passive (was/were + 3rd form + by). Repairs: 'was design', 'designed from', 'When it was made?', 'By whom…' (correct but formal — show 'Who … by?')."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Изобретения и гаджеты",
+    "kk": "Өнертабыстар мен гаджеттер"
+  }
+}

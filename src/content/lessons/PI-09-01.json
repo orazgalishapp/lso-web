@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_09_01",
+  "lso_module": "PI-09",
+  "lso_lesson": "PI-09-01",
+  "level": "A2",
+  "lesson_number": 124,
+  "title_en": "What's It Made Of?",
+  "objective_ru": "Вы научитесь описывать вещи и материалы (пассив в настоящем): «It's made of plastic», «It's made in Kazakhstan», «What's it used for?», «It's used for charging phones».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It's made of [plastic]",
+      "slot_values": [
+        "plastic",
+        "metal",
+        "glass",
+        "wood",
+        "leather",
+        "wool",
+        "felt"
+      ],
+      "l1_interference": {
+        "ru": "'It's made from plastic' is possible when the material changes; for what you can see: made OF.",
+        "kk": "'Пластиктен жасалған' -> 'It's made from/by plastic'. Model: It's made of plastic."
+      }
+    },
+    {
+      "chunk_en": "It's made in [Kazakhstan]",
+      "slot_values": [
+        "Kazakhstan",
+        "China",
+        "Korea",
+        "Germany"
+      ],
+      "l1_interference": {
+        "ru": "'It made in China' / 'It's make in China' — is + made (3rd form)."
+      }
+    },
+    {
+      "chunk_en": "What's it used for?",
+      "l1_interference": {
+        "ru": "'For what it is used?' — What's it used for? (preposition at the end)."
+      }
+    },
+    {
+      "chunk_en": "It's used for [charging phones]",
+      "slot_values": [
+        "charging phones",
+        "keeping food cold",
+        "cleaning the floor",
+        "making coffee"
+      ],
+      "semantic_note": "used for + -ing."
+    },
+    {
+      "chunk_en": "It's [waterproof] and [light]",
+      "slot_values": [
+        "waterproof",
+        "light",
+        "heavy",
+        "strong",
+        "fragile",
+        "wireless"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a gadget"
+    },
+    {
+      "chunk_en": "a device"
+    },
+    {
+      "chunk_en": "a material"
+    },
+    {
+      "chunk_en": "cotton"
+    },
+    {
+      "chunk_en": "rubber"
+    },
+    {
+      "chunk_en": "a power bank"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "home"
+    ],
+    "fallback": {
+      "interests": "describe Timur's gadgets",
+      "home": "describe things in the student's home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing objects: what they are made of, where they are made, what they are used for. A guessing game: the student describes a thing, Assel guesses (and the other way round). Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: What's this? It looks like a small brick.",
+      "Timur: It's a power bank. It's made of metal and plastic.",
+      "Sam: What's it used for?",
+      "Timur: It's used for charging phones in the mountains. It's waterproof and light!",
+      "Sam: And this hat? It's made of felt, right?",
+      "Timur: Yes — a real Kazakh hat. It's made in Kazakhstan, by Erik's aunt!"
+    ],
+    "context_ru": "Сэм и Тимур собирают рюкзак для похода — Сэм спрашивает про гаджеты и вещи.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a felt hat (kalpak)",
+    "a power bank for hiking",
+    "things made in Kazakhstan"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "How much did it cost?",
+      "from_lesson": "UIL_PI_07_01"
+    },
+    {
+      "chunk_en": "Have you got [it] in [a smaller size]?",
+      "from_lesson": "UIL_PI_07_02"
+    },
+    {
+      "chunk_en": "[The Aral Sea] isn't as [big] as it was",
+      "from_lesson": "UIL_PI_04_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives and the verb be.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It was designed by Timur's team»: пассив в прошлом.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. New grammar: present simple passive (is/are + 3rd form). Repairs: 'made from' for visible material, 'It made in', 'It's make', 'For what it is used?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Изобретения и гаджеты",
+    "kk": "Өнертабыстар мен гаджеттер"
+  }
+}
