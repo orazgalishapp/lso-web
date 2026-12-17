@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_00_01",
+  "lso_module": "IN-00",
+  "lso_lesson": "IN-00-01",
+  "level": "B1",
+  "lesson_number": 132,
+  "title_en": "How Was Your Summer?",
+  "objective_ru": "Вы научитесь подробно рассказывать о каникулах: «We hired a kayak», «The highlight was…», «I didn't get up to much», «Did you do anything exciting?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Did you do anything [exciting] over the summer?",
+      "slot_values": [
+        "exciting",
+        "interesting",
+        "different",
+        "fun"
+      ],
+      "l1_interference": {
+        "ru": "'Did you do something interesting?' is OK; 'over the summer' = за лето (not 'for the summer')."
+      }
+    },
+    {
+      "chunk_en": "We hired [a kayak] and went [round the lake]",
+      "slot_values": [
+        "a kayak",
+        "bikes",
+        "a car",
+        "a boat",
+        "round the lake",
+        "along the coast",
+        "up into the mountains"
+      ],
+      "l1_interference": {
+        "ru": "'We rented a kayak' is also fine (US); 'took in rent' — no: hire / rent.",
+        "kk": "'Байдарканы жалға алдық' -> 'took kayak in rent'. Model: We hired a kayak."
+      }
+    },
+    {
+      "chunk_en": "The highlight was [watching the sunrise from the top]",
+      "slot_values": [
+        "watching the sunrise from the top",
+        "swimming in Lake Kaindy",
+        "the concert",
+        "meeting Ellie again"
+      ],
+      "semantic_note": "the highlight = the best moment."
+    },
+    {
+      "chunk_en": "To be honest, I didn't get up to much",
+      "semantic_note": "Natural answer when the summer was quiet.",
+      "l1_interference": {
+        "ru": "'I didn't do nothing' — double negative: I didn't do much / anything."
+      }
+    },
+    {
+      "chunk_en": "It wasn't as [relaxing] as I'd expected",
+      "slot_values": [
+        "relaxing",
+        "expensive",
+        "hot",
+        "crowded"
+      ],
+      "semantic_note": "Past perfect from Pre-Intermediate: as I'd expected."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "sunbathe"
+    },
+    {
+      "chunk_en": "abseiling"
+    },
+    {
+      "chunk_en": "a water park"
+    },
+    {
+      "chunk_en": "a theme park"
+    },
+    {
+      "chunk_en": "go sightseeing"
+    },
+    {
+      "chunk_en": "a day trip"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "interests"
+    ],
+    "fallback": {
+      "weekend": "Dana's summer with Erik's tourists",
+      "interests": "the student's best holiday ever"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Back after the summer: friends compare holidays — where they went, what they did, the highlight, what went wrong. The student tells about their real summer (or a holiday they remember) in detail; Assel asks follow-up questions and wants details."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Dana! You're back! Did you do anything exciting over the summer?",
+      "Dana: I worked with Erik's tourists in the Altai. We hired kayaks and went round the lake every morning.",
+      "Madina: Sounds amazing. What was the highlight?",
+      "Dana: The highlight was watching the sunrise from the top of a mountain with a group from Germany.",
+      "Dana: And you?",
+      "Madina: To be honest, I didn't get up to much — night shifts at the hospital. It wasn't as relaxing as I'd expected!"
+    ],
+    "context_ru": "Новый учебный год. Дана вернулась из Алтая, где всё лето работала у Еріка; Мадина — после стажировки в больнице.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "kayaks on a mountain lake in the Altai",
+    "Lake Kaindy",
+    "summer night shifts at a hospital"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Where did you go [last weekend]?",
+      "from_lesson": "UIL_PI_01_03"
+    },
+    {
+      "chunk_en": "How was [the trip]?",
+      "from_lesson": "UIL_PI_01_03"
+    },
+    {
+      "chunk_en": "Have you ever been to [England]?",
+      "from_lesson": "UIL_PI_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past simple and past perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I usually… but this month I'm…» и глаголы, которые не бывают в -ing.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. First lesson of the level: find out what the student remembers. Ask open questions and wait for longer answers. Repairs: 'for the summer', 'took in rent', 'I didn't do nothing', 'as I expected' (accept; show 'as I'd expected' once)."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Новая глава",
+    "kk": "Жаңа тарау"
+  }
+}

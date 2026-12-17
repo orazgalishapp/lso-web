@@ -3242,7 +3242,7 @@ export interface components {
             /** @example EL-02-04 */
             id: string;
             /** @enum {string} */
-            course: "elementary" | "pre-intermediate";
+            course: "elementary" | "pre-intermediate" | "intermediate";
             /** @enum {string} */
             level: "A1" | "A2" | "B1" | "B2" | "C1";
             /** @example EL-02 */
@@ -3524,13 +3524,13 @@ export interface components {
             };
             course: {
                 /** @enum {string} */
-                id: "elementary" | "pre-intermediate";
+                id: "elementary" | "pre-intermediate" | "intermediate";
                 /** @description The student picked it (otherwise picked by level and progress). */
                 chosen: boolean;
             };
             courses: {
                 /** @enum {string} */
-                id: "elementary" | "pre-intermediate";
+                id: "elementary" | "pre-intermediate" | "intermediate";
                 title: components["schemas"]["CourseText"];
                 total: number;
                 doneCount: number;
@@ -5616,7 +5616,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @enum {string|null} */
-                    course: "elementary" | "pre-intermediate" | null;
+                    course: "elementary" | "pre-intermediate" | "intermediate" | null;
                 };
             };
         };

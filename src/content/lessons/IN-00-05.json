@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_00_05",
+  "lso_module": "IN-00",
+  "lso_lesson": "IN-00-05",
+  "level": "B1",
+  "lesson_number": 136,
+  "title_en": "I'll Help You Move!",
+  "objective_ru": "Вы научитесь различать will и going to: план («I'm going to move next month»), решение и предложение прямо сейчас («I'll help you!»), мнение о будущем («I think it'll be fine»).",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm going to [move] [next month]",
+      "slot_values": [
+        "move",
+        "start a new course",
+        "look for a flat",
+        "next month",
+        "after the wedding",
+        "in spring"
+      ],
+      "semantic_note": "A plan you decided before speaking.",
+      "l1_interference": {
+        "ru": "'I will move next month' (as a decided plan) — going to.",
+        "kk": "'Келесі айда көшемін' (шешілген жоспар) -> 'I will move'. Model: I'm going to move."
+      }
+    },
+    {
+      "chunk_en": "I'll [help you carry the boxes]!",
+      "slot_values": [
+        "help you carry the boxes",
+        "bring some food",
+        "call you later",
+        "get it"
+      ],
+      "semantic_note": "A decision or offer at the moment of speaking.",
+      "l1_interference": {
+        "ru": "'I'm going to help you!' as a sudden offer — I'll help you."
+      }
+    },
+    {
+      "chunk_en": "Shall I [bring anything]?",
+      "slot_values": [
+        "bring anything",
+        "call a taxi",
+        "book a table"
+      ],
+      "semantic_note": "Offer as a question."
+    },
+    {
+      "chunk_en": "I think it'll [be fine]",
+      "slot_values": [
+        "be fine",
+        "rain",
+        "take all day",
+        "be a great party"
+      ],
+      "l1_interference": {
+        "ru": "'I think it will to be' — will + verb."
+      }
+    },
+    {
+      "chunk_en": "What are you going to do after [graduation]?",
+      "slot_values": [
+        "graduation",
+        "the wedding",
+        "your exams",
+        "the summer"
+      ]
+    },
+    {
+      "chunk_en": "I haven't decided yet, but I'll probably [do a master's]",
+      "slot_values": [
+        "do a master's",
+        "stay in Almaty",
+        "work abroad",
+        "take a gap year"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a removal van"
+    },
+    {
+      "chunk_en": "pack"
+    },
+    {
+      "chunk_en": "unpack"
+    },
+    {
+      "chunk_en": "a gap year"
+    },
+    {
+      "chunk_en": "graduation"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "family"
+    ],
+    "fallback": {
+      "work": "Dana's plans after graduation",
+      "family": "helping a family member move"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Plans and offers: someone is moving, a party is coming, a friend has a problem. The student offers help (I'll…), talks about their real plans (going to…) and opinions about the future (I think it'll…). Assel creates sudden small problems so the student must make instant decisions."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Timur, I'm going to move out of the dormitory next month.",
+      "Timur: Really? I'll help you carry the boxes!",
+      "Dana: Thanks! Shall I bring anything to your place for the weekend?",
+      "Timur: Just food. And what are you going to do after graduation?",
+      "Dana: I haven't decided yet, but I'll probably do a master's.",
+      "Timur (the phone rings): Oh, it's Mum — I'll call her back. I think it'll be a busy year!"
+    ],
+    "context_ru": "Дана решила съехать из общежития; Тимур предлагает помощь, а они обсуждают её планы после диплома.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "moving out of a student dormitory",
+    "a master's degree after graduation",
+    "a busy autumn in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'll probably [stay at home]",
+      "from_lesson": "UIL_PI_05_03"
+    },
+    {
+      "chunk_en": "Look at the sky — it's going to [rain]",
+      "from_lesson": "UIL_PI_05_03"
+    },
+    {
+      "chunk_en": "If I get [the job], I'll [buy a car]",
+      "from_lesson": "UIL_PI_05_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about future forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «My Year Ahead»: рассказать о себе и своих планах на год.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Both forms are often possible; correct only when the meaning is clearly wrong (a decided plan with will, an instant offer with going to). Repairs: 'I will move' as a plan, 'I'm going to help!' as an offer, 'will to be'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Новая глава",
+    "kk": "Жаңа тарау"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_00_02",
+  "lso_module": "IN-00",
+  "lso_lesson": "IN-00-02",
+  "level": "B1",
+  "lesson_number": 133,
+  "title_en": "What Are You Up To These Days?",
+  "objective_ru": "Вы научитесь различать постоянное и временное и правильно употреблять «глаголы состояния»: «I usually…, but this month I'm…», «I think…» ↔ «I'm thinking about…», «It tastes amazing».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+      "slot_values": [
+        "work from home",
+        "get up at seven",
+        "take the bus",
+        "working in the office",
+        "getting up at five",
+        "cycling to work"
+      ],
+      "l1_interference": {
+        "ru": "'This month I work in the office' — temporary situation: I'm working.",
+        "kk": "'Осы айда кеңседе жұмыс істеймін' -> 'this month I work'. Model: this month I'm working."
+      }
+    },
+    {
+      "chunk_en": "What are you up to these days?",
+      "semantic_note": "Friendly question: what are you doing in your life now?"
+    },
+    {
+      "chunk_en": "I think [it's a great idea]",
+      "slot_values": [
+        "it's a great idea",
+        "she's right",
+        "it's too expensive"
+      ],
+      "l1_interference": {
+        "ru": "'I'm thinking it's a good idea' — opinion: I think (state verb)."
+      }
+    },
+    {
+      "chunk_en": "I'm thinking about [doing a master's]",
+      "slot_values": [
+        "doing a master's",
+        "moving to Almaty",
+        "changing my job",
+        "learning to drive"
+      ],
+      "semantic_note": "think about = consider (dynamic, -ing is fine)."
+    },
+    {
+      "chunk_en": "I don't [know] [anyone] here yet",
+      "slot_values": [
+        "know",
+        "remember",
+        "understand",
+        "anyone",
+        "the city",
+        "the rules"
+      ],
+      "l1_interference": {
+        "ru": "'I'm not knowing anyone' — know / remember / understand / want / like: no -ing."
+      }
+    },
+    {
+      "chunk_en": "This [soup] tastes [amazing]",
+      "slot_values": [
+        "soup",
+        "coffee",
+        "baursak",
+        "amazing",
+        "a bit salty",
+        "like home"
+      ],
+      "l1_interference": {
+        "ru": "'It's tasting amazing' / 'It tastes amazingly' — tastes + adjective."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "state verbs"
+    },
+    {
+      "chunk_en": "these days"
+    },
+    {
+      "chunk_en": "at the moment"
+    },
+    {
+      "chunk_en": "for now"
+    },
+    {
+      "chunk_en": "belong"
+    },
+    {
+      "chunk_en": "seem"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "routine",
+      "city"
+    ],
+    "fallback": {
+      "work": "Timur's new life in Almaty",
+      "routine": "Timur's usual week and this month",
+      "city": "a new city"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Catching up: what is usual and what is different these days (a new job, a move, exams, a project). The student talks about their real routine and what is temporary now; Assel asks about plans they are thinking about."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: Timur! What are you up to these days?",
+      "Timur: I've just moved to Almaty. I usually work from home, but this month I'm working in the office every day.",
+      "Sam: How's the new flat?",
+      "Timur: Small, but I like it. I don't know anyone in the building yet.",
+      "Sam: And the wedding?",
+      "Timur: I think we'll have it in spring. I'm thinking about inviting the whole office!",
+      "Sam (eating): This soup tastes amazing, by the way."
+    ],
+    "context_ru": "Тимур переехал из Астаны в Алматы; Сэм приходит к нему в гости в новую квартиру.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "moving from Astana to Almaty",
+    "a new flat in a big building",
+    "a wedding in spring"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I usually [work in the office]",
+      "from_lesson": "UIL_PI_00_01"
+    },
+    {
+      "chunk_en": "I don't mind [cooking]",
+      "from_lesson": "UIL_PI_00_03"
+    },
+    {
+      "chunk_en": "I enjoy [shopping online]",
+      "from_lesson": "UIL_PI_07_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present tenses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — характер и чувства: anxious, flexible, unfair, shocking ↔ shocked.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Two contrasts: routine vs temporary, and state verbs (know, like, want, believe, belong, seem, taste) vs the same verbs with a dynamic meaning (think about, have a shower, taste the soup). Don't list rules; correct in context. Repairs: 'this month I work', 'I'm knowing', 'I'm thinking it's good', 'tastes amazingly'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Новая глава",
+    "kk": "Жаңа тарау"
+  }
+}

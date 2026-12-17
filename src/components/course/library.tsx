@@ -21,6 +21,13 @@ import { errorText } from "@/lib/api/messages";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+/** Short level names for the topic chips. */
+const LEVEL_NAMES: Record<string, string> = {
+  elementary: "Elementary",
+  "pre-intermediate": "Pre-Intermediate",
+  intermediate: "Intermediate",
+};
+
 const T = {
   ru: {
     back: "Мои уроки",
@@ -150,7 +157,7 @@ export function CourseLibrary({ lang }: { lang: Locale }) {
                 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-muted-foreground"
               >
                 <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-brand-dark">
-                  {ls[0].course === "pre-intermediate" ? "Pre-Intermediate" : "Elementary"} · {ls[0].level}
+                  {LEVEL_NAMES[ls[0].course] ?? "Elementary"} · {ls[0].level}
                 </span>
                 {/^\d+$/.test(m.slice(-2)) && <>{t.topic} {Number(m.slice(-2))} ·{" "}</>}
                 <span className="text-foreground">

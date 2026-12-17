@@ -1,0 +1,174 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_00_06",
+  "lso_module": "IN-00",
+  "lso_lesson": "IN-00-06",
+  "level": "B1",
+  "lesson_number": 137,
+  "title_en": "My Year Ahead",
+  "objective_ru": "Повторение блока: вы рассказываете о себе — каким было лето, что вы делаете сейчас, какой вы человек и какие у вас планы на год.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The highlight of my summer was [the trip to the mountains]",
+      "slot_values": [
+        "the trip to the mountains",
+        "my sister's wedding",
+        "a new job"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "These days I'm [studying for exams]",
+      "slot_values": [
+        "studying for exams",
+        "working a lot",
+        "learning to cook",
+        "looking for a flat"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "I'd say I'm [determined] but a bit [impatient]",
+      "slot_values": [
+        "determined",
+        "outgoing",
+        "organised",
+        "impatient",
+        "shy",
+        "stubborn"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "This year I'm going to [take an English exam]",
+      "slot_values": [
+        "take an English exam",
+        "save for a car",
+        "move to a new flat",
+        "find a better job"
+      ],
+      "semantic_note": "Review of lesson 5."
+    },
+    {
+      "chunk_en": "I think it'll be [a busy] year",
+      "slot_values": [
+        "a busy",
+        "an exciting",
+        "a hard but good",
+        "a lucky"
+      ],
+      "semantic_note": "Review of lesson 5."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "goals"
+    },
+    {
+      "chunk_en": "resolutions"
+    },
+    {
+      "chunk_en": "a fresh start"
+    },
+    {
+      "chunk_en": "challenges"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests",
+      "family"
+    ],
+    "fallback": {
+      "work": "Dana's year ahead",
+      "interests": "the student's goals for the year",
+      "family": "family plans this year"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A first-week 'get to know you' talk, like at the start of a new course: the student talks about their summer, their life now, their character and their plans for the year (6–10 sentences). Assel listens (R10), asks two follow-up questions, then reviews at most 4 errors."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (podcast, new season): Dana, introduce yourself to our new listeners!",
+      "Dana: Hi! The highlight of my summer was a sunrise on a mountain in the Altai.",
+      "Dana: These days I'm working at a tour company and studying for my final exams.",
+      "Dana: I'd say I'm determined but a bit impatient — ask my brother!",
+      "Dana: This year I'm going to finish university and apply for a master's. I think it'll be a busy year — but a good one."
+    ],
+    "context_ru": "Новый сезон подкаста Алии: Дана рассказывает о себе новым слушателям.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a new podcast season",
+    "final exams at university",
+    "plans for a master's degree"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We hired [a kayak] and went [round the lake]",
+      "from_lesson": "UIL_IN_00_01"
+    },
+    {
+      "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+      "from_lesson": "UIL_IN_00_02"
+    },
+    {
+      "chunk_en": "The news was [shocking] — I was really [shocked]",
+      "from_lesson": "UIL_IN_00_03"
+    },
+    {
+      "chunk_en": "I go to [work] by [bus]",
+      "from_lesson": "UIL_IN_00_04"
+    },
+    {
+      "chunk_en": "I'll [help you carry the boxes]!",
+      "from_lesson": "UIL_IN_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Новая глава» закончен! Дальше — «Три поколения»: used to и как жили раньше.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Новая глава",
+    "kk": "Жаңа тарау"
+  }
+}

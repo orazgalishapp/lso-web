@@ -1,0 +1,187 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_00_03",
+  "lso_module": "IN-00",
+  "lso_lesson": "IN-00-03",
+  "level": "B1",
+  "lesson_number": 134,
+  "title_en": "Anxious but Determined",
+  "objective_ru": "Вы научитесь точно описывать чувства и характер: «I felt anxious about…», «She's flexible and honest», «That's unfair», «The news was shocking — I was shocked».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I felt [anxious] about [the interview]",
+      "slot_values": [
+        "anxious",
+        "ashamed",
+        "relieved",
+        "proud",
+        "the interview",
+        "my exams",
+        "the first day",
+        "what I'd said"
+      ],
+      "l1_interference": {
+        "ru": "'anxious for' / 'nervous from' — anxious / nervous ABOUT."
+      }
+    },
+    {
+      "chunk_en": "She's [flexible] and [honest], but sometimes a bit [stubborn]",
+      "slot_values": [
+        "flexible",
+        "honest",
+        "hard-working",
+        "outgoing",
+        "stubborn",
+        "impatient",
+        "bossy",
+        "moody"
+      ]
+    },
+    {
+      "chunk_en": "That's [unfair]!",
+      "slot_values": [
+        "unfair",
+        "unbelievable",
+        "impossible",
+        "irresponsible",
+        "dishonest"
+      ],
+      "semantic_note": "Negative prefixes: un-, im-, ir-, dis-, in-.",
+      "l1_interference": {
+        "ru": "'not fair' is OK; 'disfair', 'unpossible' — learn the right prefix with the word."
+      }
+    },
+    {
+      "chunk_en": "The news was [shocking] — I was really [shocked]",
+      "slot_values": [
+        "shocking",
+        "surprising",
+        "disappointing",
+        "shocked",
+        "surprised",
+        "disappointed"
+      ],
+      "l1_interference": {
+        "ru": "'I was shocking' = I shocked other people! -ed = how I feel; -ing = what causes it."
+      }
+    },
+    {
+      "chunk_en": "He's the kind of person who [never gives up]",
+      "slot_values": [
+        "never gives up",
+        "always helps",
+        "talks a lot",
+        "is always late"
+      ],
+      "semantic_note": "Preview of relative clauses (block 6) — just as a phrase."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "determined"
+    },
+    {
+      "chunk_en": "self-confident"
+    },
+    {
+      "chunk_en": "sensitive"
+    },
+    {
+      "chunk_en": "reliable"
+    },
+    {
+      "chunk_en": "considerate"
+    },
+    {
+      "chunk_en": "arrogant"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work"
+    ],
+    "fallback": {
+      "family": "describe Erik's character",
+      "work": "describe a colleague or classmate"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Describing people and feelings: a new boss, a colleague, a family member, how you felt in a difficult moment. The student describes real people (no surnames) with precise adjectives; Assel asks 'Why do you say that?'. Never let the student insult a real named person; keep it kind."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (podcast): Today's guest is Erik, who opened his own tour company this year. Erik, how did you feel at the start?",
+      "Erik: I felt anxious about money all the time. I'm flexible and hard-working, but sometimes a bit impatient.",
+      "Aliya: Was there a difficult moment?",
+      "Erik: A big group cancelled two days before the trip and didn't pay. That's unfair! The news was shocking — I was really shocked.",
+      "Aliya: But you didn't stop.",
+      "Erik: Dana says I'm the kind of person who never gives up."
+    ],
+    "context_ru": "Алия записывает подкаст университета: гость — Ерік, который открыл свою турфирму.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a university podcast",
+    "opening a small tour company",
+    "a group that cancelled at the last minute"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I was [delighted] when [I got the place]",
+      "from_lesson": "UIL_PI_01_01"
+    },
+    {
+      "chunk_en": "I'm [bored]",
+      "from_lesson": "UIL_PI_01_02"
+    },
+    {
+      "chunk_en": "The main character is [dishonest]",
+      "from_lesson": "UIL_PI_03_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — артикли: a, the и когда их не нужно.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'anxious for', 'I was shocking/boring' (meaning shocked/bored — check meaning first, R3a), wrong prefixes ('unpossible', 'disfair'). Keep descriptions of real people kind; if the student is upset about someone, rule 3a."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Новая глава",
+    "kk": "Жаңа тарау"
+  }
+}

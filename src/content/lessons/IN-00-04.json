@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_00_04",
+  "lso_module": "IN-00",
+  "lso_lesson": "IN-00-04",
+  "level": "B1",
+  "lesson_number": 135,
+  "title_en": "A Flat in Almaty",
+  "objective_ru": "Вы научитесь уверенно ставить артикли: «Timur has a flat. The flat is small», «Life in a big city is expensive», «I go to work by bus», «We went to the mountains».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Timur's got [a flat] near [a park]. [The flat] is small, but [the park] is beautiful",
+      "slot_values": [
+        "a flat",
+        "a park",
+        "The flat",
+        "the park",
+        "a car",
+        "a dog",
+        "The car",
+        "the dog"
+      ],
+      "semantic_note": "First mention: a; we both know which: the.",
+      "l1_interference": {
+        "ru": "No articles in Russian — check: first time a/an, then the.",
+        "kk": "Қазақ тілінде артикль жоқ: бірінші рет — a, белгілі болса — the."
+      }
+    },
+    {
+      "chunk_en": "[Life] in [a big city] is [expensive]",
+      "slot_values": [
+        "Life",
+        "Rent",
+        "Public transport",
+        "a big city",
+        "Almaty",
+        "expensive",
+        "fast",
+        "exciting"
+      ],
+      "l1_interference": {
+        "ru": "'The life in the big city' — general ideas: no article (life, love, money)."
+      }
+    },
+    {
+      "chunk_en": "I go to [work] by [bus]",
+      "slot_values": [
+        "work",
+        "school",
+        "university",
+        "bus",
+        "metro",
+        "car",
+        "bike"
+      ],
+      "l1_interference": {
+        "ru": "'go to the work by the bus' — no article: go to work / school / bed; by bus / car."
+      }
+    },
+    {
+      "chunk_en": "She's [a nurse] and he's [an engineer]",
+      "slot_values": [
+        "a nurse",
+        "a student",
+        "a teacher",
+        "an engineer",
+        "an IT specialist",
+        "a doctor"
+      ],
+      "l1_interference": {
+        "ru": "'She is nurse' — jobs need a / an."
+      }
+    },
+    {
+      "chunk_en": "We went to [the mountains] and swam in [Lake Kaindy]",
+      "slot_values": [
+        "the mountains",
+        "the Altai",
+        "the Caspian Sea",
+        "Lake Kaindy",
+        "Lake Balkhash",
+        "the Ili River"
+      ],
+      "semantic_note": "Names: the + mountains / seas / rivers; no the with lakes and most cities / countries."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a studio flat"
+    },
+    {
+      "chunk_en": "rent"
+    },
+    {
+      "chunk_en": "a neighbourhood"
+    },
+    {
+      "chunk_en": "the city centre"
+    },
+    {
+      "chunk_en": "the suburbs"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "city"
+    ],
+    "fallback": {
+      "home": "Timur's new flat",
+      "city": "life in the student's city"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about where you live: your home, your neighbourhood, getting to work, life in your city, places you visited. The student describes their real home and city (no address). Assel listens for articles and corrects at most 2 per turn — the rest in the review."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Saule (on video): Timur, show me! Is it a big flat?",
+      "Timur: Mum, it's a studio flat near a park. The flat is small, but the park is beautiful.",
+      "Saule: And how do you get to the office?",
+      "Timur: I go to work by bus. Life in a big city is expensive — a car is too much for now.",
+      "Saule: Your neighbours?",
+      "Timur: She's a nurse and he's an engineer. Last weekend we all went to the mountains together!"
+    ],
+    "context_ru": "Мама Тимура, Сауле, по видеосвязи разглядывает его новую квартиру в Алматы.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a studio flat near a park in Almaty",
+    "going to work by bus",
+    "the mountains above the city"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "There are [high cliffs] on both sides",
+      "from_lesson": "UIL_PI_02_01"
+    },
+    {
+      "chunk_en": "It's made of [plastic]",
+      "from_lesson": "UIL_PI_09_01"
+    },
+    {
+      "chunk_en": "[A good guide] has to be [patient]",
+      "from_lesson": "UIL_PI_05_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about articles.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — will или going to: решение сейчас или план?",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Articles are the most common error for KZ/RU speakers and rarely block meaning: correct max 2 per turn, choose the ones from the checklist, and never interrupt a good story only for an article. Geographic names: only as in the checklist — don't lecture all rules. Repairs: 'the life', 'go to the work', 'by the bus', 'She is nurse', 'the Lake Kaindy'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Новая глава",
+    "kk": "Жаңа тарау"
+  }
+}
