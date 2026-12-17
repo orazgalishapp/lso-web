@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_08_02",
+  "lso_module": "UP-08",
+  "lso_lesson": "UP-08-02",
+  "level": "B2",
+  "lesson_number": 249,
+  "title_en": "Unless We Sort It",
+  "objective_ru": "Вы научитесь говорить об условиях разными словами: «Unless we sort the rubbish…», «Provided that enough people come…», «As long as it doesn't rain…», «…, otherwise…», «Supposing nobody turns up…», «If we hadn't asked…, we wouldn't have…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Unless [we sort the rubbish], [it all goes to landfill]",
+      "slot_values": [
+        "we sort the rubbish",
+        "someone waters the trees",
+        "we tell people",
+        "it all goes to landfill",
+        "they'll die in summer",
+        "nobody will come"
+      ],
+      "semantic_note": "unless = if … not.",
+      "l1_interference": {
+        "ru": "'Unless we don't sort' — UNLESS already means 'if not': unless we sort.",
+        "kk": "'Сұрыптамасақ' -> 'unless we don't sort'. Model: Unless we sort the rubbish, it all goes to landfill."
+      }
+    },
+    {
+      "chunk_en": "Provided that [enough people come], [we'll clean the whole park]",
+      "slot_values": [
+        "enough people come",
+        "the weather is OK",
+        "we get gloves",
+        "we'll clean the whole park",
+        "we'll finish by noon",
+        "we can start at nine"
+      ]
+    },
+    {
+      "chunk_en": "As long as [it doesn't rain], [we'll meet at the gate]",
+      "slot_values": [
+        "it doesn't rain",
+        "the kids are with an adult",
+        "everyone brings a bag",
+        "we'll meet at the gate",
+        "they can help",
+        "it'll be fine"
+      ]
+    },
+    {
+      "chunk_en": "Bring [gloves], otherwise [you'll hurt your hands]",
+      "slot_values": [
+        "gloves",
+        "water",
+        "a hat",
+        "you'll hurt your hands",
+        "you'll get thirsty",
+        "you'll get sunburnt"
+      ]
+    },
+    {
+      "chunk_en": "Supposing [nobody turns up], what would we do?",
+      "slot_values": [
+        "nobody turns up",
+        "it snows",
+        "the park is locked"
+      ]
+    },
+    {
+      "chunk_en": "If we hadn't [asked the neighbours], we wouldn't have [got so many volunteers]",
+      "slot_values": [
+        "asked the neighbours",
+        "posted it online",
+        "started early",
+        "got so many volunteers",
+        "had enough bags",
+        "finished in time"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "landfill"
+    },
+    {
+      "chunk_en": "recycling bins"
+    },
+    {
+      "chunk_en": "litter"
+    },
+    {
+      "chunk_en": "a turnout"
+    },
+    {
+      "chunk_en": "a backup plan"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "city": "a place in the student's town that needs cleaning or fixing",
+      "home": "the student's building or yard"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Planning with conditions: Assel (as Zarina) and the student plan a clean-up day in a yard or park. The student sets conditions (unless, provided that, as long as), warns with 'otherwise', imagines problems ('Supposing…?'), and looks back at a past event with the third conditional. Practical, local, no politics. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: Clean-up day on Saturday! Provided that enough people come, we'll clean the whole park.",
+      "Timur: As long as it doesn't rain.",
+      "Zarina: And unless we sort the rubbish, it all goes to landfill.",
+      "Timur: Supposing nobody turns up, what would we do?",
+      "Zarina: Last time, if we hadn't asked the neighbours, we wouldn't have got so many volunteers.",
+      "Timur: OK. Bring gloves, otherwise you'll hurt your hands!"
+    ],
+    "context_ru": "Зарина и Тимур планируют субботник в парке рядом с домом.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a Saturday clean-up in an Almaty park",
+    "neighbours invited through the building chat",
+    "sorting rubbish for recycling"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If we'd [left earlier], we wouldn't have [missed the train]",
+      "from_lesson": "UIL_IN_09_02"
+    },
+    {
+      "chunk_en": "If we had [a balcony], we'd [grow tomatoes]",
+      "from_lesson": "UIL_IN_04_04"
+    },
+    {
+      "chunk_en": "If [it rains], [we'll visit the museum instead]",
+      "from_lesson": "UIL_UP_04_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about conditionals.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — онлайн-кампании и слова-связки: «Basically…», «Mind you…», «Having said that…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations. Repairs: 'unless we don't', 'provided that it won't rain', 'supposing nobody will come', 'otherwise' without a comma or full clause."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Изменить мир — рядом с домом",
+    "kk": "Әлемді өзгерту — үйдің жанында"
+  }
+}

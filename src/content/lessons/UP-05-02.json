@@ -1,0 +1,182 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_05_02",
+  "lso_module": "UP-05",
+  "lso_lesson": "UP-05-02",
+  "level": "B2",
+  "lesson_number": 230,
+  "title_en": "Never Have I Seen Him So Nervous",
+  "objective_ru": "Вы научитесь подчёркивать удивление: «Never have I seen Timur so nervous», «Not only did she cook, but she also…», «Little did I know that…», «Under no circumstances should you…», «Hardly had we sat down when…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Never have I seen [Timur] so [nervous]",
+      "slot_values": [
+        "Timur",
+        "my dad",
+        "the team",
+        "nervous",
+        "happy",
+        "quiet"
+      ],
+      "semantic_note": "Negative adverbial first -> question word order (inversion).",
+      "l1_interference": {
+        "ru": "'Never I have seen' — after NEVER at the start: Never HAVE I seen.",
+        "kk": "'Тимурды ешқашан мұндай күйде көрмеппін' -> 'Never I saw Timur'. Model: Never have I seen Timur so nervous."
+      }
+    },
+    {
+      "chunk_en": "Not only did [she] [cook dinner], but she also [made a cake]",
+      "slot_values": [
+        "she",
+        "he",
+        "Zarina",
+        "cook dinner",
+        "fix the car",
+        "learn the song",
+        "made a cake",
+        "washed it",
+        "played the dombra"
+      ]
+    },
+    {
+      "chunk_en": "Little did I know [that Zarina had planned everything]",
+      "slot_values": [
+        "that Zarina had planned everything",
+        "that they were watching",
+        "what was coming"
+      ]
+    },
+    {
+      "chunk_en": "Under no circumstances should you [tell him]",
+      "slot_values": [
+        "tell him",
+        "open the box",
+        "be late"
+      ]
+    },
+    {
+      "chunk_en": "Hardly had [we sat down] when [the phone rang]",
+      "slot_values": [
+        "we sat down",
+        "I got home",
+        "the film started",
+        "the phone rang",
+        "the lights went out",
+        "someone knocked"
+      ],
+      "l1_interference": {
+        "ru": "'Hardly we had sat down than' — Hardly HAD WE sat down WHEN."
+      }
+    },
+    {
+      "chunk_en": "At no time did I feel [left out]",
+      "slot_values": [
+        "left out",
+        "bored",
+        "like a stranger"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a surprise"
+    },
+    {
+      "chunk_en": "keep a secret"
+    },
+    {
+      "chunk_en": "give the game away"
+    },
+    {
+      "chunk_en": "on the edge of my seat"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a family surprise the student remembers",
+      "interests": "a surprising moment in the student's life"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a surprising story dramatically: the student tells Assel (as Dana) about a surprise, a secret or an unexpected evening (real or invented), using at least 4 negative adverbials at the start of sentences. Assel reacts with surprise and asks for more drama. Point out that these structures sound formal or dramatic — great for stories and speeches, less for everyday chat (register note). Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Timur's birthday dinner was crazy. Never have I seen him so nervous!",
+      "Ellie: Why?",
+      "Dana: Little did he know that Zarina had planned everything. Not only did she cook dinner, but she also invited his old school friends.",
+      "Ellie: How did he find out?",
+      "Dana: Hardly had we sat down when the doorbell rang — twelve people!",
+      "Dana: She'd told us: under no circumstances should you tell him. At no time did he suspect a thing."
+    ],
+    "context_ru": "Дана рассказывает Элли о сюрпризе, который Зарина устроила Тимуру на день рождения.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a surprise birthday dinner",
+    "twelve old school friends at the door",
+    "a secret kept by the whole family"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd never seen her so [happy] before",
+      "from_lesson": "UIL_IN_01_02"
+    },
+    {
+      "chunk_en": "It's not quite as [bad] as [I expected]",
+      "from_lesson": "UIL_UP_02_02"
+    },
+    {
+      "chunk_en": "[Grandma] is bound to [offer you more food]",
+      "from_lesson": "UIL_UP_03_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about word order and past perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Don't you think we should call her?»: отрицательные вопросы.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112. Register note: inversion sounds dramatic / formal. Repairs: 'Never I have seen', 'Not only she cooked', 'Hardly we had … than', 'Little I knew'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Отношения",
+    "kk": "Қарым-қатынас"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_08_01",
+  "lso_module": "UP-08",
+  "lso_lesson": "UP-08-01",
+  "level": "B2",
+  "lesson_number": 248,
+  "title_en": "Making a Difference",
+  "objective_ru": "Вы научитесь говорить о волонтёрстве и делах рядом с домом: «I volunteer at an animal shelter», «We raised awareness of…», «It makes a difference», «I'd like to get involved in…», «We set up a book swap».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I volunteer at [an animal shelter] [once a month]",
+      "slot_values": [
+        "an animal shelter",
+        "a children's hospital",
+        "a food bank",
+        "once a month",
+        "at weekends",
+        "every summer"
+      ],
+      "l1_interference": {
+        "ru": "'I'm volunteer in' — I VOLUNTEER AT / I'm A volunteer at."
+      }
+    },
+    {
+      "chunk_en": "We raised awareness of [recycling]",
+      "slot_values": [
+        "recycling",
+        "saving water",
+        "street animals"
+      ]
+    },
+    {
+      "chunk_en": "It's a small step, but it makes a difference",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'it does a difference' — MAKES a difference.",
+        "kk": "'Бұл әсер етеді' -> 'it does a difference'. Model: It makes a difference."
+      }
+    },
+    {
+      "chunk_en": "[Our neighbourhood] needs [more trees]",
+      "slot_values": [
+        "Our neighbourhood",
+        "Our town",
+        "The school",
+        "more trees",
+        "a playground",
+        "bike lanes"
+      ]
+    },
+    {
+      "chunk_en": "I'd like to get involved in [a clean-up day]",
+      "slot_values": [
+        "a clean-up day",
+        "a tree-planting event",
+        "helping older neighbours"
+      ]
+    },
+    {
+      "chunk_en": "We set up [a book swap] in [our building]",
+      "slot_values": [
+        "a book swap",
+        "a group chat",
+        "a small garden",
+        "our building",
+        "the yard",
+        "the school"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a volunteer"
+    },
+    {
+      "chunk_en": "a charity"
+    },
+    {
+      "chunk_en": "a cause"
+    },
+    {
+      "chunk_en": "the community"
+    },
+    {
+      "chunk_en": "a good deed"
+    },
+    {
+      "chunk_en": "sustainable"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home",
+      "interests"
+    ],
+    "fallback": {
+      "city": "what the student's town or neighbourhood needs",
+      "home": "the student's building or street",
+      "interests": "a cause the student cares about"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Small changes nearby: the student talks about what their neighbourhood or town needs, anything they (or people they know) have done or would like to do — volunteering, a clean-up, helping neighbours, a book swap. Assel plays Madina, who has just set up a book swap at the hospital. Keep it local and practical; no politics, no requests for money. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Guess what — we set up a book swap in the hospital waiting room!",
+      "Zarina: Lovely! Our neighbourhood needs more trees. I'd like to get involved in a tree-planting day.",
+      "Madina: Erik's office volunteers at an animal shelter once a month.",
+      "Zarina: And Aliya's podcast raised awareness of recycling.",
+      "Madina: It's a small step, but it makes a difference.",
+      "Zarina: Let's organise something in our yard!"
+    ],
+    "context_ru": "Мадина открыла обмен книгами в больнице; Зарина хочет сажать деревья во дворе.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a book swap in a hospital waiting room",
+    "planting trees in an Almaty yard",
+    "an animal shelter outside the city"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Erik] set up [his own company] [last year]",
+      "from_lesson": "UIL_IN_06_04"
+    },
+    {
+      "chunk_en": "[My friend] stood up for me when [others laughed]",
+      "from_lesson": "UIL_IN_06_04"
+    },
+    {
+      "chunk_en": "I really [admire] [my aunt] for [her patience]",
+      "from_lesson": "UIL_UP_05_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about phrasal verbs and present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Unless we sort the rubbish…», «Provided that enough people come…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations. Repairs: 'I'm volunteer', 'it does a difference', 'raise awareness about' (fine; of is more common), 'get involved to'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Изменить мир — рядом с домом",
+    "kk": "Әлемді өзгерту — үйдің жанында"
+  }
+}

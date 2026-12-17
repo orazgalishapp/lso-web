@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_09_06",
+  "lso_module": "UP-09",
+  "lso_lesson": "UP-09-06",
+  "level": "B2",
+  "lesson_number": 259,
+  "title_en": "A Letter to a Newspaper",
+  "objective_ru": "Вы напишете письмо в газету (12–16 предложений) о рекламе для детей: «I am writing in response to…», «I strongly agree with the view that…», «To put it another way,…», «Many parents feel that…», «This is not to say that…», «I would urge readers to…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I am writing in response to [your article about advertising]",
+      "slot_values": [
+        "your article about advertising",
+        "last week's letter about adverts for children",
+        "your report on online shopping"
+      ]
+    },
+    {
+      "chunk_en": "I strongly [agree] with the view that [children see too many adverts]",
+      "slot_values": [
+        "agree",
+        "disagree",
+        "children see too many adverts",
+        "adverts should be banned",
+        "parents are responsible"
+      ]
+    },
+    {
+      "chunk_en": "To put it another way, [children can't always tell an advert from a video]",
+      "slot_values": [
+        "children can't always tell an advert from a video",
+        "adverts are everywhere now",
+        "the problem is not new"
+      ],
+      "semantic_note": "Paraphrase: say the same idea in different words (synonyms)."
+    },
+    {
+      "chunk_en": "Many parents feel that [they have little control]",
+      "slot_values": [
+        "they have little control",
+        "schools should teach about adverts",
+        "it's getting worse"
+      ]
+    },
+    {
+      "chunk_en": "This is not to say that [all advertising is bad]",
+      "slot_values": [
+        "all advertising is bad",
+        "children should never see adverts",
+        "companies don't care"
+      ]
+    },
+    {
+      "chunk_en": "I would urge [your readers] to [talk to their children about adverts]",
+      "slot_values": [
+        "your readers",
+        "parents",
+        "schools",
+        "talk to their children about adverts",
+        "check what their kids watch",
+        "share their views"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "target"
+    },
+    {
+      "chunk_en": "persuade"
+    },
+    {
+      "chunk_en": "influence"
+    },
+    {
+      "chunk_en": "a commercial"
+    },
+    {
+      "chunk_en": "media literacy"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "children the student knows and the adverts they see",
+      "interests": "an advert the student remembers"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a letter to a newspaper (12–16 sentences) responding to an invented article 'Should adverts for children be banned online?': why they are writing, their view, 2 arguments with paraphrase, a balancing point ('This is not to say…'), a call to action. Assel gives at most 3 corrections and one register note (formal but personal; synonyms instead of repeating 'adverts' ten times), then the student writes the final version. No real brands or companies. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Our newspaper wants letters about adverts for children. Will you write one, Saule?",
+      "Saule: As a teacher, yes! 'I am writing in response to your article about advertising.'",
+      "Aliya: Do you agree with banning them?",
+      "Saule: 'I strongly agree with the view that children see too many adverts. To put it another way, they can't always tell an advert from a video.'",
+      "Aliya: But not all adverts are bad.",
+      "Saule: 'This is not to say that all advertising is bad. I would urge your readers to talk to their children about adverts.'"
+    ],
+    "context_ru": "Сауле, учительница, пишет письмо в газету Алии о рекламе для детей.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a teacher's letter to a newspaper",
+    "adverts in children's videos",
+    "talking to kids about adverts"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I am writing with regard to [your article of 5 March]",
+      "from_lesson": "UIL_UP_01_06"
+    },
+    {
+      "chunk_en": "A number of [residents] suggested [adding more bins]",
+      "from_lesson": "UIL_UP_08_06"
+    },
+    {
+      "chunk_en": "Having said that, [likes alone don't change anything]",
+      "from_lesson": "UIL_UP_08_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: emphasis, linkers, formal writing.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — повторение блоков 7–9: «Story Night» у Сэма.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented. Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'I am writing in response on', 'I strongly agree the view', 'to say it other way', repeating the same word."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и реклама",
+    "kk": "Ақша және жарнама"
+  }
+}

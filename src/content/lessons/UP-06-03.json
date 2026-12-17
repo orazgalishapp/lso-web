@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_06_03",
+  "lso_module": "UP-06",
+  "lso_lesson": "UP-06-03",
+  "level": "B2",
+  "lesson_number": 237,
+  "title_en": "It Is Said That…",
+  "objective_ru": "Вы научитесь передавать то, что «говорят» и «считают»: «It is said that kumis is good for you», «He is believed to be the best coach», «The run is expected to attract 5,000 people», «She is thought to have broken the record».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It is said that [kumis is good for you]",
+      "slot_values": [
+        "kumis is good for you",
+        "the old stadium will close",
+        "this race is the hardest in the country"
+      ],
+      "semantic_note": "Impersonal passive: It is said / believed / thought / expected that…"
+    },
+    {
+      "chunk_en": "[He] is believed to be [the best coach in the city]",
+      "slot_values": [
+        "He",
+        "She",
+        "Erik",
+        "the best coach in the city",
+        "very strict",
+        "a great runner"
+      ],
+      "l1_interference": {
+        "ru": "'He is believed that he is' — He is believed TO BE.",
+        "kk": "'Ол қаладағы ең жақсы жаттықтырушы деп есептеледі' -> 'He is considered that he is'. Model: He is believed to be the best coach."
+      }
+    },
+    {
+      "chunk_en": "[The run] is expected to [attract 5,000 people]",
+      "slot_values": [
+        "The run",
+        "The match",
+        "The festival",
+        "attract 5,000 people",
+        "start at nine",
+        "raise a lot for the hospital"
+      ]
+    },
+    {
+      "chunk_en": "[She] is thought to have [broken the record]",
+      "slot_values": [
+        "She",
+        "The team",
+        "He",
+        "broken the record",
+        "trained for a year",
+        "run it in under two hours"
+      ],
+      "semantic_note": "to have + past participle = about the past."
+    },
+    {
+      "chunk_en": "It has been reported that [the race will be moved]",
+      "slot_values": [
+        "the race will be moved",
+        "the pool is closing",
+        "more people are cycling to work"
+      ]
+    },
+    {
+      "chunk_en": "[Baursaks] are known to be [Grandma's speciality]",
+      "slot_values": [
+        "Baursaks",
+        "The Medeu rink",
+        "Swimming",
+        "Grandma's speciality",
+        "one of the highest in the world",
+        "good for your back"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "allegedly"
+    },
+    {
+      "chunk_en": "rumour"
+    },
+    {
+      "chunk_en": "according to"
+    },
+    {
+      "chunk_en": "a myth"
+    },
+    {
+      "chunk_en": "evidence"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "a sport or health belief the student has heard",
+      "city": "news and rumours in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Myths and news: Assel plays Aliya at the news website; together they sort sport and food 'facts' into myths and real news, using impersonal passives (It is said…, He is believed to…, is thought to have…). The student also reports 2 things people say in their town or family. Assel never confirms health claims as facts — she says 'It's said… but ask a doctor' — and adds no facts about real people. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: I'm writing about health myths. It is said that kumis is good for everything!",
+      "Madina: Ha! Grandma believes that. But ask a doctor, not a blog.",
+      "Aliya: And this coach — he is believed to be the best in the city.",
+      "Madina: He is thought to have trained three champions. That part's true.",
+      "Aliya: The charity run is expected to attract 5,000 people this year.",
+      "Madina: And Grandma's baursaks are known to be the best fuel after a run!"
+    ],
+    "context_ru": "Алия пишет статью о мифах про здоровье; Мадина помогает отличать мифы от фактов.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "kumis and family beliefs",
+    "a city coach with a reputation",
+    "a charity run expected to grow"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It will be [reopened] in [May]",
+      "from_lesson": "UIL_IN_07_03"
+    },
+    {
+      "chunk_en": "[Grandma] is bound to [offer you more food]",
+      "from_lesson": "UIL_UP_03_03"
+    },
+    {
+      "chunk_en": "They're likely to [serve beshbarmak]",
+      "from_lesson": "UIL_UP_03_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about the passive and reporting.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Keeping fit»: «I work out three times a week», «I can't keep up with the others».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a. Repairs: 'He is believed that he is', 'It is said kumis to be', 'She is thought to break' (about the past: to have broken), 'is known as being'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Здоровье и спорт",
+    "kk": "Денсаулық және спорт"
+  }
+}

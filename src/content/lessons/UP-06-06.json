@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_06_06",
+  "lso_module": "UP-06",
+  "lso_lesson": "UP-06-06",
+  "level": "B2",
+  "lesson_number": 240,
+  "title_en": "An Article: The Park Is the New Gym",
+  "objective_ru": "Вы напишете статью для сайта (12–16 предложений) о спорте в городе: «Have you ever wondered why…?», «Surprisingly,…», «What's more,…», «It is widely believed that…», «Personally,…», «So next time…, why not…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Have you ever wondered why [so many people run in the park]?",
+      "slot_values": [
+        "so many people run in the park",
+        "gyms are so crowded in January",
+        "older people love walking groups"
+      ]
+    },
+    {
+      "chunk_en": "Surprisingly, [most of them are beginners]",
+      "slot_values": [
+        "most of them are beginners",
+        "it's free",
+        "the oldest runner is 80"
+      ],
+      "semantic_note": "Comment adverbs: surprisingly, obviously, interestingly, sadly."
+    },
+    {
+      "chunk_en": "What's more, [you meet new people]",
+      "slot_values": [
+        "you meet new people",
+        "it's open all year",
+        "the views are amazing"
+      ]
+    },
+    {
+      "chunk_en": "It is widely believed that [you need expensive equipment]",
+      "slot_values": [
+        "you need expensive equipment",
+        "sport is only for the young",
+        "gyms are better"
+      ]
+    },
+    {
+      "chunk_en": "Personally, [I prefer fresh air to a gym]",
+      "slot_values": [
+        "I prefer fresh air to a gym",
+        "I love the Sunday group",
+        "I find it easier to start"
+      ]
+    },
+    {
+      "chunk_en": "So next time you [feel tired after work], why not [join a walking group]?",
+      "slot_values": [
+        "feel tired after work",
+        "have a free morning",
+        "want to meet people",
+        "join a walking group",
+        "try the park",
+        "ask a friend to come"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a headline"
+    },
+    {
+      "chunk_en": "engage the reader"
+    },
+    {
+      "chunk_en": "a rhetorical question"
+    },
+    {
+      "chunk_en": "accessible"
+    },
+    {
+      "chunk_en": "community"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "city": "sport and parks in the student's town",
+      "interests": "an activity the student would recommend"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes an article (12–16 sentences) for a city website on 'Why the park is the new gym' or another local topic (a sport club, a walking group, cycling in the city): a catchy title, a question to the reader, interesting points with comment adverbs, one impersonal passive, a personal view, an ending that speaks to the reader. Assel gives at most 3 corrections and one register note (an article can talk to the reader — 'you' — but no slang), then the student writes the final version. No health claims as facts. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: My editor wants an article about sport in the city. Ideas?",
+      "Madina: 'The Park Is the New Gym'! Start with a question: 'Have you ever wondered why so many people run in the park?'",
+      "Aliya: 'Surprisingly, most of them are beginners.'",
+      "Madina: 'It is widely believed that you need expensive equipment. You don't.'",
+      "Aliya: 'What's more, you meet new people.'",
+      "Madina: And end with: 'So next time you feel tired after work, why not join a walking group?'"
+    ],
+    "context_ru": "Алия пишет статью о спорте в парках Алматы; Мадина, бегунья, подсказывает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "running groups in an Almaty park",
+    "a free Sunday walk",
+    "a city website article"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "In my view, [everyone should do some exercise]",
+      "from_lesson": "UIL_IN_03_06"
+    },
+    {
+      "chunk_en": "It is said that [kumis is good for you]",
+      "from_lesson": "UIL_UP_06_03"
+    },
+    {
+      "chunk_en": "I do believe that [online friendships can be real]",
+      "from_lesson": "UIL_UP_05_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: the passive, sport and food words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — повторение блоков 5–6: Мадина — тренер детской команды.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a. Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'Have you ever wondered why do so many people', 'it is widely believed you need', 'why not to join'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Здоровье и спорт",
+    "kk": "Денсаулық және спорт"
+  }
+}

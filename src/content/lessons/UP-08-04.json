@@ -1,0 +1,191 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_08_04",
+  "lso_module": "UP-08",
+  "lso_lesson": "UP-08-04",
+  "level": "B2",
+  "lesson_number": 251,
+  "title_en": "I Wouldn't Be a Doctor Now",
+  "objective_ru": "Вы научитесь соединять прошлое и настоящее в условных: «If I hadn't volunteered at the hospital, I wouldn't be a doctor now», «If I were more organised, I would have started earlier», «If we lived closer, we'd have joined».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "If I hadn't [volunteered at the hospital], I wouldn't be [a doctor] now",
+      "slot_values": [
+        "volunteered at the hospital",
+        "moved to Almaty",
+        "learned English",
+        "a doctor",
+        "here",
+        "in this job"
+      ],
+      "semantic_note": "Mixed conditional: past condition -> present result.",
+      "l1_interference": {
+        "ru": "'If I didn't volunteer, I wouldn't be a doctor' (about the past) — If I HADN'T volunteered, I WOULDN'T BE…",
+        "kk": "'Ерікті болмағанымда, қазір дәрігер болмас едім' -> 'If I wasn't volunteer, I won't be'. Model: If I hadn't volunteered, I wouldn't be a doctor now."
+      }
+    },
+    {
+      "chunk_en": "If I were [more organised], I would have [started earlier]",
+      "slot_values": [
+        "more organised",
+        "braver",
+        "less shy",
+        "started earlier",
+        "said yes",
+        "spoken up"
+      ],
+      "semantic_note": "Mixed conditional: present state -> past result."
+    },
+    {
+      "chunk_en": "If [the park] hadn't been [cleaned], it would still be [full of rubbish]",
+      "slot_values": [
+        "the park",
+        "the river",
+        "the yard",
+        "cleaned",
+        "fixed",
+        "planted",
+        "full of rubbish",
+        "dangerous",
+        "empty"
+      ]
+    },
+    {
+      "chunk_en": "If we lived [closer to the river], we'd have [joined the clean-up]",
+      "slot_values": [
+        "closer to the river",
+        "in the city",
+        "nearer",
+        "joined the clean-up",
+        "come every week",
+        "helped more"
+      ]
+    },
+    {
+      "chunk_en": "I'd be [much fitter] now if I'd [cycled to work all year]",
+      "slot_values": [
+        "much fitter",
+        "more confident",
+        "less tired",
+        "cycled to work all year",
+        "kept practising",
+        "slept more"
+      ]
+    },
+    {
+      "chunk_en": "What would you be doing now if you hadn't [become a teacher]?",
+      "slot_values": [
+        "become a teacher",
+        "moved here",
+        "studied English"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a turning point"
+    },
+    {
+      "chunk_en": "a chain reaction"
+    },
+    {
+      "chunk_en": "in hindsight"
+    },
+    {
+      "chunk_en": "regret"
+    },
+    {
+      "chunk_en": "on the other hand"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "work": "a choice that led to the student's job",
+      "city": "a move that changed the student's life",
+      "interests": "a hobby that started by chance"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Chains of cause and effect: the student talks about 2–3 decisions or events in their past and how their life would be different now (past -> present), and one trait that changed what happened (present -> past). Assel plays Madina, telling how volunteering at a hospital as a student made her a doctor, and asks 'What would you be doing now if…?'. The student may invent. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Madina, why did you become a doctor?",
+      "Madina: If I hadn't volunteered at the hospital as a student, I wouldn't be a doctor now.",
+      "Ellie: Really? And me — if I were braver, I would have come to Almaty years ago!",
+      "Madina: And look at the park — if it hadn't been cleaned, it would still be full of rubbish.",
+      "Ellie: If we lived closer, we'd have joined the clean-up.",
+      "Madina: What would you be doing now if you hadn't become a teacher?"
+    ],
+    "context_ru": "Мадина и Элли гуляют по чистому парку и говорят о решениях, которые изменили их жизнь.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "volunteering at a hospital as a student",
+    "a park cleaned by neighbours",
+    "a teacher who came to Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If I hadn't [met Dana], I wouldn't have [come to Kazakhstan]",
+      "from_lesson": "UIL_IN_09_02"
+    },
+    {
+      "chunk_en": "I wish I'd [taken the other flat]",
+      "from_lesson": "UIL_IN_04_05"
+    },
+    {
+      "chunk_en": "I've been [working at Erik's company] for [six months]",
+      "from_lesson": "UIL_UP_00_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about second, third and mixed conditionals.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — совместное задание: договориться о субботнике.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations. Repairs: 'If I didn't volunteer, I wouldn't be' (past), 'If I would be braver', 'I would be fitter if I cycled' about the past."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Изменить мир — рядом с домом",
+    "kk": "Әлемді өзгерту — үйдің жанында"
+  }
+}

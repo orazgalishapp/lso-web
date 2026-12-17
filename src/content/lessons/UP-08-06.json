@@ -1,0 +1,175 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_08_06",
+  "lso_module": "UP-08",
+  "lso_lesson": "UP-08-06",
+  "level": "B2",
+  "lesson_number": 253,
+  "title_en": "A Report",
+  "objective_ru": "Вы напишете отчёт (12–16 предложений) о субботнике или другом событии: «The aim of this report is to…», «Most people who took part said that…», «A number of residents suggested…», «Overall,…», «It is recommended that…», «I would suggest…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The aim of this report is to [present the results of the clean-up day]",
+      "slot_values": [
+        "present the results of the clean-up day",
+        "describe the book swap",
+        "suggest improvements for next year"
+      ]
+    },
+    {
+      "chunk_en": "Most people who took part said that [they enjoyed it]",
+      "slot_values": [
+        "they enjoyed it",
+        "it was well organised",
+        "they would come again"
+      ]
+    },
+    {
+      "chunk_en": "A number of [residents] suggested [adding more bins]",
+      "slot_values": [
+        "residents",
+        "parents",
+        "volunteers",
+        "adding more bins",
+        "starting earlier",
+        "inviting the school"
+      ],
+      "l1_interference": {
+        "ru": "'A number of residents suggested to add' — suggested ADDING."
+      }
+    },
+    {
+      "chunk_en": "Overall, [the event was a success]",
+      "slot_values": [
+        "the event was a success",
+        "the results were positive",
+        "it went better than expected"
+      ]
+    },
+    {
+      "chunk_en": "It is recommended that [the event] [be held twice a year]",
+      "slot_values": [
+        "the event",
+        "the bins",
+        "the next clean-up",
+        "be held twice a year",
+        "be emptied more often",
+        "start at nine"
+      ],
+      "semantic_note": "Subjunctive in formal recommendations (review of lesson 227)."
+    },
+    {
+      "chunk_en": "I would suggest [holding it in spring and autumn]",
+      "slot_values": [
+        "holding it in spring and autumn",
+        "asking the school to join",
+        "making a group chat"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "findings"
+    },
+    {
+      "chunk_en": "participants"
+    },
+    {
+      "chunk_en": "feedback"
+    },
+    {
+      "chunk_en": "a recommendation"
+    },
+    {
+      "chunk_en": "in conclusion"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "city": "a community event in the student's town",
+      "home": "the student's building or yard"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a short report (12–16 sentences) for the building or neighbourhood chat about a community event (real or invented): headings (Introduction, What happened, Feedback, Recommendations), reporting views, a summary and 2 recommendations. Assel gives at most 3 corrections and one register note (a report is neutral and clear — no jokes, no 'I think' everywhere, no emojis), then the student writes the final version. No politics, no money. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: The building manager wants a report about the clean-up day.",
+      "Timur: 'The aim of this report is to present the results of the clean-up day.'",
+      "Zarina: 'Most people who took part said that they enjoyed it. A number of residents suggested adding more bins.'",
+      "Timur: 'Overall, the event was a success.'",
+      "Zarina: 'It is recommended that the event be held twice a year.'",
+      "Timur: And 'I would suggest holding it in spring and autumn'."
+    ],
+    "context_ru": "Зарина и Тимур пишут отчёт о субботнике для управляющего домом.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a report for a building manager",
+    "more recycling bins in the yard",
+    "a clean-up twice a year"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It is essential that [guides] [be trained properly]",
+      "from_lesson": "UIL_UP_04_06"
+    },
+    {
+      "chunk_en": "I insist that [the company] [refund part of the cost]",
+      "from_lesson": "UIL_UP_04_06"
+    },
+    {
+      "chunk_en": "About [a third] of [our listeners] [walk to work]",
+      "from_lesson": "UIL_IN_03_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: conditionals, discourse markers, formal language.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — блок «Деньги и реклама»: «It was Erik who…», «What I really like is…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations. Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'suggested to add', 'recommended that it is held' (be held), 'the aim of this report is presenting'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Изменить мир — рядом с домом",
+    "kk": "Әлемді өзгерту — үйдің жанында"
+  }
+}

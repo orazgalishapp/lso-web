@@ -1,0 +1,162 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_07_03",
+  "lso_module": "UP-07",
+  "lso_lesson": "UP-07-03",
+  "level": "B2",
+  "lesson_number": 244,
+  "title_en": "Legend Has It",
+  "objective_ru": "Вы научитесь рассказывать слухи и легенды и сомневаться в них: «Legend has it that…», «Apparently,…», «I heard it from a friend of a friend», «There's no evidence that…», «It sounds a bit far-fetched», «It turned out that…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Legend has it that [a snow leopard lives in the old tunnel]",
+      "slot_values": [
+        "a snow leopard lives in the old tunnel",
+        "the lake was once a village",
+        "the old house is haunted"
+      ]
+    },
+    {
+      "chunk_en": "Apparently, [someone saw it last winter]",
+      "slot_values": [
+        "someone saw it last winter",
+        "it's been there for years",
+        "nobody goes there at night"
+      ],
+      "semantic_note": "apparently = people say (I'm not sure it's true)."
+    },
+    {
+      "chunk_en": "I heard it from a friend of a friend",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "There's no evidence that [it ever happened]",
+      "slot_values": [
+        "it ever happened",
+        "anyone saw it",
+        "the story is true"
+      ],
+      "l1_interference": {
+        "ru": "'There are no evidences' — evidence is uncountable: there's no evidence.",
+        "kk": "'Ешқандай дәлел жоқ' -> 'no evidences'. Model: There's no evidence that it happened."
+      }
+    },
+    {
+      "chunk_en": "It sounds a bit far-fetched to me",
+      "slot_values": []
+    },
+    {
+      "chunk_en": "It turned out that [it was a big cat]",
+      "slot_values": [
+        "it was a big cat",
+        "the photo was old",
+        "a student had made it up"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a rumour"
+    },
+    {
+      "chunk_en": "a hoax"
+    },
+    {
+      "chunk_en": "go round"
+    },
+    {
+      "chunk_en": "spread"
+    },
+    {
+      "chunk_en": "a conspiracy theory"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "family"
+    ],
+    "fallback": {
+      "city": "a local story or legend from the student's town",
+      "family": "a family story nobody can prove"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Urban legends: Assel tells one invented Almaty legend; then the student tells a legend, rumour or 'friend of a friend' story they know (or invents one), and they discuss: is there any evidence? why do people believe it? how could you check it? Use the target phrases to show doubt. Never present real conspiracy theories or real people as part of a legend. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: For the podcast — legend has it that a snow leopard lives in the old tunnel above the city!",
+      "Ellie: Really? Who saw it?",
+      "Aliya: Apparently, a hiker saw it last winter. I heard it from a friend of a friend.",
+      "Ellie: There's no evidence that it ever happened, then.",
+      "Aliya: It sounds a bit far-fetched to me too. Erik swears it's real.",
+      "Ellie: Remember last time? It turned out that it was a big cat!"
+    ],
+    "context_ru": "Алия готовит выпуск подкаста о городских легендах Алматы (выдуманных).",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an invented legend about a tunnel above Almaty",
+    "a hiker's story",
+    "a podcast about rumours"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It is said that [kumis is good for you]",
+      "from_lesson": "UIL_UP_06_03"
+    },
+    {
+      "chunk_en": "[She] is thought to have [broken the record]",
+      "from_lesson": "UIL_UP_06_03"
+    },
+    {
+      "chunk_en": "It can't be [true] — [she'd never say that]",
+      "from_lesson": "UIL_UP_03_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about modals of probability and the passive.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «He denied taking it», «She accused me of lying»: глаголы для передачи речи.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger). Repairs: 'no evidences', 'legend says that' (fine; show legend has it), 'it turned out it is' (past: was), 'far-fetching'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Правда и выдумки",
+    "kk": "Шындық пен өтірік"
+  }
+}

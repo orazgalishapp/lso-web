@@ -1,0 +1,183 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_06_04",
+  "lso_module": "UP-06",
+  "lso_lesson": "UP-06-04",
+  "level": "B2",
+  "lesson_number": 238,
+  "title_en": "Keeping Fit",
+  "objective_ru": "Вы научитесь говорить о спорте и форме: «I work out three times a week», «I'm trying to build up my stamina», «She's in great shape», «Swimming is a great way to unwind», «I can't keep up with the others».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I work out [three times a week]",
+      "slot_values": [
+        "three times a week",
+        "every morning",
+        "when I can"
+      ],
+      "l1_interference": {
+        "ru": "'I do workout / I train in gym' — I WORK OUT (at the gym)."
+      }
+    },
+    {
+      "chunk_en": "I'm trying to build up my [stamina]",
+      "slot_values": [
+        "stamina",
+        "strength",
+        "confidence"
+      ]
+    },
+    {
+      "chunk_en": "[She]'s in great shape",
+      "slot_values": [
+        "She",
+        "He",
+        "My grandad"
+      ]
+    },
+    {
+      "chunk_en": "[Swimming] is a great way to [unwind]",
+      "slot_values": [
+        "Swimming",
+        "Hiking",
+        "Yoga",
+        "unwind",
+        "clear your head",
+        "meet people"
+      ]
+    },
+    {
+      "chunk_en": "I can't keep up with [the others]",
+      "slot_values": [
+        "the others",
+        "my sister",
+        "the group"
+      ],
+      "l1_interference": {
+        "ru": "'I can't keep with them' — KEEP UP WITH.",
+        "kk": "'Басқаларға ілесе алмаймын' -> 'can't follow the others'. Model: I can't keep up with the others."
+      }
+    },
+    {
+      "chunk_en": "I [pulled a muscle] while I was [stretching]",
+      "slot_values": [
+        "pulled a muscle",
+        "twisted my ankle",
+        "hurt my back",
+        "stretching",
+        "running",
+        "lifting weights"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a warm-up"
+    },
+    {
+      "chunk_en": "reps"
+    },
+    {
+      "chunk_en": "a personal best"
+    },
+    {
+      "chunk_en": "a training session"
+    },
+    {
+      "chunk_en": "out of breath"
+    },
+    {
+      "chunk_en": "work up a sweat"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "routine",
+      "habits"
+    ],
+    "fallback": {
+      "interests": "the student's favourite sport or activity",
+      "routine": "how active the student's week is",
+      "habits": "how the student relaxes after work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Sport in my life: the student talks about how they keep fit (or would like to), what helps them unwind, what they find hard, and a small sports mishap. Assel plays Erik, who has just started running with Madina's hospital team. Talk about habits and feelings only — no training plans, diets or medical advice; if an injury comes up: 'See a doctor'. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: I've joined Madina's running club. I can't keep up with the others!",
+      "Dana: You? You climb mountains every week!",
+      "Erik: Climbing is different. I'm trying to build up my stamina. Madina's in great shape — she works out three times a week after night shifts!",
+      "Dana: And you look tired.",
+      "Erik: I pulled a muscle while I was stretching. Swimming is a great way to unwind, so I'm going to the pool tonight.",
+      "Dana: Go slowly, champion."
+    ],
+    "context_ru": "Ерик записался в беговой клуб больницы Мадины и не успевает за всеми.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a hospital running club",
+    "a mountain guide who can't keep up",
+    "an evening at the pool"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I do [yoga] twice a week",
+      "from_lesson": "UIL_IN_02_01"
+    },
+    {
+      "chunk_en": "I took up [climbing] [last year]",
+      "from_lesson": "UIL_IN_02_01"
+    },
+    {
+      "chunk_en": "[Night shifts] are far [more tiring] than [day shifts]",
+      "from_lesson": "UIL_UP_02_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about sport words and present continuous / perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — у врача: «Could you explain what that means in plain English?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a. Repairs: 'I do workout', 'keep with', 'in a great form' (in great shape), 'pulled my muscle when stretching' (fine) — praise it."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Здоровье и спорт",
+    "kk": "Денсаулық және спорт"
+  }
+}

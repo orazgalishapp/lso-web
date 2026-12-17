@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_09_03",
+  "lso_module": "UP-09",
+  "lso_lesson": "UP-09-03",
+  "level": "B2",
+  "lesson_number": 256,
+  "title_en": "Buy Nothing Month",
+  "objective_ru": "Вы научитесь отделять факты от мнений: «The fact is that…», «According to…», «As far as I'm concerned,…», «It seems to me that…», «There's no denying that…», «That's a matter of opinion».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "The fact is that [we buy more than we need]",
+      "slot_values": [
+        "we buy more than we need",
+        "most clothes are worn only a few times",
+        "Sam didn't buy anything new for a month"
+      ]
+    },
+    {
+      "chunk_en": "According to [the article], [people throw away a lot of food]",
+      "slot_values": [
+        "the article",
+        "Sam's blog",
+        "my sister",
+        "people throw away a lot of food",
+        "second-hand shops are getting popular",
+        "it's easier than it sounds"
+      ]
+    },
+    {
+      "chunk_en": "As far as I'm concerned, [it's a good idea]",
+      "slot_values": [
+        "it's a good idea",
+        "it's too extreme",
+        "it's just a trend"
+      ],
+      "l1_interference": {
+        "ru": "'As for me concerned' — AS FAR AS I'M CONCERNED."
+      }
+    },
+    {
+      "chunk_en": "It seems to me that [people buy things to feel better]",
+      "slot_values": [
+        "people buy things to feel better",
+        "adverts work too well",
+        "we're slowly changing"
+      ]
+    },
+    {
+      "chunk_en": "There's no denying that [it saves money]",
+      "slot_values": [
+        "it saves money",
+        "it's hard at first",
+        "it's good for the planet"
+      ],
+      "l1_interference": {
+        "ru": "'There's no deny' — no DENYING that.",
+        "kk": "'Жоққа шығаруға болмайды' -> 'can't deny that' (fine) / 'no deny'. Model: There's no denying that…"
+      }
+    },
+    {
+      "chunk_en": "That's a matter of opinion",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "consumerism"
+    },
+    {
+      "chunk_en": "a trend"
+    },
+    {
+      "chunk_en": "minimalism"
+    },
+    {
+      "chunk_en": "waste"
+    },
+    {
+      "chunk_en": "make do with"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "how often the student buys new things",
+      "interests": "second-hand or home-made things the student likes"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Fact or opinion: Assel (as Sam, who has just finished a 'Buy Nothing Month' for his blog) shares 'facts' and opinions; the student says which is which ('That's a matter of opinion'), then gives their own view with the target phrases and says whether they could do it. Facts must be general (no real statistics given as exact); no money advice. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: I've just finished my Buy Nothing Month! The fact is that I didn't buy anything new for thirty days.",
+      "Dana: Seriously? According to your blog, you bought a second-hand bike.",
+      "Sam: Second-hand doesn't count! As far as I'm concerned, it was a great experiment.",
+      "Dana: There's no denying that it saves money. But it seems to me that it's a bit extreme.",
+      "Sam: That's a matter of opinion.",
+      "Dana: Fair enough. Could I do it? Maybe for a week."
+    ],
+    "context_ru": "Сэм месяц ничего не покупал нового — для блога; Дана сомневается.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a second-hand bike",
+    "a blogger's experiment",
+    "a month without shopping"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "There's no evidence that [it ever happened]",
+      "from_lesson": "UIL_UP_07_03"
+    },
+    {
+      "chunk_en": "Admittedly, [you can't hug someone online]",
+      "from_lesson": "UIL_UP_05_06"
+    },
+    {
+      "chunk_en": "I take your point, but [I'd still choose the doctor]",
+      "from_lesson": "UIL_IN_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about giving opinions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Having saved for months, she finally bought it»: причастные обороты и союзы.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented. Repairs: 'as for me concerned', 'there's no deny', 'according to me' (in my opinion), 'it's matter of opinion'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и реклама",
+    "kk": "Ақша және жарнама"
+  }
+}

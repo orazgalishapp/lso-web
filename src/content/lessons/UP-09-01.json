@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_09_01",
+  "lso_module": "UP-09",
+  "lso_lesson": "UP-09-01",
+  "level": "B2",
+  "lesson_number": 254,
+  "title_en": "Shop Till You Drop",
+  "objective_ru": "Вы научитесь говорить о покупках: «I can't afford…», «I'm on a tight budget», «I splashed out on…», «It was a real bargain / It's a rip-off», «I'd like a refund», «I tend to shop around».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I can't afford [a new phone] at the moment",
+      "slot_values": [
+        "a new phone",
+        "a holiday",
+        "to eat out much"
+      ],
+      "l1_interference": {
+        "ru": "'I can't allow myself a phone' — I can't AFFORD a phone.",
+        "kk": "'Жаңа телефон алуға шамам жоқ' -> 'I have no power to buy'. Model: I can't afford a new phone."
+      }
+    },
+    {
+      "chunk_en": "I'm on a tight budget this [month]",
+      "slot_values": [
+        "month",
+        "year",
+        "term"
+      ]
+    },
+    {
+      "chunk_en": "I splashed out on [a good winter coat]",
+      "slot_values": [
+        "a good winter coat",
+        "a concert ticket",
+        "a birthday dinner"
+      ]
+    },
+    {
+      "chunk_en": "It was a real bargain",
+      "slot_values": [],
+      "semantic_note": "Opposite: It's a rip-off."
+    },
+    {
+      "chunk_en": "I'd like a refund, please — [it doesn't fit]",
+      "slot_values": [
+        "it doesn't fit",
+        "it's broken",
+        "it's not what I ordered"
+      ]
+    },
+    {
+      "chunk_en": "I tend to shop around before [buying anything big]",
+      "slot_values": [
+        "buying anything big",
+        "I book a trip",
+        "I choose a gift"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a receipt"
+    },
+    {
+      "chunk_en": "a discount"
+    },
+    {
+      "chunk_en": "on sale"
+    },
+    {
+      "chunk_en": "second-hand"
+    },
+    {
+      "chunk_en": "an impulse buy"
+    },
+    {
+      "chunk_en": "a rip-off"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "the student's shopping habits",
+      "city": "where people shop in the student's town",
+      "interests": "something the student was happy to buy"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Shopping habits: the student talks about how they shop — bargains, things they splashed out on, things they can't afford right now (only if they want), refunds, shopping around, bazaar vs online. Assel plays Dana, who just got a rip-off online. Never ask about income or how much things cost; no shop or brand recommendations. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Dana: Look at this jacket — it was a real bargain at the bazaar!",
+      "Ellie: Lovely! I splashed out on a winter coat last week. Almaty is cold!",
+      "Dana: I'm on a tight budget this month. I can't afford anything else.",
+      "Ellie: And the shoes you ordered online?",
+      "Dana: A rip-off. I'd like a refund — they don't fit and they look nothing like the photo.",
+      "Ellie: Next time, shop around first."
+    ],
+    "context_ru": "Дана и Элли обсуждают покупки: удачную куртку с базара и неудачные туфли из интернета.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a bargain at the Green Bazaar",
+    "a winter coat for Almaty",
+    "shoes that look nothing like the photo"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Could we have the bill, please?",
+      "from_lesson": "UIL_IN_02_03"
+    },
+    {
+      "chunk_en": "I'm trying to cut down on [sugar]",
+      "from_lesson": "UIL_UP_06_01"
+    },
+    {
+      "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+      "from_lesson": "UIL_IN_04_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about shopping words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It was Erik who found it», «What I really like is…»: как выделить главное.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented. Repairs: 'I can't allow myself', 'it was a real bargin', 'I want my money back' (fine, but show a refund), 'shop around for'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и реклама",
+    "kk": "Ақша және жарнама"
+  }
+}

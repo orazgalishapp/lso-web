@@ -1,0 +1,187 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_05_01",
+  "lso_module": "UP-05",
+  "lso_lesson": "UP-05-01",
+  "level": "B2",
+  "lesson_number": 229,
+  "title_en": "People We Admire",
+  "objective_ru": "Вы научитесь говорить об отношениях между людьми: «I really admire my aunt for her patience», «He nags me about…», «She talked me into…», «We argue, but we always make up», «My brother teases me about my accent».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I really [admire] [my aunt] for [her patience]",
+      "slot_values": [
+        "admire",
+        "respect",
+        "adore",
+        "my aunt",
+        "my coach",
+        "my grandad",
+        "her patience",
+        "his honesty",
+        "his sense of humour"
+      ],
+      "l1_interference": {
+        "ru": "'I admire with her' / 'admire her patience of' — admire SOMEONE FOR something."
+      }
+    },
+    {
+      "chunk_en": "[He] nags me about [tidying up]",
+      "slot_values": [
+        "He",
+        "My mum",
+        "Zarina",
+        "tidying up",
+        "my phone",
+        "eating properly"
+      ]
+    },
+    {
+      "chunk_en": "[She] talked me into [joining the choir]",
+      "slot_values": [
+        "She",
+        "My friend",
+        "Erik",
+        "joining the choir",
+        "going on the trip",
+        "buying a bike"
+      ],
+      "semantic_note": "talk someone into / out of + -ing."
+    },
+    {
+      "chunk_en": "We argue about [silly things], but we always make up",
+      "slot_values": [
+        "silly things",
+        "the TV",
+        "money",
+        "whose turn it is"
+      ]
+    },
+    {
+      "chunk_en": "I trust [him] completely",
+      "slot_values": [
+        "him",
+        "her",
+        "my best friend"
+      ]
+    },
+    {
+      "chunk_en": "[My brother] teases me about [my accent]",
+      "slot_values": [
+        "My brother",
+        "My cousin",
+        "Timur",
+        "my accent",
+        "my cooking",
+        "my old photos"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "loyal"
+    },
+    {
+      "chunk_en": "supportive"
+    },
+    {
+      "chunk_en": "flatter"
+    },
+    {
+      "chunk_en": "a compliment"
+    },
+    {
+      "chunk_en": "get on someone's nerves"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "siblings",
+      "family_members"
+    ],
+    "fallback": {
+      "family": "a person the student admires",
+      "siblings": "the student's brothers, sisters or cousins",
+      "family_members": "relatives the student is close to"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "People in my life: the student talks about 3 people — someone they admire and why, someone who nags or teases them (lightly), someone who once talked them into something — and how they make up after arguments. Assel plays Zarina, who shares her own examples. Keep it light; never ask about the student's romantic life. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: Timur's mum is amazing. I really admire her for her patience.",
+      "Dana: Ha! She nags Timur about his phone all the time.",
+      "Zarina: So do I! But he talked me into buying a dog, so we're even.",
+      "Dana: Do you two argue?",
+      "Zarina: About silly things — whose turn it is to cook. But we always make up.",
+      "Dana: And he teases you about your plov, I know."
+    ],
+    "context_ru": "Дана и Зарина пьют чай и обсуждают семью Тимура — легко и с юмором.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a mother-in-law everyone admires",
+    "a dog Timur wanted",
+    "an argument about plov"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I really look up to [my grandmother]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "What I admire most about [her] is her [determination]",
+      "from_lesson": "UIL_IN_06_01"
+    },
+    {
+      "chunk_en": "[He]'s [easy-going] and [open-minded]",
+      "from_lesson": "UIL_UP_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about verb + preposition and describing people.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Never have I seen Timur so nervous!»: отрицательные наречия в начале фразы.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112. Repairs: 'admire with her', 'talked me to join', 'we make peace' (make up), 'he laughs on my accent' (teases me about)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Отношения",
+    "kk": "Қарым-қатынас"
+  }
+}

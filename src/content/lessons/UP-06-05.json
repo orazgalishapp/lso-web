@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_06_05",
+  "lso_module": "UP-06",
+  "lso_lesson": "UP-06-05",
+  "level": "B2",
+  "lesson_number": 239,
+  "title_en": "In Plain English, Please",
+  "objective_ru": "Вы научитесь переспрашивать и уточнять (у врача, в банке, в любом офисе): «Sorry, I didn't quite catch…», «Could you explain what that means in plain English?», «So, if I've understood correctly…», «What exactly do you mean by…?», «Could you write that down?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Sorry, I didn't quite catch [the name of the test]",
+      "slot_values": [
+        "the name of the test",
+        "the room number",
+        "the last part"
+      ]
+    },
+    {
+      "chunk_en": "Could you explain what [that] means in plain English?",
+      "slot_values": [
+        "that",
+        "this word",
+        "'follow-up'"
+      ],
+      "l1_interference": {
+        "ru": "'Can you explain me' — explain TO me / explain what it means."
+      }
+    },
+    {
+      "chunk_en": "So, if I've understood correctly, [I need to come back on Friday]?",
+      "slot_values": [
+        "I need to come back on Friday",
+        "the results will be ready next week",
+        "I should bring this form"
+      ]
+    },
+    {
+      "chunk_en": "What exactly do you mean by [rest]?",
+      "slot_values": [
+        "rest",
+        "'light exercise'",
+        "'soon'"
+      ]
+    },
+    {
+      "chunk_en": "Is there anything I should avoid [doing]?",
+      "slot_values": [
+        "doing",
+        "eating",
+        "bringing"
+      ],
+      "l1_interference": {
+        "ru": "'avoid to do' — avoid DOING.",
+        "kk": "'Неден аулақ болуым керек?' -> 'what should I avoid to do?'. Model: Is there anything I should avoid doing?"
+      }
+    },
+    {
+      "chunk_en": "Could you write that down for me, please?",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an appointment"
+    },
+    {
+      "chunk_en": "a referral"
+    },
+    {
+      "chunk_en": "a check-up"
+    },
+    {
+      "chunk_en": "a prescription"
+    },
+    {
+      "chunk_en": "a follow-up"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "city"
+    ],
+    "fallback": {
+      "work": "a time the student needed something explained",
+      "city": "a clinic or office in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Asking for clarification: Assel plays a receptionist or doctor with a SHORT invented instruction card (e.g. 'Come back on Friday for the results; bring this form; rest for two days'). She speaks fast and uses a few difficult words; the student must catch, check and clarify every point. Assel never adds real medical advice, names of medicines or doses — only what is on the card. Then swap to a non-medical setting (a bank or a university office). Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Doctor: Right — we'll do a full blood count, and you'll need a follow-up on Friday.",
+      "Ellie: Sorry, I didn't quite catch the name of the test.",
+      "Doctor: A blood test. And rest for two days.",
+      "Ellie: What exactly do you mean by rest? Can I teach?",
+      "Doctor: Better not. Here's the form.",
+      "Ellie: So, if I've understood correctly, I come back on Friday with this form? Could you write that down for me, please?"
+    ],
+    "context_ru": "Элли впервые у врача в Алматы (по направлению школы) и всё переспрашивает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a clinic visit in Almaty",
+    "a form for a follow-up appointment",
+    "a doctor who speaks fast"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I've had [a headache] since [Monday]",
+      "from_lesson": "UIL_IN_03_03"
+    },
+    {
+      "chunk_en": "Sorry, I didn't catch [the last step]",
+      "from_lesson": "UIL_IN_05_05"
+    },
+    {
+      "chunk_en": "I'm afraid I don't quite follow",
+      "from_lesson": "UIL_UP_03_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about questions and polite requests.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — статья «Why the park is the new gym».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a. Assel only repeats what is on the invented instruction card — never real medical advice. Repairs: 'explain me', 'avoid to do', 'what do you mean under rest'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Здоровье и спорт",
+    "kk": "Денсаулық және спорт"
+  }
+}

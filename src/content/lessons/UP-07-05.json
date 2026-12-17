@@ -1,0 +1,165 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_07_05",
+  "lso_module": "UP-07",
+  "lso_lesson": "UP-07-05",
+  "level": "B2",
+  "lesson_number": 246,
+  "title_en": "Fake or Real?",
+  "objective_ru": "Вы научитесь делать короткую презентацию с примерами: «Today I'd like to talk about…», «Take…, for example», «A good example of this is…», «Not only that, but…», «On top of that,…», «To sum up,…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Today I'd like to talk about [fake news]",
+      "slot_values": [
+        "fake news",
+        "how rumours spread",
+        "checking photos online"
+      ]
+    },
+    {
+      "chunk_en": "Take [the snow leopard story], for example",
+      "slot_values": [
+        "the snow leopard story",
+        "last year's 'free tickets' message",
+        "a photo from five years ago"
+      ]
+    },
+    {
+      "chunk_en": "A good example of this is [an old photo shared as new]",
+      "slot_values": [
+        "an old photo shared as new",
+        "a fake celebrity quote",
+        "a headline that changes the meaning"
+      ]
+    },
+    {
+      "chunk_en": "Not only that, but [it spread in a few hours]",
+      "slot_values": [
+        "it spread in a few hours",
+        "people believed it",
+        "it was shared by a news site"
+      ]
+    },
+    {
+      "chunk_en": "On top of that, [nobody checked the date]",
+      "slot_values": [
+        "nobody checked the date",
+        "the headline was misleading",
+        "comments were turned off"
+      ]
+    },
+    {
+      "chunk_en": "To sum up, [always check the source before you share]",
+      "slot_values": [
+        "always check the source before you share",
+        "be careful with headlines",
+        "ask yourself who benefits"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the reason for"
+    },
+    {
+      "chunk_en": "an increase in"
+    },
+    {
+      "chunk_en": "a demand for"
+    },
+    {
+      "chunk_en": "a solution to"
+    },
+    {
+      "chunk_en": "the impact of"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "work"
+    ],
+    "fallback": {
+      "interests": "news and social media the student uses",
+      "work": "information the student checks at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Exam-style long turn: the student gives a 2-minute presentation (in several turns) on 'How can we spot fake news?' or 'Why do people share rumours?': introduction, 2–3 points, an example for each (invented or general — no real people or real scandals), extra information, summary. Assel listens, then asks 2 follow-up questions and the student answers with examples. Nouns with prepositions (the reason for, an increase in) are a bonus. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: I'm giving a talk at the university tomorrow. Listen: 'Today I'd like to talk about fake news.'",
+      "Madina: Go on.",
+      "Aliya: 'Take the snow leopard story, for example. Not only that, but it spread in a few hours.'",
+      "Madina: Good. And another example?",
+      "Aliya: 'A good example of this is an old photo shared as new. On top of that, nobody checked the date.'",
+      "Madina: Strong. And the end?"
+    ],
+    "context_ru": "Алия репетирует выступление в университете о фейковых новостях; Мадина слушает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a student talk about fake news",
+    "a photo shared without a date",
+    "a rumour that spread in a few hours"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Firstly, if people [walk more], they'll [feel better]",
+      "from_lesson": "UIL_IN_03_06"
+    },
+    {
+      "chunk_en": "What's more, [you meet new people]",
+      "from_lesson": "UIL_UP_06_06"
+    },
+    {
+      "chunk_en": "Have you ever wondered why [so many people run in the park]?",
+      "from_lesson": "UIL_UP_06_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about linkers and giving examples.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — рассказ: «What I didn't know was that…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger). Repairs: 'for example take', 'on the top of that', 'the reason of', 'an increase of' (in)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Правда и выдумки",
+    "kk": "Шындық пен өтірік"
+  }
+}

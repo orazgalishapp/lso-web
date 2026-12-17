@@ -1,0 +1,182 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_05_04",
+  "lso_module": "UP-05",
+  "lso_lesson": "UP-05-04",
+  "level": "B2",
+  "lesson_number": 232,
+  "title_en": "Sibling Rivalry",
+  "objective_ru": "Вы научитесь говорить о братьях, сёстрах и детстве с фразовыми глаголами: «We used to compete over everything», «He always got away with it», «She stuck up for me», «We made up the next day», «Deep down we're very close».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Dana] and [Timur] used to compete over [everything]",
+      "slot_values": [
+        "Dana",
+        "My sister",
+        "My cousin",
+        "Timur",
+        "I",
+        "me",
+        "everything",
+        "the computer",
+        "Mum's attention"
+      ],
+      "l1_interference": {
+        "ru": "'compete for everything' is possible, but for little things: compete OVER."
+      }
+    },
+    {
+      "chunk_en": "[He] always got away with [it]",
+      "slot_values": [
+        "He",
+        "My little brother",
+        "She",
+        "it",
+        "being late",
+        "breaking things"
+      ],
+      "semantic_note": "Phrasal verbs: get away with, stick up for, make up, look out for, look up to."
+    },
+    {
+      "chunk_en": "[My sister] always stuck up for me at [school]",
+      "slot_values": [
+        "My sister",
+        "My older brother",
+        "My cousin",
+        "school",
+        "the playground",
+        "family dinners"
+      ]
+    },
+    {
+      "chunk_en": "We made up [the next day]",
+      "slot_values": [
+        "the next day",
+        "in five minutes",
+        "after dinner"
+      ]
+    },
+    {
+      "chunk_en": "As the [youngest], I [got all the attention]",
+      "slot_values": [
+        "youngest",
+        "oldest",
+        "only child",
+        "got all the attention",
+        "had to look after the others",
+        "never had to share"
+      ]
+    },
+    {
+      "chunk_en": "Deep down, we're very close",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "sibling rivalry"
+    },
+    {
+      "chunk_en": "the eldest"
+    },
+    {
+      "chunk_en": "spoilt"
+    },
+    {
+      "chunk_en": "jealous"
+    },
+    {
+      "chunk_en": "an only child"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "siblings",
+      "family",
+      "family_members"
+    ],
+    "fallback": {
+      "siblings": "brothers, sisters or cousins the student grew up with",
+      "family": "the student's childhood at home",
+      "family_members": "cousins or friends who were like siblings"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Childhood rivalry: the student tells Assel (as Sam, collecting stories for his book) about growing up with brothers, sisters or cousins (or as an only child — then with cousins or friends): what they competed over, who got away with things, who stuck up for whom, how they made up. Light and funny. Never take sides; never ask about family conflict that sounds serious. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: For my book — what were you and Timur like as kids?",
+      "Dana: We used to compete over everything — the TV, the last baursak, Grandma's attention.",
+      "Sam: Who won?",
+      "Dana: Timur! As the oldest, he always got away with it.",
+      "Sam: Did he ever stick up for you?",
+      "Dana: Always, at school. We'd fight at home and make up the next day. Deep down, we're very close."
+    ],
+    "context_ru": "Сэм собирает истории для книги; Дана рассказывает, как они с Тимуром соперничали в детстве.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "fighting over the last baursak",
+    "an older brother at the same school",
+    "a book about family life in Kazakhstan"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[Dana] takes after [her mother]",
+      "from_lesson": "UIL_IN_06_04"
+    },
+    {
+      "chunk_en": "I get on well with [my sister]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "We would [spend hours] [filming silly videos]",
+      "from_lesson": "UIL_UP_01_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about used to / would and phrasal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «a few friends, little time»: артикли и кванторы на продвинутом уровне.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112. Repairs: 'he got away from it', 'stuck up me', 'we made peace', 'as the most young'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Отношения",
+    "kk": "Қарым-қатынас"
+  }
+}

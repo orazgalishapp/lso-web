@@ -1,0 +1,207 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_R3_01",
+  "lso_module": "UP-R3",
+  "lso_lesson": "UP-R3-01",
+  "level": "B2",
+  "lesson_number": 241,
+  "title_en": "Review 3: The Charity Run",
+  "objective_ru": "Повторение блоков 5–6: день благотворительного забега. Удивляйтесь, спорьте мягко, расскажите, что вам дали и что «говорят» о забеге, и кто кого уговорил бежать.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Never have I seen [so many runners]!",
+      "slot_values": [
+        "so many runners",
+        "Erik so tired",
+        "the park so full"
+      ],
+      "semantic_note": "Review of block 5 (lesson 230).",
+      "l1_interference": {
+        "ru": "'Never I have seen' — Never HAVE I seen."
+      }
+    },
+    {
+      "chunk_en": "Don't you think [we should start slowly]?",
+      "slot_values": [
+        "we should start slowly",
+        "it's too hot",
+        "Erik is going too fast"
+      ],
+      "semantic_note": "Review of block 5 (lesson 231)."
+    },
+    {
+      "chunk_en": "[Erik] talked me into [running the half marathon]",
+      "slot_values": [
+        "Erik",
+        "Madina",
+        "My friend",
+        "running the half marathon",
+        "joining the team",
+        "wearing a costume"
+      ],
+      "semantic_note": "Review of block 5 (lesson 229)."
+    },
+    {
+      "chunk_en": "Hardly any of [us] had [run that far] before",
+      "slot_values": [
+        "us",
+        "the team",
+        "my friends",
+        "run that far",
+        "done a race",
+        "trained properly"
+      ],
+      "semantic_note": "Review of block 5 (lesson 233)."
+    },
+    {
+      "chunk_en": "We were given [T-shirts and medals]",
+      "slot_values": [
+        "T-shirts and medals",
+        "water and fruit",
+        "a certificate"
+      ],
+      "semantic_note": "Review of block 6 (lesson 236).",
+      "l1_interference": {
+        "ru": "'To us were given T-shirts' — WE were given T-shirts."
+      }
+    },
+    {
+      "chunk_en": "[This year's run] is thought to be [the biggest ever]",
+      "slot_values": [
+        "This year's run",
+        "The route",
+        "The new record",
+        "the biggest ever",
+        "the hardest in the city",
+        "a surprise"
+      ],
+      "semantic_note": "Review of block 6 (lesson 237).",
+      "l1_interference": {
+        "ru": "'is thought that it is' — is thought TO BE."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "the finish line"
+    },
+    {
+      "chunk_en": "a water station"
+    },
+    {
+      "chunk_en": "cheer someone on"
+    },
+    {
+      "chunk_en": "a personal best"
+    },
+    {
+      "chunk_en": "Well done!"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "family",
+      "city"
+    ],
+    "fallback": {
+      "interests": "a sports event the student took part in or watched",
+      "family": "who in the student's family loves sport",
+      "city": "a big event in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Charity run day: Assel plays Madina at the start and the finish of the run; the student is a friend who runs too (or cheers). The student reacts with surprise (inversion), suggests things with negative questions, says who talked them into it, reports what people say about the run (It is said…, is thought to…), says what they were given, and uses quantifiers about the group. At the end the student asks Madina 2 questions. No medical or training advice; if someone feels unwell in the role-play, the answer is 'call the medics / 103'."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Madina: Look at this crowd! Never have I seen so many runners.",
+      "Erik: This year's run is thought to be the biggest ever. Five thousand people!",
+      "Dana: Erik talked me into running the half marathon. I'm terrified.",
+      "Madina: Hardly any of us had run that far before last spring. You'll be fine.",
+      "Dana: Don't you think we should start slowly?",
+      "Erik: Yes, yes. Look — we were given T-shirts and medals already. No pressure!"
+    ],
+    "context_ru": "День благотворительного забега в поддержку больницы Мадины; друзья бегут вместе."
+  },
+  "lso_examples_kz": [
+    "a charity run for a children's hospital",
+    "five thousand runners in Almaty",
+    "T-shirts and medals for everyone"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I really [admire] [my aunt] for [her patience]",
+      "from_lesson": "UIL_UP_05_01"
+    },
+    {
+      "chunk_en": "Little did I know [that Zarina had planned everything]",
+      "from_lesson": "UIL_UP_05_02"
+    },
+    {
+      "chunk_en": "As the [youngest], I [got all the attention]",
+      "from_lesson": "UIL_UP_05_04"
+    },
+    {
+      "chunk_en": "The [elderly] deserve more [respect]",
+      "from_lesson": "UIL_UP_05_05"
+    },
+    {
+      "chunk_en": "I'm trying to cut down on [sugar]",
+      "from_lesson": "UIL_UP_06_01"
+    },
+    {
+      "chunk_en": "I can't keep up with [the others]",
+      "from_lesson": "UIL_UP_06_04"
+    },
+    {
+      "chunk_en": "Could you write that down for me, please?",
+      "from_lesson": "UIL_UP_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 5,
+    "max_items": 3,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (relationship verbs and phrasal verbs, negative adverbials with inversion, negative questions, not to / not -ing, articles and quantifiers, food and sport words, the passive with two objects, It is said that… / He is believed to…, asking for clarification) come first.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — блок «Правда и выдумки»: «He denied taking it», «She accused me of lying».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson for blocks 5–6: no new grammar. UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'Never I have seen', 'Yes, I don't' answers to negative questions, 'talked me to run', 'hardly any … had' vs 'few', 'to us were given', 'is thought that it is'. Health: no medical, diet or training advice; no comments on bodies or weight. Relationships: never take sides, keep it light. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Повторение 3: блоки 5–6",
+    "kk": "3-қайталау: 5–6 блоктар"
+  }
+}

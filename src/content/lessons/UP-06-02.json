@@ -1,0 +1,185 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_06_02",
+  "lso_module": "UP-06",
+  "lso_lesson": "UP-06-02",
+  "level": "B2",
+  "lesson_number": 236,
+  "title_en": "I Was Given a Medal",
+  "objective_ru": "Вы научитесь говорить о том, что вам дали, предложили, показали: «Madina was given a prize», «We were shown the new gym», «I was offered a place in the team», «I've been asked to coach the kids' team».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Madina] was given [a prize] for [her work]",
+      "slot_values": [
+        "Madina",
+        "My sister",
+        "Our team",
+        "a prize",
+        "a medal",
+        "a certificate",
+        "her work",
+        "the project",
+        "winning the match"
+      ],
+      "semantic_note": "Verbs with two objects in the passive: the person usually becomes the subject.",
+      "l1_interference": {
+        "ru": "'To Madina was given a prize' — MADINA was given a prize.",
+        "kk": "'Мадинаға сыйлық берілді' -> 'To Madina was given'. Model: Madina was given a prize."
+      }
+    },
+    {
+      "chunk_en": "We were shown [the new gym]",
+      "slot_values": [
+        "the new gym",
+        "the stadium",
+        "the changing rooms"
+      ]
+    },
+    {
+      "chunk_en": "I was offered [a place in the team]",
+      "slot_values": [
+        "a place in the team",
+        "a coaching job",
+        "free lessons"
+      ]
+    },
+    {
+      "chunk_en": "[The players] were told [to arrive early]",
+      "slot_values": [
+        "The players",
+        "We",
+        "The runners",
+        "to arrive early",
+        "not to eat before the race",
+        "to warm up"
+      ]
+    },
+    {
+      "chunk_en": "[The cup] was presented to [the winners] by [the mayor]",
+      "slot_values": [
+        "The cup",
+        "The medal",
+        "The prize",
+        "the winners",
+        "the best player",
+        "the youngest runner",
+        "the mayor",
+        "a famous athlete",
+        "the coach"
+      ]
+    },
+    {
+      "chunk_en": "I've been asked to [coach the kids' team]",
+      "slot_values": [
+        "coach the kids' team",
+        "run the half marathon",
+        "help at the event"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a tournament"
+    },
+    {
+      "chunk_en": "a trophy"
+    },
+    {
+      "chunk_en": "an award ceremony"
+    },
+    {
+      "chunk_en": "a volunteer"
+    },
+    {
+      "chunk_en": "a runner-up"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "work"
+    ],
+    "fallback": {
+      "interests": "a sport or competition the student knows",
+      "work": "an award or offer at the student's work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "An award evening: Assel plays Aliya interviewing the student at a city sports event (invented). The student tells what they were given, offered, shown, told and asked to do — as a player, a coach, a volunteer or a fan. Then the student asks Aliya 2 questions in the passive. No real athletes or real results. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Madina, congratulations! What happened tonight?",
+      "Madina: The hospital team won the charity run! The cup was presented to us by the mayor.",
+      "Aliya: And you were given a prize too?",
+      "Madina: Yes, for organising it. We were shown the new stadium, and I was offered a place in the city team!",
+      "Aliya: Wow. Will you accept?",
+      "Madina: Maybe. I've also been asked to coach the kids' team at the hospital."
+    ],
+    "context_ru": "Команда больницы Мадины выиграла благотворительный забег; Алия берёт интервью.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a charity run in Almaty",
+    "a cup from the mayor",
+    "a kids' team at a hospital"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It was [painted] by [my grandmother]",
+      "from_lesson": "UIL_IN_07_02"
+    },
+    {
+      "chunk_en": "[The theatre] is being [restored]",
+      "from_lesson": "UIL_IN_07_03"
+    },
+    {
+      "chunk_en": "[She] talked me into [joining the choir]",
+      "from_lesson": "UIL_UP_05_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about the passive.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «It is said that…», «He is believed to be…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a. Repairs: 'To me was given', 'I was offered to a place', 'the players were said to arrive' (told), 'was presented the winners'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Здоровье и спорт",
+    "kk": "Денсаулық және спорт"
+  }
+}

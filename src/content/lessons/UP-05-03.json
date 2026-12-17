@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_05_03",
+  "lso_module": "UP-05",
+  "lso_lesson": "UP-05-03",
+  "level": "B2",
+  "lesson_number": 231,
+  "title_en": "Don't You Think…?",
+  "objective_ru": "Вы научитесь мягко настаивать и выражать удивление: «Don't you think we should call her?», «Haven't you met…yet?», «Isn't it a bit early?», «I decided not to say anything», «I'm sorry for not replying sooner», «Why not ask her?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Don't you think [we should call her]?",
+      "slot_values": [
+        "we should call her",
+        "it's a bit too much",
+        "he's right"
+      ],
+      "semantic_note": "Negative questions: expecting 'yes', surprise or a gentle suggestion.",
+      "l1_interference": {
+        "ru": "Answer to 'Don't you like it?': 'Yes' = I do like it; 'No' = I don't. (Not 'Yes, I don't'.)"
+      }
+    },
+    {
+      "chunk_en": "Haven't you [met Zarina's parents] yet?",
+      "slot_values": [
+        "met Zarina's parents",
+        "seen the new flat",
+        "tried her plov"
+      ]
+    },
+    {
+      "chunk_en": "Isn't it [a bit early] for [that]?",
+      "slot_values": [
+        "a bit early",
+        "a bit late",
+        "too expensive",
+        "that",
+        "a decision",
+        "a present"
+      ]
+    },
+    {
+      "chunk_en": "I decided not to [say anything]",
+      "slot_values": [
+        "say anything",
+        "go",
+        "get involved"
+      ],
+      "l1_interference": {
+        "ru": "'I decided to not say' — NOT goes before TO: decided not to say.",
+        "kk": "'Ештеңе айтпауға шештім' -> 'I decided to don't say'. Model: I decided not to say anything."
+      }
+    },
+    {
+      "chunk_en": "I'm sorry for not [replying sooner]",
+      "slot_values": [
+        "replying sooner",
+        "calling",
+        "coming to the party"
+      ]
+    },
+    {
+      "chunk_en": "Why not [ask her directly]?",
+      "slot_values": [
+        "ask her directly",
+        "talk to him",
+        "invite them both"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "mind your own business"
+    },
+    {
+      "chunk_en": "get involved"
+    },
+    {
+      "chunk_en": "a misunderstanding"
+    },
+    {
+      "chunk_en": "awkward"
+    },
+    {
+      "chunk_en": "tactful"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits"
+    ],
+    "fallback": {
+      "family": "a small family misunderstanding",
+      "habits": "how the student deals with awkward situations"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A small misunderstanding: Assel (as Timur) tells the student about an awkward situation (Zarina's sister didn't reply to his message for a week). The student reacts with negative questions (Don't you think…? Haven't you…? Isn't it…?), says what they decided not to do in a similar situation, apologises for not doing something, and suggests 'Why not…?'. Answer Assel's negative questions with the correct yes/no. No sides, no relationship advice — just everyday tact. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: Zarina's sister hasn't answered my message for a week.",
+      "Dana: Haven't you seen her since the wedding?",
+      "Timur: No. Don't you think she's angry with me?",
+      "Dana: Isn't it a bit early to worry? Maybe she's busy.",
+      "Timur: I decided not to say anything to Zarina.",
+      "Dana: Why not ask her sister directly? Something like 'Sorry for not calling sooner…'."
+    ],
+    "context_ru": "Тимур переживает, что сестра Зарины на него обиделась; Дана советует спокойно.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an unanswered message",
+    "a new family after a wedding",
+    "a sister-in-law"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I didn't mean to [upset you]",
+      "from_lesson": "UIL_IN_01_05"
+    },
+    {
+      "chunk_en": "I'd rather you [didn't tell anyone]",
+      "from_lesson": "UIL_UP_02_04"
+    },
+    {
+      "chunk_en": "We're supposed to [take turns with the cleaning], aren't we?",
+      "from_lesson": "UIL_UP_02_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about questions and negative forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Sibling rivalry»: Дана и Тимур в детстве.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112. Repairs: 'Yes, I don't' answers, 'decided to not', 'sorry for don't reply', 'why not to ask'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Отношения",
+    "kk": "Қарым-қатынас"
+  }
+}

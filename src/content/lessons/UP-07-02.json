@@ -1,0 +1,188 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_07_02",
+  "lso_module": "UP-07",
+  "lso_lesson": "UP-07-02",
+  "level": "B2",
+  "lesson_number": 243,
+  "title_en": "She Said It Was True",
+  "objective_ru": "Вы научитесь передавать чужие слова точно: «Sam said the story is true» (это всё ещё правда), «Aliya told me she'd checked it twice», «He asked me whether I'd ever seen…», «She said I should check the source», «He said he'd call the following day».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Sam] said that [the story] is true",
+      "slot_values": [
+        "Sam",
+        "Aliya",
+        "The guide",
+        "the story",
+        "the photo",
+        "the legend"
+      ],
+      "semantic_note": "No backshift when the statement is still true now.",
+      "l1_interference": {
+        "ru": "Backshift is not always needed: 'He said the Earth is round' — still true."
+      }
+    },
+    {
+      "chunk_en": "[Aliya] told me she'd [checked it twice]",
+      "slot_values": [
+        "Aliya",
+        "Dana",
+        "My friend",
+        "checked it twice",
+        "seen it herself",
+        "spoken to the author"
+      ]
+    },
+    {
+      "chunk_en": "[He] asked me whether I'd ever [seen a snow leopard]",
+      "slot_values": [
+        "He",
+        "She",
+        "The journalist",
+        "seen a snow leopard",
+        "been to Kolsai",
+        "met him"
+      ],
+      "l1_interference": {
+        "ru": "'He asked me have I ever seen' — asked WHETHER I'D ever seen.",
+        "kk": "'Ол барысты көрдің бе деп сұрады' -> 'he asked did I see'. Model: He asked me whether I'd ever seen a snow leopard."
+      }
+    },
+    {
+      "chunk_en": "[She] said I should [check the source]",
+      "slot_values": [
+        "She",
+        "My editor",
+        "Madina",
+        "check the source",
+        "ask a second person",
+        "wait for more news"
+      ]
+    },
+    {
+      "chunk_en": "They wanted to know what had really [happened]",
+      "slot_values": [
+        "happened",
+        "been said",
+        "been in the photo"
+      ]
+    },
+    {
+      "chunk_en": "[He] said he'd call me the following [day]",
+      "slot_values": [
+        "He",
+        "She",
+        "The guide",
+        "day",
+        "week",
+        "morning"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a source"
+    },
+    {
+      "chunk_en": "a quote"
+    },
+    {
+      "chunk_en": "a witness"
+    },
+    {
+      "chunk_en": "off the record"
+    },
+    {
+      "chunk_en": "fact-check"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests"
+    ],
+    "fallback": {
+      "work": "something a colleague told the student",
+      "interests": "a story the student heard from a friend"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Passing on a story: Assel (as Aliya, checking facts for an article) asks the student to report what different people said and asked about an invented local event (a 'snow leopard' seen near Almaty). The student reports statements, questions and advice, decides when backshift is needed (still true vs no longer true), and uses time words (the following day, the day before). Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: My editor wants the snow leopard story. What did Erik actually say?",
+      "Sam: He said that the story is true — and that he'd seen it on Tuesday.",
+      "Aliya: Did anyone else see it?",
+      "Sam: A tourist asked me whether I'd ever seen a snow leopard. I said no!",
+      "Aliya: My editor said I should check the source.",
+      "Sam: Erik said he'd call you the following day with the photo."
+    ],
+    "context_ru": "Алия проверяет историю Ерика о снежном барсе для новостного сайта.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a 'snow leopard' seen near Almaty",
+    "a news website checking a story",
+    "a tourist's question"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[She] said (that) [she was coming] the next day",
+      "from_lesson": "UIL_IN_08_02"
+    },
+    {
+      "chunk_en": "[He] asked where I [lived]",
+      "from_lesson": "UIL_IN_08_03"
+    },
+    {
+      "chunk_en": "They said they would [meet us] there",
+      "from_lesson": "UIL_IN_08_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about reported speech and reported questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — городские легенды: «Legend has it that…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger). Repairs: 'asked me have I seen', 'told that' (told ME that), 'said me', 'he said he will call tomorrow' about a past report."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Правда и выдумки",
+    "kk": "Шындық пен өтірік"
+  }
+}

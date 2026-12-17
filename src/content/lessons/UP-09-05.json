@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_09_05",
+  "lso_module": "UP-09",
+  "lso_lesson": "UP-09-05",
+  "level": "B2",
+  "lesson_number": 258,
+  "title_en": "A Present for a Friend",
+  "objective_ru": "Вы научитесь выбирать и осторожно высказывать мнение: «I'd be inclined to go for…», «I suppose… might be a bit too…», «The reason I'd go for… is that…», «Personally, I tend to think that…», «I'm not entirely sure, but…», «Whichever we choose…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'd be inclined to go for [the book]",
+      "slot_values": [
+        "the book",
+        "the concert tickets",
+        "something handmade"
+      ]
+    },
+    {
+      "chunk_en": "I suppose [the scarf] might be a bit too [personal]",
+      "slot_values": [
+        "the scarf",
+        "the perfume",
+        "the gadget",
+        "personal",
+        "expensive",
+        "ordinary"
+      ]
+    },
+    {
+      "chunk_en": "The reason I'd go for [the cooking class] is that [it's an experience]",
+      "slot_values": [
+        "the cooking class",
+        "the book",
+        "the plant",
+        "it's an experience",
+        "she loves reading",
+        "it lasts"
+      ]
+    },
+    {
+      "chunk_en": "Personally, I tend to think that [experiences are better than things]",
+      "slot_values": [
+        "experiences are better than things",
+        "small presents are best",
+        "home-made is more special"
+      ]
+    },
+    {
+      "chunk_en": "I'm not entirely sure, but [I think she'd prefer something useful]",
+      "slot_values": [
+        "I think she'd prefer something useful",
+        "he might already have it",
+        "it could be too big"
+      ]
+    },
+    {
+      "chunk_en": "Whichever we choose, [she'll love it]",
+      "slot_values": [
+        "she'll love it",
+        "let's wrap it nicely",
+        "we should add a card"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a voucher"
+    },
+    {
+      "chunk_en": "a gift card"
+    },
+    {
+      "chunk_en": "thoughtful"
+    },
+    {
+      "chunk_en": "practical"
+    },
+    {
+      "chunk_en": "sentimental"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a present the student is choosing for someone",
+      "interests": "the best present the student ever got"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Photo-style discussion: Assel describes 4 imagined present options for Madina's birthday (a book, a scarf, a cooking class, a plant). The student compares them, rules some out tentatively, chooses one with reasons, and answers follow-up questions: 'Are experiences better than things?', 'Do people spend too much on presents?'. No prices or brands. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Madina's birthday is on Friday. A book, a scarf, a cooking class or a plant?",
+      "Dana: I'd be inclined to go for the cooking class.",
+      "Ellie: Not the scarf? I suppose it might be a bit too personal.",
+      "Dana: The reason I'd go for the class is that it's an experience. Personally, I tend to think experiences are better than things.",
+      "Ellie: I'm not entirely sure, but she has no time after shifts…",
+      "Dana: Fair point. Whichever we choose, she'll love it."
+    ],
+    "context_ru": "Дана и Элли выбирают подарок Мадине на день рождения.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a cooking class with Grandma Gulnar",
+    "a birthday on a doctor's day off",
+    "a plant for a small flat"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Both photos show [people who are in the public eye]",
+      "from_lesson": "UIL_UP_01_05"
+    },
+    {
+      "chunk_en": "I'd choose [the mountain tour] because [it's more active]",
+      "from_lesson": "UIL_UP_04_05"
+    },
+    {
+      "chunk_en": "[The lake tour] would suit [families] best",
+      "from_lesson": "UIL_UP_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about comparing and giving reasons.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — письмо в газету о рекламе для детей.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented. Repairs: 'I'd be inclined going', 'the reason is because' (is that), 'whatever we choose' (fine), 'I'm not entire sure'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и реклама",
+    "kk": "Ақша және жарнама"
+  }
+}

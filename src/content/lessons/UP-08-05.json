@@ -1,0 +1,170 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_08_05",
+  "lso_module": "UP-08",
+  "lso_lesson": "UP-08-05",
+  "level": "B2",
+  "lesson_number": 252,
+  "title_en": "Are We Agreed?",
+  "objective_ru": "Вы научитесь договариваться в паре: «Shall we start by…?», «Sorry to interrupt, but…», «What do you think about…?», «Fair enough, but what if…?», «We'd like everyone to bring…», «I saw some kids picking up litter», «So, are we agreed that…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Shall we start by [deciding the date]?",
+      "slot_values": [
+        "deciding the date",
+        "choosing the place",
+        "making a list"
+      ]
+    },
+    {
+      "chunk_en": "Sorry to interrupt, but [what about the kids]?",
+      "slot_values": [
+        "what about the kids",
+        "it might be too hot",
+        "Erik can't come on Saturday"
+      ]
+    },
+    {
+      "chunk_en": "Fair enough, but what if [it rains]?",
+      "slot_values": [
+        "it rains",
+        "nobody comes",
+        "we run out of bags"
+      ]
+    },
+    {
+      "chunk_en": "We'd like everyone to [bring gloves]",
+      "slot_values": [
+        "bring gloves",
+        "wear old clothes",
+        "arrive by nine"
+      ],
+      "semantic_note": "Verb + object + infinitive (want / would like / ask / expect someone to do).",
+      "l1_interference": {
+        "ru": "'We want that everyone brings' — we want EVERYONE TO BRING."
+      }
+    },
+    {
+      "chunk_en": "I saw some kids [picking up litter]",
+      "slot_values": [
+        "picking up litter",
+        "planting flowers",
+        "painting the fence"
+      ],
+      "semantic_note": "Verb + object + -ing (see / hear / watch someone doing)."
+    },
+    {
+      "chunk_en": "So, are we agreed that [Saturday is best]?",
+      "slot_values": [
+        "Saturday is best",
+        "we start at nine",
+        "Zarina is in charge"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "take the lead"
+    },
+    {
+      "chunk_en": "split the tasks"
+    },
+    {
+      "chunk_en": "a compromise"
+    },
+    {
+      "chunk_en": "make a decision"
+    },
+    {
+      "chunk_en": "go along with"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "city",
+      "home"
+    ],
+    "fallback": {
+      "city": "a place in the student's town that could be improved",
+      "home": "the student's yard or building"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Collaborative task (exam-style): Assel and the student must agree on 3 decisions for a community event (date, place, what to ask volunteers to bring, how to get kids and older neighbours involved). They take turns, the student interrupts politely at least once, asks Assel's opinion, disagrees with 'Fair enough, but…', uses 'We'd like everyone to…' and reaches an agreement with 'So, are we agreed that…?'. No politics, no money. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Zarina: Right. Shall we start by deciding the date?",
+      "Timur: Saturday. Sorry to interrupt, but what about the kids? Can they come?",
+      "Zarina: Of course! Last week I saw some kids picking up litter on their own.",
+      "Timur: Fair enough, but what if it rains?",
+      "Zarina: Then Sunday. We'd like everyone to bring gloves and a bag.",
+      "Timur: So, are we agreed that Saturday is best?"
+    ],
+    "context_ru": "Зарина и Тимур договариваются о деталях субботника для всего двора.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a yard clean-up with kids and grandparents",
+    "gloves and bags for volunteers",
+    "a building chat to invite neighbours"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Maybe we could [make a rota]?",
+      "from_lesson": "UIL_UP_02_05"
+    },
+    {
+      "chunk_en": "That sounds fair",
+      "from_lesson": "UIL_UP_02_05"
+    },
+    {
+      "chunk_en": "[She] persuaded me to [come to the reunion]",
+      "from_lesson": "UIL_UP_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about polite discussion and verb patterns.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — отчёт о субботнике: «The aim of this report is to…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations. Repairs: 'we want that everyone brings', 'I saw kids to pick up', 'shall we start from deciding', 'are we agree'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Изменить мир — рядом с домом",
+    "kk": "Әлемді өзгерту — үйдің жанында"
+  }
+}

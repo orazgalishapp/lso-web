@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_08_03",
+  "lso_module": "UP-08",
+  "lso_lesson": "UP-08-03",
+  "level": "B2",
+  "lesson_number": 250,
+  "title_en": "Hashtag Kindness",
+  "objective_ru": "Вы научитесь говорить естественно с помощью слов-связок: «Basically,…», «Mind you,…», «Anyway, the point is…», «As a matter of fact,…», «In other words,…», «Having said that,…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Basically, [the idea is simple]",
+      "slot_values": [
+        "the idea is simple",
+        "you post a photo of a good deed",
+        "it's a challenge for neighbours"
+      ],
+      "semantic_note": "Discourse markers make speech natural and organised."
+    },
+    {
+      "chunk_en": "Mind you, [not everyone liked it]",
+      "slot_values": [
+        "not everyone liked it",
+        "some posts were just for likes",
+        "it was hard to keep going"
+      ]
+    },
+    {
+      "chunk_en": "Anyway, the point is [it got people talking]",
+      "slot_values": [
+        "it got people talking",
+        "people actually helped",
+        "it was fun"
+      ]
+    },
+    {
+      "chunk_en": "As a matter of fact, [it got more volunteers than we expected]",
+      "slot_values": [
+        "it got more volunteers than we expected",
+        "my grandmother joined in",
+        "it started in a small town"
+      ]
+    },
+    {
+      "chunk_en": "In other words, [small actions add up]",
+      "slot_values": [
+        "small actions add up",
+        "everyone can help",
+        "it's not about money"
+      ]
+    },
+    {
+      "chunk_en": "Having said that, [likes alone don't change anything]",
+      "slot_values": [
+        "likes alone don't change anything",
+        "it needs someone to organise it",
+        "it won't work everywhere"
+      ],
+      "l1_interference": {
+        "ru": "'Having said this,' / 'Saying that,' — fixed: HAVING SAID THAT,"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a campaign"
+    },
+    {
+      "chunk_en": "go viral"
+    },
+    {
+      "chunk_en": "a challenge"
+    },
+    {
+      "chunk_en": "a hashtag"
+    },
+    {
+      "chunk_en": "slacktivism"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "interests": "an online challenge or campaign the student has seen",
+      "city": "a good idea someone started in the student's town"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Online kindness campaigns: Assel (as Aliya, recording a podcast) and the student discuss an invented online campaign '#OneGoodDeed' — what it is, what worked, the downsides, whether online campaigns really change anything. The student uses at least 4 discourse markers naturally. No real political campaigns, no real petitions, no donations. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Today's topic: #OneGoodDeed. Basically, you do something kind and post a photo.",
+      "Sam: As a matter of fact, it got more volunteers than we expected — even Grandma joined in!",
+      "Aliya: Mind you, not everyone liked it. Some posts were just for likes.",
+      "Sam: Having said that, likes alone don't change anything — people actually helped.",
+      "Aliya: In other words, small actions add up?",
+      "Sam: Exactly. Anyway, the point is it got people talking."
+    ],
+    "context_ru": "Алия и Сэм обсуждают в подкасте выдуманную онлайн-кампанию #OneGoodDeed.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a grandmother joining an online challenge",
+    "#OneGoodDeed in Almaty",
+    "a podcast about kindness"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Not only that, but [it spread in a few hours]",
+      "from_lesson": "UIL_UP_07_05"
+    },
+    {
+      "chunk_en": "On top of that, [nobody checked the date]",
+      "from_lesson": "UIL_UP_07_05"
+    },
+    {
+      "chunk_en": "To be honest, I'd rather know the truth",
+      "from_lesson": "UIL_UP_07_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about linkers and giving opinions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — смешанные условные: «If I hadn't volunteered, I wouldn't be a doctor now».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Change and community: no politics — no parties, politicians, elections, protests or government decisions as topics; if the student raises them, stay neutral and steer back to everyday community life. Environment: general, widely known facts only; never blame groups or nationalities. Volunteering: never ask the student for money or donations and never name real charities as recommendations. Repairs: 'having said this', 'as a matter of facts', 'in another words', 'basically' in every sentence (show variety)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Изменить мир — рядом с домом",
+    "kk": "Әлемді өзгерту — үйдің жанында"
+  }
+}

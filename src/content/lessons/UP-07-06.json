@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_07_06",
+  "lso_module": "UP-07",
+  "lso_lesson": "UP-07-06",
+  "level": "B2",
+  "lesson_number": 247,
+  "title_en": "What I Didn't Know",
+  "objective_ru": "Вы напишете рассказ (12–16 предложений) о том, как вас (или героя) обманули или разыграли: «It all began on…», «What I didn't know was that…», «Suddenly,…», «What happened next surprised everyone», «Only later did I find out…», «Looking back, I can't believe I fell for it».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It all began on [a cold evening in January]",
+      "slot_values": [
+        "a cold evening in January",
+        "the first day of my holiday",
+        "an ordinary Monday"
+      ]
+    },
+    {
+      "chunk_en": "What I didn't know was that [my friends had planned a joke]",
+      "slot_values": [
+        "my friends had planned a joke",
+        "the message was fake",
+        "everyone was watching"
+      ],
+      "semantic_note": "Nominal clause with what as a subject.",
+      "l1_interference": {
+        "ru": "'What I didn't know it was that' — no extra IT.",
+        "kk": "'Мен білмеген нәрсе — …' -> 'What I didn't know, it was'. Model: What I didn't know was that…"
+      }
+    },
+    {
+      "chunk_en": "Suddenly, [the lights went out]",
+      "slot_values": [
+        "the lights went out",
+        "my phone rang",
+        "someone shouted my name"
+      ]
+    },
+    {
+      "chunk_en": "What happened next surprised [everyone]",
+      "slot_values": [
+        "everyone",
+        "me",
+        "even Erik"
+      ]
+    },
+    {
+      "chunk_en": "Only later did I find out [that it was April Fool's Day]",
+      "slot_values": [
+        "that it was April Fool's Day",
+        "who had sent it",
+        "that the photo was fake"
+      ],
+      "l1_interference": {
+        "ru": "'Only later I found out' — inversion: Only later DID I find out."
+      }
+    },
+    {
+      "chunk_en": "Looking back, I can't believe I fell for it",
+      "slot_values": []
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a prank"
+    },
+    {
+      "chunk_en": "fall for something"
+    },
+    {
+      "chunk_en": "play a joke on"
+    },
+    {
+      "chunk_en": "a twist"
+    },
+    {
+      "chunk_en": "gripping"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "interests"
+    ],
+    "fallback": {
+      "family": "a joke in the student's family",
+      "interests": "a funny or strange experience"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes a story (12–16 sentences) called 'I Can't Believe I Fell for It' — a prank, a fake message or a misunderstanding (real or invented, light — no real scams with money, no real people named): set the scene, build up, a twist with 'What I didn't know was…', 'Only later did I…', an ending. Assel gives at most 3 corrections and one register note (a story can use direct speech and short dramatic sentences), then the student writes the final version. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: I'm writing a short story for my book: 'I Can't Believe I Fell for It'.",
+      "Ellie: About Erik's snow leopard?",
+      "Sam: Yes! 'It all began on a cold evening in January. What I didn't know was that Erik had found the photo online.'",
+      "Ellie: 'Suddenly, my phone rang…'",
+      "Sam: 'Only later did I find out that it was a big cat from a zoo website.'",
+      "Ellie: 'Looking back, I can't believe I fell for it.' Perfect ending!"
+    ],
+    "context_ru": "Сэм пишет короткий рассказ для книги — о том, как все поверили в историю Ерика.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a short story for a book about Kazakhstan",
+    "a big cat from a zoo website",
+    "a cold January evening in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It all started when [I got a strange message]",
+      "from_lesson": "UIL_IN_08_06"
+    },
+    {
+      "chunk_en": "To my surprise, [she had sent it to the whole group]",
+      "from_lesson": "UIL_IN_08_06"
+    },
+    {
+      "chunk_en": "Little did I know [that Zarina had planned everything]",
+      "from_lesson": "UIL_UP_05_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas from this block: reported speech, reporting verbs, narrative tenses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Дальше — блок «Изменить мир — рядом с домом»: «If I hadn't volunteered, I wouldn't be a doctor now».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger). Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'What I didn't know it was', 'Only later I found out', 'I felt for it' (fell for)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Правда и выдумки",
+    "kk": "Шындық пен өтірік"
+  }
+}

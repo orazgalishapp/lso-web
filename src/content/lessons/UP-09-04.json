@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_09_04",
+  "lso_module": "UP-09",
+  "lso_lesson": "UP-09-04",
+  "level": "B2",
+  "lesson_number": 257,
+  "title_en": "Having Saved for Months",
+  "objective_ru": "Вы научитесь строить сложные фразы: «Having saved for months, she finally bought a laptop», «Despite the price…», «Although it was expensive…», «Due to high demand…», «Made by hand, these bowls are unique», «Whereas my brother spends everything, I save».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Having saved for months, [Dana] finally [bought a laptop]",
+      "slot_values": [
+        "Dana",
+        "my brother",
+        "I",
+        "bought a laptop",
+        "went on holiday",
+        "got a bike"
+      ],
+      "semantic_note": "Perfect participle clause: one action before another, same subject."
+    },
+    {
+      "chunk_en": "Despite [the price], [she bought it]",
+      "slot_values": [
+        "the price",
+        "the queue",
+        "the rain",
+        "she bought it",
+        "we waited",
+        "we went"
+      ],
+      "l1_interference": {
+        "ru": "'Despite of the price' — DESPITE the price / IN SPITE OF the price.",
+        "kk": "'Бағасына қарамастан' -> 'despite of the price'. Model: Despite the price, she bought it."
+      }
+    },
+    {
+      "chunk_en": "Although [it was expensive], [it was worth it]",
+      "slot_values": [
+        "it was expensive",
+        "it was second-hand",
+        "it was a long wait",
+        "it was worth it",
+        "it works perfectly",
+        "we're happy"
+      ]
+    },
+    {
+      "chunk_en": "Due to [high demand], [it sold out]",
+      "slot_values": [
+        "high demand",
+        "the snow",
+        "a problem with delivery",
+        "it sold out",
+        "the shop closed early",
+        "it arrived late"
+      ]
+    },
+    {
+      "chunk_en": "Made by hand, [these bowls] are [unique]",
+      "slot_values": [
+        "these bowls",
+        "the carpets",
+        "her scarves",
+        "unique",
+        "very special",
+        "worth every penny"
+      ],
+      "semantic_note": "Past participle clause = passive meaning (which are made by hand)."
+    },
+    {
+      "chunk_en": "Whereas [my brother] [spends everything], [I save]",
+      "slot_values": [
+        "my brother",
+        "my friend",
+        "Timur",
+        "spends everything",
+        "buys online",
+        "loves gadgets",
+        "I save",
+        "I go to the bazaar",
+        "I prefer books"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "in spite of"
+    },
+    {
+      "chunk_en": "owing to"
+    },
+    {
+      "chunk_en": "even so"
+    },
+    {
+      "chunk_en": "nevertheless"
+    },
+    {
+      "chunk_en": "handmade"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "family"
+    ],
+    "fallback": {
+      "habits": "something the student saved for or waited for",
+      "family": "how people in the student's family spend differently"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a 'buying story': the student tells the story of something they (or someone they know) saved up for or waited for — real or invented — combining ideas with participle clauses and conjunctions (despite, although, due to, whereas). Then they compare how two people they know shop. Assel plays Grandma Gulnar, telling about her handmade bowls. No amounts of money. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Gulnar: Look at these bowls. Made by hand, they're unique.",
+      "Dana: They're beautiful, Grandma! Having saved for months, I finally bought a laptop.",
+      "Gulnar: Good girl. Despite the price?",
+      "Dana: Although it was expensive, it was worth it. Due to high demand, it almost sold out!",
+      "Gulnar: Whereas your brother spends everything on gadgets, you save.",
+      "Dana: Timur says the same about you and your bowls!"
+    ],
+    "context_ru": "Дана в гостях у бабушки в Шымкенте; бабушка показывает свои расписные пиалы.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "handmade bowls from Shymkent",
+    "a laptop after months of saving",
+    "a grandmother who knows everyone's habits"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Having [missed the bus], we [took a taxi]",
+      "from_lesson": "UIL_IN_09_04"
+    },
+    {
+      "chunk_en": "Even though [some people enjoy pressure], [most of us need a break]",
+      "from_lesson": "UIL_UP_02_06"
+    },
+    {
+      "chunk_en": "Feeling [tired], we [went to bed early]",
+      "from_lesson": "UIL_IN_09_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about participle clauses and linkers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — выбрать подарок другу: «I'd be inclined to go for…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented. Repairs: 'despite of', 'although … but', 'due to it was snowing' (due to + noun), 'Having saved, the laptop was bought' (dangling participle)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и реклама",
+    "kk": "Ақша және жарнама"
+  }
+}

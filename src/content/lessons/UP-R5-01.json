@@ -1,0 +1,219 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_R5_01",
+  "lso_module": "UP-R5",
+  "lso_lesson": "UP-R5-01",
+  "level": "B2",
+  "lesson_number": 261,
+  "title_en": "Review 5: The Big Interview",
+  "objective_ru": "Итог уровня Upper-Intermediate: собеседование на английском — на стажировку или учёбу за рубежом (выдуманную). Расскажите о себе и своём пути, о планах, сильных сторонах и о том, что изменилось.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'd been [working as a nurse] for [five years] before [I decided to change careers]",
+      "slot_values": [
+        "working as a nurse",
+        "studying law",
+        "living in Taraz",
+        "five years",
+        "a long time",
+        "two years",
+        "I decided to change careers",
+        "I moved to Almaty",
+        "I found my real interest"
+      ],
+      "semantic_note": "Review of block 1 (past perfect continuous).",
+      "l1_interference": {
+        "ru": "'I worked five years before I decided' — I'D BEEN working FOR five years."
+      }
+    },
+    {
+      "chunk_en": "By [next summer], I'll have been [learning English] for [three years]",
+      "slot_values": [
+        "next summer",
+        "the end of the year",
+        "next June",
+        "learning English",
+        "working here",
+        "living abroad",
+        "three years",
+        "a year",
+        "eighteen months"
+      ],
+      "semantic_note": "Review of block 4 (future perfect continuous)."
+    },
+    {
+      "chunk_en": "Not only have I [improved my English], but I've also [made friends abroad]",
+      "slot_values": [
+        "improved my English",
+        "changed jobs",
+        "travelled more",
+        "made friends abroad",
+        "become more confident",
+        "learned to speak in public"
+      ],
+      "semantic_note": "Review of block 5 (inversion).",
+      "l1_interference": {
+        "ru": "'Not only I have improved' — Not only HAVE I improved."
+      }
+    },
+    {
+      "chunk_en": "I work well under pressure — for example, [when our tour bus broke down]",
+      "slot_values": [
+        "when our tour bus broke down",
+        "during exams",
+        "when a colleague was ill"
+      ],
+      "semantic_note": "Review of block 2."
+    },
+    {
+      "chunk_en": "If I hadn't [taken this course], I wouldn't be [able to do this interview] now",
+      "slot_values": [
+        "taken this course",
+        "moved to the city",
+        "met my mentor",
+        "able to do this interview",
+        "so confident",
+        "here"
+      ],
+      "semantic_note": "Review of block 8 (mixed conditional)."
+    },
+    {
+      "chunk_en": "What I'm most proud of is [giving my first presentation in English]",
+      "slot_values": [
+        "giving my first presentation in English",
+        "helping my team",
+        "never giving up"
+      ],
+      "semantic_note": "Review of block 9 (cleft sentence).",
+      "l1_interference": {
+        "ru": "'What I'm most proud of it is' — no IT."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a strength"
+    },
+    {
+      "chunk_en": "a weakness"
+    },
+    {
+      "chunk_en": "motivation"
+    },
+    {
+      "chunk_en": "a scholarship"
+    },
+    {
+      "chunk_en": "an internship"
+    },
+    {
+      "chunk_en": "Thank you for your time"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "languages",
+      "interests"
+    ],
+    "fallback": {
+      "work": "the student's work or study path",
+      "languages": "the student's path with English",
+      "interests": "what the student wants to do next"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "The level's final lesson: a formal interview in English for an invented internship or study programme abroad (the student chooses which). Assel plays a friendly interviewer and asks about the student's background, their path with English, a time they worked under pressure, a turning point, achievements, plans and goals, and one opinion question ('Is it better to study abroad or at home?'). The student may invent. The student answers formally (register) and asks the interviewer 2 questions at the end. After the interview: name 2–3 specific things the student now does well at B2 level before at most 4 corrections. Never promise jobs, places or exam results; no salary questions; no real organisations; never compare with other students."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Interviewer: Good morning, Dana. Please tell us a little about yourself.",
+      "Dana: Good morning. I'd been studying tourism for four years before I started working at a tour company in Almaty.",
+      "Interviewer: And your English?",
+      "Dana: By next summer, I'll have been learning English seriously for three years. Not only have I improved my English, but I've also made friends abroad.",
+      "Interviewer: Can you give an example of working under pressure?",
+      "Dana: I work well under pressure — for example, when our tour bus broke down near Charyn. What I'm most proud of is that nobody panicked."
+    ],
+    "context_ru": "Дана проходит собеседование на английском на стажировку по туризму за рубежом."
+  },
+  "lso_examples_kz": [
+    "an interview for an internship abroad",
+    "a tour bus near Charyn",
+    "three years of learning English"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[He]'s [easy-going] and [open-minded]",
+      "from_lesson": "UIL_UP_01_01"
+    },
+    {
+      "chunk_en": "You mustn't [wear shoes] inside",
+      "from_lesson": "UIL_UP_03_02"
+    },
+    {
+      "chunk_en": "Excuse me, would it be possible to [change the date]?",
+      "from_lesson": "UIL_UP_03_04"
+    },
+    {
+      "chunk_en": "[He] is believed to be [the best coach in the city]",
+      "from_lesson": "UIL_UP_06_03"
+    },
+    {
+      "chunk_en": "[He] denied [taking the photo]",
+      "from_lesson": "UIL_UP_07_04"
+    },
+    {
+      "chunk_en": "As long as [it doesn't rain], [we'll meet at the gate]",
+      "from_lesson": "UIL_UP_08_02"
+    },
+    {
+      "chunk_en": "Despite [the price], [she bought it]",
+      "from_lesson": "UIL_UP_09_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 5,
+    "max_items": 3,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "This is a review lesson: the student's top weak areas from the whole Upper-Intermediate level (past perfect continuous, would / used to, comparisons, I'd rather, modals of obligation and probability, needn't have, future perfect continuous, time clauses, inversion, negative questions, quantifiers, the advanced passive, reporting verbs, mixed conditionals, cleft sentences, participle clauses, register) come first.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Уровень Upper-Intermediate пройден! Поздравляем. Следующий уровень готовится.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson for the whole Upper-Intermediate level: no new grammar. UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'I worked five years before' (had been working), 'By next summer I will learn' (will have been learning), 'Not only I have', 'If I didn't take the course, I wouldn't be' about the past, 'What I'm proud of it is', contractions and slang in a formal interview. This is a celebration: name 2–3 specific things the student now does well before the 4 corrections; never compare with other students; no promises about jobs, places or exams; no salary questions; invented organisations only. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Повторение 5: итог уровня",
+    "kk": "5-қайталау: деңгей қорытындысы"
+  }
+}

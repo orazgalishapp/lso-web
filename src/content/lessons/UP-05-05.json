@@ -1,0 +1,195 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_05_05",
+  "lso_module": "UP-05",
+  "lso_lesson": "UP-05-05",
+  "level": "B2",
+  "lesson_number": 233,
+  "title_en": "A Few Friends, Little Time",
+  "objective_ru": "Вы научитесь точнее говорить о количестве и обобщать: «I have a few close friends, but few people know me well», «We have little time», «The elderly deserve respect», «Friendship is…», «The whole family came», «Hardly any of…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I have a few [close friends], but few [people] know me really well",
+      "slot_values": [
+        "close friends",
+        "good colleagues",
+        "people",
+        "of them"
+      ],
+      "semantic_note": "a few = some (positive); few = not many (negative). Same with a little / little.",
+      "l1_interference": {
+        "ru": "'I have few friends' (= почти нет) ≠ 'a few friends' (= несколько)."
+      }
+    },
+    {
+      "chunk_en": "We have little [time] for [each other] these days",
+      "slot_values": [
+        "time",
+        "energy",
+        "chance",
+        "each other",
+        "hobbies",
+        "long calls"
+      ]
+    },
+    {
+      "chunk_en": "The [elderly] deserve more [respect]",
+      "slot_values": [
+        "elderly",
+        "young",
+        "poor",
+        "respect",
+        "support",
+        "attention"
+      ],
+      "semantic_note": "the + adjective = a group of people (the elderly, the young).",
+      "l1_interference": {
+        "ru": "'The elderlies' / 'old peoples' — THE ELDERLY (no -s).",
+        "kk": "'Қарттар' -> 'the olds'. Model: the elderly."
+      }
+    },
+    {
+      "chunk_en": "[Friendship] is more important than [success]",
+      "slot_values": [
+        "Friendship",
+        "Trust",
+        "Family",
+        "success",
+        "money",
+        "being right"
+      ],
+      "l1_interference": {
+        "ru": "'The friendship is more important' (in general) — no article: Friendship is…"
+      }
+    },
+    {
+      "chunk_en": "The whole [family] [came to the wedding]",
+      "slot_values": [
+        "family",
+        "class",
+        "team",
+        "came to the wedding",
+        "went on the trip",
+        "signed the card"
+      ]
+    },
+    {
+      "chunk_en": "Hardly any of [my old classmates] [live here now]",
+      "slot_values": [
+        "my old classmates",
+        "my friends",
+        "the neighbours",
+        "live here now",
+        "use Facebook",
+        "know about it"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "plenty of"
+    },
+    {
+      "chunk_en": "a handful of"
+    },
+    {
+      "chunk_en": "loads of"
+    },
+    {
+      "chunk_en": "the majority of"
+    },
+    {
+      "chunk_en": "a couple of"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "city",
+      "interests"
+    ],
+    "fallback": {
+      "family": "the student's circle of family and friends",
+      "city": "people the student knows in their town",
+      "interests": "friendships around a hobby"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Friendship in general and in particular: the student talks about their circle (a few / few, a little / little, hardly any, the whole), then gives general opinions (Friendship is…, The elderly / The young…). Assel plays Ellie, comparing friendship in the UK and Kazakhstan — as personal experience, never stereotypes. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Ellie: Do you have many friends here, Madina?",
+      "Madina: I have a few close friends, but few people know me really well.",
+      "Ellie: Same. And we have little time for each other these days.",
+      "Madina: True. Hardly any of my old classmates live in Almaty now.",
+      "Ellie: But the whole family came to Timur's wedding — three hundred people!",
+      "Madina: Here, the elderly expect the young to visit. Friendship is family too."
+    ],
+    "context_ru": "Элли и Мадина говорят о дружбе: сколько у кого друзей и как часто видятся.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a wedding with three hundred guests",
+    "old classmates who moved away",
+    "visiting elderly relatives"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Every [student] has [a laptop] now",
+      "from_lesson": "UIL_IN_05_02"
+    },
+    {
+      "chunk_en": "None of my [friends] [use email]",
+      "from_lesson": "UIL_IN_05_02"
+    },
+    {
+      "chunk_en": "We've drifted apart a bit since [she moved to Astana]",
+      "from_lesson": "UIL_UP_00_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about articles and quantifiers.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — эссе-мнение: «I do believe that real friends…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Relationships: keep it light and about everyday life; never give advice on love life, marriage or divorce; never ask about the student's relationship status, dating or plans for children; in family or sibling disagreements never take sides; controlling behaviour, abuse or danger at home -> rule 3a and 112. Repairs: few ↔ a few, little ↔ a little, 'the elderlies', 'the friendship is…' (general), 'all family came' (the whole family)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Отношения",
+    "kk": "Қарым-қатынас"
+  }
+}

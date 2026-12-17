@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_07_01",
+  "lso_module": "UP-07",
+  "lso_lesson": "UP-07-01",
+  "level": "B2",
+  "lesson_number": 242,
+  "title_en": "Truth and Lies",
+  "objective_ru": "Вы научитесь говорить о правде и неправде: «I think he exaggerated a little», «She made the whole story up», «It's acceptable to tell a white lie when…», «I can't keep a straight face», «He's very gullible».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I think [he] exaggerated [a little]",
+      "slot_values": [
+        "he",
+        "she",
+        "Erik",
+        "a little",
+        "a lot",
+        "as usual"
+      ]
+    },
+    {
+      "chunk_en": "[She] made the whole story up",
+      "slot_values": [
+        "She",
+        "He",
+        "My cousin"
+      ],
+      "l1_interference": {
+        "ru": "'She invented the story' is fine; 'she made up the whole story' / 'made the whole story up' — both OK; not 'made out'."
+      }
+    },
+    {
+      "chunk_en": "It's acceptable to tell a white lie when [you don't want to hurt someone]",
+      "slot_values": [
+        "you don't want to hurt someone",
+        "it's a surprise party",
+        "a child asks about presents"
+      ]
+    },
+    {
+      "chunk_en": "I can't keep a straight face when [I'm lying]",
+      "slot_values": [
+        "I'm lying",
+        "someone tells a joke",
+        "my brother looks at me"
+      ]
+    },
+    {
+      "chunk_en": "[He]'s very [gullible] — he believes [everything]",
+      "slot_values": [
+        "He",
+        "My dad",
+        "Tom",
+        "gullible",
+        "trusting",
+        "naive",
+        "everything",
+        "anything online",
+        "every advert"
+      ]
+    },
+    {
+      "chunk_en": "To be honest, I'd rather know the truth",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'I'd rather to know' — I'd rather KNOW."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a fib"
+    },
+    {
+      "chunk_en": "sincere"
+    },
+    {
+      "chunk_en": "deceive"
+    },
+    {
+      "chunk_en": "mislead"
+    },
+    {
+      "chunk_en": "two-faced"
+    },
+    {
+      "chunk_en": "trustworthy"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "habits"
+    ],
+    "fallback": {
+      "family": "a family story that gets bigger every year",
+      "habits": "whether the student is good at keeping secrets"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Truth and white lies: Assel (as Sam, for his book) asks the student about small lies in everyday life — a story someone always exaggerates, a white lie that was OK, whether they can keep a straight face, who in their life is gullible — and whether they'd rather know the truth. Light and funny; never ask the student to confess anything serious. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Sam: For my book — Erik told me he once saw a snow leopard on Big Almaty Peak.",
+      "Dana: Ha! I think he exaggerated a little. Last year it was a big cat.",
+      "Sam: So he made the whole story up?",
+      "Dana: Not exactly. But Tom is very gullible — he believes everything Erik says.",
+      "Sam: Is it acceptable to tell a white lie in a story?",
+      "Dana: For a good story, maybe. But to be honest, I'd rather know the truth."
+    ],
+    "context_ru": "Сэм собирает истории для книги; Дана сомневается в рассказе Ерика про снежного барса.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a snow leopard story on Big Almaty Peak",
+    "a mountain guide who exaggerates",
+    "a book of funny stories"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd hate to be in the public eye",
+      "from_lesson": "UIL_UP_01_01"
+    },
+    {
+      "chunk_en": "They twisted [her words]",
+      "from_lesson": "UIL_UP_01_03"
+    },
+    {
+      "chunk_en": "I didn't mean to [upset you]",
+      "from_lesson": "UIL_IN_01_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about adjectives and phrasal verbs.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Sam said that the story is true»: косвенная речь на новом уровне.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger). Repairs: 'he made out the story', 'keep a serious face', 'I'd rather to know', 'he exaggerated it a little' (fine)."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Правда и выдумки",
+    "kk": "Шындық пен өтірік"
+  }
+}

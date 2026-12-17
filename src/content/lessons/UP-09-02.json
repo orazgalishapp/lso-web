@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_09_02",
+  "lso_module": "UP-09",
+  "lso_lesson": "UP-09-02",
+  "level": "B2",
+  "lesson_number": 255,
+  "title_en": "It Was Erik Who Found It",
+  "objective_ru": "Вы научитесь выделять главное: «It was Erik who found the flights», «It's the quality that matters, not the price», «What I really like is…», «What annoys me is…», «All I want is…», «One thing I really can't stand is…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It was [Erik] who [found the cheap flights]",
+      "slot_values": [
+        "Erik",
+        "my sister",
+        "Aliya",
+        "found the cheap flights",
+        "told me about the sale",
+        "chose the present"
+      ],
+      "semantic_note": "Cleft sentence: It was X who / that … — to stress one part.",
+      "l1_interference": {
+        "ru": "'It was Erik, he found' — It was Erik WHO found."
+      }
+    },
+    {
+      "chunk_en": "It's [the quality] that matters, not [the price]",
+      "slot_values": [
+        "the quality",
+        "the thought",
+        "the service",
+        "the price",
+        "the brand",
+        "the size"
+      ]
+    },
+    {
+      "chunk_en": "What I really like is [shopping at the bazaar]",
+      "slot_values": [
+        "shopping at the bazaar",
+        "finding second-hand things",
+        "buying local"
+      ],
+      "l1_interference": {
+        "ru": "'What I really like it is' — no IT: What I really like IS…",
+        "kk": "'Маған ұнайтыны — базар' -> 'What I like, it is the bazaar'. Model: What I really like is shopping at the bazaar."
+      }
+    },
+    {
+      "chunk_en": "What annoys me is [when adverts follow me online]",
+      "slot_values": [
+        "when adverts follow me online",
+        "long queues",
+        "too much packaging"
+      ]
+    },
+    {
+      "chunk_en": "All I want is [a phone that works]",
+      "slot_values": [
+        "a phone that works",
+        "a quiet weekend",
+        "a good pair of boots"
+      ]
+    },
+    {
+      "chunk_en": "One thing I really can't stand is [queuing]",
+      "slot_values": [
+        "queuing",
+        "pushy sellers",
+        "fake reviews"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "emphasis"
+    },
+    {
+      "chunk_en": "a priority"
+    },
+    {
+      "chunk_en": "packaging"
+    },
+    {
+      "chunk_en": "pushy"
+    },
+    {
+      "chunk_en": "a must-have"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "what the student likes and hates about shopping",
+      "interests": "the one thing the student would buy"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Strong opinions about shopping: the student gives their likes, hates and priorities with emphasis (cleft sentences) — and corrects Assel's wrong guesses ('No, it was my sister who…'). Assel plays Timur, who thinks he knows the student's taste and keeps guessing wrong. No brands or prices. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: So you booked the trip to Turkistan, Zarina?",
+      "Zarina: No, it was Erik who found the cheap flights. I just said yes.",
+      "Timur: You hate shopping online, right?",
+      "Zarina: Not really. What annoys me is when adverts follow me everywhere.",
+      "Timur: And the new phone?",
+      "Zarina: All I want is a phone that works! It's the quality that matters, not the brand."
+    ],
+    "context_ru": "Тимур пытается угадать, что хочет Зарина на день рождения, — и всё время ошибается.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "cheap flights to Turkistan",
+    "adverts that follow you online",
+    "a birthday present guessing game"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What really stresses me out is [deadlines]",
+      "from_lesson": "UIL_UP_02_01"
+    },
+    {
+      "chunk_en": "What I didn't know was that [my friends had planned a joke]",
+      "from_lesson": "UIL_UP_07_06"
+    },
+    {
+      "chunk_en": "That's the thing that [surprised me most]",
+      "from_lesson": "UIL_IN_06_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about word order and relative clauses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — месяц без покупок: факты и мнения.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money, shopping and adverts: no financial, investment, loan or savings advice; never ask about income, salary, debts or how much the student has saved; no real prices as facts; never recommend real brands, shops, banks or apps; gambling and lotteries are never encouraged; scams -> the bank's official number. Adverts in lessons are invented. Repairs: 'It was Erik, he found', 'What I like it is', 'All what I want', 'The thing what annoys me'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и реклама",
+    "kk": "Ақша және жарнама"
+  }
+}

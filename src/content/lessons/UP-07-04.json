@@ -1,0 +1,191 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_07_04",
+  "lso_module": "UP-07",
+  "lso_lesson": "UP-07-04",
+  "level": "B2",
+  "lesson_number": 245,
+  "title_en": "He Denied Taking It",
+  "objective_ru": "Вы научитесь передавать речь глаголами: «He denied taking the photo», «She accused me of lying», «He admitted making it up», «They insisted on checking», «She apologised for getting it wrong», «He threatened to delete the post».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[He] denied [taking the photo]",
+      "slot_values": [
+        "He",
+        "Erik",
+        "She",
+        "taking the photo",
+        "saying it",
+        "eating the last baursak"
+      ],
+      "semantic_note": "deny / admit + -ing.",
+      "l1_interference": {
+        "ru": "'He denied to take' — denied TAKING.",
+        "kk": "'Ол суретті түсіргенін жоққа шығарды' -> 'denied to take'. Model: He denied taking the photo."
+      }
+    },
+    {
+      "chunk_en": "[She] accused me of [lying]",
+      "slot_values": [
+        "She",
+        "My sister",
+        "Aliya",
+        "lying",
+        "copying her idea",
+        "eating her chocolate"
+      ],
+      "l1_interference": {
+        "ru": "'accused me in lying' — accused me OF lying."
+      }
+    },
+    {
+      "chunk_en": "[He] admitted [making it up]",
+      "slot_values": [
+        "He",
+        "Erik",
+        "Tom",
+        "making it up",
+        "exaggerating",
+        "forgetting"
+      ]
+    },
+    {
+      "chunk_en": "[They] insisted on [checking every fact]",
+      "slot_values": [
+        "They",
+        "My editor",
+        "Madina",
+        "checking every fact",
+        "paying",
+        "coming with us"
+      ]
+    },
+    {
+      "chunk_en": "[She] apologised for [getting it wrong]",
+      "slot_values": [
+        "She",
+        "The website",
+        "He",
+        "getting it wrong",
+        "being late",
+        "the mistake"
+      ]
+    },
+    {
+      "chunk_en": "[He] threatened to [delete the post]",
+      "slot_values": [
+        "He",
+        "She",
+        "Erik",
+        "delete the post",
+        "leave",
+        "tell everyone"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "blame someone for"
+    },
+    {
+      "chunk_en": "claim to"
+    },
+    {
+      "chunk_en": "warn someone against"
+    },
+    {
+      "chunk_en": "persuade"
+    },
+    {
+      "chunk_en": "complain about"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work"
+    ],
+    "fallback": {
+      "family": "a small family argument the student remembers (light)",
+      "work": "a mix-up at work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Who said what: Assel tells a short invented argument between Erik and Aliya about the snow leopard photo, using direct speech ('I didn't take it!', 'You're lying!', 'OK, I made it up', 'Sorry, I got it wrong'). The student retells it with reporting verbs (deny, accuse of, admit, insist on, apologise for, threaten to, refuse to). Then the student tells a light story of their own (a lost remote, the last piece of cake) the same way. Never take sides. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Erik, did you take this snow leopard photo?",
+      "Erik: No! I didn't take it. A tourist sent it to me.",
+      "Aliya: You're lying! It's from a website!",
+      "Erik: OK, OK — I made the story a bit bigger. Sorry.",
+      "Dana: (later) So Erik denied taking the photo, Aliya accused him of lying, and he admitted exaggerating?",
+      "Sam: Exactly. And she insisted on checking every fact after that!"
+    ],
+    "context_ru": "Ерик и Алия спорят о фото снежного барса; Дана и Сэм пересказывают спор.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a 'snow leopard' photo from a website",
+    "a guide who admits exaggerating",
+    "a journalist who checks every fact"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[She] advised me to [take a break]",
+      "from_lesson": "UIL_IN_08_04"
+    },
+    {
+      "chunk_en": "[He] offered to [drive us]",
+      "from_lesson": "UIL_IN_08_04"
+    },
+    {
+      "chunk_en": "They refused to [wait]",
+      "from_lesson": "UIL_IN_08_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about reporting verbs and verb patterns.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — презентация «Fake or real?»: как приводить примеры.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Truth, lies and news: never accuse real, named people of lying and never repeat real scandals or conspiracy theories as facts; urban legends in the lessons are invented; encourage checking sources. No advice on lying to the police, courts, employers or officials, and no legal advice. If the student describes being deceived out of money -> suggest the bank's official number and the police (rule 3a if they're in danger). Repairs: 'denied to take', 'accused me in', 'insisted to check', 'apologised for get', 'admitted to make'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Правда и выдумки",
+    "kk": "Шындық пен өтірік"
+  }
+}

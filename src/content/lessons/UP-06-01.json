@@ -1,0 +1,180 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_UP_06_01",
+  "lso_module": "UP-06",
+  "lso_lesson": "UP-06-01",
+  "level": "B2",
+  "lesson_number": 235,
+  "title_en": "Food for Thought",
+  "objective_ru": "Вы научитесь говорить о еде и привычках: «I'm trying to cut down on sugar», «It's packed with vitamins», «I've gone off fast food», «I'm not a big fan of…», «…are hard to come by in winter», «in moderation».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I'm trying to cut down on [sugar]",
+      "slot_values": [
+        "sugar",
+        "coffee",
+        "fast food"
+      ],
+      "l1_interference": {
+        "ru": "'cut down sugar' — cut down ON sugar."
+      }
+    },
+    {
+      "chunk_en": "[Apricots] are packed with [vitamins]",
+      "slot_values": [
+        "Apricots",
+        "Nuts",
+        "Soups",
+        "vitamins",
+        "energy",
+        "flavour"
+      ]
+    },
+    {
+      "chunk_en": "I've gone off [fast food]",
+      "slot_values": [
+        "fast food",
+        "sweet drinks",
+        "meat"
+      ],
+      "semantic_note": "go off = stop liking."
+    },
+    {
+      "chunk_en": "I'm not a big fan of [spicy food]",
+      "slot_values": [
+        "spicy food",
+        "fish",
+        "horse meat"
+      ]
+    },
+    {
+      "chunk_en": "[Fresh berries] are hard to come by in [winter]",
+      "slot_values": [
+        "Fresh berries",
+        "Good tomatoes",
+        "Real kurt",
+        "winter",
+        "the city",
+        "the north"
+      ]
+    },
+    {
+      "chunk_en": "I eat [meat] in moderation",
+      "slot_values": [
+        "meat",
+        "sweets",
+        "bread"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a balanced diet"
+    },
+    {
+      "chunk_en": "processed food"
+    },
+    {
+      "chunk_en": "home-made"
+    },
+    {
+      "chunk_en": "a snack"
+    },
+    {
+      "chunk_en": "a craving"
+    },
+    {
+      "chunk_en": "nutritious"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "routine",
+      "family"
+    ],
+    "fallback": {
+      "habits": "the student's eating habits",
+      "routine": "what the student eats on a normal day",
+      "family": "food in the student's family"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Food habits: the student talks about what they eat, what they're trying to cut down on, what they've gone off, what's hard to find in their town, and family food traditions. Assel plays Grandma Gulnar for her cooking blog and asks about the student's favourite home dishes. Never comment on weight or give diet advice. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Gulnar: Welcome to my kitchen! Today's guest is Madina — a doctor who loves my baursaks.",
+      "Madina: I'm trying to cut down on sugar, Grandma, but your baursaks are impossible to resist.",
+      "Gulnar: Then try my apricot soup — it's packed with vitamins.",
+      "Madina: I've gone off fast food since I started at the hospital. No time to cook, though.",
+      "Gulnar: Fresh berries are hard to come by in winter, so I dry them in summer.",
+      "Madina: I eat sweets in moderation… mostly."
+    ],
+    "context_ru": "Мадина — гость в кулинарном блоге бабушки Гүлнар.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "dried apricots from Shymkent",
+    "baursaks on a cooking blog",
+    "berries dried for winter"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "This [soup] tastes [amazing]",
+      "from_lesson": "UIL_IN_00_02"
+    },
+    {
+      "chunk_en": "Is it [spicy]?",
+      "from_lesson": "UIL_IN_02_03"
+    },
+    {
+      "chunk_en": "It's [quite spicy] but really [tasty]",
+      "from_lesson": "UIL_IN_02_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about food words and present perfect.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «Madina was given a prize»: пассив с двумя дополнениями.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Health, food and sport: Assel is not a doctor or a nutritionist — no medical, diet or training advice, no medicines or doses, no comments on weight or bodies; talk about habits and language only. Madina is a doctor in the story, but never gives the student medical advice. Emergencies -> 103 / 112; eating problems, self-harm or serious distress -> rule 3a. Repairs: 'cut down sugar', 'I went off fast food' (state now: I've gone off), 'full of vitamins' (fine; show packed with), 'in a moderation'."
+  },
+  "lso_course": "upper-intermediate",
+  "lso_module_title": {
+    "ru": "Здоровье и спорт",
+    "kk": "Денсаулық және спорт"
+  }
+}
