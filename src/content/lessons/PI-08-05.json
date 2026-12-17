@@ -1,0 +1,169 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_08_05",
+  "lso_module": "PI-08",
+  "lso_lesson": "PI-08-05",
+  "level": "A2",
+  "lesson_number": 122,
+  "title_en": "First, Then, In the End",
+  "objective_ru": "Вы научитесь рассказывать историю по порядку и пересказывать, кто что сказал: «First…, then…, after that…», «According to Aliya…», «In the end…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "First, [the cake disappeared]",
+      "slot_values": [
+        "the cake disappeared",
+        "I lost my keys",
+        "the lights went off"
+      ],
+      "l1_interference": {
+        "ru": "'At first' = сначала (а потом всё изменилось); in a sequence: First, …"
+      }
+    },
+    {
+      "chunk_en": "Then [Aliya talked to the neighbours]",
+      "slot_values": [
+        "Aliya talked to the neighbours",
+        "I called my friend",
+        "we looked everywhere"
+      ]
+    },
+    {
+      "chunk_en": "After that, [the manager asked Madina to wait]",
+      "slot_values": [
+        "the manager asked Madina to wait",
+        "nobody answered the phone",
+        "we heard a noise"
+      ],
+      "l1_interference": {
+        "ru": "'After that' or 'Afterwards' — not 'After it'."
+      }
+    },
+    {
+      "chunk_en": "According to [Aliya], [the thief was tall]",
+      "slot_values": [
+        "Aliya",
+        "the cleaner",
+        "my neighbour",
+        "the thief was tall",
+        "nobody was in the kitchen",
+        "it happened at seven"
+      ],
+      "l1_interference": {
+        "ru": "'According to me' — no! For your opinion: In my opinion."
+      }
+    },
+    {
+      "chunk_en": "In the end, [we found it]",
+      "slot_values": [
+        "we found it",
+        "everything was OK",
+        "it was a surprise"
+      ],
+      "semantic_note": "In the end = finally, after everything (lesson PI-01)."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a sequence"
+    },
+    {
+      "chunk_en": "suddenly"
+    },
+    {
+      "chunk_en": "meanwhile"
+    },
+    {
+      "chunk_en": "the next morning"
+    },
+    {
+      "chunk_en": "finally"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "weekend",
+      "home"
+    ],
+    "fallback": {
+      "weekend": "retell the cake mystery so far",
+      "home": "a small mystery at the student's home"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a story in order: first retell the cake mystery so far (who said and did what), then tell a real or invented short story of a small mystery or a strange day. Assel listens like a friend and asks 'And then?'. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (recording for the university newspaper): First, the cake disappeared from the kitchen fridge.",
+      "Aliya: Then I talked to the neighbours. According to the cleaner, the thief was tall.",
+      "Aliya: After that, the manager asked Madina to wait in her room until six.",
+      "Aliya: Everybody told her not to go into the kitchen. Strange, right?",
+      "Aliya: In the end… you'll find out in the next episode!"
+    ],
+    "context_ru": "Алия записывает аудиоисторию «Загадка в общежитии» для университетской онлайн-газеты.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a university online newspaper",
+    "an audio story",
+    "a strange day in a dormitory"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Really? What happened next?",
+      "from_lesson": "UIL_PI_01_05"
+    },
+    {
+      "chunk_en": "In the end, [everything was OK]",
+      "from_lesson": "UIL_PI_01_05"
+    },
+    {
+      "chunk_en": "She told me not to [open the fridge]",
+      "from_lesson": "UIL_PI_08_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about sequencing and reported speech.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — разгадка: кто взял торт?",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Speaking lesson: the student retells in 6–8 sentences with sequencing words and at least two reported sentences. Assel reacts as a listener (R10 during the story), then reviews at most 3 errors. Don't reveal the answer to the mystery. Repairs: 'At first' for a sequence, 'After it', 'According to me'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Загадка в общежитии",
+    "kk": "Жатақханадағы құпия"
+  }
+}

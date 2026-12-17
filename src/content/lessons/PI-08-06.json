@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_08_06",
+  "lso_module": "PI-08",
+  "lso_lesson": "PI-08-06",
+  "level": "A2",
+  "lesson_number": 123,
+  "title_en": "The Mystery Is Solved",
+  "objective_ru": "Повторение блока: разгадка тайны торта — кто что сказал, кто кого о чём просил и что было на самом деле.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Timur] said he hadn't [been there], but he had!",
+      "slot_values": [
+        "Timur",
+        "Erik",
+        "Zhanna",
+        "been there",
+        "seen the cake",
+        "known anything"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "[Erik] told me (that) [he was busy] — and now I know why",
+      "slot_values": [
+        "Erik",
+        "Zhanna",
+        "Timur",
+        "he was busy",
+        "she didn't know anything",
+        "he was in Astana"
+      ],
+      "semantic_note": "Review of lesson 3."
+    },
+    {
+      "chunk_en": "They asked [the manager] to [keep Madina in her room]",
+      "slot_values": [
+        "the manager",
+        "Zhanna",
+        "keep Madina in her room",
+        "help them",
+        "say nothing"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "It wasn't a theft — it was [a surprise party]",
+      "slot_values": [
+        "a surprise party",
+        "a joke",
+        "a misunderstanding"
+      ]
+    },
+    {
+      "chunk_en": "In the end, [everybody laughed]",
+      "slot_values": [
+        "everybody laughed",
+        "we ate the cake together",
+        "Madina cried — happy tears"
+      ],
+      "semantic_note": "Review of lesson 5."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a surprise party"
+    },
+    {
+      "chunk_en": "a theft"
+    },
+    {
+      "chunk_en": "a misunderstanding"
+    },
+    {
+      "chunk_en": "solve a mystery"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "home"
+    ],
+    "fallback": {
+      "family": "a surprise for someone in the student's family",
+      "home": "the solved mystery in the dormitory"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "The mystery is solved: retell who said what, who asked whom to do what, and what really happened; then the student tells about a surprise or misunderstanding from their own life (real or invented). Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina opens the kitchen door at six: 'SURPRISE!'",
+      "Aliya: So — Timur said he hadn't been here, but he had! He was the tall man at seven in the morning.",
+      "Madina: And Erik told me he was busy — now I know why: he was buying balloons!",
+      "Aliya: They asked the manager to keep you in your room. And I told Zhanna not to say anything.",
+      "Madina: So it wasn't a theft — it was a surprise party! And the cake?",
+      "Timur: Here it is — with twenty candles!",
+      "Aliya: In the end, everybody laughed. And I've got my first story for the newspaper!"
+    ],
+    "context_ru": "Шесть часов вечера. Мадина открывает дверь кухни — и тайна раскрывается.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a surprise birthday party in a dormitory",
+    "a cake with twenty candles",
+    "a first story for the university newspaper"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "My [cake] has disappeared",
+      "from_lesson": "UIL_PI_08_01"
+    },
+    {
+      "chunk_en": "He said (that) he was [tired]",
+      "from_lesson": "UIL_PI_08_02"
+    },
+    {
+      "chunk_en": "Tell me [what happened]",
+      "from_lesson": "UIL_PI_08_03"
+    },
+    {
+      "chunk_en": "According to [Aliya], [the thief was tall]",
+      "from_lesson": "UIL_PI_08_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Загадка в общежитии» закончен! Дальше — «Изобретения и гаджеты»: «It was invented in…», «It's made of…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Загадка в общежитии",
+    "kk": "Жатақханадағы құпия"
+  }
+}

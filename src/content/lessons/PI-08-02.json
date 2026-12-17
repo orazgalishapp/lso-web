@@ -1,0 +1,171 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_08_02",
+  "lso_module": "PI-08",
+  "lso_lesson": "PI-08-02",
+  "level": "A2",
+  "lesson_number": 119,
+  "title_en": "He Said He Was Tired",
+  "objective_ru": "Вы научитесь передавать чужие слова: «I'm tired» → «He said he was tired», «I saw a man» → «She said she had seen a man», «I'll call» → «They said they would call».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "He said (that) he was [tired]",
+      "slot_values": [
+        "tired",
+        "busy",
+        "at the gym",
+        "in his room all evening"
+      ],
+      "l1_interference": {
+        "ru": "'He said he is tired' — in reported speech the tense goes one step back: is -> was.",
+        "kk": "'Шаршадым деді' -> 'He said he is tired'. Model: He said he was tired."
+      }
+    },
+    {
+      "chunk_en": "She said she [didn't know] anything",
+      "slot_values": [
+        "didn't know",
+        "didn't see",
+        "didn't hear"
+      ],
+      "semantic_note": "present simple -> past simple."
+    },
+    {
+      "chunk_en": "She said she had [seen a man in the kitchen]",
+      "slot_values": [
+        "seen a man in the kitchen",
+        "heard a noise",
+        "smelled chocolate",
+        "seen Erik"
+      ],
+      "semantic_note": "past simple -> past perfect.",
+      "l1_interference": {
+        "ru": "'She said she saw' is common in speech; for this lesson practise: she had seen."
+      }
+    },
+    {
+      "chunk_en": "They said they would [call me]",
+      "slot_values": [
+        "call me",
+        "help",
+        "look for it",
+        "come back later"
+      ],
+      "semantic_note": "will -> would."
+    },
+    {
+      "chunk_en": "What did [he] say?",
+      "slot_values": [
+        "he",
+        "she",
+        "your neighbour",
+        "Timur"
+      ],
+      "l1_interference": {
+        "ru": "'What he said?' — What did he say?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a witness"
+    },
+    {
+      "chunk_en": "a neighbour"
+    },
+    {
+      "chunk_en": "reported speech"
+    },
+    {
+      "chunk_en": "an interview"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "family"
+    ],
+    "fallback": {
+      "home": "Aliya's interviews in the dormitory",
+      "family": "what people in the student's family said today"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Aliya interviews the neighbours about the missing cake, then reports what each person said. The student reports what Assel's 'neighbours' say (Assel plays them one by one), or reports real conversations from their day. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (to Madina): OK, I talked to three neighbours.",
+      "Aliya: Askar from room 12 said he was at the gym all evening.",
+      "Aliya: Zhanna said she didn't know anything about a cake — but she smiled!",
+      "Aliya: And the cleaner said she had seen a tall man in the kitchen at seven in the morning.",
+      "Madina: A tall man? What did he look like?",
+      "Aliya: She said she would tell me more tomorrow. Timur is tall…"
+    ],
+    "context_ru": "Алия расспрашивает соседей по общежитию и пересказывает Мадине, кто что сказал.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "neighbours in a student dormitory",
+    "a cleaner who sees everything",
+    "a tall man in the kitchen at 7 a.m."
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Please tell him [I called]",
+      "from_lesson": "UIL_EL_06_06"
+    },
+    {
+      "chunk_en": "What were you doing [at nine last night]?",
+      "from_lesson": "UIL_PI_02_02"
+    },
+    {
+      "chunk_en": "My [cake] has disappeared",
+      "from_lesson": "UIL_PI_08_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past tenses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — say или tell: «She told me…», «He said…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). New grammar: reported statements with tense back-shift (am/is -> was, do -> did, did -> had done, will -> would) and pronoun change (I -> he/she, my -> his/her). Students often keep the tense; correct it once per turn, not every time. Accept 'she said she saw' in free talk, but practise 'had seen' in drills. Repairs: 'He said he is', 'What he said?', pronouns ('She said I was tired' meaning herself)."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Загадка в общежитии",
+    "kk": "Жатақханадағы құпия"
+  }
+}

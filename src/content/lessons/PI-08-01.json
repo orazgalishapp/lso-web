@@ -1,0 +1,190 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_08_01",
+  "lso_module": "PI-08",
+  "lso_lesson": "PI-08-01",
+  "level": "A2",
+  "lesson_number": 118,
+  "title_en": "The Cake Has Disappeared!",
+  "objective_ru": "Вы научитесь говорить о пропажах и загадках: «My cake has disappeared», «Did you see anything unusual?», «It's a bit mysterious», «It was careless of me».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "My [cake] has disappeared",
+      "slot_values": [
+        "cake",
+        "phone",
+        "keys",
+        "laptop charger",
+        "umbrella"
+      ],
+      "l1_interference": {
+        "ru": "'My cake was disappeared' / 'is disappeared' — disappear has no passive: has disappeared.",
+        "kk": "'Тортым жоғалып кетті' -> 'My cake was lost'. Model: My cake has disappeared."
+      }
+    },
+    {
+      "chunk_en": "Did you see anything [unusual]?",
+      "slot_values": [
+        "unusual",
+        "strange",
+        "suspicious"
+      ],
+      "l1_interference": {
+        "ru": "'Did you see something unusual?' is OK too; 'unusual anything' — word order: anything unusual."
+      }
+    },
+    {
+      "chunk_en": "It's a bit [mysterious]",
+      "slot_values": [
+        "mysterious",
+        "strange",
+        "suspicious",
+        "funny"
+      ],
+      "semantic_note": "Adjective suffixes: mystery -> mysterious, suspect -> suspicious."
+    },
+    {
+      "chunk_en": "It was [careless] of me to [leave it there]",
+      "slot_values": [
+        "careless",
+        "silly",
+        "stupid",
+        "leave it there",
+        "forget it",
+        "not lock the door"
+      ],
+      "l1_interference": {
+        "ru": "'It was careless from me' — careless OF me to…"
+      }
+    },
+    {
+      "chunk_en": "Be [careful] with [your things]",
+      "slot_values": [
+        "careful",
+        "your things",
+        "your phone",
+        "the door"
+      ],
+      "semantic_note": "-ful / -less: careful ↔ careless, helpful ↔ helpless, useful ↔ useless."
+    },
+    {
+      "chunk_en": "When did you last see [it]?",
+      "slot_values": [
+        "it",
+        "them",
+        "your keys"
+      ],
+      "l1_interference": {
+        "ru": "'When you saw it last time?' — When did you last see it?"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a mystery"
+    },
+    {
+      "chunk_en": "a clue"
+    },
+    {
+      "chunk_en": "a suspect"
+    },
+    {
+      "chunk_en": "a detective"
+    },
+    {
+      "chunk_en": "useless / useful"
+    },
+    {
+      "chunk_en": "helpful"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "habits"
+    ],
+    "fallback": {
+      "home": "the mystery in Madina's dormitory",
+      "habits": "things the student often loses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A small mystery: something has disappeared at home, in a dormitory or at work (a cake, keys, a charger). The student asks questions and describes what happened; or tells about a real time they lost something (only light stories). Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Aliya! My birthday cake has disappeared! Timur bought it yesterday.",
+      "Aliya: From the kitchen fridge? When did you last see it?",
+      "Madina: Last night, at ten. It was careless of me to leave it there.",
+      "Aliya: Did you see anything unusual this morning?",
+      "Madina: The kitchen was very clean. Too clean! It's a bit mysterious.",
+      "Aliya: A real mystery! I love detective series. Be careful with your things — I'll find the cake!"
+    ],
+    "context_ru": "Дана в Манчестере, и у Мадины новая соседка — Алия, студентка-журналистка. У Мадины из общей кухни пропал торт на день рождения.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a shared fridge in a student dormitory",
+    "a birthday cake from Timur",
+    "a lost charger at work"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What happened?",
+      "from_lesson": "UIL_PI_01_04"
+    },
+    {
+      "chunk_en": "How [embarrassing]!",
+      "from_lesson": "UIL_PI_01_05"
+    },
+    {
+      "chunk_en": "I realised I had left [my wallet] at home",
+      "from_lesson": "UIL_PI_07_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect and adjectives.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «He said he was tired»: передать чужие слова.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). New character: Aliya (Madina's roommate while Dana is abroad). The mystery continues through the block: the answer comes only in lesson 6 — don't reveal it. Repairs: 'was disappeared', 'careless from me', 'When you saw it last time?'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Загадка в общежитии",
+    "kk": "Жатақханадағы құпия"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_08_04",
+  "lso_module": "PI-08",
+  "lso_lesson": "PI-08-04",
+  "level": "A2",
+  "lesson_number": 121,
+  "title_en": "He Asked Me to Wait",
+  "objective_ru": "Вы научитесь передавать просьбы и указания: «He asked me to wait», «She told me not to open the fridge», «Could you ask him to call me?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[The manager] asked me to [wait in my room]",
+      "slot_values": [
+        "The manager",
+        "Erik",
+        "My boss",
+        "wait in my room",
+        "come at six",
+        "help him"
+      ],
+      "l1_interference": {
+        "ru": "'He asked me that I wait' / 'asked me wait' — asked me TO wait.",
+        "kk": "'Күтуімді сұрады' -> 'asked that I wait'. Model: He asked me to wait."
+      }
+    },
+    {
+      "chunk_en": "She told me not to [open the fridge]",
+      "slot_values": [
+        "open the fridge",
+        "go into the kitchen",
+        "call Timur",
+        "worry"
+      ],
+      "l1_interference": {
+        "ru": "'told me don't open' / 'told me to not open' — told me NOT TO open."
+      }
+    },
+    {
+      "chunk_en": "Could you ask [him] to [call me]?",
+      "slot_values": [
+        "him",
+        "her",
+        "Timur",
+        "call me",
+        "bring the keys",
+        "send me a message"
+      ]
+    },
+    {
+      "chunk_en": "Why did [she] tell you to [stay out]?",
+      "slot_values": [
+        "she",
+        "he",
+        "they",
+        "stay out",
+        "come at seven",
+        "dress nicely"
+      ]
+    },
+    {
+      "chunk_en": "He said [sorry]",
+      "slot_values": [
+        "sorry",
+        "hello",
+        "nothing",
+        "goodbye"
+      ],
+      "semantic_note": "Fixed: say sorry / say nothing (not 'told sorry')."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "instructions"
+    },
+    {
+      "chunk_en": "a request"
+    },
+    {
+      "chunk_en": "an order"
+    },
+    {
+      "chunk_en": "the dormitory manager"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "home",
+      "work"
+    ],
+    "fallback": {
+      "home": "instructions in Madina's dormitory",
+      "work": "what a boss or teacher asked the student to do"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Reporting requests and instructions: what the dormitory manager, a teacher or a boss asked or told people to do (and not to do). The student reports real instructions from school, work or home. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Something strange is happening. The manager asked me to wait in my room until six.",
+      "Aliya: Really? Why?",
+      "Madina: I don't know! And Zhanna told me not to go into the kitchen.",
+      "Aliya: Hmm. Could you ask Erik to call me? I've got a question for him.",
+      "Madina: Why did they all tell me to stay out?",
+      "Aliya: Maybe the cake thief is still there! Wear your nice dress… for safety."
+    ],
+    "context_ru": "В день рождения Мадины всё странно: комендант и соседи просят её не выходить из комнаты.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the dormitory manager's rules",
+    "a birthday that seems forgotten",
+    "a teacher's instructions before an exam"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I think you should [ask Timur]",
+      "from_lesson": "UIL_EL_10_04"
+    },
+    {
+      "chunk_en": "You mustn't [talk during the film]",
+      "from_lesson": "UIL_PI_03_03"
+    },
+    {
+      "chunk_en": "[Erik] told me (that) [he was busy]",
+      "from_lesson": "UIL_PI_08_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about reported speech and say / tell.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — рассказать историю по порядку: first, then, after that, in the end.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Reported requests: ask / tell + person + (not) to + verb. Repairs: 'asked me that I', 'asked me wait', 'told me don't', 'told sorry'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Загадка в общежитии",
+    "kk": "Жатақханадағы құпия"
+  }
+}

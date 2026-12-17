@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_08_03",
+  "lso_module": "PI-08",
+  "lso_lesson": "PI-08-03",
+  "level": "A2",
+  "lesson_number": 120,
+  "title_en": "She Told Me…",
+  "objective_ru": "Вы научитесь различать say и tell: «She told me she was busy» — «She said she was busy», «Tell me what happened», «Don't tell anyone!».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "[Erik] told me (that) [he was busy]",
+      "slot_values": [
+        "Erik",
+        "Timur",
+        "My sister",
+        "he was busy",
+        "he was at work",
+        "she had a cold"
+      ],
+      "l1_interference": {
+        "ru": "'He said me' — said + no person; told + person: He told me / He said (to me).",
+        "kk": "'Маған айтты' -> 'He said me'. Model: He told me…"
+      }
+    },
+    {
+      "chunk_en": "[Timur] said (that) [it wasn't him]",
+      "slot_values": [
+        "Timur",
+        "Askar",
+        "Zhanna",
+        "it wasn't him",
+        "he hadn't been there",
+        "he didn't like cake"
+      ],
+      "l1_interference": {
+        "ru": "'He told that…' — told needs a person: He told me that… / He said that…"
+      }
+    },
+    {
+      "chunk_en": "Tell me [what happened]",
+      "slot_values": [
+        "what happened",
+        "the truth",
+        "everything"
+      ],
+      "l1_interference": {
+        "ru": "'Say me the truth' — tell the truth; tell me…"
+      }
+    },
+    {
+      "chunk_en": "Don't tell [anyone]!",
+      "slot_values": [
+        "anyone",
+        "Madina",
+        "your mum"
+      ]
+    },
+    {
+      "chunk_en": "He didn't tell me [the truth]",
+      "slot_values": [
+        "the truth",
+        "his plan",
+        "where he was"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "tell a lie"
+    },
+    {
+      "chunk_en": "tell the truth"
+    },
+    {
+      "chunk_en": "a secret"
+    },
+    {
+      "chunk_en": "say sorry"
+    },
+    {
+      "chunk_en": "tell a story"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "family",
+      "work"
+    ],
+    "fallback": {
+      "family": "what friends and family told the student this week",
+      "work": "what colleagues told the student"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Who told whom what: Madina and Aliya compare what Erik and Timur said; then the student talks about what people told them this week (real or made up) and a secret they kept (only harmless ones). Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: I called Erik. He told me he was busy all morning.",
+      "Aliya: And Timur?",
+      "Madina: Timur said it wasn't him. He said he hadn't been in the dormitory today.",
+      "Aliya: But the cleaner told me she had seen a tall man… Tell me the truth — is Timur tall?",
+      "Madina: Very tall. But he didn't tell me anything!",
+      "Aliya (whispering on the phone): …Yes, it's going well. Don't tell anyone!"
+    ],
+    "context_ru": "Мадина и Алия сравнивают, что сказали Ерік и Тимур. А сама Алия, кажется, тоже что-то скрывает…",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a phone call to a friend",
+    "a tall brother",
+    "a secret before a birthday"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I will [tell him]",
+      "from_lesson": "UIL_EL_06_06"
+    },
+    {
+      "chunk_en": "He said (that) he was [tired]",
+      "from_lesson": "UIL_PI_08_02"
+    },
+    {
+      "chunk_en": "Could you say that again, please?",
+      "from_lesson": "UIL_PI_06_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about say / tell.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — просьбы и приказы: «He asked me to wait», «She told me not to open the door».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Main trap: say vs tell. Rule of thumb for the student: tell + person; say + words (say to me is OK but rare). Fixed phrases: tell the truth / a lie / a story / a joke; say sorry / hello / goodbye. Repairs: 'He said me', 'He told that', 'Say me'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Загадка в общежитии",
+    "kk": "Жатақханадағы құпия"
+  }
+}
