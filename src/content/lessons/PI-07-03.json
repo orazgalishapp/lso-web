@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_07_03",
+  "lso_module": "PI-07",
+  "lso_lesson": "PI-07-03",
+  "level": "A2",
+  "lesson_number": 114,
+  "title_en": "I'd Left My Wallet at Home",
+  "objective_ru": "Вы научитесь рассказывать, что случилось раньше в прошлом (Past Perfect): «When I got to the shop, it had closed», «I realised I had left my wallet at home».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "When I got to [the shop], it had [closed]",
+      "slot_values": [
+        "the shop",
+        "the bank",
+        "the market",
+        "the station",
+        "closed",
+        "sold out",
+        "gone"
+      ],
+      "semantic_note": "Two past actions: the earlier one -> had + 3rd form.",
+      "l1_interference": {
+        "ru": "'When I got to the shop, it closed' — means it closed at that moment; 'it had closed' — before I came.",
+        "kk": "'Барсам, жабылып қалыпты' -> 'it closed'. Model: it had closed."
+      }
+    },
+    {
+      "chunk_en": "I realised I had left [my wallet] at home",
+      "slot_values": [
+        "my wallet",
+        "my card",
+        "my phone",
+        "my keys"
+      ]
+    },
+    {
+      "chunk_en": "I hadn't [checked the price]",
+      "slot_values": [
+        "checked the price",
+        "read the reviews",
+        "brought enough money",
+        "tried it on"
+      ],
+      "l1_interference": {
+        "ru": "'I didn't checked' / 'I haven't checked' (about a past story) — I hadn't checked."
+      }
+    },
+    {
+      "chunk_en": "By the time [we arrived], [everyone had gone]",
+      "slot_values": [
+        "we arrived",
+        "I found the shop",
+        "Timur paid",
+        "everyone had gone",
+        "the sale had finished",
+        "the bus had left"
+      ]
+    },
+    {
+      "chunk_en": "Had you [paid] before [you left]?",
+      "slot_values": [
+        "paid",
+        "checked the receipt",
+        "seen it online",
+        "you left",
+        "you bought it"
+      ],
+      "semantic_note": "Question form: Had + subject + 3rd form."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "sold out"
+    },
+    {
+      "chunk_en": "a queue"
+    },
+    {
+      "chunk_en": "realise"
+    },
+    {
+      "chunk_en": "by the time"
+    },
+    {
+      "chunk_en": "an online order"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "weekend"
+    ],
+    "fallback": {
+      "habits": "Timur's bad shopping day",
+      "weekend": "a day when everything went wrong"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Telling a story about a bad shopping day (or any day when things went wrong): what had already happened before. The student tells a real or invented story; Assel asks 'What had happened?' style follow-up questions."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Timur: What a day! I wanted to buy a present for Madina's birthday.",
+      "Erik: What happened?",
+      "Timur: When I got to the shop, it had closed. So I went to the market.",
+      "Timur: At the market I realised I had left my wallet at home!",
+      "Erik: Had you paid for anything?",
+      "Timur: No. And by the time I came back with my card, the market had closed too.",
+      "Erik: Online shopping, my friend!"
+    ],
+    "context_ru": "Тимур рассказывает Еріку, как пытался купить подарок Мадине на день рождения.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "the market closing early on a Sunday",
+    "a forgotten wallet",
+    "a birthday present"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "We were [walking] when [it started to rain]",
+      "from_lesson": "UIL_PI_02_03"
+    },
+    {
+      "chunk_en": "What happened?",
+      "from_lesson": "UIL_PI_01_04"
+    },
+    {
+      "chunk_en": "I was really [annoyed] because [my phone was dead]",
+      "from_lesson": "UIL_PI_01_06"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about past tenses.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «I enjoy shopping online», «I decided to save»: глагол + to или -ing.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: past perfect for the earlier of two past actions. Don't force it where past simple is fine (A then B in order). Repairs: 'it closed' when it was before, 'I didn't checked', 'I haven't checked' in a past story."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и покупки",
+    "kk": "Ақша және сауда"
+  }
+}

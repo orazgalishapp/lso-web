@@ -1,0 +1,188 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_07_01",
+  "lso_module": "PI-07",
+  "lso_lesson": "PI-07-01",
+  "level": "A2",
+  "lesson_number": 112,
+  "title_en": "Can You Lend Me Some Money?",
+  "objective_ru": "Вы научитесь говорить о деньгах: «Can I borrow…?», «Could you lend me…?», «I can't afford it», «I'm saving up for…», «I spent too much on…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Can I borrow [five thousand tenge]?",
+      "slot_values": [
+        "five thousand tenge",
+        "your charger",
+        "your bike",
+        "some money"
+      ],
+      "l1_interference": {
+        "ru": "'Can you borrow me…?' — borrow = взять в долг (I borrow FROM you); lend = дать в долг (you lend TO me).",
+        "kk": "'Қарызға беріп тұршы' -> 'borrow me'. Model: Can I borrow…? / Could you lend me…?"
+      }
+    },
+    {
+      "chunk_en": "Could you lend me [some money] until [Friday]?",
+      "slot_values": [
+        "some money",
+        "your laptop",
+        "a pen",
+        "Friday",
+        "next week",
+        "payday"
+      ],
+      "l1_interference": {
+        "ru": "'lend me to' / 'lend for me' — lend me + thing."
+      }
+    },
+    {
+      "chunk_en": "I can't afford [a new phone]",
+      "slot_values": [
+        "a new phone",
+        "it",
+        "a taxi every day",
+        "a holiday this year"
+      ],
+      "l1_interference": {
+        "ru": "'I can't afford for it' / 'I haven't money for' — I can't afford + thing (no for)."
+      }
+    },
+    {
+      "chunk_en": "I'm saving up for [a laptop]",
+      "slot_values": [
+        "a laptop",
+        "a car",
+        "a trip to Turkey",
+        "a present for my mum"
+      ]
+    },
+    {
+      "chunk_en": "I spent [too much] on [clothes]",
+      "slot_values": [
+        "too much",
+        "ten thousand tenge",
+        "all my money",
+        "clothes",
+        "coffee",
+        "taxis"
+      ],
+      "l1_interference": {
+        "ru": "'spent for clothes' — spend ON. Past: spend -> spent."
+      }
+    },
+    {
+      "chunk_en": "How much did it cost?",
+      "l1_interference": {
+        "ru": "'How much did it costed?' — after did: cost. Past of cost is cost."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "pocket money"
+    },
+    {
+      "chunk_en": "a budget"
+    },
+    {
+      "chunk_en": "pay back"
+    },
+    {
+      "chunk_en": "a bargain"
+    },
+    {
+      "chunk_en": "a waste of money"
+    },
+    {
+      "chunk_en": "payday"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "talk about Timur and Madina's spending",
+      "interests": "talk about something the student wants to buy"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Everyday money talk between friends: borrowing and lending small things, what you can or can't afford, saving up for something, spending too much. The student talks about things they want — never real income or debts. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Timur, can I borrow five thousand tenge? I left my card at home.",
+      "Timur: Sure. But could you lend me your charger? My phone is dead.",
+      "Madina: Deal! By the way, I spent too much on clothes this month.",
+      "Timur: Me too — on coffee! I'm saving up for a laptop, but I can't afford it yet.",
+      "Madina: How much did your old one cost?",
+      "Timur: Too much! I'll pay you back on Friday — oh wait, you're borrowing from me!"
+    ],
+    "context_ru": "Тимур приехал в Алматы по работе; они с Мадиной в кафе выясняют, кто кому что одалживает.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "borrowing money from a friend until payday",
+    "saving up for a laptop",
+    "spending too much on coffee"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I hate [shopping]",
+      "from_lesson": "UIL_EL_02_01"
+    },
+    {
+      "chunk_en": "How much is [a ticket]?",
+      "from_lesson": "UIL_EL_05_05"
+    },
+    {
+      "chunk_en": "I see your point, but [it's too expensive]",
+      "from_lesson": "UIL_PI_04_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about money words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — в магазине: примерить, поменять размер, вернуть покупку.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. Main trap: borrow vs lend. Repairs: 'Can you borrow me', 'afford for', 'spent for', 'did it costed'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и покупки",
+    "kk": "Ақша және сауда"
+  }
+}

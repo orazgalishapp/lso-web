@@ -1,0 +1,184 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_07_02",
+  "lso_module": "PI-07",
+  "lso_lesson": "PI-07-02",
+  "level": "A2",
+  "lesson_number": 113,
+  "title_en": "Can I Return This?",
+  "objective_ru": "Вы научитесь справляться в магазине: примерить, попросить другой размер, оплатить и вернуть покупку: «Can I try it on?», «It doesn't fit», «I'd like to return these».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "Can I try [it] on?",
+      "slot_values": [
+        "it",
+        "this jacket",
+        "these jeans",
+        "them"
+      ],
+      "l1_interference": {
+        "ru": "'Can I try on it?' — with it / them: try it on.",
+        "kk": "'Киіп көрейінші' -> 'Can I try on it?'. Model: Can I try it on?"
+      }
+    },
+    {
+      "chunk_en": "Have you got [it] in [a smaller size]?",
+      "slot_values": [
+        "it",
+        "this shirt",
+        "these trainers",
+        "a smaller size",
+        "a bigger size",
+        "black",
+        "size 38"
+      ]
+    },
+    {
+      "chunk_en": "[It] doesn't fit",
+      "slot_values": [
+        "It",
+        "This jacket",
+        "They",
+        "These shoes"
+      ],
+      "l1_interference": {
+        "ru": "'It doesn't suit' = не идёт (по стилю); 'doesn't fit' = не подходит по размеру. They don't fit."
+      }
+    },
+    {
+      "chunk_en": "Can I pay [by card]?",
+      "slot_values": [
+        "by card",
+        "in cash",
+        "by QR code",
+        "by phone"
+      ],
+      "l1_interference": {
+        "ru": "'pay with cash' / 'pay by cash' — in cash; by card."
+      }
+    },
+    {
+      "chunk_en": "I'd like to return [these shoes]",
+      "slot_values": [
+        "these shoes",
+        "this jacket",
+        "this phone case",
+        "them"
+      ]
+    },
+    {
+      "chunk_en": "Here's the receipt",
+      "l1_interference": {
+        "ru": "'Here is the check' — a cheque is a bank paper; the shop paper is a receipt (p is silent)."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a fitting room"
+    },
+    {
+      "chunk_en": "a refund"
+    },
+    {
+      "chunk_en": "an exchange"
+    },
+    {
+      "chunk_en": "a discount"
+    },
+    {
+      "chunk_en": "on sale"
+    },
+    {
+      "chunk_en": "a receipt"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "city"
+    ],
+    "fallback": {
+      "habits": "Madina's shopping trip",
+      "city": "shopping in the student's city"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "In a clothes or shoe shop (or a phone shop): trying on, sizes and colours, paying, and returning or exchanging something. Assel plays the shop assistant or the customer; the student plays the other role. Prices are made up. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: Excuse me, can I try this jacket on?",
+      "Assistant: Of course — the fitting room is over there.",
+      "Madina: Hmm, it doesn't fit. Have you got it in a smaller size?",
+      "Assistant: Yes, here you are. And it's on sale today.",
+      "Madina: Great! Can I pay by QR code?",
+      "Madina (a week later): Hello, I'd like to return these shoes. They're too small. Here's the receipt."
+    ],
+    "context_ru": "Мадина покупает куртку в торговом центре Алматы, а через неделю возвращает туфли.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a shopping centre in Almaty",
+    "paying by QR code",
+    "a sale before Nauryz"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "[A taxi] is more [expensive] than [a bus]",
+      "from_lesson": "UIL_EL_05_02"
+    },
+    {
+      "chunk_en": "I would like [a cup of tea]",
+      "from_lesson": "UIL_EL_05_04"
+    },
+    {
+      "chunk_en": "Can I borrow [five thousand tenge]?",
+      "from_lesson": "UIL_PI_07_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about shop phrases.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «When I got to the shop, it had closed»: что случилось раньше в прошлом.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. Repairs: 'try on it', 'doesn't suit' vs 'doesn't fit', 'pay by cash', 'check' for receipt."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и покупки",
+    "kk": "Ақша және сауда"
+  }
+}

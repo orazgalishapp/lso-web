@@ -1,0 +1,181 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_07_04",
+  "lso_module": "PI-07",
+  "lso_lesson": "PI-07-04",
+  "level": "A2",
+  "lesson_number": 115,
+  "title_en": "I Enjoy Shopping Online",
+  "objective_ru": "Вы научитесь правильно ставить глагол после глагола: «I enjoy shopping online», «I decided to save», «I'm trying to spend less», «I avoid buying things I don't need».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I enjoy [shopping online]",
+      "slot_values": [
+        "shopping online",
+        "looking for bargains",
+        "going to the bazaar",
+        "buying presents"
+      ],
+      "l1_interference": {
+        "ru": "'I enjoy to shop' — enjoy + -ing.",
+        "kk": "'Онлайн сатып алғанды ұнатамын' -> 'I enjoy to buy'. Model: I enjoy shopping."
+      }
+    },
+    {
+      "chunk_en": "I decided to [save money]",
+      "slot_values": [
+        "save money",
+        "sell my old phone",
+        "buy it second-hand",
+        "wait for the sale"
+      ],
+      "l1_interference": {
+        "ru": "'I decided saving' — decide + to."
+      }
+    },
+    {
+      "chunk_en": "I'm trying to [spend less]",
+      "slot_values": [
+        "spend less",
+        "cook at home more",
+        "take the bus"
+      ]
+    },
+    {
+      "chunk_en": "I avoid [buying things I don't need]",
+      "slot_values": [
+        "buying things I don't need",
+        "shopping when I'm hungry",
+        "going to the mall at weekends"
+      ],
+      "l1_interference": {
+        "ru": "'I avoid to buy' — avoid + -ing."
+      }
+    },
+    {
+      "chunk_en": "I can't afford to [go out every weekend]",
+      "slot_values": [
+        "go out every weekend",
+        "take taxis",
+        "buy new clothes every month"
+      ],
+      "semantic_note": "afford + thing (lesson 1) or afford + to + verb."
+    },
+    {
+      "chunk_en": "Do you mind [waiting] for a minute?",
+      "slot_values": [
+        "waiting",
+        "holding my bag",
+        "paying this time"
+      ],
+      "l1_interference": {
+        "ru": "'Do you mind to wait' — mind + -ing. Answer 'No, not at all' = OK!"
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "second-hand"
+    },
+    {
+      "chunk_en": "a bargain"
+    },
+    {
+      "chunk_en": "an impulse buy"
+    },
+    {
+      "chunk_en": "a shopping list"
+    },
+    {
+      "chunk_en": "delivery"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "Madina and Timur's shopping habits",
+      "interests": "the student's habits with shopping"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Talking about shopping habits: online or in shops, bargains and second-hand things, how to spend less. The student talks about their real habits (never real amounts). Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Madina: I enjoy shopping online — it's so easy!",
+      "Timur: That's the problem. I decided to save money, so I avoid opening shopping apps.",
+      "Madina: Really? I'm trying to spend less too… but there's a sale!",
+      "Timur: I can't afford to buy new clothes every month.",
+      "Madina: Do you mind waiting for a minute? I just want to check one jacket…",
+      "Timur: Madina!"
+    ],
+    "context_ru": "Мадина и Тимур спорят о покупках в интернете.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "shopping apps and delivery",
+    "second-hand phones",
+    "the bazaar vs online shopping"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I don't mind [cooking]",
+      "from_lesson": "UIL_PI_00_03"
+    },
+    {
+      "chunk_en": "I can't stand [waiting], but I don't mind [cooking]",
+      "from_lesson": "UIL_PI_00_06"
+    },
+    {
+      "chunk_en": "I'd rather watch [a comedy]",
+      "from_lesson": "UIL_PI_03_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about verb + -ing / to.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «If I had a million tenge, I would…»: воображаемые ситуации.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. New pattern groups: enjoy / avoid / mind / can't stand + -ing; decide / try / want / hope / afford + to. Repairs: 'enjoy to', 'decided saving', 'avoid to', 'mind to wait'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и покупки",
+    "kk": "Ақша және сауда"
+  }
+}

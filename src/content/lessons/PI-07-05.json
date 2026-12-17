@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_PI_07_05",
+  "lso_module": "PI-07",
+  "lso_lesson": "PI-07-05",
+  "level": "A2",
+  "lesson_number": 116,
+  "title_en": "If I Had a Million Tenge…",
+  "objective_ru": "Вы научитесь говорить о воображаемых ситуациях: «If I had more money, I'd travel», «What would you do if you found a wallet?», «If I were you, I'd…».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "If I had [more money], I'd [travel more]",
+      "slot_values": [
+        "more money",
+        "a million tenge",
+        "more free time",
+        "a car",
+        "travel more",
+        "help my parents",
+        "buy a flat",
+        "learn to fly"
+      ],
+      "l1_interference": {
+        "ru": "'If I would have money, I would…' — after if: past simple (had); would only in the other part.",
+        "kk": "'Ақшам болса, саяхаттар едім' -> 'If I would have'. Model: If I had…, I'd…"
+      }
+    },
+    {
+      "chunk_en": "What would you do if you [found a wallet in the street]?",
+      "slot_values": [
+        "found a wallet in the street",
+        "had a free year",
+        "lived in Astana",
+        "could change one thing"
+      ]
+    },
+    {
+      "chunk_en": "I'd [take it to the police]",
+      "slot_values": [
+        "take it to the police",
+        "look for the owner",
+        "travel round the world",
+        "start a business"
+      ]
+    },
+    {
+      "chunk_en": "If I were you, I'd [buy it second-hand]",
+      "slot_values": [
+        "buy it second-hand",
+        "wait for the sale",
+        "ask for a discount",
+        "talk to the shop"
+      ],
+      "semantic_note": "Advice about small everyday choices only.",
+      "l1_interference": {
+        "ru": "'If I was you' is common in speech, but learn: If I were you."
+      }
+    },
+    {
+      "chunk_en": "I wouldn't [buy it] if I were you",
+      "slot_values": [
+        "buy it",
+        "pay that much",
+        "go there"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "imagine"
+    },
+    {
+      "chunk_en": "a dream"
+    },
+    {
+      "chunk_en": "a millionaire"
+    },
+    {
+      "chunk_en": "unreal"
+    },
+    {
+      "chunk_en": "If only…"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "interests",
+      "family"
+    ],
+    "fallback": {
+      "interests": "imagine a million tenge",
+      "family": "what the student would do for their family"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Imaginary situations: a million tenge, a found wallet, a free year, living in another city — and friendly advice about small everyday choices. Compare with real plans from block 5 (If I get…, I'll…). Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Erik: Imagine: if you had a million tenge, what would you do?",
+      "Madina: If I had a million tenge, I'd help my parents first. And you?",
+      "Erik: I'd buy horses for my tours! What would you do if you found a wallet in the street?",
+      "Madina: I'd take it to the police, of course.",
+      "Timur: I want this new phone, but it's very expensive.",
+      "Erik: If I were you, I'd buy it second-hand. I wouldn't pay that much if I were you."
+    ],
+    "context_ru": "Друзья вечером мечтают, что бы они сделали с миллионом тенге, и советуют Тимуру насчёт телефона.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a million tenge",
+    "a found wallet on Abay Avenue",
+    "a second-hand phone"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "If I get [the job], I'll [buy a car]",
+      "from_lesson": "UIL_PI_05_04"
+    },
+    {
+      "chunk_en": "You should [be on time]",
+      "from_lesson": "UIL_EL_10_04"
+    },
+    {
+      "chunk_en": "Can I borrow [five thousand tenge]?",
+      "from_lesson": "UIL_PI_07_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about conditionals.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — «Which One Would You Choose?»: сравнить два варианта и выбрать.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 15,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. Main trap: would after if. Contrast once with the first conditional: real plan (If I get the job, I'll…) vs imagined (If I had a million, I'd…). Accept 'If I was you' in speech, show 'were' once. Repairs: 'If I would have', 'If I had…, I will…', 'What you would do'."
+  },
+  "lso_course": "pre-intermediate",
+  "lso_module_title": {
+    "ru": "Деньги и покупки",
+    "kk": "Ақша және сауда"
+  }
+}
