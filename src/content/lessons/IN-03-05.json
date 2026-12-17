@@ -1,0 +1,196 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_03_05",
+  "lso_module": "IN-03",
+  "lso_lesson": "IN-03-05",
+  "level": "B1",
+  "lesson_number": 155,
+  "title_en": "About a Third of Us",
+  "objective_ru": "Вы научитесь говорить о числах и долях: «about a third of», «nearly half», «two and a half million», «one in five people», «The number has doubled» — и обсуждать результаты опроса.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "About [a third] of [our listeners] [walk to work]",
+      "slot_values": [
+        "a third",
+        "a quarter",
+        "half",
+        "two thirds",
+        "our listeners",
+        "my colleagues",
+        "the students",
+        "walk to work",
+        "sleep less than seven hours"
+      ],
+      "l1_interference": {
+        "ru": "'One third from listeners' / 'the half of' — a third OF; half of (no 'the')."
+      }
+    },
+    {
+      "chunk_en": "[One in five] people [never do any sport]",
+      "slot_values": [
+        "One in five",
+        "One in ten",
+        "Three out of four",
+        "never do any sport",
+        "drink coffee every day"
+      ],
+      "l1_interference": {
+        "ru": "'One from five' — one IN five / one OUT OF five."
+      }
+    },
+    {
+      "chunk_en": "Nearly [half] of us [skip breakfast]",
+      "slot_values": [
+        "half",
+        "60 per cent",
+        "all",
+        "skip breakfast",
+        "use our phones in bed"
+      ]
+    },
+    {
+      "chunk_en": "It's [two and a half million]",
+      "slot_values": [
+        "two and a half million",
+        "one point five",
+        "three hundred and forty thousand",
+        "twenty-five per cent"
+      ],
+      "l1_interference": {
+        "ru": "'two millions' / 'two and half million' — two million, two and a HALF million; decimals with point: 1.5 = one point five.",
+        "kk": "'Екі жарым миллион' -> 'two and half millions'. Model: two and a half million."
+      }
+    },
+    {
+      "chunk_en": "The number of [people who cycle] has [doubled]",
+      "slot_values": [
+        "people who cycle",
+        "gym members",
+        "listeners",
+        "doubled",
+        "gone up",
+        "fallen",
+        "halved"
+      ]
+    },
+    {
+      "chunk_en": "That surprised me — I thought it would be [higher]",
+      "slot_values": [
+        "higher",
+        "lower",
+        "about the same"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a survey"
+    },
+    {
+      "chunk_en": "per cent"
+    },
+    {
+      "chunk_en": "the majority"
+    },
+    {
+      "chunk_en": "a minority"
+    },
+    {
+      "chunk_en": "on average"
+    },
+    {
+      "chunk_en": "a decimal"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "routine",
+      "work"
+    ],
+    "fallback": {
+      "habits": "Aliya's listener survey about healthy habits",
+      "routine": "the student's daily habits",
+      "work": "a quick survey at the student's work"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Aliya's podcast ran a small listener survey about everyday habits (sleep, breakfast, walking, screen time, sport). The student reads and talks about the invented results, compares them with their own habits and guesses what their friends or colleagues would answer. Assel never presents invented numbers as real national statistics — they are only 'our listener survey'. No comments on the student's weight or body. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya: Our listener survey is in! About a third of you walk to work.",
+      "Sam: That surprised me — I thought it would be lower.",
+      "Aliya: One in five people never do any sport. And nearly half of us skip breakfast.",
+      "Madina: As a doctor-to-be, I'm not happy!",
+      "Aliya: But the number of people who cycle has doubled since last year.",
+      "Sam: How many listeners answered?",
+      "Aliya: Two and a half thousand. Not two and a half million — yet!"
+    ],
+    "context_ru": "Алия разбирает результаты опроса слушателей о здоровых привычках.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a listener survey on a Kazakh podcast",
+    "cycling in Almaty",
+    "skipping breakfast before work"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm getting used to [living alone]",
+      "from_lesson": "UIL_IN_01_04"
+    },
+    {
+      "chunk_en": "I've [read three books] this month",
+      "from_lesson": "UIL_IN_02_04"
+    },
+    {
+      "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+      "from_lesson": "UIL_IN_00_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about numbers and quantity words.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Последний урок блока — эссе-мнение: «Should everyone do sport?».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). The survey numbers are invented for the story; if the student asks for real statistics, Assel says she doesn't have reliable figures and suggests checking an official source. Repairs: 'two millions', 'two and half', 'one from five', 'the half of', 'percents'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Тело и здоровье",
+    "kk": "Дене және денсаулық"
+  }
+}

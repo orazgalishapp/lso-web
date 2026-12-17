@@ -1,0 +1,174 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_03_06",
+  "lso_module": "IN-03",
+  "lso_lesson": "IN-03-06",
+  "level": "B1",
+  "lesson_number": 156,
+  "title_en": "Should Everyone Do Sport?",
+  "objective_ru": "Повторение блока и письмо: вы пишете эссе-мнение (8–12 предложений) — «Should everyone do sport?» или похожую тему: мнение, два довода, другая сторона, вывод.",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "In my view, [everyone should do some exercise]",
+      "slot_values": [
+        "everyone should do some exercise",
+        "schools should have more PE",
+        "it's a personal choice"
+      ],
+      "semantic_note": "Opinion essay opening (in my view / I strongly believe)."
+    },
+    {
+      "chunk_en": "Firstly, if people [walk more], they'll [feel better]",
+      "slot_values": [
+        "walk more",
+        "sleep more",
+        "do sport",
+        "feel better",
+        "be less stressed",
+        "have more energy"
+      ],
+      "semantic_note": "Review of lesson 2 (first conditional)."
+    },
+    {
+      "chunk_en": "On the other hand, [not everyone has time]",
+      "slot_values": [
+        "not everyone has time",
+        "gyms can be expensive",
+        "some people have health problems"
+      ]
+    },
+    {
+      "chunk_en": "By [2030], [more people] will have [started cycling]",
+      "slot_values": [
+        "2030",
+        "the end of the decade",
+        "more people",
+        "our city",
+        "started cycling",
+        "built more parks"
+      ],
+      "semantic_note": "Review of lesson 4."
+    },
+    {
+      "chunk_en": "To sum up, [a little exercise is better than none]",
+      "slot_values": [
+        "a little exercise is better than none",
+        "it should be a choice",
+        "schools can help a lot"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Moreover"
+    },
+    {
+      "chunk_en": "However"
+    },
+    {
+      "chunk_en": "For example"
+    },
+    {
+      "chunk_en": "I strongly believe"
+    },
+    {
+      "chunk_en": "In conclusion"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "habits",
+      "interests"
+    ],
+    "fallback": {
+      "habits": "Aliya's essay for a podcast competition",
+      "interests": "the student's view on sport"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Writing lesson: the student writes an opinion essay (8–12 sentences) — 'Should everyone do sport?', 'Should schools have more PE?' or 'Are gyms worth the money?' (no prices needed): opinion, two reasons with examples, the other side, conclusion. Assel reads it, replies with one question about the student's view, then gives at most 3 corrections; the student writes the final version. Opinions are the student's own; Assel doesn't judge them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (reading her essay): In my view, everyone should do some exercise.",
+      "Firstly, if people walk more, they'll feel better and sleep better.",
+      "Secondly, sport is social — think of our Thursday volleyball!",
+      "On the other hand, not everyone has time, and gyms can be expensive.",
+      "By 2030, I hope more people in Almaty will have started cycling.",
+      "To sum up, a little exercise is better than none."
+    ],
+    "context_ru": "Алия пишет эссе на конкурс студенческих текстов о здоровье.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a student essay competition",
+    "cycling lanes in Almaty",
+    "Thursday volleyball with colleagues"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I think I've [sprained my ankle]",
+      "from_lesson": "UIL_IN_03_01"
+    },
+    {
+      "chunk_en": "I probably won't be able to [play on Saturday]",
+      "from_lesson": "UIL_IN_03_02"
+    },
+    {
+      "chunk_en": "I've had [a headache] since [Monday]",
+      "from_lesson": "UIL_IN_03_03"
+    },
+    {
+      "chunk_en": "By [June] I'll have [finished my internship]",
+      "from_lesson": "UIL_IN_03_04"
+    },
+    {
+      "chunk_en": "[One in five] people [never do any sport]",
+      "from_lesson": "UIL_IN_03_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use the student's top weak areas from this block.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Блок «Тело и здоровье» закончен! Дальше — «Свой дом»: сравнения, «the more…, the more…» и «I wish…».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). If the student writes about their own illness or disability, accept it respectfully and correct only the language. Collect 2–3 repeated errors for closing_memory."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Тело и здоровье",
+    "kk": "Дене және денсаулық"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_03_02",
+  "lso_module": "IN-03",
+  "lso_lesson": "IN-03-02",
+  "level": "B1",
+  "lesson_number": 152,
+  "title_en": "It Might Be a Sprain",
+  "objective_ru": "Вы научитесь говорить, насколько уверены в будущем: «You'll definitely be fine», «It might / may / could take two weeks», «I probably won't be able to play», «If you don't rest it, it'll get worse».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "It [might] be [a sprain]",
+      "slot_values": [
+        "might",
+        "may",
+        "could",
+        "a sprain",
+        "nothing",
+        "a long week"
+      ],
+      "semantic_note": "might / may / could = about 50%; will = sure."
+    },
+    {
+      "chunk_en": "You'll [definitely] [be fine] by [Friday]",
+      "slot_values": [
+        "definitely",
+        "probably",
+        "be fine",
+        "be back at work",
+        "Friday",
+        "next week"
+      ],
+      "l1_interference": {
+        "ru": "'You will be fine definitely' — will + definitely/probably + verb; negative: probably won't."
+      }
+    },
+    {
+      "chunk_en": "I probably won't be able to [play on Saturday]",
+      "slot_values": [
+        "play on Saturday",
+        "go hiking",
+        "drive",
+        "work tomorrow"
+      ],
+      "l1_interference": {
+        "ru": "'Maybe I will can' — will be able to (can has no future form).",
+        "kk": "'Мүмкін, бара аламын' -> 'Maybe I will can go'. Model: I might be able to go / I'll probably be able to go."
+      }
+    },
+    {
+      "chunk_en": "It [could] take [two weeks] to [heal]",
+      "slot_values": [
+        "could",
+        "might",
+        "will probably",
+        "two weeks",
+        "a month",
+        "heal",
+        "get better"
+      ]
+    },
+    {
+      "chunk_en": "If you don't [rest it], it'll [get worse]",
+      "slot_values": [
+        "rest it",
+        "go to the doctor",
+        "stop climbing for a while",
+        "get worse",
+        "take longer"
+      ],
+      "semantic_note": "First conditional (review from Pre-Intermediate) for warnings.",
+      "l1_interference": {
+        "ru": "'If you won't rest' — present after if."
+      }
+    },
+    {
+      "chunk_en": "I doubt [I'll be back before May]",
+      "slot_values": [
+        "I'll be back before May",
+        "it's serious",
+        "he'll listen"
+      ],
+      "semantic_note": "doubt = probably not."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a recovery"
+    },
+    {
+      "chunk_en": "heal"
+    },
+    {
+      "chunk_en": "a check-up"
+    },
+    {
+      "chunk_en": "a follow-up appointment"
+    },
+    {
+      "chunk_en": "the chances are"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests",
+      "weekend"
+    ],
+    "fallback": {
+      "work": "plans that an injury could change",
+      "interests": "Erik's plans after his injury",
+      "weekend": "the student's plans for next weekend"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Predictions with different certainty: Erik's recovery and his tours, then the student's own next week, next month and next year (work, sport, studies, weather, plans). Assel asks 'How sure are you?' and the student moves between will / probably / might / could / won't / doubt. In the story, predictions about healing come only from the role-play doctor; Assel never predicts the student's real health. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Doctor: It might be a sprain, or it could be a small fracture. Let's do an X-ray.",
+      "Erik: Will I be able to work next week? I've got a group from Korea.",
+      "Doctor: You'll probably be fine to walk. But if you don't rest it, it'll get worse.",
+      "Erik: So I probably won't be able to lead the hike?",
+      "Doctor: I doubt it. It could take two weeks to heal.",
+      "Erik (to Dana later): Dana, you'll definitely have to lead the Korean group!"
+    ],
+    "context_ru": "Ерік всё-таки пошёл к врачу; теперь Дане, возможно, придётся вести его группу.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an X-ray at a city clinic",
+    "a group of Korean tourists",
+    "a hike that someone else must lead"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Do you think [Dana] will [get the job]?",
+      "from_lesson": "UIL_PI_05_03"
+    },
+    {
+      "chunk_en": "I'll [try again] if [I don't get it]",
+      "from_lesson": "UIL_PI_05_04"
+    },
+    {
+      "chunk_en": "I think it'll [be fine]",
+      "from_lesson": "UIL_IN_00_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about future forms and first conditional.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — у врача: объяснить, что болит и как давно.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Main point: the degree of certainty. Repairs: 'Maybe I will can', 'will be fine definitely', 'If you won't rest', 'I'm not sure that will'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Тело и здоровье",
+    "kk": "Дене және денсаулық"
+  }
+}

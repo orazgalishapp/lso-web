@@ -1,0 +1,186 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_03_03",
+  "lso_module": "IN-03",
+  "lso_lesson": "IN-03-03",
+  "level": "B1",
+  "lesson_number": 153,
+  "title_en": "How Long Have You Had It?",
+  "objective_ru": "Вы научитесь объяснять врачу, что с вами: «I've had a headache since Monday», «It gets worse at night», «I'm allergic to…», «Is it anything serious?», «Should I come back if…?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "I've had [a headache] since [Monday]",
+      "slot_values": [
+        "a headache",
+        "a sore throat",
+        "a cough",
+        "a temperature",
+        "Monday",
+        "the weekend",
+        "three days"
+      ],
+      "semantic_note": "Review of lesson 147: have is a state verb -> I've had (not I've been having).",
+      "l1_interference": {
+        "ru": "'I have a headache since Monday' — I've had… since…",
+        "kk": "'Дүйсенбіден бері басым ауырады' -> 'My head hurts since Monday'. Model: I've had a headache since Monday."
+      }
+    },
+    {
+      "chunk_en": "It gets worse [at night]",
+      "slot_values": [
+        "at night",
+        "when I lie down",
+        "after I eat",
+        "in the morning"
+      ]
+    },
+    {
+      "chunk_en": "I feel [dizzy] and [a bit sick]",
+      "slot_values": [
+        "dizzy",
+        "tired all the time",
+        "shivery",
+        "a bit sick",
+        "weak"
+      ],
+      "l1_interference": {
+        "ru": "'I feel myself bad' — I feel bad / ill / dizzy (no myself)."
+      }
+    },
+    {
+      "chunk_en": "I'm allergic to [penicillin]",
+      "slot_values": [
+        "penicillin",
+        "nuts",
+        "cats",
+        "pollen"
+      ],
+      "l1_interference": {
+        "ru": "'I have allergy on cats' — I'm allergic to cats / I have an allergy to cats."
+      }
+    },
+    {
+      "chunk_en": "Is it anything serious?",
+      "semantic_note": "Also: What do you think it is?"
+    },
+    {
+      "chunk_en": "Should I come back if [it doesn't get better]?",
+      "slot_values": [
+        "it doesn't get better",
+        "the temperature goes up",
+        "it gets worse"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "symptoms"
+    },
+    {
+      "chunk_en": "a prescription"
+    },
+    {
+      "chunk_en": "a sick note"
+    },
+    {
+      "chunk_en": "a waiting room"
+    },
+    {
+      "chunk_en": "make an appointment"
+    },
+    {
+      "chunk_en": "the reception"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "city"
+    ],
+    "fallback": {
+      "work": "a patient who needs a sick note for work",
+      "city": "a visit to a city clinic"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Role-play at a clinic with an invented illness from a card Assel offers (a cold, flu, a stomach bug, an allergy): the student books an appointment at reception, then explains symptoms to the doctor (Assel): what, since when, what makes it worse, allergies, and asks questions. The doctor only asks questions and gives general invented advice. If the student describes a real current illness, Assel says 'I'm sorry — please see a real doctor' and they continue with an invented one. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Receptionist: Good morning. Do you have an appointment?",
+      "Sam: Yes, at ten. Sam Carter.",
+      "Madina (the intern): So, Mr Carter, what's the problem?",
+      "Sam: I've had a headache since Monday, and it gets worse at night. I feel dizzy and a bit sick.",
+      "Madina: Are you allergic to anything?",
+      "Sam: Yes — I'm allergic to penicillin.",
+      "Madina: OK. It looks like the flu. Rest, drink lots of water.",
+      "Sam: Is it anything serious? Should I come back if it doesn't get better?",
+      "Madina: Yes — come back on Friday if you still feel bad."
+    ],
+    "context_ru": "Сэм заболел и пришёл в клинику — а там стажируется Мадина.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "a city polyclinic",
+    "a sick note for work",
+    "an intern doctor who is a friend"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I've known [her] since [school]",
+      "from_lesson": "UIL_IN_02_04"
+    },
+    {
+      "chunk_en": "It still hurts a bit",
+      "from_lesson": "UIL_PI_01_04"
+    },
+    {
+      "chunk_en": "Did you go to [the doctor]?",
+      "from_lesson": "UIL_PI_01_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about present perfect for / since and polite questions.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — «This time next year I'll be working…»: будущее в процессе и к сроку.",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Role-play lesson: Assel plays the receptionist and the doctor; R10 during the visit, then at most 4 errors. Allergies and medicines are only story words: Assel never says what is safe to take. Repairs: 'I have a headache since Monday', 'I feel myself bad', 'allergy on', 'my head is ill'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Тело и здоровье",
+    "kk": "Дене және денсаулық"
+  }
+}

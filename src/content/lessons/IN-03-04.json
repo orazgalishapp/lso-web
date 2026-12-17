@@ -1,0 +1,191 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_IN_03_04",
+  "lso_module": "IN-03",
+  "lso_lesson": "IN-03-04",
+  "level": "B1",
+  "lesson_number": 154,
+  "title_en": "This Time Next Year I'll Be Working",
+  "objective_ru": "Вы научитесь говорить о будущем точнее: «This time next week I'll be lying on a beach», «By June I'll have finished my internship», «Will you be using the car tonight?».",
+  "objective_kk": null,
+  "checklist": [
+    {
+      "chunk_en": "This time next [week] I'll be [lying on a beach]",
+      "slot_values": [
+        "week",
+        "year",
+        "month",
+        "lying on a beach",
+        "working in Almaty",
+        "sitting my exams",
+        "travelling"
+      ],
+      "semantic_note": "Future continuous: in progress at a time in the future.",
+      "l1_interference": {
+        "ru": "'This time next week I will lie on a beach' — in progress then: I'll be lying."
+      }
+    },
+    {
+      "chunk_en": "By [June] I'll have [finished my internship]",
+      "slot_values": [
+        "June",
+        "2030",
+        "the end of the year",
+        "finished my internship",
+        "saved enough money",
+        "paid off the car"
+      ],
+      "semantic_note": "Future perfect: finished before a time in the future.",
+      "l1_interference": {
+        "ru": "'By 2030 I will finish' — finished before then: I'll have finished.",
+        "kk": "'2030 жылға қарай бітіремін' -> 'By 2030 I will finish'. Model: By 2030 I'll have finished."
+      }
+    },
+    {
+      "chunk_en": "Will you be [using the car] tonight?",
+      "slot_values": [
+        "using the car",
+        "working late",
+        "going past the shop"
+      ],
+      "semantic_note": "Polite question about plans (to ask for something)."
+    },
+    {
+      "chunk_en": "I won't have [finished] by then",
+      "slot_values": [
+        "finished",
+        "saved enough",
+        "got the results"
+      ]
+    },
+    {
+      "chunk_en": "In ten years, I hope I'll be [living by the sea]",
+      "slot_values": [
+        "living by the sea",
+        "running my own business",
+        "speaking fluent English"
+      ],
+      "l1_interference": {
+        "ru": "'I hope I'll living' — I'll BE living."
+      }
+    },
+    {
+      "chunk_en": "By the time [you get this], I'll have [left]",
+      "slot_values": [
+        "you get this",
+        "you wake up",
+        "the film starts",
+        "left",
+        "arrived in Seoul",
+        "gone to bed"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a deadline"
+    },
+    {
+      "chunk_en": "by then"
+    },
+    {
+      "chunk_en": "a milestone"
+    },
+    {
+      "chunk_en": "in the long run"
+    },
+    {
+      "chunk_en": "a five-year plan"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "interests",
+      "city"
+    ],
+    "fallback": {
+      "work": "Madina's plans for her internship",
+      "interests": "the student's goals",
+      "city": "where the student will be living in five years"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A timeline of the future: the student talks about this time tomorrow, next week, next year and in ten years — what they'll be doing then and what they'll have done by then (studies, work, savings goals without amounts, travel, English). Assel draws the timeline with them and asks 'What will you be doing…? What will you have done by…?'. No money amounts needed."
+  },
+  "lso_story": {
+    "episode_en": [
+      "Aliya (podcast): Madina, where will you be this time next year?",
+      "Madina: This time next year I'll be working at the children's hospital — I hope!",
+      "Madina: By June I'll have finished my internship, and by 2030 I'll have become a paediatrician.",
+      "Aliya: And this time next week?",
+      "Madina: I'll be sitting my exams. Ugh.",
+      "Aliya: And Erik?",
+      "Erik: By the time this episode comes out, my ankle will have healed!"
+    ],
+    "context_ru": "Алия записывает выпуск «Через год»: друзья рассказывают о планах.",
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ]
+  },
+  "lso_examples_kz": [
+    "an internship at a children's hospital",
+    "exams in June",
+    "becoming a paediatrician by 2030"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm going to [move] [next month]",
+      "from_lesson": "UIL_IN_00_05"
+    },
+    {
+      "chunk_en": "I've been [learning English] for [two years]",
+      "from_lesson": "UIL_IN_02_04"
+    },
+    {
+      "chunk_en": "In ten years, [robots] will [do a lot of jobs]",
+      "from_lesson": "UIL_PI_05_03"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas about future forms.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "В следующий раз — числа и доли: «about a third of», «two and a half million».",
+  "preview_next_kk": null,
+  "metadata": {
+    "duration_min": 18,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: future continuous and future perfect. Draw a simple timeline in text if the student mixes them (NOW ---- [this time next week: I'll be doing] ---- [by June: I'll have done]). Repairs: 'By 2030 I will finish', 'I will lie on a beach' (in progress), 'I'll be finish', 'I'll have finish'."
+  },
+  "lso_course": "intermediate",
+  "lso_module_title": {
+    "ru": "Тело и здоровье",
+    "kk": "Дене және денсаулық"
+  }
+}
