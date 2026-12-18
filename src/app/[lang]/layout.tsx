@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Rubik } from "next/font/google";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { SiteAnalytics } from "@/components/site/site-analytics";
 import "../globals.css";
 
 // Rubik supports Kazakh letters (ә ғ қ ң ө ұ ү һ і) via cyrillic-ext.
@@ -32,7 +33,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
 
   return (
     <html lang={lang} className={`${rubik.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-page">{children}</body>
+      <body className="flex min-h-full flex-col bg-page">
+        {children}
+        <SiteAnalytics />
+      </body>
     </html>
   );
 }

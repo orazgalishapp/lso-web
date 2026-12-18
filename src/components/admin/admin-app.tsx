@@ -1,6 +1,7 @@
 "use client";
 
 import { PlatformStatusTab } from "@/components/admin/platform-status";
+import { AnalyticsTab } from "@/components/admin/analytics-tab";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
@@ -64,7 +65,7 @@ type Audit = { id: string; action: string; admin: Person | null; target: Person 
 const T = {
   ru: {
     title: "Админ-панель",
-    tabs: { status: "Статус платформы", overview: "Обзор", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Подписки", requests: "Запросы данных", log: "Журнал" },
+    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Подписки", requests: "Запросы данных", log: "Журнал" },
     notFound: "Страница не найдена.",
     signedOut: "Войдите в аккаунт администратора.",
     reauth: "Для админ-панели нужен свежий вход (сессия администратора — 12 часов). Выйдите и войдите снова.",
@@ -140,7 +141,7 @@ const T = {
   },
   kk: {
     title: "Әкімші панелі",
-    tabs: { status: "Платформа күйі", overview: "Шолу", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Жазылымдар", requests: "Деректер сұраулары", log: "Журнал" },
+    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Жазылымдар", requests: "Деректер сұраулары", log: "Журнал" },
     notFound: "Бет табылмады.",
     signedOut: "Әкімші аккаунтына кіріңіз.",
     reauth: "Әкімші панеліне жаңа кіру керек (әкімші сессиясы — 12 сағат). Шығып, қайта кіріңіз.",
@@ -303,6 +304,7 @@ export function AdminApp({ lang }: { lang: Locale }) {
       </header>
       <main className="mx-auto max-w-7xl px-4 py-6">
         {tab === "status" && <PlatformStatusTab lang={lang} />}
+        {tab === "analytics" && <AnalyticsTab lang={lang} />}
         {tab === "overview" && <OverviewTab t={t} />}
         {tab === "users" && <UsersTab t={t} lang={lang} onOpen={setOpenUser} />}
         {tab === "tutors" && <TutorsTab t={t} lang={lang} onOpen={setOpenUser} />}

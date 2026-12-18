@@ -1626,6 +1626,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/analytics/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Page views, time on page, scroll depth and clicks from the site (no sign-in needed)
+         * @description `visitorId` is a random id the browser keeps (no cookie). If the visitor is signed in, the visit is linked to
+         *     the account. No IP, typed text or form values are stored; /admin pages are dropped. Up to 50 events per call,
+         *     600 calls per visitor and 3000 per IP an hour.
+         */
+        post: operations["collectSiteEvents"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** «Аналитика» — site traffic, pages, drop-offs, clicks, sources, funnel, retention, platform use, costs vs income */
+        get: operations["adminAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/expenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a running cost of the platform (logged) */
+        post: operations["adminAddExpense"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/expenses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change a running cost (logged) */
+        post: operations["adminUpdateExpense"];
+        /** Remove a running cost (logged) */
+        delete: operations["adminDeleteExpense"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/overview": {
         parameters: {
             query?: never;
@@ -2459,6 +2535,241 @@ export interface components {
             /** Format: uuid */
             id: string;
             displayName: string;
+        };
+        ExpenseInput: {
+            name: string;
+            /** @enum {string} */
+            category: "server" | "domain" | "ai" | "voice" | "email" | "sms" | "video" | "design" | "legal" | "marketing" | "other";
+            amountKzt: number;
+            /** @enum {string} */
+            period: "monthly" | "yearly" | "once";
+            /** Format: date */
+            startsOn: string;
+            /** Format: date */
+            endsOn?: string | null;
+            note?: string;
+        };
+        AnalyticsFunnelStep: {
+            key: string;
+            count: number;
+            ofFirstPct: number;
+            ofPreviousPct: number;
+            lost: number;
+        };
+        AnalyticsTraffic: {
+            visitors: number;
+            newVisitors: number;
+            returningVisitors: number;
+            signedInVisitors: number;
+            sessions: number;
+            pageViews: number;
+            clicks: number;
+            avgSessionSec: number;
+            medianSessionSec: number;
+            totalHours: number;
+            bounceRatePct: number;
+            pagesPerSession: number;
+            /** @description Visits with activity in the last 5 minutes */
+            live?: number;
+            previous?: components["schemas"]["AnalyticsTraffic"];
+        };
+        AnalyticsBreakdown: {
+            key: string;
+            sessions: number;
+            avgSessionSec: number;
+        }[];
+        AdminAnalytics: {
+            period: {
+                days: number;
+                /** Format: date-time */
+                from: string;
+                /** Format: date-time */
+                to: string;
+            };
+            /** Format: date-time */
+            generatedAt: string;
+            /** @description Raw events are kept this many days */
+            keepDays: number;
+            traffic: components["schemas"]["AnalyticsTraffic"];
+            daily: {
+                /** Format: date */
+                day: string;
+                visitors: number;
+                sessions: number;
+                pageViews: number;
+                avgSessionSec: number;
+                bounceRatePct: number;
+                signups: number;
+            }[];
+            pages: {
+                path: string;
+                views: number;
+                visitors: number;
+                avgTimeSec: number;
+                medianTimeSec: number;
+                avgScrollPct: number;
+                readToEndPct: number;
+                clicks: number;
+                entries: number;
+                exits: number;
+                exitRatePct: number;
+                bounceRatePct: number;
+            }[];
+            transitions: {
+                from: string;
+                /** @description Empty = left the site */
+                to: string;
+                count: number;
+            }[];
+            clicks: {
+                path: string;
+                label: string;
+                target: string;
+                count: number;
+                visitors: number;
+            }[];
+            sources: {
+                /** @description Empty = typed the address or a bookmark */
+                source: string;
+                campaign: string;
+                sessions: number;
+                visitors: number;
+                signedIn: number;
+                avgSessionSec: number;
+                bounceRatePct: number;
+            }[];
+            audience: {
+                devices: components["schemas"]["AnalyticsBreakdown"];
+                browsers: components["schemas"]["AnalyticsBreakdown"];
+                os: components["schemas"]["AnalyticsBreakdown"];
+                langs: components["schemas"]["AnalyticsBreakdown"];
+                screens: components["schemas"]["AnalyticsBreakdown"];
+            };
+            heatmap: {
+                weekday: number;
+                hour: number;
+                views: number;
+            }[];
+            sessions: {
+                id: string;
+                /** Format: date-time */
+                startedAt: string;
+                durationSec: number;
+                pageViews: number;
+                clicks: number;
+                entry: string;
+                exit: string;
+                journey: string;
+                source: string;
+                device: string;
+                browser: string;
+                os: string;
+                lang: string;
+                user: null | {
+                    id: string;
+                    displayName: string;
+                };
+            }[];
+            people: {
+                user: {
+                    id: string;
+                    displayName: string;
+                };
+                roles: string[];
+                sessions: number;
+                pageViews: number;
+                siteMinutes: number;
+                learningMinutes: number;
+                activities: number;
+                /** Format: date-time */
+                lastSeenAt: string | null;
+            }[];
+            funnel: components["schemas"]["AnalyticsFunnelStep"][];
+            tutorFunnel: components["schemas"]["AnalyticsFunnelStep"][];
+            retention: {
+                /** Format: date */
+                week: string;
+                signups: number;
+                /** @description Share active in week 0, 1, 2, 3 and 4+ after sign-up */
+                weeksPct: number[];
+            }[];
+            platform: {
+                signups: number;
+                activeLearners: number;
+                learningMinutes: number;
+                speakingMinutes: number;
+                activities: number;
+                lessonsBooked: number;
+                lessonsCompleted: number;
+                lessonsCancelled: number;
+                noShows: number;
+                games: number;
+                quizzes: number;
+                levelTests: number;
+                avgRating: number;
+                complaints: number;
+                daily: {
+                    day: string;
+                    learners: number;
+                    minutes: number;
+                    activities: number;
+                }[];
+            };
+            expenses: {
+                fixed: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    category: string;
+                    amountKzt: number;
+                    /** @enum {string} */
+                    period: "monthly" | "yearly" | "once";
+                    /** Format: date */
+                    startsOn: string;
+                    /** Format: date */
+                    endsOn: string | null;
+                    note: string;
+                    active: boolean;
+                    /** @description The part of this cost that falls in the period */
+                    inPeriodKzt: number;
+                    perMonthKzt: number;
+                }[];
+                ai: {
+                    /** @description lesson_plan | chat | game | story | club | voice (voice: inputTokens = characters) */
+                    feature: string;
+                    provider: string;
+                    model: string;
+                    calls: number;
+                    errors: number;
+                    inputTokens: number;
+                    outputTokens: number;
+                    costKzt: number;
+                    avgLatencyMs: number;
+                    users: number;
+                }[];
+                aiDaily: {
+                    day: string;
+                    costKzt: number;
+                    calls: number;
+                }[];
+                byCategory: {
+                    category: string;
+                    kzt: number;
+                }[];
+                totals: {
+                    fixedKzt: number;
+                    aiKzt: number;
+                    totalKzt: number;
+                    /** @description Fixed costs per month now + AI at this period's pace */
+                    perMonthNowKzt: number;
+                    /** @description Tutor subscriptions paid in the period */
+                    revenueKzt: number;
+                    netKzt: number;
+                    perLearnerKzt: number | null;
+                    perVisitorKzt: number | null;
+                    perSignupKzt: number | null;
+                };
+            };
         };
         AdminOverview: {
             users: number;
@@ -7036,6 +7347,176 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    collectSiteEvents: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    visitorId: string;
+                    /** Format: uuid */
+                    sessionId: string;
+                    screenW?: number;
+                    referrer?: string;
+                    utmSource?: string;
+                    utmMedium?: string;
+                    utmCampaign?: string;
+                    events: {
+                        /** @enum {string} */
+                        type: "view" | "leave" | "click";
+                        path: string;
+                        /** @description How long ago */
+                        ago?: number;
+                        durationMs?: number;
+                        scrollPct?: number;
+                        label?: string;
+                        target?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    adminAnalytics: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAnalytics"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminAddExpense: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpenseInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminUpdateExpense: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpenseInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminDeleteExpense: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
