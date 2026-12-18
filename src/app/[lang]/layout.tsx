@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Rubik } from "next/font/google";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -35,7 +36,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={lang} className={`${rubik.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-page">
         {children}
-        <SiteAnalytics />
+        {/* Reads the page address: inside Suspense so pages can still be built ahead of time. */}
+        <Suspense fallback={null}>
+          <SiteAnalytics />
+        </Suspense>
       </body>
     </html>
   );
