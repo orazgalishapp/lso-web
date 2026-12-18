@@ -6,6 +6,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLesson, getLessons } from "@/lib/lessons";
 import { getTeacher } from "@/lib/teacher";
 import { LessonRoom } from "@/components/lesson-board/lesson-room";
+import { LESSON_VIDEOS } from "@/content/videos/el-01";
 import { ActivityPing } from "@/components/learning/activity";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
@@ -41,6 +42,7 @@ async function Lesson({ params }: { params: PageProps<"/[lang]/app/lesson/[id]">
     <>
       <ActivityPing />
       <LessonRoom
+        video={LESSON_VIDEOS[lesson.lso_lesson] ?? null}
         lesson={lesson}
         lang={lang}
         t={dict.app.board}

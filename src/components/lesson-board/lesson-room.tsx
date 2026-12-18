@@ -10,10 +10,14 @@ import { errorText } from "@/lib/api/messages";
 import { useAiConsent } from "@/components/app/ai-consent";
 import { Button } from "@/components/ui/button";
 import { LessonBoard, type Teacher } from "./lesson-board";
+import { LessonVideoPlayer } from "@/components/video/lesson-video";
+import type { LessonVideo } from "@/content/videos/types";
 
 const T = {
   ru: {
     choose: "Как пройти урок?",
+    video: "Сначала посмотрите короткое видео к уроку",
+    start: "Начать урок",
     withAi: "Урок с {name}",
     withAiHint: "ИИ-учитель ведёт урок в чате: объясняет, просит сказать фразы и исправляет ошибки.",
     board: "Доска урока",
@@ -35,6 +39,8 @@ const T = {
   },
   kk: {
     choose: "Сабақты қалай өтесіз?",
+    video: "Алдымен сабаққа арналған қысқа бейнені көріңіз",
+    start: "Сабақты бастау",
     withAi: "{name}мен сабақ",
     withAiHint: "ЖИ-мұғалім сабақты чатта жүргізеді: түсіндіреді, фразаларды айтқызады және қатені түзейді.",
     board: "Сабақ тақтасы",
@@ -64,13 +70,13 @@ type Turn =
   | { source: "demo"; note: "demo" | "consent_required" | "limit_reached" | "ai_failed" };
 type Line = { who: "assel" | "student"; text: string; fixes?: Fix[] };
 
-type BoardProps = React.ComponentProps<typeof LessonBoard>;
+type BoardProps = React.ComponentProps<typeof LessonBoard> & { video?: LessonVideo | null };
 
 /**
  * The lesson page: when real AI is on, the student chooses the AI lesson with Асель (text chat) or the scripted board;
  * otherwise straight to the board, as before. The chat transcript lives only in this page.
  */
-export function LessonRoom(props: BoardProps) {
+export function LessonRoom({ video = null, ...props }: BoardProps) {
   const { lang, lesson, teacher, courseHref } = props;
   const t = T[lang];
   const [status, setStatus] = useState<Status | null>(null);
@@ -83,7 +89,8 @@ export function LessonRoom(props: BoardProps) {
       .catch(() => setMode("board"));
   }, []);
 
-  if (mode === "board" || status?.ai === "fake") return <LessonBoard {...props} />;
+  const ai = status !== null && status.ai !== "fake";
+  if (mode === "board" || (status?.ai === "fake" && !video)) return <LessonBoard {...props} />;
   if (!status) return <div className="fixed inset-0 grid place-items-center bg-[#F5F5F5]"><Loader2Icon className="size-6 animate-spin text-muted-foreground" /></div>;
   if (mode === "chat") return <LessonChat lang={lang} lesson={lesson} teacher={teacher} courseHref={courseHref} onBoard={(n) => (setNote(n), setMode("board"))} />;
 
@@ -96,9 +103,15 @@ export function LessonRoom(props: BoardProps) {
         </Link>
         <p className="text-sm text-muted-foreground">{lesson.lso_lesson}</p>
         <h1 className="text-2xl font-semibold tracking-tight">{lesson.title_en}</h1>
-        <h2 className="mt-2 font-semibold">{t.choose}</h2>
+        {video && (
+          <>
+            <p className="mt-2 text-sm text-muted-foreground">{t.video}</p>
+            <LessonVideoPlayer video={video} lang={lang} />
+          </>
+        )}
+        <h2 className="mt-2 font-semibold">{ai ? t.choose : t.start}</h2>
         {note && <p className="rounded-2xl bg-muted p-3 text-sm">{note}</p>}
-        <button type="button" disabled={left === 0} onClick={() => setMode("chat")} className="flex items-start gap-3 rounded-3xl border-2 border-brand bg-background p-4 text-left hover:bg-brand-soft disabled:opacity-50">
+        {ai && <button type="button" disabled={left === 0} onClick={() => setMode("chat")} className="flex items-start gap-3 rounded-3xl border-2 border-brand bg-background p-4 text-left hover:bg-brand-soft disabled:opacity-50">
           <img src={teacher.face} alt="" className="size-12 rounded-full object-cover" />
           <span>
             <span className="flex items-center gap-1.5 font-semibold">
@@ -107,7 +120,7 @@ export function LessonRoom(props: BoardProps) {
             <span className="text-sm text-muted-foreground">{t.withAiHint}</span>
             {left !== null && <span className="mt-1 block text-xs text-muted-foreground">{fill(t.remaining, { n: left })}</span>}
           </span>
-        </button>
+        </button>}
         <button type="button" onClick={() => setMode("board")} className="flex items-start gap-3 rounded-3xl border bg-background p-4 text-left hover:bg-muted">
           <PresentationIcon className="mt-1 size-6 text-muted-foreground" />
           <span>
