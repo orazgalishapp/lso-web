@@ -5,7 +5,7 @@ import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getLesson, getLessons } from "@/lib/lessons";
 import { getTeacher } from "@/lib/teacher";
-import { LessonBoard } from "@/components/lesson-board/lesson-board";
+import { LessonRoom } from "@/components/lesson-board/lesson-room";
 import { ActivityPing } from "@/components/learning/activity";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/app/lesson
   return { title: lesson ? `${lesson.lso_lesson} · ${lesson.title_en}` : undefined };
 }
 
-/** Full-screen lesson with the AI teacher (no cabinet menu, like a classroom). */
+/** Full-screen lesson (no cabinet menu, like a classroom): the AI lesson with Асель when real AI is on, else the board. */
 export default function LessonPage({ params }: PageProps<"/[lang]/app/lesson/[id]">) {
   // The lesson id comes from the URL, so it is read inside Suspense to keep navigation instant.
   return (
@@ -40,7 +40,7 @@ async function Lesson({ params }: { params: PageProps<"/[lang]/app/lesson/[id]">
   return (
     <>
       <ActivityPing />
-      <LessonBoard
+      <LessonRoom
         lesson={lesson}
         lang={lang}
         t={dict.app.board}

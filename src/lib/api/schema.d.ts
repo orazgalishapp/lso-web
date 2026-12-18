@@ -933,6 +933,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/course/me/lesson-chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Student — is the AI lesson with Асель available (fake = no real AI on the server; consent_required; ready) and today's sessions */
+        get: operations["lessonChatStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/course/me/lessons/{lessonId}/turn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Student — Асель teaches this course lesson in text chat, one turn (the site keeps the transcript; nothing of it is stored)
+         * @description Empty `text` with an empty `history` starts the lesson. One lesson counts as one AI chat session for the daily limit. Without real AI (`demo`), without the «Использование ИИ» consent, over the limit or on an AI error the answer is `source: demo` with a note, and the site uses the scripted lesson board. A turn with `done` and `endReason: completed` marks the lesson done in the course path.
+         */
+        post: operations["courseLessonTurn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/course/students/{studentId}/topics": {
         parameters: {
             query?: never;
@@ -5692,6 +5731,106 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
+        };
+    };
+    lessonChatStatus: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Status */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        ai: "fake" | "consent_required" | "ready";
+                        remaining: {
+                            used: number;
+                            max: number | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    courseLessonTurn: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                lessonId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    history?: {
+                        /** @enum {string} */
+                        who: "student" | "assel";
+                        text: string;
+                    }[];
+                    text?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Асель's turn, or why the site should use the scripted board */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        source: "ai";
+                        say: string;
+                        fixes: {
+                            wrong: string;
+                            right: string;
+                            why: string;
+                        }[];
+                        /** @enum {string} */
+                        stage: "setup" | "teach" | "simulation" | "close";
+                        done: boolean;
+                        /** @enum {string} */
+                        endReason: "none" | "completed" | "user_requested";
+                        topic: null | {
+                            text: string;
+                            /** @enum {string} */
+                            scope: "lesson" | "all";
+                            by: string;
+                        };
+                    } | {
+                        /** @constant */
+                        source: "demo";
+                        /** @enum {string} */
+                        note: "demo" | "consent_required" | "limit_reached" | "ai_failed";
+                        remaining?: {
+                            used: number;
+                            max: number | null;
+                        };
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     studentLessonTopics: {
