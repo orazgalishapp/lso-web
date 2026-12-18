@@ -1665,6 +1665,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/analytics/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** «Вживую» — who is on the site now (last 5 minutes), latest page views and clicks, sign-ups, bookings and payments of the last 24 h, views per minute, today so far */
+        get: operations["adminAnalyticsLive"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/expenses": {
         parameters: {
             query?: never;
@@ -2578,6 +2595,58 @@ export interface components {
             sessions: number;
             avgSessionSec: number;
         }[];
+        AdminAnalyticsLive: {
+            /** Format: date-time */
+            at: string;
+            online: {
+                session: string;
+                page: string;
+                /** Format: date-time */
+                startedAt: string;
+                /** Format: date-time */
+                lastAt: string;
+                pageViews: number;
+                device: string;
+                os: string;
+                browser: string;
+                lang: string;
+                source: string;
+                user: null | {
+                    id: string;
+                    displayName: string;
+                };
+            }[];
+            feed: {
+                id: string;
+                /** @enum {string} */
+                type: "view" | "click";
+                path: string;
+                label: string;
+                target: string;
+                /** Format: date-time */
+                at: string;
+                device: string;
+                session: string;
+                source: string;
+                who: string | null;
+            }[];
+            moments: {
+                /** @enum {string} */
+                kind: "signup" | "booking" | "payment";
+                /** Format: date-time */
+                at: string;
+                who: string;
+                detail: string;
+            }[];
+            perMinute: number[];
+            today: {
+                visitors: number;
+                pageViews: number;
+                clicks: number;
+                signups: number;
+                bookings: number;
+            };
+        };
         AdminAnalytics: {
             period: {
                 days: number;
@@ -2637,6 +2706,21 @@ export interface components {
                 signedIn: number;
                 avgSessionSec: number;
                 bounceRatePct: number;
+            }[];
+            /** @description What each source / campaign brings — visitors in the period, and people who signed up in the period and first came from it */
+            campaigns: {
+                /** @description utm_source or referring site; empty = direct; ? = signed up on a browser we never saw before */
+                source: string;
+                medium: string;
+                campaign: string;
+                visitors: number;
+                signups: number;
+                onboarded: number;
+                booked: number;
+                completed: number;
+                paid: number;
+                signupRatePct: number;
+                paidRatePct: number;
             }[];
             audience: {
                 devices: components["schemas"]["AnalyticsBreakdown"];
@@ -7422,6 +7506,29 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminAnalyticsLive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAnalyticsLive"];
+                };
+            };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];

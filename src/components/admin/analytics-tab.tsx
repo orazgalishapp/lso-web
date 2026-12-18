@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { api, ApiError } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { cn } from "@/lib/utils";
+import { LiveScreen } from "./live-screen";
 
 // ---------------------------------------------------------------- API shape (lso-api GET /v1/admin/analytics)
 
@@ -34,6 +35,7 @@ type Report = {
   transitions: { from: string; to: string; count: number }[];
   clicks: { path: string; label: string; target: string; count: number; visitors: number }[];
   sources: { source: string; campaign: string; sessions: number; visitors: number; signedIn: number; avgSessionSec: number; bounceRatePct: number }[];
+  campaigns: { source: string; medium: string; campaign: string; visitors: number; signups: number; onboarded: number; booked: number; completed: number; paid: number; signupRatePct: number; paidRatePct: number }[];
   audience: { devices: Breakdown; browsers: Breakdown; os: Breakdown; langs: Breakdown; screens: Breakdown };
   heatmap: { weekday: number; hour: number; views: number }[];
   sessions: { id: string; startedAt: string; durationSec: number; pageViews: number; clicks: number; entry: string; exit: string; journey: string; source: string; device: string; browser: string; os: string; lang: string; user: { id: string; displayName: string } | null }[];
@@ -82,6 +84,7 @@ const TX = {
     empty: "Пока нет данных за этот период. Данные о посещениях собираются с момента включения аналитики.",
     keep: (d: number) => `Сырые события хранятся ${d} дней. IP-адреса и введённый текст не сохраняются; посетители с «Do Not Track» не считаются.`,
     sections: {
+      live: "● Вживую",
       overview: "Обзор",
       pages: "Страницы",
       dropoff: "Где уходят",
@@ -305,7 +308,7 @@ export function AnalyticsTab({ lang }: { lang: Locale }) {
   const [data, setData] = useState<Report | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [section, setSection] = useState<Section>("overview");
+  const [section, setSection] = useState<Section>("live");
 
   const load = useCallback(async () => {
     setBusy(true);
@@ -326,7 +329,7 @@ export function AnalyticsTab({ lang }: { lang: Locale }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className={cn("flex flex-wrap items-center gap-2", section === "live" && "hidden")}>
         <div className="flex flex-wrap gap-1 rounded-full border bg-white p-1">
           {[1, 7, 30, 90, 365].map((d) => (
             <button key={d} onClick={() => setDays(d)} className={cn("rounded-full px-3 py-1 text-sm", days === d ? "bg-brand text-white" : "text-muted-foreground hover:bg-muted")}>
@@ -357,9 +360,10 @@ export function AnalyticsTab({ lang }: { lang: Locale }) {
         ))}
       </div>
 
-      {err && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
-      {!data && !err && <p className="text-sm text-muted-foreground">{t.loading}</p>}
-      {data && (
+      {section === "live" && <LiveScreen lang={lang} />}
+      {section !== "live" && err && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
+      {section !== "live" && !data && !err && <p className="text-sm text-muted-foreground">{t.loading}</p>}
+      {section !== "live" && data && (
         <div className={cn("space-y-5", busy && "opacity-60")}>
           {section === "overview" && <Overview t={t} d={data} />}
           {section === "pages" && <Pages t={t} d={data} />}
@@ -624,24 +628,98 @@ function Clicks({ t, d }: { t: T; d: Report }) {
 
 function Sources({ t, d }: { t: T; d: Report }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <Card title={t.sections.sources}>
-        <HBars empty={t.direct} rows={d.sources.map((s) => ({ label: s.source + (s.campaign ? ` · ${s.campaign}` : ""), value: s.sessions }))} />
-      </Card>
-      <Card title={t.sections.sources} action={<CsvButton t={t} name="sources" rows={d.sources} />}>
-        <Table head={[t.source, t.k.sessions, t.k.signedInVisitors, t.avgTime, t.bounce]} align={["l", "r", "r", "r", "r"]}>
-          {d.sources.map((s, i) => (
+    <>
+      <Card
+        title="Что приносит каждый источник"
+        hint="Посетители за период и люди, которые зарегистрировались за период и впервые пришли из этого источника: сколько заполнили анкету, записались, провели и оплатили урок. «?» — зарегистрировались в браузере, который сайт раньше не видел (например, с другого устройства)."
+        action={<CsvButton t={t} name="campaigns" rows={d.campaigns} />}
+      >
+        <Table head={[t.source, "Метка (medium)", t.campaign, "Посетители", "Регистрации", "% регистр.", "Анкета", "Записались", "Провели урок", "Оплатили", "% оплатили"]} align={["l", "l", "l", "r", "r", "r", "r", "r", "r", "r", "r"]}>
+          {d.campaigns.map((c, i) => (
             <tr key={i}>
-              <td>{(s.source || t.direct) + (s.campaign ? ` · ${s.campaign}` : "")}</td>
-              <td className={R}>{nf(s.sessions)}</td>
-              <td className={R}>{nf(s.signedIn)}</td>
-              <td className={R}>{dur(s.avgSessionSec)}</td>
-              <td className={R}>{nf(s.bounceRatePct)}%</td>
+              <td>{c.source === "?" ? "? не отследили" : c.source || t.direct}</td>
+              <td className="text-xs text-muted-foreground">{c.medium || "—"}</td>
+              <td className="text-xs">{c.campaign || "—"}</td>
+              <td className={R}>{nf(c.visitors)}</td>
+              <td className={cn(R, "font-semibold")}>{nf(c.signups)}</td>
+              <td className={R}>{c.visitors ? `${nf(c.signupRatePct)}%` : "—"}</td>
+              <td className={R}>{nf(c.onboarded)}</td>
+              <td className={R}>{nf(c.booked)}</td>
+              <td className={R}>{nf(c.completed)}</td>
+              <td className={cn(R, "font-semibold")}>{nf(c.paid)}</td>
+              <td className={R}>{c.signups ? `${nf(c.paidRatePct)}%` : "—"}</td>
             </tr>
           ))}
         </Table>
       </Card>
-    </div>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card title="Визиты по источникам">
+          <HBars empty={t.direct} rows={d.sources.map((s) => ({ label: s.source + (s.campaign ? ` · ${s.campaign}` : ""), value: s.sessions, note: dur(s.avgSessionSec) }))} />
+        </Card>
+        <LinkMaker />
+      </div>
+    </>
+  );
+}
+
+/** Builds a link with utm tags for an ad or a post, so its visitors and sign-ups show up under its own name. */
+function LinkMaker() {
+  const [page, setPage] = useState("/ru");
+  const [source, setSource] = useState("instagram");
+  const [medium, setMedium] = useState("paid");
+  const [campaign, setCampaign] = useState("");
+  const [copied, setCopied] = useState(false);
+  const clean = (v: string) => v.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9а-яёәғқңөұүһі_.-]/gi, "");
+  const q = new URLSearchParams();
+  if (source) q.set("utm_source", clean(source));
+  if (medium) q.set("utm_medium", clean(medium));
+  if (campaign) q.set("utm_campaign", clean(campaign));
+  const url = `https://uilearn.kz${page.startsWith("/") ? page : `/${page}`}${q.size ? `?${q}` : ""}`;
+  return (
+    <Card title="Ссылка для рекламы или поста" hint="Поставьте эту ссылку в рекламу, сторис, пост или рассылку — её посетители и регистрации появятся в таблице выше под этим названием.">
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Field label="Страница">
+          <select className={inp} value={page} onChange={(e) => setPage(e.target.value)}>
+            {[["/ru", "Главная (рус.)"], ["/kk", "Главная (каз.)"], ["/ru/pricing", "Цены (рус.)"], ["/kk/pricing", "Цены (каз.)"], ["/ru/tutors", "Преподаватели (рус.)"], ["/ru/teach", "Для преподавателей (рус.)"], ["/kk/teach", "Для преподавателей (каз.)"], ["/ru/business", "Для компаний (рус.)"]].map(([v, l]) => (
+              <option key={v} value={v}>{l}</option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Откуда (utm_source)">
+          <input className={inp} list="utm-sources" value={source} onChange={(e) => setSource(e.target.value)} />
+          <datalist id="utm-sources">
+            {["instagram", "tiktok", "facebook", "telegram", "whatsapp", "youtube", "google", "yandex", "2gis", "email", "partner"].map((v) => (
+              <option key={v} value={v} />
+            ))}
+          </datalist>
+        </Field>
+        <Field label="Тип (utm_medium)">
+          <input className={inp} list="utm-mediums" value={medium} onChange={(e) => setMedium(e.target.value)} />
+          <datalist id="utm-mediums">
+            {["paid", "post", "stories", "bio", "influencer", "email", "referral", "qr"].map((v) => (
+              <option key={v} value={v} />
+            ))}
+          </datalist>
+        </Field>
+        <Field label="Кампания (utm_campaign)">
+          <input className={inp} placeholder="например, january-ielts" value={campaign} onChange={(e) => setCampaign(e.target.value)} />
+        </Field>
+      </div>
+      <div className="mt-3 flex items-center gap-2">
+        <code className="flex-1 overflow-x-auto rounded-lg bg-muted px-2 py-1.5 text-xs whitespace-nowrap">{url}</code>
+        <button
+          onClick={() => {
+            void navigator.clipboard.writeText(url).then(() => {
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1500);
+            });
+          }}
+          className="shrink-0 rounded-full bg-brand px-3 py-1.5 text-xs font-medium text-white hover:bg-brand/90"
+        >
+          {copied ? "Скопировано" : "Копировать"}
+        </button>
+      </div>
+    </Card>
   );
 }
 
