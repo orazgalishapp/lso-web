@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 
-/** Closed beta: the whole site is behind a password, so nothing is indexed yet. Open up when the beta ends. */
+/** Public pages are open to search engines (since 2026-12-19); the signed-in areas and the API are not. */
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", disallow: "/" }] };
+  const closed = ["/api/", "/ru/app", "/kk/app", "/ru/tutor", "/kk/tutor", "/ru/admin", "/kk/admin"];
+  return {
+    rules: [{ userAgent: "*", allow: "/", disallow: closed }],
+    sitemap: "https://uilearn.kz/sitemap.xml",
+    host: "https://uilearn.kz",
+  };
 }

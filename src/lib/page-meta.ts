@@ -4,9 +4,14 @@ import { href, locales } from "@/i18n/config";
 
 /**
  * Title, description, hreflang (ru / kk) and Open Graph for a public page. Nothing personal goes in here.
- * Closed beta: every page stays noindex (Caddy also sends X-Robots-Tag) until the beta ends.
+ * Open to search engines since 2026-12-19. Pages with nothing to find in search (code entry, password reset) pass `index: false`.
  */
-export async function pageMeta(path: string, title?: string, description?: string): Promise<Metadata> {
+export async function pageMeta(
+  path: string,
+  title?: string,
+  description?: string,
+  { index = true }: { index?: boolean } = {},
+): Promise<Metadata> {
   const lang = await getLocale();
   const dict = await getDictionary();
   const desc = description ?? dict.meta.description;
@@ -27,6 +32,6 @@ export async function pageMeta(path: string, title?: string, description?: strin
       locale: lang === "kk" ? "kk_KZ" : "ru_RU",
       alternateLocale: lang === "kk" ? ["ru_RU"] : ["kk_KZ"],
     },
-    robots: { index: false, follow: false },
+    robots: index ? { index: true, follow: true } : { index: false, follow: true },
   };
 }

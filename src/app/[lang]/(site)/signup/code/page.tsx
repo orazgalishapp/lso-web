@@ -6,7 +6,7 @@ import { CodeForm, CodeHeading } from "@/components/auth/code-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   // The code may come by SMS or by email: a neutral tab title.
-  return pageMeta("/signup/code", (await getLocale()) === "kk" ? "Растау коды" : "Код подтверждения");
+  return pageMeta("/signup/code", (await getLocale()) === "kk" ? "Растау коды" : "Код подтверждения", undefined, { index: false });
 }
 
 export default async function CodePage() {

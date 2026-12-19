@@ -5,7 +5,7 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { ResetForm } from "@/components/auth/reset-form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageMeta("/reset", (await getDictionary()).auth.resetTitle);
+  return pageMeta("/reset", (await getDictionary()).auth.resetTitle, undefined, { index: false });
 }
 
 export default async function ResetPage() {
