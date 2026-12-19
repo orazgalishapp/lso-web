@@ -484,11 +484,111 @@ function LessonRows({ items, t, lang, onOpen, onChanged }: { items: AdminBooking
   );
 }
 
+const TC = {
+  ru: {
+    title: "Тестовый видеоурок",
+    note: "Урок начинается сразу, без расписания. Не считается пропуском и не даёт преподавателю предупреждения. Урок появится у обоих в «Мои уроки».",
+    tutor: "Email или телефон преподавателя",
+    student: "Email или телефон ученика",
+    start: "Начать сейчас",
+    ready: "Готово. Комната открыта до",
+    studentLink: "Ссылка ученика",
+    tutorLink: "Ссылка преподавателя",
+    open: "Войти",
+    copy: "Копировать",
+    copied: "Скопировано",
+  },
+  kk: {
+    title: "Сынақ бейнесабақ",
+    note: "Сабақ кестесіз бірден басталады. Өткізіп алу болып саналмайды, оқытушыға ескерту берілмейді. Сабақ екеуінің «Сабақтарым» бөлімінде шығады.",
+    tutor: "Оқытушының email-ы немесе телефоны",
+    student: "Оқушының email-ы немесе телефоны",
+    start: "Қазір бастау",
+    ready: "Дайын. Бөлме ашық:",
+    studentLink: "Оқушы сілтемесі",
+    tutorLink: "Оқытушы сілтемесі",
+    open: "Кіру",
+    copy: "Көшіру",
+    copied: "Көшірілді",
+  },
+} as const;
+
+/** Admin: a lesson between a tutor and a student that starts right now, to test the video call without booking. */
+function TestCallBox({ lang, onCreated }: { lang: Locale; onCreated: () => void }) {
+  const t = TC[lang];
+  const [tutor, setTutor] = useState("");
+  const [student, setStudent] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const [made, setMade] = useState<{ id: string; closesAt: string } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+  async function start() {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await api<{ id: string; closesAt: string }>("/admin/test-lesson", { body: { tutor: tutor.trim(), student: student.trim(), startInMin: 0 } });
+      setMade(r);
+      onCreated();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+  const links = made
+    ? [
+        { label: t.studentLink, path: href(lang, `/app/room/${made.id}/check`) },
+        { label: t.tutorLink, path: href(lang, `/tutor/room/${made.id}`) },
+      ]
+    : [];
+  return (
+    <div className="mb-5 rounded-2xl border border-brand/30 bg-brand/5 p-4">
+      <h3 className="font-semibold">🎥 {t.title}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{t.note}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <input className="h-10 min-w-60 flex-1 rounded-xl border bg-background px-3 text-sm" placeholder={t.tutor} value={tutor} onChange={(e) => setTutor(e.target.value)} />
+        <input className="h-10 min-w-60 flex-1 rounded-xl border bg-background px-3 text-sm" placeholder={t.student} value={student} onChange={(e) => setStudent(e.target.value)} />
+        <button className={buttonVariants()} disabled={busy || tutor.trim().length < 3 || student.trim().length < 3} onClick={start}>
+          {t.start}
+        </button>
+      </div>
+      <div className="mt-2">
+        <Err error={error} lang={lang} />
+      </div>
+      {made && (
+        <div className="mt-3 space-y-2 text-sm">
+          <p>
+            {t.ready} {dt(made.closesAt, lang)}
+          </p>
+          {links.map((l) => (
+            <div key={l.path} className="flex flex-wrap items-center gap-2">
+              <span className="w-44 text-muted-foreground">{l.label}</span>
+              <Link className={buttonVariants({ size: "sm" })} href={l.path} target="_blank">
+                {t.open}
+              </Link>
+              <button
+                className={buttonVariants({ size: "sm", variant: "outline" })}
+                onClick={() => {
+                  void navigator.clipboard?.writeText(location.origin + l.path);
+                  setCopied(l.path);
+                }}
+              >
+                {copied === l.path ? t.copied : t.copy}
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function LessonsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string) => void }) {
   const [when, setWhen] = useState<"upcoming" | "past">("upcoming");
   const { data, error, reload } = useLoad<{ items: AdminBooking[] }>(`/admin/bookings?when=${when}`);
   return (
     <Box>
+      <TestCallBox lang={lang} onCreated={reload} />
       <div className="mb-3 flex gap-1">
         {(["upcoming", "past"] as const).map((w) => (
           <button key={w} onClick={() => setWhen(w)} className={cn("rounded-full px-3 py-1 text-sm", when === w ? "bg-brand text-white" : "bg-muted")}>
