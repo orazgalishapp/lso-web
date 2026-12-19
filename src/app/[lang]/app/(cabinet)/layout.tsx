@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { href } from "@/i18n/config";
 import { Logo } from "@/components/site/logo";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { AppBottomNav, AppSidebar } from "@/components/app/app-nav";
 import { SidebarUser, TopBarUser } from "@/components/app/top-bar-user";
 import { StreakBadge } from "@/components/app/streak-badge";
 import { SubscriptionBanner } from "@/components/billing/billing";
+import { CabinetGuide, GuideButton } from "@/components/app/guide-tour";
 
 // The cabinet waits for the session check in the browser (SessionGate), so it is not prerendered for instant navigation.
 export const instant = false;
@@ -17,6 +19,7 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
   const a = dict.app;
 
   return (
+    <CabinetGuide lang={lang}>
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 border-r bg-background px-4 py-5 lg:flex">
         <div className="px-2">
@@ -33,9 +36,12 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
           </div>
           <div className="ml-auto flex items-center gap-2">
             <StreakBadge label={a.top.streak} />
-            <Suspense fallback={null}>
-              <LangSwitch lang={lang} label={dict.nav.language} />
-            </Suspense>
+            <span data-tour="lang">
+              <Suspense fallback={null}>
+                <LangSwitch lang={lang} label={dict.nav.language} />
+              </Suspense>
+            </span>
+            <GuideButton lang={lang} guideHref={href(lang, "/app/help")} />
             <TopBarUser lang={lang} notifications={a.top.notifications} profile={a.top.profile} />
           </div>
         </header>
@@ -47,5 +53,6 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
 
       <AppBottomNav lang={lang} nav={a.nav} />
     </div>
+    </CabinetGuide>
   );
 }

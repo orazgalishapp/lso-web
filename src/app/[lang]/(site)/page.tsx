@@ -23,6 +23,7 @@ import { PlanCards } from "@/components/site/plan-cards";
 import { FaqList } from "@/components/site/faq-list";
 import { DemoGame } from "@/components/site/demo-game";
 import { TutorCard } from "@/components/site/tutor-card";
+import { GuideTour } from "@/components/app/guide-tour";
 
 const trustIcons = [MapPinIcon, CreditCardIcon, ShieldCheckIcon];
 const wayIcons = [VideoIcon, BotIcon, SparklesIcon];
@@ -220,6 +221,9 @@ export default async function HomePage() {
           </Link>
         </div>
       </Section>
+
+      {/* First visit: a small corner card offers a 30-second tour of the site. */}
+      <GuideTour lang={lang} role="visitor" />
     </>
   );
 }

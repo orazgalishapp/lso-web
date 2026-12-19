@@ -11,10 +11,10 @@ import { MobileMenu } from "./mobile-menu";
 /** Desktop menu (5 items so it fits on one line). The phone menu adds «Как это работает». */
 export function navLinks(lang: Locale, dict: Dictionary) {
   return [
-    { href: href(lang, "/tutors"), label: dict.nav.tutors },
-    { href: href(lang, "/pricing"), label: dict.nav.pricing },
-    { href: href(lang, "/business"), label: dict.nav.business },
-    { href: href(lang, "/faq"), label: dict.nav.faq },
+    { href: href(lang, "/tutors"), label: dict.nav.tutors, tour: "site-tutors" },
+    { href: href(lang, "/pricing"), label: dict.nav.pricing, tour: "site-pricing" },
+    { href: href(lang, "/business"), label: dict.nav.business, tour: undefined },
+    { href: href(lang, "/faq"), label: dict.nav.faq, tour: "site-faq" },
   ];
 }
 
@@ -27,15 +27,17 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <Logo lang={lang} />
         <nav className="hidden flex-1 items-center gap-5 text-sm whitespace-nowrap text-muted-foreground xl:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center transition-colors hover:text-foreground">
+            <Link key={l.href} href={l.href} data-tour={l.tour} className="inline-flex min-h-11 items-center transition-colors hover:text-foreground">
               {l.label}
             </Link>
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <Suspense fallback={null}>
-            <LangSwitch lang={lang} label={dict.nav.language} />
-          </Suspense>
+          <span data-tour="site-lang">
+            <Suspense fallback={null}>
+              <LangSwitch lang={lang} label={dict.nav.language} />
+            </Suspense>
+          </span>
           <Link
             href={href(lang, "/login")}
             className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "hidden sm:inline-flex")}
@@ -44,6 +46,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </Link>
           <Link
             href={href(lang, "/signup")}
+            data-tour="site-start"
             className={cn(buttonVariants({ size: "lg" }), "hidden sm:inline-flex")}
           >
             {dict.nav.start}

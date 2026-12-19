@@ -67,6 +67,9 @@ function fiveFor(all: Item[], n: NavText, me: Me): Item[] {
   return [all[0], all[1], all[4], all[7], { ...all[11], label: n.more }];
 }
 
+/** `data-tour` name for the step-by-step hints: "/app/lessons/plans" → "nav-app-lessons-plans". */
+const tourKey = (path: string) => `nav${path.replace(/\//g, "-")}`;
+
 function useActive(lang: Locale, paths: string[]) {
   const pathname = usePathname();
   // The longest matching menu path wins («Расписание» inside «Уроки» lights only «Расписание»).
@@ -91,6 +94,7 @@ export function AppSidebar({ lang, nav }: { lang: Locale; nav: NavText }) {
         <Link
           key={path}
           href={href(lang, path)}
+          data-tour={tourKey(path)}
           aria-current={isActive(path) ? "page" : undefined}
           className={cn(
             "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
@@ -120,6 +124,7 @@ export function AppBottomNav({ lang, nav }: { lang: Locale; nav: NavText }) {
         <Link
           key={path}
           href={href(lang, path)}
+          data-tour={tourKey(path)}
           aria-current={isActive(path) ? "page" : undefined}
           className={cn(
             "flex min-h-14 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium",
