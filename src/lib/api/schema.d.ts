@@ -1527,7 +1527,7 @@ export interface paths {
         /** My tutor status and "about me" */
         get: operations["getMyTutorProfile"];
         /**
-         * Save "about me", lesson price and Kaspi payment details
+         * Save "about me", explanation languages, lesson price and Kaspi payment details
          * @description Every field is optional: left out → unchanged, `null` → cleared. `kaspiPhone` must be a Kazakh number
          *     (`phone_invalid` otherwise); `kaspiPayUrl` must be https on kaspi.kz. The Kaspi details are shown only to
          *     the tutor's own students inside a booked lesson, and only after the tutor agreed to it: saving a number without the
@@ -2092,6 +2092,23 @@ export interface paths {
         put?: never;
         /** Cancel a booked or running lesson (both people get an email with the reason; no strike for anyone) */
         post: operations["adminCancelBooking"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/test-lesson": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A test video lesson between a tutor and a student starting now or in N minutes (skips schedule rules; no strike, no rating; logged) */
+        post: operations["adminTestLesson"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4114,6 +4131,11 @@ export interface components {
                 homework: string[];
             };
         };
+        /**
+         * @description A language the tutor explains in (en = English only)
+         * @enum {string}
+         */
+        ExplainLanguage: "kk" | "ru" | "en" | "uz" | "ky" | "tr" | "zh";
         /** @description Only approved tutors with a paid UiLearn subscription are listed. No Kaspi details here. */
         TutorCard: {
             /** Format: uuid */
@@ -4121,6 +4143,7 @@ export interface components {
             /** @description First name only */
             displayName: string;
             bio: string;
+            explainLanguages: components["schemas"]["ExplainLanguage"][];
             /**
              * Format: date-time
              * @description First free start in the next 14 days
@@ -4153,6 +4176,7 @@ export interface components {
             /** @enum {string} */
             status: "applicant" | "approved" | "suspended" | "disabled";
             bio: string;
+            explainLanguages: components["schemas"]["ExplainLanguage"][];
             lessonPriceKzt: number | null;
             /** @description E.164 */
             kaspiPhone: string | null;
@@ -7296,6 +7320,8 @@ export interface operations {
             content: {
                 "application/json": {
                     bio?: string;
+                    /** @description Languages I explain in, in my order; the whole list is replaced */
+                    explainLanguages?: components["schemas"]["ExplainLanguage"][];
                     lessonPriceKzt?: number | null;
                     kaspiPhone?: string | null;
                     kaspiPayUrl?: string | null;
@@ -8427,6 +8453,55 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    adminTestLesson: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Tutor email or phone */
+                    tutor: string;
+                    /** @description Student email or phone */
+                    student: string;
+                    /** @default 0 */
+                    startInMin?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: date-time */
+                        startsAt: string;
+                        /** Format: date-time */
+                        opensAt: string;
+                        /** Format: date-time */
+                        closesAt: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             422: components["responses"]["Unprocessable"];
         };
     };

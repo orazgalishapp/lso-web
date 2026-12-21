@@ -459,6 +459,7 @@ const ru = {
       review: "Повторение слов",
       more: "Ещё",
       schedule: "Расписание",
+      tutorProfile: "Мой профиль",
       plans: "Планы уроков",
       students: "Ученики",
       library: "Библиотека уроков",

@@ -11,6 +11,7 @@ import { addDays, kzDate, kzDay, kzTime } from "@/lib/kz-time";
 import { Avatar } from "@/components/live/my-lessons";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ExplainLangChips } from "./explain-langs";
 
 const DAYS = 14;
 
@@ -207,6 +208,7 @@ export function BookLesson({ tutorId, lang, inviteCode, moveId }: { tutorId: str
         <Avatar name={tutor.displayName || "?"} className="size-14 text-xl" />
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{tutor.displayName}</h1>
+          <ExplainLangChips langs={tutor.explainLanguages} lang={lang} className="my-1" />
           {tutor.bio && <p className="text-sm text-muted-foreground">{tutor.bio}</p>}
         </div>
       </div>

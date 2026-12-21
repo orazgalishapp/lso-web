@@ -462,6 +462,7 @@ const kk: Dictionary = {
       review: "Сөздерді қайталау",
       more: "Тағы",
       schedule: "Кесте",
+      tutorProfile: "Профилім",
       plans: "Сабақ жоспарлары",
       students: "Оқушылар",
       library: "Сабақтар кітапханасы",

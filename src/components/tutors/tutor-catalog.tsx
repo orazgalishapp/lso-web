@@ -1,5 +1,6 @@
 "use client";
 
+import { EXPLAIN_LANG_NAMES, EXPLAIN_LANGS, ExplainLangChips, type ExplainLanguage } from "./explain-langs";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDownIcon, ClockIcon, ShieldCheckIcon, SlidersHorizontalIcon } from "lucide-react";
@@ -61,14 +62,15 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
   const [error, setError] = useState<unknown>(null);
   const [open, setOpen] = useState(false);
   const [loadedAt, setLoadedAt] = useState(0);
-  const [f, setF] = useState({ soon: false, maxPrice: 0, kaspiPay: false });
+  const [f, setF] = useState<{ soon: boolean; maxPrice: number; kaspiPay: boolean; lang: ExplainLanguage | "" }>({ soon: false, maxPrice: 0, kaspiPay: false, lang: "" });
   const filtered = (tutors ?? []).filter(
     (tu) =>
       (!f.soon || (tu.nextSlotAt && new Date(tu.nextSlotAt).getTime() - loadedAt < 3 * 86_400_000)) &&
       (!f.maxPrice || (tu.lessonPriceKzt != null && tu.lessonPriceKzt <= f.maxPrice)) &&
-      (!f.kaspiPay || tu.paymentMethods.includes("kaspi_pay")),
+      (!f.kaspiPay || tu.paymentMethods.includes("kaspi_pay")) &&
+      (!f.lang || tu.explainLanguages.includes(f.lang)),
   );
-  const filtering = f.soon || f.maxPrice > 0 || f.kaspiPay;
+  const filtering = f.soon || f.maxPrice > 0 || f.kaspiPay || f.lang !== "";
 
   useEffect(() => {
     let off = false;
@@ -112,7 +114,18 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
                 <ChevronDownIcon className={cn("ml-auto size-4 transition-transform", open && "rotate-180")} />
               </button>
               {open && (
-                <div className="grid gap-3 px-2 pt-2 pb-1 text-sm sm:grid-cols-3 sm:items-end">
+                <div className="grid gap-3 px-2 pt-2 pb-1 text-sm sm:grid-cols-2 sm:items-end">
+                  <label className="grid gap-1">
+                    {lang === "kk" ? "Түсіндіру тілі" : "Язык объяснения"}
+                    <select className="h-11 rounded-xl border bg-background px-3" value={f.lang} onChange={(e) => setF({ ...f, lang: e.target.value as ExplainLanguage | "" })}>
+                      <option value="">{lang === "kk" ? "Кез келген" : "Любой"}</option>
+                      {EXPLAIN_LANGS.map((l) => (
+                        <option key={l} value={l}>
+                          {EXPLAIN_LANG_NAMES[lang][l]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                   <label className="flex min-h-11 items-center gap-2">
                     <input type="checkbox" className="size-5" checked={f.soon} onChange={(e) => setF({ ...f, soon: e.target.checked })} />
                     {t.soon}
@@ -140,7 +153,7 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
           {tutors && tutors.length > 0 && filtered.length === 0 && (
             <div className="rounded-2xl bg-background p-5 text-sm shadow-soft">
               <p className="text-muted-foreground">{t.nothing}</p>
-              <button className="mt-2 font-medium text-brand hover:underline" onClick={() => setF({ soon: false, maxPrice: 0, kaspiPay: false })}>
+              <button className="mt-2 font-medium text-brand hover:underline" onClick={() => setF({ soon: false, maxPrice: 0, kaspiPay: false, lang: "" })}>
                 {t.reset}
               </button>
             </div>
@@ -155,6 +168,7 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
                     <ShieldCheckIcon className="size-3.5" />
                     {t.checked}
                   </p>
+                  <ExplainLangChips langs={tu.explainLanguages} lang={lang} className="mt-2" />
                   {tu.bio && <p className="mt-2 text-sm text-muted-foreground">{tu.bio}</p>}
                   {tu.lessonPriceKzt != null && (
                     <p className="mt-2 text-sm font-semibold">

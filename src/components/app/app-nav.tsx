@@ -18,6 +18,7 @@ import {
   SparklesIcon,
   TrendingUpIcon,
   UsersIcon,
+  UserRoundIcon,
   LibraryIcon,
   LayersIcon,
   type LucideIcon, RepeatIcon } from "lucide-react";
@@ -36,6 +37,7 @@ function items(n: NavText, me: Me): Item[] {
     ? [
         { path: "/app/lessons", label: n.lessons, icon: CalendarIcon },
         { path: "/app/lessons/schedule", label: n.schedule, icon: CalendarClockIcon },
+        { path: "/app/lessons/profile", label: n.tutorProfile, icon: UserRoundIcon },
         { path: "/app/lessons/plans", label: n.plans, icon: ClipboardListIcon },
         { path: "/app/lessons/library", label: n.library, icon: LibraryIcon },
         { path: "/app/lessons/sets", label: n.sets, icon: LayersIcon },
@@ -61,9 +63,9 @@ function items(n: NavText, me: Me): Item[] {
   return list;
 }
 
-/** Phone bottom bar: 5 items. Student: Главная · Учиться · Клуб · Уроки · Ещё (settings). Tutor: Уроки · Расписание · Планы · Подписка · Настройки (Библиотека and Ученики are in the side menu). */
+/** Phone bottom bar: 5 items. Student: Главная · Учиться · Клуб · Уроки · Ещё (settings). Tutor: Уроки · Расписание · Профиль · Планы · Настройки (the rest is in the side menu). */
 function fiveFor(all: Item[], n: NavText, me: Me): Item[] {
-  if (isTutor(me)) return [all[0], all[1], all[2], all[5], all[6]];
+  if (isTutor(me)) return [all[0], all[1], all[2], all[3], all[8]];
   return [all[0], all[1], all[4], all[7], { ...all[11], label: n.more }];
 }
 

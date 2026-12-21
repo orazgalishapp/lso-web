@@ -13,14 +13,17 @@ import {
   NotebookTextIcon,
   PlayCircleIcon,
   StarIcon,
+  UserRoundIcon,
   VideoIcon,
+  CopyIcon,
+  CheckIcon,
 } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { bookingLessonView, type LessonView } from "@/lib/live-lessons";
 import { api, type Booking, type LessonPlanSummary, type Me } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
-import { kzWhen } from "@/lib/kz-time";
+import { kzTime, kzWhen } from "@/lib/kz-time";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { avatarColor, downloadIcs, fmtDate, useNow, useRatings } from "./helpers";
@@ -103,7 +106,11 @@ export function MyLessons({ lang, t }: { lang: Locale; t: T }) {
           <div className="flex flex-wrap gap-2">
             <Link href={href(lang, "/app/lessons/schedule")} className={cn(buttonVariants({ variant: "outline" }), "h-10")}>
               <CalendarDaysIcon className="size-4" />
-              {lang === "kk" ? "Менің кестем" : "Моё расписание"}
+              {lang === "kk" ? "Күнтізбе" : "Календарь"}
+            </Link>
+            <Link href={href(lang, "/app/lessons/profile")} className={cn(buttonVariants({ variant: "outline" }), "h-10")}>
+              <UserRoundIcon className="size-4" />
+              {lang === "kk" ? "Профилім" : "Мой профиль"}
             </Link>
             <Link href={href(lang, "/app/lessons/plans")} className={cn(buttonVariants({ variant: "outline" }), "h-10")}>
               <FileTextIcon className="size-4" />
@@ -269,10 +276,11 @@ function Upcoming({
           {plans && l.startsAt && l.myRole === "tutor" && <PlanPicker l={l} lang={lang} plans={plans} onBooking={onBooking} onToast={onToast} />}
         </div>
       </div>
+      {l.myRole === "tutor" && l.startsAt && <TutorCall l={l} lang={lang} now={now} live={!!w?.soon} enterHref={enterHref} onToast={onToast} />}
       {l.payment && l.myRole && <LessonPayment l={l} lang={lang} onBooking={onBooking} onToast={onToast} />}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        {w?.soon ? (
+        {l.myRole === "tutor" && l.startsAt ? null : w?.soon ? (
           <Link href={enterHref} className={cn(buttonVariants({ size: "lg" }), "h-10 px-5")}>
             <VideoIcon className="size-4" />
             {t.enter}
@@ -321,6 +329,73 @@ function Upcoming({
         }}
       />
     </article>
+  );
+}
+
+const CALL = {
+  ru: {
+    title: "Видеозвонок с учеником",
+    enter: "Войти в видеозвонок",
+    opens: "Комната откроется в {time} — за 10 минут до начала.",
+    student: "Ссылка для ученика",
+    studentHint: "Ученик входит по ней после проверки камеры. Работает только в его аккаунте UiLearn.",
+    copy: "Скопировать",
+    copied: "Ссылка для ученика скопирована",
+  },
+  kk: {
+    title: "Оқушымен бейнеқоңырау",
+    enter: "Бейнеқоңырауға кіру",
+    opens: "Бөлме {time}-да ашылады — басталуға 10 минут қалғанда.",
+    student: "Оқушыға арналған сілтеме",
+    studentHint: "Оқушы камераны тексергеннен кейін осы арқылы кіреді. Тек оның UiLearn аккаунтында ашылады.",
+    copy: "Көшіру",
+    copied: "Оқушының сілтемесі көшірілді",
+  },
+};
+
+/** Tutor: this lesson's own call — my way in, and the student's link to send in a reminder. */
+function TutorCall({ l, lang, now, live, enterHref, onToast }: { l: LessonView; lang: Locale; now: number | null; live: boolean; enterHref: string; onToast: (s: string) => void }) {
+  const t = CALL[lang];
+  const [copied, setCopied] = useState(false);
+  const opensAt = new Date(new Date(l.startsAt!).getTime() - 10 * 60_000);
+  const studentLink = now === null ? "" : `${location.origin}${href(lang, `/app/room/${l.id}/check`)}`;
+  return (
+    <div className={cn("mt-4 rounded-2xl p-4 text-sm", live ? "bg-brand-soft" : "bg-page")}>
+      <p className="flex items-center gap-2 font-medium">
+        <VideoIcon className="size-4 text-brand" />
+        {t.title}
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        {live ? (
+          <Link href={enterHref} className={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}>
+            <VideoIcon className="size-4" />
+            {t.enter}
+          </Link>
+        ) : (
+          <span className="text-muted-foreground">{fill(t.opens, { time: kzTime(opensAt, lang) })}</span>
+        )}
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
+        <span className="font-medium">{t.student}</span>
+        <code className="max-w-full min-w-0 flex-1 truncate rounded-lg bg-background px-2 py-1 text-xs text-muted-foreground">{studentLink.replace(/^https?:\/\//, "")}</code>
+        <button
+          className={cn(buttonVariants({ variant: "outline" }), "h-9")}
+          onClick={() =>
+            navigator.clipboard?.writeText(studentLink).then(
+              () => {
+                setCopied(true);
+                onToast(t.copied);
+              },
+              () => undefined,
+            )
+          }
+        >
+          {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
+          {t.copy}
+        </button>
+        <p className="w-full text-xs text-muted-foreground">{t.studentHint}</p>
+      </div>
+    </div>
   );
 }
 
