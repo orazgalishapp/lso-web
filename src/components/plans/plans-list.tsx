@@ -25,6 +25,10 @@ const T = {
     del: "Удалить",
     sure: "Удалить план «{title}»? Уроки, к которым он прикреплён, останутся без плана.",
     tutorsOnly: "Планы уроков есть только у преподавателей.",
+    all: "Все",
+    aiMade: "Сделано ИИ",
+    mine: "Мои",
+    noneAi: "Планов, сделанных ИИ, пока нет. Нажмите «Сделать урок с ИИ».",
     signIn: "Войти",
   },
   kk: {
@@ -41,6 +45,10 @@ const T = {
     del: "Өшіру",
     sure: "«{title}» жоспарын өшіресіз бе? Ол тіркелген сабақтар жоспарсыз қалады.",
     tutorsOnly: "Сабақ жоспарлары тек мұғалімдерде бар.",
+    all: "Барлығы",
+    aiMade: "ЖИ жасады",
+    mine: "Менікі",
+    noneAi: "ЖИ жасаған жоспар әзірге жоқ. «ЖИ-мен сабақ жасау» батырмасын басыңыз.",
     signIn: "Кіру",
   },
 };
@@ -51,6 +59,7 @@ export function PlansList({ lang }: { lang: Locale }) {
   const [plans, setPlans] = useState<LessonPlanSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [show, setShow] = useState<"all" | "ai" | "mine">("all");
 
   useEffect(() => {
     let off = false;
@@ -106,17 +115,38 @@ export function PlansList({ lang }: { lang: Locale }) {
             </Link>
           </div>
 
+          {/* Filter: all, drafted by AI, written by the tutor. Only when there is something to tell apart. */}
+          {plans && plans.some((p) => p.aiMade) && (
+            <div role="tablist" className="mt-6 inline-flex rounded-full bg-muted p-1 text-sm">
+              {(["all", "ai", "mine"] as const).map((k) => (
+                <button
+                  key={k}
+                  role="tab"
+                  aria-selected={show === k}
+                  onClick={() => setShow(k)}
+                  className={cn("flex h-9 items-center gap-1.5 rounded-full px-4 font-medium transition", show === k ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}
+                >
+                  {k === "ai" && <SparklesIcon className="size-3.5 text-ai" />}
+                  {k === "all" ? t.all : k === "ai" ? t.aiMade : t.mine}
+                  <span className="text-xs text-muted-foreground tabular-nums">{plans.filter((p) => k === "all" || (k === "ai") === p.aiMade).length}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="mt-5 grid gap-3">
             {plans?.length === 0 && <p className="rounded-2xl bg-background p-5 text-sm text-muted-foreground shadow-soft">{t.empty}</p>}
-            {plans?.map((p) => (
+            {show === "ai" && plans?.length && !plans.some((p) => p.aiMade) ? <p className="rounded-2xl bg-background p-5 text-sm text-muted-foreground shadow-soft">{t.noneAi}</p> : null}
+            {plans?.filter((p) => show === "all" || (show === "ai") === p.aiMade).map((p) => (
               <article key={p.id} className="flex items-center gap-4 rounded-3xl bg-background p-5 shadow-soft">
-                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-dark">
-                  <FileTextIcon className="size-5" />
+                <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", p.aiMade ? "bg-ai-soft text-ai" : "bg-brand-soft text-brand-dark")}>
+                  {p.aiMade ? <SparklesIcon className="size-5" /> : <FileTextIcon className="size-5" />}
                 </span>
                 <div className="min-w-0 flex-1">
                   <h2 className="truncate font-semibold">
                     {p.title}
                     {p.level && <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{p.level}</span>}
+                    {p.aiMade && <span className="ml-1.5 rounded-full bg-ai-soft px-2 py-0.5 text-xs font-semibold text-ai">{t.aiMade}</span>}
                   </h2>
                   <p className="text-sm text-muted-foreground">
                     {p.counts.slides} {t.slides} · {p.counts.words} {t.words} · {t.edited} {fmt(p.updatedAt)}

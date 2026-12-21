@@ -1338,6 +1338,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/lesson-plans/assist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * One «ИИ» button in the plan editor — the AI fills one part of the plan the tutor is writing
+         * @description The tutor writes the plan by hand and asks the AI for one part: the goal, one stage (`stage` 0–4), slides,
+         *     words (with Kazakh and Russian glosses), grammar, an exercise, or the checklist and homework (`wrapup`).
+         *     Send what is written so far (`plan`); the answer has the fields of that part only. Nothing is saved: the editor
+         *     puts it into the form. Same subscription, consent and hourly rules as `generate`; not counted against the
+         *     daily plan limit.
+         */
+        post: operations["lessonPlanAssist"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/lesson-plans/ideas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Step 1 of «Сделать урок с ИИ» — three ways of presenting a lesson, from a topic or photos
+         * @description Give a topic (and what it should teach), or 1–3 photos of the tutor's own material (a textbook page, a
+         *     worksheet, notes; JPEG/PNG/WebP as base64 without the `data:` prefix, the site shrinks them first), or both.
+         *     The AI answers with a topic, what it read from the photos (`material`, empty without photos) and exactly 3
+         *     different ways of presenting the lesson. Then `generate` with the chosen `idea` and `material`.
+         *     Same subscription, consent and hourly rules as `generate`, but not counted against the daily plan limit (the
+         *     plan made next is). This route takes bodies up to 5 MB. Takes 5–30 seconds with a real model.
+         */
+        post: operations["lessonPlanIdeas"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/lesson-plans/generate": {
         parameters: {
             query?: never;
@@ -1348,7 +1397,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * AI drafts a lesson plan from a topic; it is saved as the tutor's own plan to edit
+         * AI drafts a lesson plan from a topic (and the chosen idea); it is saved as the tutor's own plan to edit
          * @description Part of the teacher subscription (`403 subscription_required` when it has ended). Daily limit from the `teacher`
          *     tariff (`422 limit_reached`, `params.max`), at most 20 an hour (`429`). The AI never gets the tutor's name or
          *     contacts. Words come with Kazakh and Russian glosses and a YouGlish link ("find in video"). If the AI fails or its
@@ -4120,6 +4169,46 @@ export interface components {
                 createdAt: string;
             }[];
         };
+        /** @description Only the fields of the asked part: goal → goal; stage → say, student, keys; slides → slides; words → words; grammar → title, explain_kk, explain_ru, examples; exercises → exercises; wrapup → checklist, homework. */
+        LessonPlanAssist: {
+            /** @enum {string} */
+            part: "goal" | "stage" | "slides" | "words" | "grammar" | "exercises" | "wrapup";
+            goal?: string;
+            say?: string[];
+            student?: string;
+            keys?: string[];
+            slides?: {
+                title: string;
+                lines: string[];
+            }[];
+            words?: {
+                en: string;
+                kk: string;
+                ru: string;
+                example: string;
+            }[];
+            title?: string;
+            explain_kk?: string;
+            explain_ru?: string;
+            examples?: string[];
+            exercises?: {
+                instruction: string;
+                items: {
+                    prompt: string;
+                    answer: string;
+                }[];
+            }[];
+            checklist?: string[];
+            homework?: string[];
+        };
+        /** @description One way of presenting a lesson (from `ideas`); send it back to `generate` to follow it. */
+        LessonIdea: {
+            title: string;
+            approach: string;
+            summary: string;
+            activities: string[];
+            words?: string[];
+        };
         LessonPlanSummary: {
             /** Format: uuid */
             id: string;
@@ -4129,6 +4218,8 @@ export interface components {
                 slides: number;
                 words: number;
             };
+            /** @description Drafted by «Сделать урок с ИИ» (shown as «Сделано ИИ») */
+            aiMade: boolean;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -6964,6 +7055,117 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
         };
     };
+    lessonPlanAssist: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    part: "goal" | "stage" | "slides" | "words" | "grammar" | "exercises" | "wrapup";
+                    /** @description Required for `part: stage` */
+                    stage?: number;
+                    /** @description An optional wish for this part */
+                    ask?: string;
+                    /**
+                     * @default ru
+                     * @enum {string}
+                     */
+                    explainLang?: "kk" | "ru";
+                    plan: {
+                        title: string;
+                        /** @enum {string|null} */
+                        level?: "A1" | "A2" | "B1" | "B2" | "C1" | null;
+                        goal?: string;
+                        durationMin?: number | null;
+                        /** @description What the tutor says in each stage so far */
+                        stages?: string[][];
+                        /** @description Words already in the plan (English) */
+                        words?: string[];
+                        grammar?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description The part, with the fields of that part */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPlanAssist"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    lessonPlanIdeas: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description At least 3 characters, unless photos are given */
+                    topic?: string;
+                    teaches?: string;
+                    /** @enum {string} */
+                    level: "A1" | "A2" | "B1" | "B2" | "C1";
+                    /**
+                     * @default 50
+                     * @enum {integer}
+                     */
+                    durationMin?: 30 | 45 | 50 | 60;
+                    /**
+                     * @default ru
+                     * @enum {string}
+                     */
+                    explainLang?: "kk" | "ru";
+                    photos?: {
+                        /** @enum {string} */
+                        mediaType: "image/jpeg" | "image/png" | "image/webp";
+                        data: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description The ideas */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        topic: string;
+                        material: string;
+                        ideas: components["schemas"]["LessonIdea"][];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
     generateLessonPlan: {
         parameters: {
             query?: never;
@@ -6981,6 +7183,11 @@ export interface operations {
                     /** @enum {string} */
                     level: "A1" | "A2" | "B1" | "B2" | "C1";
                     goal?: string;
+                    /** @description What the lesson should teach, in the tutor's words */
+                    teaches?: string;
+                    /** @description What `ideas` read from the tutor's photos (so the photos are sent once) */
+                    material?: string;
+                    idea?: components["schemas"]["LessonIdea"];
                     /**
                      * @default 50
                      * @enum {integer}

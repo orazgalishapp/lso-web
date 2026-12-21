@@ -3,12 +3,13 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CheckIcon, LoaderCircleIcon, PlusIcon, SparklesIcon, XIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
-import { api, ApiError, asPlanLevel, type LessonPlan, type LessonPlanContent, type LessonPlanInput, type PlanLevel } from "@/lib/api/client";
+import { api, ApiError, asPlanLevel, type LessonPlan, type LessonPlanContent, type LessonPlanInput, type PlanLevel, type Schemas } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { emptyPlanContent, samplePlanContent, STAGE_MIN } from "@/lib/live-lessons";
 import { buttonVariants } from "@/components/ui/button";
+import { AiConsentDeclined, useAiConsent } from "@/components/app/ai-consent";
 import { cn } from "@/lib/utils";
 
 /** Same limits as the API (lessonPlanContentSchema); checked here so the tutor sees the problem before saving. */
@@ -79,6 +80,20 @@ const T = {
     slideN: "Слайд {n}",
     example: "Пример",
     inVideo: "Найти в видео",
+    aiGoal: "Предложить цель",
+    aiStage: "Заполнить этап",
+    aiSlides: "Сделать слайды",
+    aiWords: "Подобрать слова",
+    aiGrammar: "Объяснить грамматику",
+    aiExercise: "Сделать упражнение",
+    aiWrapup: "Заполнить чек-лист и ДЗ",
+    aiWish: "Пожелание для ИИ",
+    aiWishPh: "Необязательно. Например: про кафе, больше разговора",
+    aiHelp: "Пишите план сами — кнопки «ИИ» в каждом разделе допишут его по названию и тому, что уже написано.",
+    aiNeedTitle: "Сначала напишите название урока (от 3 букв) — ИИ опирается на него.",
+    aiReplace: "Заменить то, что уже написано, вариантом ИИ?",
+    aiDone: "ИИ дописал — проверьте и сохраните.",
+    noExercises: "Упражнений пока нет.",
   },
   kk: {
     back: "Менің жоспарларым",
@@ -143,6 +158,20 @@ const T = {
     slideN: "{n}-слайд",
     example: "Мысал",
     inVideo: "Видеодан табу",
+    aiGoal: "Мақсат ұсыну",
+    aiStage: "Кезеңді толтыру",
+    aiSlides: "Слайд жасау",
+    aiWords: "Сөз таңдау",
+    aiGrammar: "Грамматиканы түсіндіру",
+    aiExercise: "Жаттығу жасау",
+    aiWrapup: "Чек-лист пен ҮТ толтыру",
+    aiWish: "ЖИ-ге тілек",
+    aiWishPh: "Міндетті емес. Мысалы: кафе туралы, көбірек әңгіме",
+    aiHelp: "Жоспарды өзіңіз жазыңыз — әр бөлімдегі «ЖИ» батырмалары атауға және жазылғанға қарап толтырады.",
+    aiNeedTitle: "Алдымен сабақтың атауын жазыңыз (3 әріптен) — ЖИ соған сүйенеді.",
+    aiReplace: "Жазылғанды ЖИ нұсқасымен ауыстырасыз ба?",
+    aiDone: "ЖИ толтырды — тексеріп, сақтаңыз.",
+    noExercises: "Әзірге жаттығу жоқ.",
   },
 };
 type Texts = (typeof T)["ru"];
@@ -240,10 +269,17 @@ function fromForm(f: Form, t: Texts): { body: LessonPlanInput } | { error: strin
 const field =
   "w-full rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none transition placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40";
 
-function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+type Assist = Schemas["LessonPlanAssist"];
+type AssistPart = Assist["part"];
+const youglish = (en: string) => `https://youglish.com/pronounce/${encodeURIComponent(en.trim())}/english`;
+
+function Section({ title, hint, action, children }: { title: string; hint?: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="rounded-3xl bg-background p-5 shadow-soft sm:p-6">
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        {action}
+      </div>
       {hint && <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>}
       <div className="mt-4 grid gap-4">{children}</div>
     </section>
@@ -280,8 +316,12 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
   const [form, setForm] = useState<Form | null>(null);
   const [savedJson, setSavedJson] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [status, setStatus] = useState<{ kind: "idle" | "saving" | "saved" | "error"; text?: string }>({ kind: "idle" });
+  const [status, setStatus] = useState<{ kind: "idle" | "saving" | "saved" | "error" | "info"; text?: string }>({ kind: "idle" });
 
+  const { run: withConsent } = useAiConsent();
+  const [aiBusy, setAiBusy] = useState<string | null>(null);
+  const [wish, setWish] = useState("");
+  const titleRef = useRef<HTMLInputElement>(null);
   const justCreated = useRef<string | null>(null);
   useEffect(() => {
     let off = false;
@@ -341,6 +381,49 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
   };
   const setWord = (i: number, patch: Partial<Form["vocab"][number]>) => set({ vocab: form.vocab.map((v, j) => (j === i ? { ...v, ...patch } : v)) });
 
+  /** One «ИИ» button: asks for one part from what is written, then puts it into the form (the tutor saves as usual). */
+  async function assist(part: AssistPart, stage?: number) {
+    const f = form!;
+    if (f.title.trim().length < 3) {
+      setStatus({ kind: "error", text: t.aiNeedTitle });
+      titleRef.current?.focus();
+      return;
+    }
+    const filled =
+      part === "goal" ? f.goal.trim() : part === "stage" ? f.stages[stage!]!.say.trim() || f.stages[stage!]!.keys.trim() || f.stages[stage!]!.student.trim() : part === "grammar" ? f.grammar?.title.trim() || f.grammar?.ru.trim() : "";
+    if (filled && !confirm(t.aiReplace)) return;
+    const key = part === "stage" ? `stage-${stage}` : part;
+    setAiBusy(key);
+    setStatus({ kind: "idle" });
+    try {
+      const body = {
+        part,
+        ...(part === "stage" ? { stage } : {}),
+        ...(wish.trim() ? { ask: wish.trim().slice(0, 200) } : {}),
+        explainLang: lang,
+        plan: {
+          title: f.title.trim().slice(0, 120),
+          level: f.level,
+          goal: f.goal.trim().slice(0, 300),
+          durationMin: f.durationMin,
+          stages: f.stages.map((s) => lines(s.say).slice(0, 10).map((l) => l.slice(0, 300))),
+          words: f.vocab.map((v) => v.en.trim().slice(0, 60)).filter(Boolean).slice(0, 60),
+          grammar: (f.grammar?.title ?? "").trim().slice(0, 120),
+        },
+      };
+      const a = await withConsent(() => api<Assist>("/lesson-plans/assist", { body }));
+      setForm((cur) => (cur ? applyAssist(cur, a, stage, lang) : cur));
+      setStatus({ kind: "info", text: t.aiDone });
+    } catch (err) {
+      if (!(err instanceof AiConsentDeclined)) setStatus({ kind: "error", text: errorText(err, lang) });
+    } finally {
+      setAiBusy(null);
+    }
+  }
+  const aiBtn = (part: AssistPart, label: string, stage?: number) => (
+    <AiButton label={label} busy={aiBusy === (part === "stage" ? `stage-${stage}` : part)} disabled={aiBusy !== null} onClick={() => assist(part, stage)} />
+  );
+
   async function save() {
     const r = fromForm(form!, t);
     if ("error" in r) return setStatus({ kind: "error", text: r.error });
@@ -376,9 +459,9 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
       <h1 className="mt-3 text-2xl font-semibold sm:text-3xl">{form.title.trim() || t.newTitle}</h1>
 
       <div className="mt-6 grid gap-4">
-        <Section title={t.main}>
+        <Section title={t.main} hint={t.aiHelp}>
           <Label text={t.title}>
-            <input className={cn(field, "text-base")} value={form.title} maxLength={LIMIT.title} placeholder={t.titlePh} onChange={(e) => set({ title: e.target.value })} />
+            <input ref={titleRef} className={cn(field, "text-base")} value={form.title} maxLength={LIMIT.title} placeholder={t.titlePh} onChange={(e) => set({ title: e.target.value })} />
           </Label>
           <div className="grid gap-1.5 text-sm">
             <span className="font-medium">{t.level}</span>
@@ -399,9 +482,15 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
               ))}
             </div>
           </div>
-          <Label text={t.goal}>
-            <textarea className={field} rows={2} value={form.goal} maxLength={LIMIT.goal} placeholder={t.goalPh} onChange={(e) => set({ goal: e.target.value })} />
-          </Label>
+          <div className="grid gap-1.5 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="plan-goal" className="font-medium">
+                {t.goal}
+              </label>
+              {aiBtn("goal", t.aiGoal)}
+            </div>
+            <textarea id="plan-goal" className={field} rows={2} value={form.goal} maxLength={LIMIT.goal} placeholder={t.goalPh} onChange={(e) => set({ goal: e.target.value })} />
+          </div>
           <Label text={t.duration}>
             <select className={cn(field, "h-10 w-40")} value={form.durationMin ?? ""} onChange={(e) => set({ durationMin: e.target.value ? Number(e.target.value) : null })}>
               <option value="">—</option>
@@ -412,14 +501,20 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
               ))}
             </select>
           </Label>
+          <Label text={t.aiWish}>
+            <input className={field} value={wish} maxLength={200} placeholder={t.aiWishPh} onChange={(e) => setWish(e.target.value)} />
+          </Label>
         </Section>
 
         <Section title={t.stagesTitle} hint={t.stagesHint}>
           {form.stages.map((s, i) => (
             <div key={i} className="rounded-2xl border p-4">
-              <h3 className="font-semibold">
-                {i + 1}. {t.stages[i]} <span className="font-normal text-muted-foreground">· {STAGE_MIN[i]} {t.min}</span>
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-semibold">
+                  {i + 1}. {t.stages[i]} <span className="font-normal text-muted-foreground">· {STAGE_MIN[i]} {t.min}</span>
+                </h3>
+                {aiBtn("stage", t.aiStage, i)}
+              </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <Label text={t.say}>
                   <textarea className={field} rows={rowsFor(s.say, 3)} value={s.say} placeholder={t.sayPh} onChange={(e) => setStage(i, { say: e.target.value })} />
@@ -437,7 +532,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           ))}
         </Section>
 
-        <Section title={t.slidesTitle} hint={t.slidesHint}>
+        <Section title={t.slidesTitle} hint={t.slidesHint} action={form.slides.length < LIMIT.slides && aiBtn("slides", t.aiSlides)}>
           {form.slides.map((s, i) => (
             <div key={i} className="grid gap-3 rounded-2xl border p-4 sm:grid-cols-[1fr_15rem]">
               <div className="grid content-start gap-3">
@@ -484,7 +579,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           )}
         </Section>
 
-        <Section title={t.wordsTitle} hint={t.wordsHint}>
+        <Section title={t.wordsTitle} hint={t.wordsHint} action={form.vocab.length < LIMIT.words && aiBtn("words", t.aiWords)}>
           {form.vocab.length > 0 && (
             <div className="grid gap-2">
               {form.vocab.map((v, i) => (
@@ -523,7 +618,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           )}
         </Section>
 
-        <Section title={t.grammarTitle} hint={t.grammarHint}>
+        <Section title={t.grammarTitle} hint={t.grammarHint} action={aiBtn("grammar", t.aiGrammar)}>
           {form.grammar ? (
             <>
               <Label text={t.grammarName}>
@@ -547,12 +642,19 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           )}
         </Section>
 
-        {form.exercises.length > 0 && (
-          <Section title={t.exercisesTitle} hint={t.exercisesHint}>
+        <Section title={t.exercisesTitle} hint={t.exercisesHint} action={form.exercises.length < 8 && aiBtn("exercises", t.aiExercise)}>
+          {form.exercises.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t.noExercises}</p>
+          ) : (
             <ol className="grid list-decimal gap-3 pl-5 text-sm">
               {form.exercises.map((ex, i) => (
                 <li key={i}>
-                  <p className="font-medium">{ex.instruction}</p>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-medium">{ex.instruction}</p>
+                    <IconBtn label={t.remove} danger onClick={() => set({ exercises: form.exercises.filter((_, j) => j !== i) })}>
+                      <XIcon />
+                    </IconBtn>
+                  </div>
                   <ul className="mt-1 grid gap-1 text-muted-foreground">
                     {(ex.items ?? []).map((it, j) => (
                       <li key={j} lang="en">
@@ -564,8 +666,8 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
                 </li>
               ))}
             </ol>
-          </Section>
-        )}
+          )}
+        </Section>
 
         {form.images.length > 0 && (
           <Section title={t.imagesTitle} hint={t.imagesHint}>
@@ -579,7 +681,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           </Section>
         )}
 
-        <Section title={`${t.checklist} · ${t.homework}`}>
+        <Section title={`${t.checklist} · ${t.homework}`} action={aiBtn("wrapup", t.aiWrapup)}>
           <Label text={t.checklist}>
             <textarea className={field} rows={rowsFor(form.checklist, 3)} value={form.checklist} onChange={(e) => set({ checklist: e.target.value })} />
           </Label>
@@ -594,9 +696,9 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
           <p
             role="status"
-            className={cn("min-w-0 flex-1 text-sm", status.kind === "error" ? "text-destructive" : status.kind === "saved" && !dirty ? "text-success" : "text-muted-foreground")}
+            className={cn("min-w-0 flex-1 text-sm", status.kind === "error" ? "text-destructive" : status.kind === "info" ? "text-ai" : status.kind === "saved" && !dirty ? "text-success" : "text-muted-foreground")}
           >
-            {status.kind === "error"
+            {status.kind === "error" || (status.kind === "info" && !aiBusy)
               ? status.text
               : status.kind === "saving"
                 ? t.saving
@@ -649,6 +751,52 @@ function IconBtn({ label, onClick, disabled, danger, children }: { label: string
       )}
     >
       {children}
+    </button>
+  );
+}
+
+/** Puts the AI's answer for one part into the form: lists are added to, single parts (goal, stage, grammar) replaced. */
+function applyAssist(f: Form, a: Assist, stage: number | undefined, lang: Locale): Form {
+  const add = (text: string, more: string[] = []) => [text.trim(), ...more].filter(Boolean).join("\n");
+  switch (a.part) {
+    case "goal":
+      return { ...f, goal: (a.goal ?? "").slice(0, LIMIT.goal) };
+    case "stage":
+      return {
+        ...f,
+        stages: f.stages.map((s, i) => (i === stage ? { say: (a.say ?? []).join("\n"), student: (a.student ?? "").slice(0, LIMIT.student), keys: (a.keys ?? []).join("\n") } : s)),
+      };
+    case "slides":
+      return { ...f, slides: [...f.slides, ...(a.slides ?? []).map((s) => ({ title: s.title, lines: s.lines.join("\n") }))].slice(0, LIMIT.slides) };
+    case "words": {
+      const have = new Set(f.vocab.map((v) => v.en.trim().toLowerCase()));
+      const fresh = (a.words ?? [])
+        .filter((w) => !have.has(w.en.trim().toLowerCase()))
+        .map((w) => ({ en: w.en, tr: lang === "kk" ? w.kk : w.ru, kk: w.kk, ru: w.ru, example: w.example, youglishUrl: youglish(w.en) }));
+      // An empty last row (from «Добавить слово») is filled first rather than left above the new words.
+      const kept = f.vocab.filter((v) => v.en.trim() || v.tr.trim());
+      return { ...f, vocab: [...kept, ...fresh].slice(0, LIMIT.words) };
+    }
+    case "grammar":
+      return { ...f, grammar: { title: a.title ?? "", ru: a.explain_ru ?? "", kk: a.explain_kk ?? "", examples: (a.examples ?? []).join("\n") } };
+    case "exercises":
+      return { ...f, exercises: [...f.exercises, ...(a.exercises ?? [])].slice(0, 8) };
+    case "wrapup":
+      return { ...f, checklist: add(f.checklist, a.checklist), homework: add(f.homework, a.homework) };
+  }
+}
+
+function AiButton({ label, busy, disabled, onClick }: { label: string; busy: boolean; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-busy={busy}
+      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-ai-soft px-3 text-xs font-semibold text-ai transition hover:bg-ai hover:text-white disabled:pointer-events-none disabled:opacity-60"
+    >
+      {busy ? <LoaderCircleIcon className="size-3.5 shrink-0 animate-spin" /> : <SparklesIcon className="size-3.5 shrink-0" />}
+      {label}
     </button>
   );
 }
