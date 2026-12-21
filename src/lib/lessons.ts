@@ -26,6 +26,7 @@ export type Lesson = {
   objective_ru: string;
   objective_kk: string | null;
   checklist: ChecklistItem[];
+  lso_story?: { episode_en: string[]; context_ru?: string };
   lso_examples_kz?: string[];
   preview_next_ru?: string | null;
   preview_next_kk?: string | null;

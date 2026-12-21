@@ -10,6 +10,8 @@ import { errorText } from "@/lib/api/messages";
 import { useAiConsent } from "@/components/app/ai-consent";
 import { Button } from "@/components/ui/button";
 import { LessonBoard, type Teacher } from "./lesson-board";
+import { LessonSteps } from "@/components/lesson-steps/lesson-steps";
+import type { LessonPracticeContent } from "@/content/practice/types";
 import { LessonVideoPlayer } from "@/components/video/lesson-video";
 import type { LessonVideo } from "@/content/videos/types";
 
@@ -22,6 +24,8 @@ const T = {
     withAiHint: "ИИ-учитель ведёт урок в чате: объясняет, просит сказать фразы и исправляет ошибки.",
     board: "Доска урока",
     boardHint: "Урок по шагам без ИИ: фразы, примеры и проверка ответов.",
+    steps: "Урок по шагам",
+    stepsHint: "Без ИИ: история, выбор по смыслу, сборка фраз, исправление ошибок и рассказ о себе.",
     ai: "ИИ",
     placeholder: "Напишите ответ…",
     send: "Отправить",
@@ -45,6 +49,8 @@ const T = {
     withAiHint: "ЖИ-мұғалім сабақты чатта жүргізеді: түсіндіреді, фразаларды айтқызады және қатені түзейді.",
     board: "Сабақ тақтасы",
     boardHint: "ЖИ-сіз қадамдық сабақ: фразалар, мысалдар және жауап тексеру.",
+    steps: "Қадамдық сабақ",
+    stepsHint: "ЖИ-сіз: оқиға, мағынасына қарай таңдау, сөйлем құрау, қатені түзету және өзіңіз туралы айту.",
     ai: "ЖИ",
     placeholder: "Жауабыңызды жазыңыз…",
     send: "Жіберу",
@@ -70,13 +76,13 @@ type Turn =
   | { source: "demo"; note: "demo" | "consent_required" | "limit_reached" | "ai_failed" };
 type Line = { who: "assel" | "student"; text: string; fixes?: Fix[] };
 
-type BoardProps = React.ComponentProps<typeof LessonBoard> & { video?: LessonVideo | null };
+type BoardProps = React.ComponentProps<typeof LessonBoard> & { video?: LessonVideo | null; practice?: LessonPracticeContent | null };
 
 /**
  * The lesson page: when real AI is on, the student chooses the AI lesson with Асель (text chat) or the scripted board;
  * otherwise straight to the board, as before. The chat transcript lives only in this page.
  */
-export function LessonRoom({ video = null, ...props }: BoardProps) {
+export function LessonRoom({ video = null, practice = null, ...props }: BoardProps) {
   const { lang, lesson, teacher, courseHref } = props;
   const t = T[lang];
   const [status, setStatus] = useState<Status | null>(null);
@@ -90,7 +96,8 @@ export function LessonRoom({ video = null, ...props }: BoardProps) {
   }, []);
 
   const ai = status !== null && status.ai !== "fake";
-  if (mode === "board" || (status?.ai === "fake" && !video)) return <LessonBoard {...props} />;
+  if (mode === "board" || (status?.ai === "fake" && !video))
+    return practice ? <LessonSteps practice={practice} lesson={lesson} lang={lang} teacher={teacher} courseHref={courseHref} /> : <LessonBoard {...props} />;
   if (!status) return <div className="fixed inset-0 grid place-items-center bg-[#F5F5F5]"><Loader2Icon className="size-6 animate-spin text-muted-foreground" /></div>;
   if (mode === "chat") return <LessonChat lang={lang} lesson={lesson} teacher={teacher} courseHref={courseHref} onBoard={(n) => (setNote(n), setMode("board"))} />;
 
@@ -124,8 +131,8 @@ export function LessonRoom({ video = null, ...props }: BoardProps) {
         <button type="button" onClick={() => setMode("board")} className="flex items-start gap-3 rounded-3xl border bg-background p-4 text-left hover:bg-muted">
           <PresentationIcon className="mt-1 size-6 text-muted-foreground" />
           <span>
-            <span className="font-semibold">{t.board}</span>
-            <span className="block text-sm text-muted-foreground">{t.boardHint}</span>
+            <span className="font-semibold">{practice ? t.steps : t.board}</span>
+            <span className="block text-sm text-muted-foreground">{practice ? t.stepsHint : t.boardHint}</span>
           </span>
         </button>
       </div>
@@ -179,7 +186,9 @@ function LessonChat({ lang, lesson, teacher, courseHref, onBoard }: { lang: Loca
     void send([], "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [lines, busy]);
+  useEffect(() => {
+    void bottom.current?.scrollIntoView({ behavior: "smooth" });
+  }, [lines, busy]);
 
   const submit = () => {
     const m = text.trim();

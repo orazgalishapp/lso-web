@@ -19,6 +19,9 @@ const TAG_NAMES: Record<string, Record<Locale, string>> = {
   word_order: { ru: "Порядок слов", kk: "Сөз тәртібі" },
   prepositions: { ru: "Предлоги", kk: "Предлогтар" },
   pronunciation: { ru: "Произношение", kk: "Айтылуы" },
+  negation: { ru: "Отрицание", kk: "Болымсыздық" },
+  verb_form: { ru: "Форма глагола", kk: "Етістік формасы" },
+  vocabulary: { ru: "Выбор слова", kk: "Сөз таңдау" },
   other: { ru: "Другое", kk: "Басқа" },
 };
 export const tagName = (tag: string, lang: Locale) => TAG_NAMES[tag]?.[lang] ?? tag.replace(/_/g, " ");

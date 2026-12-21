@@ -20,7 +20,7 @@ test("review: «Учить» and «Найди пару» use my words", async ({
 });
 
 test("lesson board: «Не могу говорить сейчас» hides the mic for 15 minutes", async ({ page }) => {
-  await page.goto("/ru/app/lesson/A1-01-01");
+  await page.goto("/ru/app/lesson/EL-02-01");
   const mic = page.locator(".lb-mic");
   await expect(mic).toHaveCount(1);
   await page.getByRole("button", { name: /Не могу говорить сейчас/ }).click();
