@@ -2156,7 +2156,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** A test video lesson between a tutor and a student starting now or in N minutes (skips schedule rules; no strike, no rating; logged) */
+        /** A test video lesson between a tutor and a student starting now or in N minutes (skips schedule rules; no strike, no rating; logged; both get an email with their own link) */
         post: operations["adminTestLesson"];
         delete?: never;
         options?: never;
@@ -4379,9 +4379,9 @@ export interface components {
             };
         };
         NotificationSettings: {
-            /** @description 24 hours and 1 hour before a lesson */
+            /** @description 24 hours and 1 hour before a lesson, and «room open» 10 minutes before (each with the person's own link into the call) */
             lessonReminders: boolean;
-            /** @description New booking (tutor), cancellation (the other side), "I paid" (tutor) */
+            /** @description New booking (tutor; the student gets a confirmation), cancellation (the other side), "I paid" (tutor) */
             lessonUpdates: boolean;
             /** @description Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended */
             subscriptionReminders: boolean;
