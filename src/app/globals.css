@@ -184,3 +184,10 @@
 @utility bg-stripes {
   background-image: repeating-linear-gradient(135deg, var(--muted) 0 6px, transparent 6px 12px);
 }
+
+/* The lesson whiteboard's canvas: the same dotted grey as the AI teacher's board (.lb-vp). */
+@utility bg-board-canvas {
+  background-color: #f5f5f5;
+  background-image: radial-gradient(circle, #d4d4d4 1.1px, transparent 1.3px);
+  background-size: 24px 24px;
+}

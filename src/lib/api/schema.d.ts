@@ -790,15 +790,15 @@ export interface paths {
         };
         /**
          * «Конспект урока» — what the tutor marked, each with its moment
-         * @description Words, mistakes, slides shown, stage changes and game rounds, oldest first. `at` minus a recording's
+         * @description Words, mistakes, slides shown, stage changes, game rounds and whiteboards, oldest first. `at` minus a recording's
          *     `startedAt` gives the bookmark in that recording. Student and tutor only; someone else's lesson → 404.
          */
         get: operations["listLessonNotes"];
         put?: never;
         /**
-         * The tutor marks a word, mistake, slide, stage or game round
-         * @description Only the lesson's tutor (the student → 403). Slides, stages and games only while the room is open; words and
-         *     mistakes also up to `RULES.lessonNotes.editHoursAfter` (24 h) after it closes; otherwise
+         * The tutor marks a word, mistake, slide, stage or game round, or saves the whiteboard
+         * @description Only the lesson's tutor (the student → 403). Slides, stages and games only while the room is open; words,
+         *     mistakes and boards also up to `RULES.lessonNotes.editHoursAfter` (24 h) after it closes; otherwise
          *     `422 lesson_not_editable`. A word is also added to the student's «Мои слова» (source `lesson`), a mistake to
          *     «Мои ошибки» (marked by the tutor). The same word twice in one lesson returns the first note.
          *     At most 300 notes per lesson (`422 limit_reached`).
@@ -3678,7 +3678,7 @@ export interface components {
             /** Format: date-time */
             deleteAfter: string;
         };
-        /** @description One of five shapes, told apart by `kind`. Unknown fields → 400. */
+        /** @description One of six shapes, told apart by `kind`. Unknown fields → 400. */
         LessonNoteInput: {
             /** @constant */
             kind: "word";
@@ -3707,6 +3707,29 @@ export interface components {
             game: "translate" | "reverse" | "timed" | "spell" | "sentence" | "pairs";
             prompt: string;
             correct: boolean;
+        } | {
+            /** @constant */
+            kind: "board";
+            board: number;
+            items: components["schemas"]["BoardItem"][];
+        };
+        BoardItem: {
+            id: string;
+            /** @enum {string} */
+            t: "pen" | "hl";
+            c: string;
+            w: number;
+            /** @description x,y,x,y… */
+            p: number[];
+        } | {
+            id: string;
+            /** @constant */
+            t: "text";
+            c: string;
+            x: number;
+            y: number;
+            s: number;
+            v: string;
         };
         /** @description A marked moment of a lesson (one of the `LessonNoteInput` shapes) plus its id and time. */
         LessonNote: components["schemas"]["LessonNoteInput"] & {

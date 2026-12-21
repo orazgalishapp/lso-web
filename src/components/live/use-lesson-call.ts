@@ -13,6 +13,7 @@ import {
 } from "livekit-client";
 import { api, ApiError, type LessonTicket } from "@/lib/api/client";
 import type { Answer, Round } from "@/lib/lesson-games";
+import type { BoardItem, BoardOp } from "./whiteboard";
 
 
 /** Everything that travels between the two screens besides video and sound (LiveKit data messages, topic "lesson"). */
@@ -28,6 +29,10 @@ export type CallMsg =
   | { type: "game:stop" }
   /** I changed my answer about recording: the other screen updates without asking the API. */
   | { type: "consent"; granted: boolean }
+  /** The whiteboard: shown or hidden (`n` = which board of the lesson), a change, the line being drawn right now. */
+  | { type: "board"; open: boolean; n: number }
+  | { type: "board:op"; op: BoardOp }
+  | { type: "board:live"; item: BoardItem | null }
   /** The tutor pressed «Завершить урок»: the student's screen goes to the end screen (the API also closes the room). */
   | { type: "end" };
 

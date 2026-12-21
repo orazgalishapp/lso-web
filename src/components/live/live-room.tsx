@@ -31,6 +31,7 @@ import { AddWordButton } from "@/components/learning/add-word";
 import { ComplaintDialog } from "./complaints";
 import { avatarColor, fmtClock, hideContacts, readRoomPrefs, useMounted } from "./helpers";
 import { useLessonCall } from "./use-lesson-call";
+import { Whiteboard, applyBoardOp, type BoardItem } from "./whiteboard";
 import { LessonGame } from "./lesson-game";
 import type { Answer, Round } from "@/lib/lesson-games";
 import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
@@ -109,6 +110,8 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
   const [game, setGame] = useState<{ round: Round; answer: Answer | null } | null>(null);
   const [sentSlide, setSentSlide] = useState<{ slide: LessonView["slides"][number]; total: number } | null>(null);
   const ended = useRef(false);
+  // The tutor's whiteboard: shown big while the tutor has it open; the line being drawn follows the pen.
+  const [board, setBoard] = useState<{ open: boolean; n: number; items: BoardItem[]; live: BoardItem | null }>({ open: false, n: 0, items: [], live: null });
   const call = useLessonCall(live?.bookingId ?? null, { mic: prefs.mic, cam: prefs.cam && !prefs.audioOnly }, (m) => {
     if (m.type === "slide") {
       setSlide(m.index);
@@ -120,6 +123,9 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
     else if (m.type === "game:start") setGame({ round: m.round, answer: null });
     else if (m.type === "game:stop") setGame(null);
     else if (m.type === "consent") rec.setTheirs(m.granted);
+    else if (m.type === "board") setBoard((b) => ({ ...b, open: m.open, n: m.n }));
+    else if (m.type === "board:op") setBoard((b) => ({ ...b, items: applyBoardOp(b.items, m.op), live: null }));
+    else if (m.type === "board:live") setBoard((b) => ({ ...b, live: m.item }));
     else if (m.type === "end") ended.current = true;
   });
   // The tutor ended the lesson (message, or the server closed the room): go to the rating screen.
@@ -382,6 +388,14 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
             </>
           ) : live && call.otherScreen ? (
             <VideoTrackView track={call.otherScreen} contain className="size-full bg-black" />
+          ) : board.open ? (
+            <>
+              {/* The AI teacher's dotted canvas fills the stage; the board sits on it as a frame. */}
+              <div className="absolute inset-0 bg-board-canvas" />
+              <div className="absolute inset-x-2 top-[5.25rem] bottom-2 xl:top-2 xl:right-[12.25rem]">
+              <Whiteboard items={board.items} live={board.live} boardNo={board.n} lang={lang} />
+            </div>
+            </>
           ) : current ? (
             <SlideView
               slide={current}
@@ -392,8 +406,8 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
             <TutorTile name={tutor} speaking={tutorSpeaking} big note={waiting} track={tutorTrack} />
           )}
 
-          {(current || sharing || (live && call.otherScreen)) && (
-            <div className="absolute top-3 right-3 h-24 w-36 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 sm:h-28 sm:w-44">
+          {(current || sharing || board.open || (live && call.otherScreen)) && (
+            <div className={cn("overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10", board.open ? "absolute top-2 right-2 h-[4.5rem] w-28 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 xl:top-3 xl:right-3 xl:h-28 xl:w-44" : "absolute top-3 right-3 h-24 w-36 sm:h-28 sm:w-44")}>
               <TutorTile name={tutor} speaking={tutorSpeaking} track={tutorTrack} />
             </div>
           )}
@@ -411,7 +425,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
           )}
 
           {/* Own picture */}
-          <div className="absolute right-3 bottom-3 h-24 w-36 overflow-hidden rounded-xl bg-[#2A2935] shadow-lg ring-1 ring-white/10 sm:h-28 sm:w-44">
+          <div className={cn("overflow-hidden rounded-xl bg-[#2A2935] shadow-lg ring-1 ring-white/10", board.open ? "absolute top-2 right-[8rem] h-[4.5rem] w-28 xl:top-auto xl:right-3 xl:bottom-3 xl:h-28 xl:w-44" : "absolute right-3 bottom-3 h-24 w-36 sm:h-28 sm:w-44")}>
             <video
               ref={selfRef}
               autoPlay

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeftIcon, BookOpenIcon, CheckIcon, Gamepad2Icon, PlayIcon, PresentationIcon, Volume2Icon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, BookOpenIcon, CheckIcon, Gamepad2Icon, PenLineIcon, PlayIcon, PresentationIcon, Volume2Icon, XIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import { api, type Booking, type LessonPlan, type LessonPlanContent } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
@@ -12,6 +12,7 @@ import { offsetIn, sayAloud, tagName, type LessonNote, type LessonsTogether } fr
 import { cn } from "@/lib/utils";
 import { kzDay, kzWhen } from "@/lib/kz-time";
 import { Avatar } from "./my-lessons";
+import { BoardSurface } from "./whiteboard";
 import type { LessonRecording } from "./recording";
 
 const T = {
@@ -26,6 +27,8 @@ const T = {
     momentsNoVideo: "Что было на уроке",
     min: "мин",
     words: "Слова урока",
+    boards: "Доска урока",
+    board: "Доска",
     wordsNote: "Эти слова уже в «Мои слова» — они придут на повторение.",
     review: "Повторить",
     mistakes: "Мои ошибки на уроке",
@@ -65,6 +68,8 @@ const T = {
     momentsNoVideo: "Сабақта не болды",
     min: "мин",
     words: "Сабақ сөздері",
+    boards: "Сабақ тақтасы",
+    board: "Тақта",
     wordsNote: "Бұл сөздер «Менің сөздерім» бөлімінде — қайталауға келеді.",
     review: "Қайталау",
     mistakes: "Сабақтағы қателерім",
@@ -168,6 +173,7 @@ function OneLesson({ id, lang }: { id: string; lang: Locale }) {
   const words = notes.flatMap((n) => (n.kind === "word" ? [n] : []));
   const mistakes = notes.flatMap((n) => (n.kind === "mistake" ? [n] : []));
   const games = notes.flatMap((n) => (n.kind === "game" ? [n] : []));
+  const boards = notes.flatMap((n) => (n.kind === "board" && n.items.length ? [n] : [])).sort((a, b) => a.board - b.board);
   const c = plan?.content as LessonPlanContent | undefined;
   const slides = c?.slides ?? [];
   const nothing = !notes.length && !c?.grammar && !slides.length && !recordings.length;
@@ -191,7 +197,30 @@ function OneLesson({ id, lang }: { id: string; lang: Locale }) {
 
       {nothing && <p className={cn(card, "text-muted-foreground")}>{t.empty}</p>}
 
-      <Moments notes={notes} recordings={recordings} bookingId={b.id} startsAt={b.startsAt} lang={lang} />
+      {boards.length > 0 && (
+        <section className={card}>
+          <h2 className="flex items-center gap-2 font-semibold">
+            <PenLineIcon className="size-5 text-brand" />
+            {t.boards}
+          </h2>
+          <div className={cn("mt-3 grid gap-3", boards.length > 1 && "sm:grid-cols-2")}>
+            {boards.map((bd) => (
+              <figure key={bd.id} className="overflow-hidden rounded-2xl ring-1 ring-border">
+                <div className="aspect-video">
+                  <BoardSurface items={bd.items} />
+                </div>
+                {boards.length > 1 && (
+                  <figcaption className="border-t bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
+                    {t.board} {bd.board + 1}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <Moments notes={notes.filter((n) => n.kind !== "board")} recordings={recordings} bookingId={b.id} startsAt={b.startsAt} lang={lang} />
 
       {words.length > 0 && (
         <section className={card}>
@@ -348,6 +377,8 @@ function Moments({
         return { icon: "▸", text: `${t.stage}: ${t.stages[n.index] ?? n.index + 1}`, tone: "bg-muted" };
       case "game":
         return { icon: <Gamepad2Icon className="size-3.5" />, text: `${GAMES.find((g) => g.kind === n.game)?.name[lang] ?? t.game} ${n.correct ? "✓" : "✗"}`, tone: "bg-muted" };
+      case "board":
+        return { icon: <PenLineIcon className="size-3.5" />, text: `${t.board} ${n.board + 1}`, tone: "bg-muted" };
     }
   };
 

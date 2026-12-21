@@ -15,6 +15,7 @@ import {
   MonitorUpIcon,
   PlusIcon,
   PresentationIcon,
+  PenLineIcon,
   SendIcon,
   ShieldAlertIcon,
   SkipForwardIcon,
@@ -31,6 +32,7 @@ import { cn } from "@/lib/utils";
 import { fmtClock, hideContacts } from "./helpers";
 import { Ctl, RoomClosed, SlideView, TutorTile, VideoTrackView } from "./live-room";
 import { useLessonCall } from "./use-lesson-call";
+import { Whiteboard, applyBoardOp, boardSyncOps, type BoardItem, type BoardOp } from "./whiteboard";
 import { LessonGame } from "./lesson-game";
 import { GAMES, canPlay, isChoice, isCorrect, makeRound, phrasesFrom, roundKey, type Answer, type GameKind, type Round } from "@/lib/lesson-games";
 import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
@@ -98,6 +100,11 @@ export function TutorRoom({
   const [mSaid, setMSaid] = useState("");
   const [mCorrect, setMCorrect] = useState("");
   const [toast, setToast] = useState<string | null>(null);
+  // Whiteboard: shown on both screens while open; each board is saved to the lesson notes («Конспект»).
+  const [boardOpen, setBoardOpen] = useState(false);
+  const [boardNo, setBoardNo] = useState(0);
+  const [board, setBoard] = useState<BoardItem[]>([]);
+  const boardSaved = useRef(new Set<number>());
 
   const selfRef = useRef<HTMLVideoElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -245,6 +252,14 @@ export function TutorRoom({
     api<{ items: LessonNote[] }>(`/bookings/${live.bookingId}/notes`)
       .then((r) => {
         if (off) return;
+        // The last board drawn comes back (closed): the tutor opens it again with «Доска».
+        const boards = r.items.flatMap((n) => (n.kind === "board" ? [n] : []));
+        boards.forEach((b) => boardSaved.current.add(b.board));
+        const last = boards.sort((a, b) => a.board - b.board).at(-1);
+        if (last) {
+          setBoardNo(last.board);
+          setBoard(last.items);
+        }
         const ws = r.items.flatMap((n) => (n.kind === "word" ? [n] : []));
         ws.forEach((w) => wordNotes.current.set(w.en.toLowerCase(), w.id));
         setWords((cur) => [...ws.map((w) => ({ en: w.en, tr: w.tr })), ...cur.filter((c) => !wordNotes.current.has(c.en.toLowerCase()))]);
@@ -272,10 +287,58 @@ export function TutorRoom({
       call.send(slideMsg());
       call.send({ type: "vocab", words });
       if (game && game.answer === null) call.send({ type: "game:start", round: game.round });
+      call.send({ type: "board", open: boardOpen, n: boardNo });
+      boardSyncOps(board).forEach((op) => call.send({ type: "board:op", op }));
     }, 600);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [otherId]);
+
+  /** Save this board to the lesson notes now (empty boards only if they were saved before). */
+  async function saveBoard(n = boardNo, items = board) {
+    if (!live || (!items.length && !boardSaved.current.has(n))) return;
+    boardSaved.current.add(n);
+    await note({ kind: "board", board: n, items });
+  }
+  // Autosave a moment after the last change.
+  useEffect(() => {
+    if (!live) return;
+    const id = setTimeout(() => void saveBoard(), 2500);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [board, boardNo]);
+  function boardOp(op: BoardOp) {
+    setBoard((b) => applyBoardOp(b, op));
+    if (live) call.send({ type: "board:op", op });
+  }
+  function showBoard(open: boolean) {
+    setBoardOpen(open);
+    if (live) call.send({ type: "board", open, n: boardNo });
+    if (!open) void saveBoard();
+  }
+  // B opens and closes the board (not while typing).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "b" && e.key.toLowerCase() !== "и") return;
+      if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
+      e.preventDefault();
+      showBoard(!boardOpen);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [boardOpen, boardNo, board]);
+  function newBoard() {
+    if (!board.length) return;
+    void saveBoard();
+    const n = Math.min(19, boardNo + 1);
+    setBoardNo(n);
+    setBoard([]);
+    if (live) {
+      call.send({ type: "board", open: true, n });
+      call.send({ type: "board:op", op: { op: "set", items: [] } });
+    }
+  }
 
   // Games use this lesson's words (added during the lesson, else the plan's) and the tutor's English lines.
   const gameWords = words.length >= 2 ? words : lesson.vocab;
@@ -366,6 +429,7 @@ export function TutorRoom({
     const summary: TutorSummary = { elapsed, mistakes, words, recorded: live ? Boolean(rec.consent?.allowed) : recording };
     sessionStorage.setItem(summaryKey(lesson.id), JSON.stringify(summary));
     if (live) {
+      await saveBoard();
       // The API decides the outcome and closes the room; the student's screen goes to the rating.
       try {
         call.send({ type: "end" });
@@ -427,13 +491,29 @@ export function TutorRoom({
         <main className="relative h-[42vh] shrink-0 overflow-hidden rounded-2xl bg-[#1C1B24] lg:h-auto lg:min-w-0 lg:flex-[3]">
           {live && call.otherScreen ? (
             <VideoTrackView track={call.otherScreen} contain className="size-full bg-black" />
+          ) : boardOpen ? (
+            <>
+              {/* The AI teacher's dotted canvas fills the stage; the board sits on it as a frame. */}
+              <div className="absolute inset-0 bg-board-canvas" />
+              <div className="absolute inset-x-2 top-[5.25rem] bottom-2 xl:top-2 xl:right-[12.25rem]">
+              <Whiteboard
+                items={board}
+                onOp={boardOp}
+                onLive={(item) => live && call.send({ type: "board:live", item })}
+                onNew={newBoard}
+                onClose={() => showBoard(false)}
+                boardNo={boardNo}
+                lang={lang}
+              />
+            </div>
+            </>
           ) : current ? (
             <SlideView slide={current} roomForTiles caption={`${t.slides} ${slide + 1} / ${lesson.slides.length}`} />
           ) : (
             <TutorTile name={student} speaking={studentSpeaking} big note={waiting} track={studentTrack} />
           )}
-          {(current || (live && call.otherScreen)) && (
-            <div className="absolute top-3 right-3 h-24 w-36 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 sm:h-28 sm:w-44">
+          {(current || boardOpen || (live && call.otherScreen)) && (
+            <div className={cn("overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10", boardOpen ? "absolute top-2 right-2 h-[4.5rem] w-28 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 xl:top-3 xl:right-3 xl:h-28 xl:w-44" : "absolute top-3 right-3 h-24 w-36 sm:h-28 sm:w-44")}>
               <TutorTile name={student} speaking={studentSpeaking} track={studentTrack} />
             </div>
           )}
@@ -458,7 +538,7 @@ export function TutorRoom({
               />
             </>
           )}
-          <div className="absolute right-3 bottom-3 h-20 w-32 overflow-hidden rounded-xl bg-[#2A2935] shadow-lg ring-1 ring-white/10 sm:h-28 sm:w-44">
+          <div className={cn("overflow-hidden rounded-xl bg-[#2A2935] shadow-lg ring-1 ring-white/10", boardOpen ? "absolute top-2 right-[8rem] h-[4.5rem] w-28 xl:top-auto xl:right-3 xl:bottom-3 xl:h-28 xl:w-44" : "absolute right-3 bottom-3 h-20 w-32 sm:h-28 sm:w-44")}>
             <video ref={selfRef} autoPlay playsInline muted className={cn("size-full scale-x-[-1] object-cover", !showCam && "hidden")} />
             {!showCam && (
               <div className="grid size-full place-items-center">
@@ -473,8 +553,18 @@ export function TutorRoom({
             </span>
           </div>
 
-          {lesson.slides.length > 0 && (
+          {!boardOpen && (
             <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-black/60 p-1 text-sm backdrop-blur">
+              <button
+                onClick={() => showBoard(true)}
+                className="flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-semibold text-[#121118] hover:bg-white/90"
+              >
+                <PenLineIcon className="size-3.5" />
+                {lang === "kk" ? "Тақта" : "Доска"}
+                <kbd className="hidden rounded bg-black/10 px-1 text-[10px] font-medium sm:inline">B</kbd>
+              </button>
+              {lesson.slides.length > 0 && (
+              <>
               <button
                 aria-label="◀"
                 disabled={slide === 0}
@@ -504,6 +594,8 @@ export function TutorRoom({
                 <PresentationIcon className="size-3.5" />
                 {showSlide ? t.hideSlide : t.showSlide}
               </button>
+              </>
+              )}
             </div>
           )}
         </main>
