@@ -1,8 +1,10 @@
 "use client";
 
+import "@/components/lesson-board/lesson-board.css";
+import "./board.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeftIcon, CheckIcon, LanguagesIcon, LightbulbIcon, Volume2Icon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, LanguagesIcon, LightbulbIcon, MinusIcon, PlusIcon, ScanIcon, Volume2Icon, XIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Lesson } from "@/lib/lessons";
 import type { BuildTask, ChoiceTask, FixTask, L1, LessonPracticeContent, TalkTask, Task } from "@/content/practice/types";
@@ -13,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { markLessonDone } from "@/components/lesson-board/progress";
 import type { Teacher } from "@/components/lesson-board/lesson-board";
+import { useBoard } from "./use-board";
 import { checkBuild, checkFix, checkTalk, type Verdict } from "./check";
 
 const T = {
@@ -29,6 +32,13 @@ const T = {
     phrasesAsk: "Вот фразы из этой истории. Переписывать не нужно: дальше вы будете ими пользоваться.",
     phrasesGo: "Понятно, к заданиям",
     showStory: "Показать разговор",
+    toTask: "К заданию",
+    zoomIn: "Крупнее",
+    zoomOut: "Мельче",
+    all: "Вся доска",
+    story: "История",
+    phrases: "Фразы урока",
+    finish: "Итог",
     check: "Проверить",
     next: "Дальше",
     clear: "Сбросить",
@@ -50,7 +60,7 @@ const T = {
     saved: "Сохранено на странице «Прогресс».",
     notSaved: "Сохранить ошибки в аккаунт не получилось.",
     clean: "Здесь пусто: ошибок в ваших фразах не нашлось.",
-    nextLesson: "В следующий раз",
+    nextLesson: "Дальше в курсе",
     again: "Пройти ещё раз",
     legal: "Задания написаны заранее и проверяются по правилам, без ИИ. {name} — персонаж, не человек.",
   },
@@ -67,6 +77,13 @@ const T = {
     phrasesAsk: "Осы оқиғадағы фразалар. Көшіріп жазудың қажеті жоқ: әрі қарай оларды қолданасыз.",
     phrasesGo: "Түсінікті, тапсырмаларға",
     showStory: "Әңгімені көрсету",
+    toTask: "Тапсырмаға",
+    zoomIn: "Үлкейту",
+    zoomOut: "Кішірейту",
+    all: "Бүкіл тақта",
+    story: "Оқиға",
+    phrases: "Сабақ фразалары",
+    finish: "Қорытынды",
     check: "Тексеру",
     next: "Әрі қарай",
     clear: "Тазалау",
@@ -88,7 +105,7 @@ const T = {
     saved: "«Прогресс» бетінде сақталды.",
     notSaved: "Қателерді аккаунтқа сақтау мүмкін болмады.",
     clean: "Мұнда бос: сөйлемдеріңізден қате табылмады.",
-    nextLesson: "Келесі жолы",
+    nextLesson: "Курста әрі қарай",
     again: "Қайта өту",
     legal: "Тапсырмалар алдын ала жазылған және ЖИ-сіз, ереже бойынша тексеріледі. {name} — кейіпкер, адам емес.",
   },
@@ -98,29 +115,34 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
 
 type Mistake = { wrong: string; right: string; why: L1; tag: string };
 const STEP_KEYS = ["understand", "choose", "build", "fix", "talk"] as const;
-type Screen = { kind: "intro" } | { kind: "story" } | { kind: "phrases" } | { kind: "task"; step: number; task: Task } | { kind: "end" };
+type Screen = { kind: "intro" } | { kind: "story" } | { kind: "phrases" } | { kind: "task"; step: number; n: number; of: number; task: Task } | { kind: "end" };
 
 type Props = { practice: LessonPracticeContent; lesson: Lesson; lang: Locale; teacher: Teacher; courseHref: string };
 
-/** A lesson in five steps with written tasks (src/content/practice). One task on the screen at a time; no AI. */
+/**
+ * A lesson in five steps with written tasks (src/content/practice), on the board: every task is a widget, a row per
+ * step. The camera goes to the current one; finished widgets stay on the board. No AI.
+ */
 export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Props) {
   const t = T[lang];
-  const screens = useMemo<Screen[]>(() => {
-    const [understand, ...rest] = STEP_KEYS.map((k, step) => (practice.steps[k] as Task[]).map((task): Screen => ({ kind: "task", step, task })));
-    return [{ kind: "intro" }, { kind: "story" }, ...understand!, { kind: "phrases" }, ...rest.flat(), { kind: "end" }];
+  const rows = useMemo(() => {
+    const [understand, choose, build, fix, talk] = STEP_KEYS.map((k, step) =>
+      (practice.steps[k] as Task[]).map((task, i, all): Screen => ({ kind: "task", step, n: i + 1, of: all.length, task })),
+    );
+    let i = 0;
+    return [[{ kind: "intro" }, { kind: "story" }], [...understand!, { kind: "phrases" }], choose!, build!, fix!, [...talk!, { kind: "end" }]].map((r) =>
+      (r as Screen[]).map((screen) => ({ screen, i: i++ })),
+    );
   }, [practice]);
+  const screens = useMemo(() => rows.flat().map((x) => x.screen), [rows]);
   const [at, setAt] = useState(0);
   const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [saveFailed, setSaveFailed] = useState(false);
   const [said, setSaid] = useState<string[]>([]);
-  const top = useRef<HTMLDivElement>(null);
+  const [round, setRound] = useState(0); // «Пройти ещё раз» starts with clean widgets
   const screen = screens[at]!;
-  const step = screen.kind === "task" ? screen.step : screen.kind === "end" ? 5 : 0;
-
-  useEffect(() => {
-    // Braces matter: newer browsers return a promise from scrollTo, and an effect must not.
-    void top.current?.scrollTo({ top: 0 });
-  }, [at]);
+  const tall = screen.kind === "story" || screen.kind === "phrases";
+  const { vp, world, cursor, moved, zoom, look, home, overview } = useBoard(`${round}-${at}`, screen.kind === "task");
 
   const next = () => {
     if (screens[at + 1]?.kind === "end") markLessonDone(lesson.lso_lesson);
@@ -133,46 +155,20 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
     }).catch(() => setSaveFailed(true));
   };
   const restart = () => {
+    setRound((r) => r + 1);
     setAt(0);
     setMistakes([]);
     setSaid([]);
     setSaveFailed(false);
   };
 
-  const story = <Story lesson={lesson} practice={practice} lang={lang} t={t} />;
   const preview = lang === "kk" ? lesson.preview_next_kk || lesson.preview_next_ru : lesson.preview_next_ru;
 
-  return (
-    <div ref={top} className="fixed inset-0 overflow-auto bg-[#F5F5F5]">
-      <header className="sticky top-0 z-10 border-b bg-background px-4 py-3">
-        <div className="mx-auto flex max-w-2xl items-center gap-3">
-          <Link href={courseHref} aria-label={t.back} className="rounded-full p-1 hover:bg-muted">
-            <ArrowLeftIcon className="size-5" />
-          </Link>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{lesson.title_en}</p>
-            <div className="mt-1.5 flex gap-1" role="progressbar" aria-label={lesson.title_en} aria-valuemin={0} aria-valuemax={screens.length - 1} aria-valuenow={at}>
-              {STEP_KEYS.map((k, i) => {
-                const mine = screens.map((s, n) => ({ s, n })).filter(({ s }) => s.kind === "task" && s.step === i);
-                const done = mine.filter(({ n }) => n < at).length;
-                return (
-                  <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                    <span className="block h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${(100 * done) / mine.length}%` }} />
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </header>
+  const label = (s: Screen) =>
+    s.kind === "task" ? `${fill(t.step, { i: s.step + 1 })} · ${t.steps[s.step]} · ${s.n}/${s.of}` : s.kind === "intro" ? lesson.title_en : s.kind === "story" ? t.story : s.kind === "phrases" ? t.phrases : t.finish;
 
-      <main className="mx-auto grid max-w-2xl gap-4 px-4 py-6">
-        {screen.kind === "task" && (
-          <p className="text-sm text-muted-foreground">
-            {fill(t.step, { i: step + 1 })} · <span className="font-medium text-foreground">{t.steps[step]}</span>
-          </p>
-        )}
-
+  const content = (screen: Screen, i: number) => (
+    <>
         {screen.kind === "intro" && (
           <>
             <Says teacher={teacher}>{practice.goal[lang]}</Says>
@@ -191,7 +187,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
                   </li>
                 ))}
               </ol>
-              <Button size="xl" onClick={next}>
+              <Button size="xl" className="lw-go" onClick={next}>
                 {t.start}
               </Button>
             </section>
@@ -201,10 +197,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
         {screen.kind === "story" && (
           <>
             <Says teacher={teacher}>{t.storyAsk}</Says>
-            {story}
-            <Button size="xl" onClick={next}>
-              {t.read}
-            </Button>
+            <Story lesson={lesson} practice={practice} lang={lang} t={t} />
           </>
         )}
 
@@ -222,16 +215,12 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
                 </li>
               ))}
             </ul>
-            <Button size="xl" onClick={next}>
-              {t.phrasesGo}
-            </Button>
           </>
         )}
 
         {screen.kind === "task" && (
           <TaskView
-            key={at}
-            index={at}
+            index={i}
             task={screen.task}
             lang={lang}
             t={t}
@@ -241,10 +230,9 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
             onSaid={(s) => setSaid((cur) => [...cur, s])}
           >
             {screen.step === 0 && (
-              <details className="group">
-                <summary className="cursor-pointer text-sm font-medium text-brand-dark">{t.showStory}</summary>
-                <div className="mt-3">{story}</div>
-              </details>
+              <button type="button" className="lw-go justify-self-start text-sm font-medium text-brand-dark underline" onClick={() => look(`${round}-1`)}>
+                {t.showStory}
+              </button>
             )}
           </TaskView>
         )}
@@ -298,8 +286,91 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
           </>
         )}
 
-        <p className="text-center text-xs text-muted-foreground">{fill(t.legal, { name: teacher.name })}</p>
-      </main>
+        {(screen.kind === "intro" || screen.kind === "end") && <p className="text-center text-xs text-muted-foreground">{fill(t.legal, { name: teacher.name })}</p>}
+    </>
+  );
+
+  return (
+    <div className="lb lw-board">
+      <header className="lw-head">
+        <div className="mx-auto flex max-w-3xl items-center gap-3">
+          <Link href={courseHref} aria-label={t.back} className="rounded-full p-1 hover:bg-muted">
+            <ArrowLeftIcon className="size-5" />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{lesson.title_en}</p>
+            <div className="mt-1.5 flex gap-1" role="progressbar" aria-label={lesson.title_en} aria-valuemin={0} aria-valuemax={screens.length - 1} aria-valuenow={at}>
+              {STEP_KEYS.map((k, i) => {
+                const mine = screens.map((s, n) => ({ s, n })).filter(({ s }) => s.kind === "task" && s.step === i);
+                const done = mine.filter(({ n }) => n < at).length;
+                return (
+                  <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                    <span className="block h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${(100 * done) / mine.length}%` }} />
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+          <div className="lw-tools">
+          <button type="button" className="lb-icon lw-zoom grid place-items-center" aria-label={t.zoomOut} title={t.zoomOut} onClick={() => zoom(1 / 1.2)}><MinusIcon className="size-4" /></button>
+          <button type="button" className="lb-icon lw-zoom grid place-items-center" aria-label={t.zoomIn} title={t.zoomIn} onClick={() => zoom(1.2)}><PlusIcon className="size-4" /></button>
+          <button type="button" className="lb-icon grid place-items-center" aria-label={t.all} title={t.all} onClick={overview}><ScanIcon className="size-4" /></button>
+        </div>
+        </div>
+      </header>
+
+      <div ref={vp} className="lb-vp">
+        <div ref={world} className="lb-world lw-world">
+          {rows.map((row, r) => (
+            <div key={r} className="lw-row">
+              {row.map(({ screen, i }) => {
+                const id = `${round}-${i}`;
+                if (i > at)
+                  return (
+                    <div key={id} className="lw todo" aria-hidden>
+                      <span className="lw-label"># {label(screen)}</span>
+                      <span>{i + 1}</span>
+                    </div>
+                  );
+                const now = i === at;
+                // The story and the phrases can still be listened to and translated later.
+                const open = now || screen.kind === "story" || screen.kind === "phrases";
+                return (
+                  <section key={id} data-w={id} className={cn("lw", now ? "now" : "done")} aria-label={label(screen)} inert={!open}>
+                    <span className="lw-label"># {label(screen)}</span>
+                    <div className="lw-body">{content(screen, i)}</div>
+                    {now && (
+                      <div className="sel">
+                        <i /><i /><i /><i />
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          ))}
+          <div ref={cursor} className="lb-cursor" aria-hidden>
+            <svg viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="#9B59D9" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+            <span><i className="lb-mini" style={{ backgroundImage: `url(${teacher.face})` }} />{teacher.name}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="lb-figbg in" />
+      <div className="lb-figure in" aria-hidden>
+        <div className="lb-fbody">
+          <div className="lb-fimg" style={{ backgroundImage: `url(${teacher.figure})` }} />
+        </div>
+      </div>
+
+      {/* Tall widgets (the story, the phrases) are read by dragging, so their button stays on the screen. */}
+      {(tall || moved) && (
+        <div className="lw-dock">
+          <Button size="xl" onClick={tall ? next : home}>
+            {!tall ? t.toTask : screen.kind === "story" ? t.read : t.phrasesGo}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
@@ -316,7 +387,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 function Says({ teacher, children }: { teacher: Teacher; children: React.ReactNode }) {
   return (
     <div className="flex items-end gap-3">
-      <img src={teacher.face} alt={teacher.name} className="size-12 shrink-0 rounded-full object-cover" />
+      <img src={teacher.face} alt={teacher.name} className="lw-face size-12 shrink-0 rounded-full object-cover" />
       <div className="rounded-3xl rounded-bl-md bg-background px-4 py-3 shadow-soft">{children}</div>
     </div>
   );
@@ -391,10 +462,10 @@ function Feedback({ tone, title, children }: { tone: "ok" | "no" | "hint"; title
 
 function NextButton({ t, onNext }: { t: Text; onNext: () => void }) {
   const ref = useRef<HTMLButtonElement>(null);
-  // Enter goes on, and the button is in view on a phone with the keyboard open.
-  useEffect(() => ref.current?.focus(), []);
+  // Enter goes on. The camera brings the button into view, so the browser must not scroll by itself.
+  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   return (
-    <Button ref={ref} size="xl" onClick={onNext}>
+    <Button ref={ref} size="xl" className="lw-go" onClick={onNext}>
       {t.next}
     </Button>
   );

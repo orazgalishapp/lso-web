@@ -1,0 +1,41 @@
+/* Task widgets on the lesson board. The canvas, the teacher and the zoom panel come from lesson-board.css (.lb). */
+.lw-world { display: grid; justify-items: start; gap: 110px; padding: 40px; width: max-content; }
+.lw-row { display: flex; align-items: flex-start; gap: 90px; }
+.lw { position: relative; width: min(560px, calc(100vw - 24px)); border-radius: 14px; user-select: none; -webkit-user-select: none; }
+.lw input, .lw textarea { user-select: text; -webkit-user-select: text; }
+.lw-label { position: absolute; top: -24px; left: 2px; font-size: 13px; font-weight: 500; color: var(--lb-muted); white-space: nowrap; }
+.lw-body { display: grid; gap: 16px; padding: 20px; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.05); }
+.lw.now .lw-body { animation: lb-pop .28s cubic-bezier(.3,1.4,.6,1); box-shadow: 0 10px 30px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.05); }
+.lw.now .sel { border-radius: 14px; }
+/* Cards inside a widget lie flat on it. */
+.lw-body .shadow-soft { box-shadow: none; background: #F6F6F8; }
+.lw-body button.shadow-soft { background: #fff; border-color: var(--lb-line); }
+.lw-body button.shadow-soft:hover:enabled { border-color: var(--brand); }
+/* A finished widget stays on the board, without its buttons. */
+.lw.done .lw-go { display: none; }
+.lw.todo { min-height: 220px; border: 2px dashed #CFCFCF; display: grid; place-items: center; }
+.lw.todo span:last-child { font-size: 40px; font-weight: 700; color: #D0D0D0; }
+/* Arrow to the next widget in the row. */
+.lw:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 14px); top: 90px; width: 60px; height: 12px;
+  background: linear-gradient(#8F8F8F, #8F8F8F) 0 5px / 54px 2px no-repeat, conic-gradient(from 240deg at 100% 50%, #8F8F8F 60deg, transparent 0) 100% 0 / 11px 12px no-repeat; }
+.lw.todo:not(:last-child)::after { opacity: .35; }
+
+.lw-head { position: absolute; left: 0; right: 0; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--lb-line); padding: 10px 16px; }
+.lw-tools { display: flex; align-items: center; flex: none; }
+.lw-tools .lb-icon { width: 40px; height: 40px; }
+.lw-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 31; display: flex; justify-content: center; padding: 28px 16px 14px; pointer-events: none;
+  background: linear-gradient(to top, rgba(245,245,245,.96) 50%, rgba(245,245,245,0)); }
+.lw-dock > * { pointer-events: auto; box-shadow: 0 6px 20px rgba(0,0,0,.16); min-width: min(320px, 100%); }
+
+/* The teacher stands at the board only where there is room; elsewhere her face is next to the words. */
+.lw-board .lb-figure, .lw-board .lb-figbg, .lw-board .lb-cursor { display: none; }
+@media (min-width: 1100px) {
+  .lw-dock { left: calc(min(66vh, 560px) * 579 / 760 + 8px); }
+  .lw-board .lb-figure, .lw-board .lb-figbg, .lw-board .lb-cursor { display: block; }
+  .lw-board .lw-face { display: none; }
+}
+@media (max-width: 760px) { .lw-tools .lw-zoom { display: none; } .lw-body { padding: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lw-board .lb-world, .lw-board .lb-vp, .lw-board .lb-cursor, .lw-board .lb-figure { transition: none; }
+  .lw-board .lb-fbody, .lw.now .lw-body { animation: none; }
+}
