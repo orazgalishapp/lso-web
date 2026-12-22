@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 226,
   "title_en": "Choosing a Tour",
-  "objective_ru": "Вы научитесь выбирать и объяснять выбор: «I'd choose… because…», «The main reason I'd rule out… is that…», «…would suit families best», «What appeals to me most is…», «That said,…», «On balance,…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to make a choice and explain it: “I'd choose… because…”, “The main reason I'd rule out… is that…”, “…would suit families best”, “What appeals to me most is…”, “That said,…”, “On balance,…”.",
+  "objective_kk": "You will learn to make a choice and explain it: “I'd choose… because…”, “The main reason I'd rule out… is that…”, “…would suit families best”, “What appeals to me most is…”, “That said,…”, “On balance,…”.",
   "checklist": [
     {
       "chunk_en": "I'd choose [the mountain tour] because [it's more active]",
@@ -161,8 +161,8 @@
     "relevance_rule": "Use weak areas about giving opinions and comparing.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — официальная жалоба: «I insist that the company review its rules».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Letter of Complaint”.",
+  "preview_next_kk": "Next time: “A Letter of Complaint”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -171,7 +171,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Туризм Ерика",
-    "kk": "Еріктің туризмі"
+    "ru": "Erik's Tours",
+    "kk": "Erik's Tours"
   }
 }

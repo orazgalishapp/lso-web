@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 303,
   "title_en": "It's Well Worth Getting Up For",
-  "objective_ru": "Вы научитесь конструкциям с it и -ing: «It's no use…», «It's well worth…», «It's pointless…», «It was a nightmare finding…», «It's a waste of time…», «It felt strange being…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn structures with “it” and -ing: “It's no use…”, “It's well worth…”, “It's pointless…”, “It was a nightmare finding…”, “It's a waste of time…”, “It felt strange being…”.",
+  "objective_kk": "You will learn structures with “it” and -ing: “It's no use…”, “It's well worth…”, “It's pointless…”, “It was a nightmare finding…”, “It's a waste of time…”, “It felt strange being…”.",
   "checklist": [
     {
       "chunk_en": "It's no use [complaining about the weather]",
@@ -155,8 +155,8 @@
     "relevance_rule": "Use weak areas about -ing and infinitives.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — выделение: «Strange as it may seem…», «Much as I love…», «I did warn you!».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Strange as It May Seem”.",
+  "preview_next_kk": "Next time: “Strange as It May Seem”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -165,7 +165,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Путешествия с умом",
-    "kk": "Ақылмен саяхат"
+    "ru": "Smart Travel",
+    "kk": "Smart Travel"
   }
 }

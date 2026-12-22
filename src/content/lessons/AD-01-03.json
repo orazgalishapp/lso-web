@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 264,
   "title_en": "Where Words Come From",
-  "objective_ru": "Вы научитесь говорить о том, откуда берутся слова и как меняется язык: «The word … comes from…», «It was borrowed from…», «It was coined in…», «It's caught on», «It's fallen out of use», «It means something slightly different in…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about where words come from and how a language changes: “The word … comes from…”, “It was borrowed from…”, “It was coined in…”, “It's caught on”, “It's fallen out of use”, “It means something slightly different in…”.",
+  "objective_kk": "You will learn to talk about where words come from and how a language changes: “The word … comes from…”, “It was borrowed from…”, “It was coined in…”, “It's caught on”, “It's fallen out of use”, “It means something slightly different in…”.",
   "checklist": [
     {
       "chunk_en": "The word [algebra] comes from [Arabic]",
@@ -171,8 +171,8 @@
     "relevance_rule": "Use weak areas about vocabulary and present perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — фразовые глаголы уровня C1: «I came across an old photo», «Look it up», «It's been passed down».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Passed Down Through Generations”.",
+  "preview_next_kk": "Next time: “Passed Down Through Generations”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -181,7 +181,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Память и истоки",
-    "kk": "Жад және тамырлар"
+    "ru": "Memory and Roots",
+    "kk": "Memory and Roots"
   }
 }

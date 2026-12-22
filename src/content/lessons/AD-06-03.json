@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 296,
   "title_en": "She Sighed That She'd Never Finish",
-  "objective_ru": "Вы научитесь пересказывать с тоном и эмоцией: «She sighed that…», «He insisted that…», «She grudgingly admitted…», «He hinted that…», «She went on and on about…», «In short, he said no» — и передавать смысл без точных слов.",
-  "objective_kk": null,
+  "objective_ru": "You will learn to report speech with tone and emotion, and to give the meaning without the exact words: “She sighed that…”, “He insisted that…”, “She grudgingly admitted…”, “He hinted that…”, “She went on and on about…”, “In short, he said no”.",
+  "objective_kk": "You will learn to report speech with tone and emotion, and to give the meaning without the exact words: “She sighed that…”, “He insisted that…”, “She grudgingly admitted…”, “He hinted that…”, “She went on and on about…”, “In short, he said no”.",
   "checklist": [
     {
       "chunk_en": "[She] sighed that [she'd never finish on time]",
@@ -170,8 +170,8 @@
     "relevance_rule": "Use weak areas about reported speech and reporting verbs.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сны и сон: «I drifted off», «I woke up with a start», «It wore off».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I Drifted Off”.",
+  "preview_next_kk": "Next time: “I Drifted Off”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -180,7 +180,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Будущее и мечты",
-    "kk": "Болашақ пен арман"
+    "ru": "The Future and Dreams",
+    "kk": "The Future and Dreams"
   }
 }

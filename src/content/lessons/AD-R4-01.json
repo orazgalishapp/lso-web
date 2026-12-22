@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 313,
   "title_en": "Review 4: The Eco-Tour",
-  "objective_ru": "Повторение блоков 7–8: эко-тур Ерика с ночёвкой в горной деревне. Расскажите о поездке с выразительными оборотами, догадайтесь, что случилось, и опишите (выдуманные) цифры о туризме.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 7–8: Erik's eco-tour with a night in a mountain village. Talk about the trip with expressive structures, guess what happened and describe (made-up) figures about tourism.",
+  "objective_kk": "Review of topics 7–8: Erik's eco-tour with a night in a mountain village. Talk about the trip with expressive structures, guess what happened and describe (made-up) figures about tourism.",
   "checklist": [
     {
       "chunk_en": "It was more of an [expedition] than a holiday",
@@ -183,8 +183,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 7–8 (travel words formal and informal, travel phrasal verbs, it + -ing structures, fronting and do / did for emphasis, benefits and drawbacks, fashion and trend words, modals of deduction in the past, uses of would, generations, describing trends and figures) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — новый блок: слухи и доверие — «He is believed to have been…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Rumours and Trust”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Rumours and Trust”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
@@ -193,7 +193,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Повторение 4: блоки 7–8",
-    "kk": "4-қайталау: 7–8 блоктар"
+    "ru": "Review 4: topics 7–8",
+    "kk": "Review 4: topics 7–8"
   }
 }

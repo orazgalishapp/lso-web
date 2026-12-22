@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 143,
   "title_en": "A Message to Grandma",
-  "objective_ru": "Повторение блока и письмо: вы пишете тёплое сообщение бабушке (или другому старшему родственнику) — извиниться, рассказать новости, вспомнить прошлое и поделиться, к чему привыкаете.",
-  "objective_kk": null,
+  "objective_ru": "Topic review and writing: you write a warm message to your grandmother or another older relative — say sorry, share your news, remember the past and say what you are getting used to.",
+  "objective_kk": "Topic review and writing: you write a warm message to your grandmother or another older relative — say sorry, share your news, remember the past and say what you are getting used to.",
   "checklist": [
     {
       "chunk_en": "Sorry I couldn't make it to [your birthday]",
@@ -146,17 +146,17 @@
     "relevance_rule": "Use the student's top weak areas from this block.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Блок «Три поколения» закончен! Дальше — «Свободное время»: «I've been learning English for two years».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Free Time”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Free Time”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. If the student writes to a relative who has died, accept it warmly as a 'letter to remember' and never correct the feelings — only the language, gently. Collect 2–3 repeated errors for closing_memory."
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. If the student writes to a relative who has died, accept it warmly as a 'letter to remember' and never correct the feelings — only the language, gently. Collect 2–3 repeated errors for closing_memory."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Три поколения",
-    "kk": "Үш буын"
+    "ru": "Three Generations",
+    "kk": "Three Generations"
   }
 }

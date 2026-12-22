@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 308,
   "title_en": "You Should Have Seen His Face!",
-  "objective_ru": "Вы повторите все модальные глаголы на уровне C1: «It can't have been easy», «He must have been joking», «They may well have…», «You should have seen his face!», «You're not supposed to…», «That'll be the delivery».",
-  "objective_kk": null,
+  "objective_ru": "You will review all the modal verbs at C1 level: “It can't have been easy”, “He must have been joking”, “They may well have…”, “You should have seen his face!”, “You're not supposed to…”, “That'll be the delivery”.",
+  "objective_kk": "You will review all the modal verbs at C1 level: “It can't have been easy”, “He must have been joking”, “They may well have…”, “You should have seen his face!”, “You're not supposed to…”, “That'll be the delivery”.",
   "checklist": [
     {
       "chunk_en": "It can't have been easy [cooking for forty people]",
@@ -169,8 +169,8 @@
     "relevance_rule": "Use weak areas about modals in the past.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — все значения would: «She wouldn't listen», «I wish you wouldn't…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I Wish You Wouldn't Do That”.",
+  "preview_next_kk": "Next time: “I Wish You Wouldn't Do That”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -179,7 +179,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Мода, еда, поколения",
-    "kk": "Сән, тағам, ұрпақтар"
+    "ru": "Fashion, Food, Generations",
+    "kk": "Fashion, Food, Generations"
   }
 }

@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 178,
   "title_en": "It Was Made by Hand",
-  "objective_ru": "Вы научитесь рассказывать о том, как что-то сделано и когда: «The dombra is played with the fingers», «This carpet was made by hand», «The theatre was built in…», «It's made of felt».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to say how and when something was made: “The dombra is played with the fingers”, “This carpet was made by hand”, “The theatre was built in…”, “It's made of felt”.",
+  "objective_kk": "You will learn to say how and when something was made: “The dombra is played with the fingers”, “This carpet was made by hand”, “The theatre was built in…”, “It's made of felt”.",
   "checklist": [
     {
       "chunk_en": "The [dombra] is [played] [with the fingers]",
@@ -179,17 +179,17 @@
     "relevance_rule": "Use weak areas about the passive.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «It's being repaired», «It has been restored»: пассив во всех временах.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “It's Being Restored”.",
+  "preview_next_kk": "Next time: “It's Being Restored”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Passive was introduced in Pre-Intermediate (present / past / will); here more verbs and natural use. Repairs: 'The dombra plays', 'made by wood', 'It was build', 'was maked'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Passive was introduced in Pre-Intermediate (present / past / will); here more verbs and natural use. Repairs: 'The dombra plays', 'made by wood', 'It was build', 'was maked'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Искусство вокруг нас",
-    "kk": "Айналадағы өнер"
+    "ru": "Art Around Us",
+    "kk": "Art Around Us"
   }
 }

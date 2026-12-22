@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 154,
   "title_en": "This Time Next Year I'll Be Working",
-  "objective_ru": "Вы научитесь говорить о будущем точнее: «This time next week I'll be lying on a beach», «By June I'll have finished my internship», «Will you be using the car tonight?».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about the future more precisely: “This time next week I'll be lying on a beach”, “By June I'll have finished my internship”, “Will you be using the car tonight?”.",
+  "objective_kk": "You will learn to talk about the future more precisely: “This time next week I'll be lying on a beach”, “By June I'll have finished my internship”, “Will you be using the car tonight?”.",
   "checklist": [
     {
       "chunk_en": "This time next [week] I'll be [lying on a beach]",
@@ -175,17 +175,17 @@
     "relevance_rule": "Use weak areas about future forms.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — числа и доли: «about a third of», «two and a half million».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “About a Third of Us”.",
+  "preview_next_kk": "Next time: “About a Third of Us”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: future continuous and future perfect. Draw a simple timeline in text if the student mixes them (NOW ---- [this time next week: I'll be doing] ---- [by June: I'll have done]). Repairs: 'By 2030 I will finish', 'I will lie on a beach' (in progress), 'I'll be finish', 'I'll have finish'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: future continuous and future perfect. Draw a simple timeline in text if the student mixes them (NOW ---- [this time next week: I'll be doing] ---- [by June: I'll have done]). Repairs: 'By 2030 I will finish', 'I will lie on a beach' (in progress), 'I'll be finish', 'I'll have finish'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Тело и здоровье",
-    "kk": "Дене және денсаулық"
+    "ru": "Body and Health",
+    "kk": "Body and Health"
   }
 }

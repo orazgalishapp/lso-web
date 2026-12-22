@@ -23,6 +23,7 @@ export type Lesson = {
   level: string;
   lesson_number: number;
   title_en: string;
+  /** At the English-only levels (src/lib/lesson-lang.ts) the ru and kk texts are both the English one. */
   objective_ru: string;
   objective_kk: string | null;
   checklist: ChecklistItem[];

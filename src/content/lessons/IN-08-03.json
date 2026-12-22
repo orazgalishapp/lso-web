@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 185,
   "title_en": "He Asked Where I Lived",
-  "objective_ru": "Вы научитесь пересказывать вопросы: «He asked where I lived», «She asked if I could help», «They wanted to know when we were leaving» — без вопросительного порядка слов.",
-  "objective_kk": null,
+  "objective_ru": "You will learn to report questions, without question word order: “He asked where I lived”, “She asked if I could help”, “They wanted to know when we were leaving”.",
+  "objective_kk": "You will learn to report questions, without question word order: “He asked where I lived”, “She asked if I could help”, “They wanted to know when we were leaving”.",
   "checklist": [
     {
       "chunk_en": "[He] asked where I [lived]",
@@ -165,17 +165,17 @@
     "relevance_rule": "Use weak areas about word order in questions.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — advise, offer, refuse, suggest: глаголы пересказа.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “She Suggested Going”.",
+  "preview_next_kk": "Next time: “She Suggested Going”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reported and indirect questions. Main KZ/RU trap: question word order after 'asked' / 'Could you tell me'. Repairs: 'asked where do I live', 'asked me can I', 'Could you tell me where is…', 'asked that if'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reported and indirect questions. Main KZ/RU trap: question word order after 'asked' / 'Could you tell me'. Repairs: 'asked where do I live', 'asked me can I', 'Could you tell me where is…', 'asked that if'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Сообщения",
-    "kk": "Хабарламалар"
+    "ru": "Messages",
+    "kk": "Messages"
   }
 }

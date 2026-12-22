@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 312,
   "title_en": "Three Generations at the Table",
-  "objective_ru": "Вы напишете отчёт по опросу (16–20 предложений) «Food habits of three generations»: «According to the survey,…», «A significant proportion of…», «Just under half of…», «Compared with…,…», «It is worth noting that…», «It would therefore seem that…».",
-  "objective_kk": null,
+  "objective_ru": "You will write a survey report (16–20 sentences), “Food habits of three generations”: “According to the survey,…”, “A significant proportion of…”, “Just under half of…”, “Compared with…,…”, “It is worth noting that…”, “It would therefore seem that…”.",
+  "objective_kk": "You will write a survey report (16–20 sentences), “Food habits of three generations”: “According to the survey,…”, “A significant proportion of…”, “Just under half of…”, “Compared with…,…”, “It is worth noting that…”, “It would therefore seem that…”.",
   "checklist": [
     {
       "chunk_en": "According to the survey, [most families still eat together at weekends]",
@@ -161,8 +161,8 @@
     "relevance_rule": "Use weak areas from this block: modals, would, trends, report language.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — повторение блоков 7–8.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 4: topics 7–8”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 4: topics 7–8”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -171,7 +171,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Мода, еда, поколения",
-    "kk": "Сән, тағам, ұрпақтар"
+    "ru": "Fashion, Food, Generations",
+    "kk": "Fashion, Food, Generations"
   }
 }

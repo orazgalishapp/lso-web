@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 176,
   "title_en": "Review 3: The Lost Episode",
-  "objective_ru": "Повторение блоков 5–6: пропала запись выпуска подкаста. Сначала выясните, что случилось и что надо было сделать, — потом запишите выпуск заново: расскажите о человеке, который вас вдохновляет.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 5–6: the recording of a podcast episode is lost. First find out what happened and what should have been done, then record the episode again: talk about a person who inspires you.",
+  "objective_kk": "Review of topics 5–6: the recording of a podcast episode is lost. First find out what happened and what should have been done, then record the episode again: talk about a person who inspires you.",
   "checklist": [
     {
       "chunk_en": "Neither of [the laptops] [has the file]",
@@ -199,17 +199,17 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (computer verbs and keeps + -ing, every / each / both / either / neither / none of, must / can't / might have done, should / could / needn't have done, polite requests to support, character nouns and adjectives, defining and non-defining relative clauses, phrasal verbs about people, agreeing and disagreeing) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Искусство вокруг нас»: пассив во всех временах, «I had my hair cut» и айтыс.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Art Around Us”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Art Around Us”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review lesson for blocks 5–6: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) in both parts and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'must had / should saved', 'neither … doesn't', 'every students', 'the person which', 'that' in non-defining clauses, 'who's' for whose. Tech: never ask for or repeat passwords or codes. People: no invented facts about real famous people; neutral about politicians and religious leaders. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    "notes": "Review lesson for blocks 5–6: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) in both parts and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'must had / should saved', 'neither … doesn't', 'every students', 'the person which', 'that' in non-defining clauses, 'who's' for whose. Tech: never ask for or repeat passwords or codes. People: no invented facts about real famous people; neutral about politicians and religious leaders. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Повторение 3: блоки 5–6",
-    "kk": "3-қайталау: 5–6 блоктар"
+    "ru": "Review 3: topics 5–6",
+    "kk": "Review 3: topics 5–6"
   }
 }

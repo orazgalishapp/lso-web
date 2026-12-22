@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 300,
   "title_en": "Review 3: Live on the Podcast",
-  "objective_ru": "Повторение блоков 5–6: вы гость в подкасте Алии «Disagree Better». Расскажите о небольшом споре и примирении, перескажите, кто что сказал и каким тоном, и поговорите о планах на будущее.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 5–6: you are a guest on Aliya's podcast “Disagree Better”. Talk about a small argument and making up, report who said what and in what tone, and talk about your plans for the future.",
+  "objective_kk": "Review of topics 5–6: you are a guest on Aliya's podcast “Disagree Better”. Talk about a small argument and making up, report who said what and in what tone, and talk about your plans for the future.",
   "checklist": [
     {
       "chunk_en": "We had a heated argument about [the holidays], but we cleared the air",
@@ -182,8 +182,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (idioms for arguments and making up, ellipsis and reduced infinitives, for + noun + infinitive, verb–noun collocations like lose your temper, presentation phrases, future vocabulary, be set to / on the verge of / due to, reporting with tone, phrasal verbs with off, joy idioms and concession) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — новый блок: путешествия с умом — «Strange as it may seem…», «It's worth -ing».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Smart Travel”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Smart Travel”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
@@ -192,7 +192,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Повторение 3: блоки 5–6",
-    "kk": "3-қайталау: 5–6 блоктар"
+    "ru": "Review 3: topics 5–6",
+    "kk": "Review 3: topics 5–6"
   }
 }

@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 297,
   "title_en": "I Drifted Off",
-  "objective_ru": "Вы научитесь говорить о сне и снах и понимать частицы фразовых глаголов: «I drifted off…», «I woke up with a start», «I dreamt that…», «I've been short of sleep all week», «I need to catch up on sleep», «The feeling wore off».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about sleep and dreams and to understand phrasal verb particles: “I drifted off…”, “I woke up with a start”, “I dreamt that…”, “I've been short of sleep all week”, “I need to catch up on sleep”, “The feeling wore off”.",
+  "objective_kk": "You will learn to talk about sleep and dreams and to understand phrasal verb particles: “I drifted off…”, “I woke up with a start”, “I dreamt that…”, “I've been short of sleep all week”, “I need to catch up on sleep”, “The feeling wore off”.",
   "checklist": [
     {
       "chunk_en": "I drifted off in the middle of [the film]",
@@ -157,8 +157,8 @@
     "relevance_rule": "Use weak areas about phrasal verbs.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сравнение фото: «over the moon», «Granted,…», «All the same,…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Over the Moon”.",
+  "preview_next_kk": "Next time: “Over the Moon”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -167,7 +167,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Будущее и мечты",
-    "kk": "Болашақ пен арман"
+    "ru": "The Future and Dreams",
+    "kk": "The Future and Dreams"
   }
 }

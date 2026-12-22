@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 217,
   "title_en": "You Mustn't Wear Shoes Inside",
-  "objective_ru": "Вы научитесь объяснять правила гостеприимства: «You mustn't wear shoes inside», «You don't have to bring anything», «Guests are expected to…», «You ought to stand up when…», «It's not polite to refuse tea».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to explain the rules of hospitality: “You mustn't wear shoes inside”, “You don't have to bring anything”, “Guests are expected to…”, “You ought to stand up when…”, “It's not polite to refuse tea”.",
+  "objective_kk": "You will learn to explain the rules of hospitality: “You mustn't wear shoes inside”, “You don't have to bring anything”, “Guests are expected to…”, “You ought to stand up when…”, “It's not polite to refuse tea”.",
   "checklist": [
     {
       "chunk_en": "You mustn't [wear shoes] inside",
@@ -165,8 +165,8 @@
     "relevance_rule": "Use weak areas about modals of obligation.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Grandma is bound to offer you more food»: насколько что-то вероятно.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “She's Bound to Offer You More”.",
+  "preview_next_kk": "Next time: “She's Bound to Offer You More”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -175,7 +175,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Обычаи и этикет",
-    "kk": "Салт-дәстүр және әдеп"
+    "ru": "Customs and Manners",
+    "kk": "Customs and Manners"
   }
 }

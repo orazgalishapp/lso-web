@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 286,
   "title_en": "A Proposal for Our Street",
-  "objective_ru": "Вы напишете предложение для района (proposal, 16–20 предложений): «The purpose of this proposal is to…», «At present,…», «I propose that the street be…», «This would not only…, but also…», «Should the plan go ahead,…», «I strongly recommend…».",
-  "objective_kk": null,
+  "objective_ru": "You will write a proposal for your neighbourhood (16–20 sentences): “The purpose of this proposal is to…”, “At present,…”, “I propose that the street be…”, “This would not only…, but also…”, “Should the plan go ahead,…”, “I strongly recommend…”.",
+  "objective_kk": "You will write a proposal for your neighbourhood (16–20 sentences): “The purpose of this proposal is to…”, “At present,…”, “I propose that the street be…”, “This would not only…, but also…”, “Should the plan go ahead,…”, “I strongly recommend…”.",
   "checklist": [
     {
       "chunk_en": "The purpose of this proposal is to [suggest ways to make our street greener]",
@@ -156,8 +156,8 @@
     "relevance_rule": "Use weak areas from this block: conditionals, inversion, comparatives, reduced relatives.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — повторение блоков 3–4.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -166,7 +166,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Перемены",
-    "kk": "Өзгерістер"
+    "ru": "Change",
+    "kk": "Change"
   }
 }

@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 309,
   "title_en": "I Wish You Wouldn't Do That",
-  "objective_ru": "Вы научитесь всем значениям would: «Would you mind if I…?», «She wouldn't listen» (отказ), «That would be…» (догадка), «I would have thought…», «If only they would…», «I wish you wouldn't…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn all the meanings of “would”, including refusals and guesses: “Would you mind if I…?”, “She wouldn't listen”, “That would be…”, “I would have thought…”, “If only they would…”, “I wish you wouldn't…”.",
+  "objective_kk": "You will learn all the meanings of “would”, including refusals and guesses: “Would you mind if I…?”, “She wouldn't listen”, “That would be…”, “I would have thought…”, “If only they would…”, “I wish you wouldn't…”.",
   "checklist": [
     {
       "chunk_en": "Would you mind if I [opened the window]?",
@@ -161,8 +161,8 @@
     "relevance_rule": "Use weak areas about would and wish.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — поколения: «In my parents' day…», «It's a sign of the times».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Sign of the Times”.",
+  "preview_next_kk": "Next time: “A Sign of the Times”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -171,7 +171,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Мода, еда, поколения",
-    "kk": "Сән, тағам, ұрпақтар"
+    "ru": "Fashion, Food, Generations",
+    "kk": "Fashion, Food, Generations"
   }
 }

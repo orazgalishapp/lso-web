@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 222,
   "title_en": "Getting Away From It All",
-  "objective_ru": "Вы научитесь описывать места для отдыха: «We're staying in a yurt camp by the lake», «It's off the beaten track», «The views are breathtaking», «It's ideal for…», «a bit touristy, but worth it».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe places for a holiday: “We're staying in a yurt camp by the lake”, “It's off the beaten track”, “The views are breathtaking”, “It's ideal for…”, “a bit touristy, but worth it”.",
+  "objective_kk": "You will learn to describe places for a holiday: “We're staying in a yurt camp by the lake”, “It's off the beaten track”, “The views are breathtaking”, “It's ideal for…”, “a bit touristy, but worth it”.",
   "checklist": [
     {
       "chunk_en": "We're staying in [a yurt camp] [by the lake]",
@@ -166,8 +166,8 @@
     "relevance_rule": "Use weak areas about describing places.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «This time tomorrow we'll be flying to Turkistan»: future continuous и future perfect.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “This Time Tomorrow”.",
+  "preview_next_kk": "Next time: “This Time Tomorrow”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -176,7 +176,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Туризм Ерика",
-    "kk": "Еріктің туризмі"
+    "ru": "Erik's Tours",
+    "kk": "Erik's Tours"
   }
 }

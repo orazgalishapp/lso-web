@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 200,
   "title_en": "What Happened While I Was Away",
-  "objective_ru": "Вы научитесь рассказывать историю всеми прошедшими временами и present perfect: «I've just got back», «I was living in a dorm when I met…», «I'd never… before», «I've been working there for six months».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to tell a story with all the past tenses and the present perfect: “I've just got back”, “I was living in a dorm when I met…”, “I'd never… before”, “I've been working there for six months”.",
+  "objective_kk": "You will learn to tell a story with all the past tenses and the present perfect: “I've just got back”, “I was living in a dorm when I met…”, “I'd never… before”, “I've been working there for six months”.",
   "checklist": [
     {
       "chunk_en": "I've just [got back from Manchester]",
@@ -173,8 +173,8 @@
     "relevance_rule": "Use weak areas about past simple / continuous / perfect and present perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «a lovely old wooden house»: порядок прилагательных.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Lovely Old Wooden House”.",
+  "preview_next_kk": "Next time: “A Lovely Old Wooden House”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -183,7 +183,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Снова вместе",
-    "kk": "Қайта бірге"
+    "ru": "Together Again",
+    "kk": "Together Again"
   }
 }

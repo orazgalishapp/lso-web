@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 157,
   "title_en": "A Two-Bedroom Flat on the Fifth Floor",
-  "objective_ru": "Вы научитесь описывать жильё: «a two-bedroom flat on the fifth floor», «a detached house», «It's got a balcony overlooking the mountains», «It's a bit cramped but cosy».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe a home: “a two-bedroom flat on the fifth floor”, “a detached house”, “It's got a balcony overlooking the mountains”, “It's a bit cramped but cosy”.",
+  "objective_kk": "You will learn to describe a home: “a two-bedroom flat on the fifth floor”, “a detached house”, “It's got a balcony overlooking the mountains”, “It's a bit cramped but cosy”.",
   "checklist": [
     {
       "chunk_en": "We live in a [two-bedroom] [flat] on the [fifth] floor",
@@ -188,17 +188,17 @@
     "relevance_rule": "Use weak areas about prepositions of place and compound adjectives.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сравниваем две квартиры: «far cheaper», «not as bright as», «the closer, the better».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “The Closer, the Better”.",
+  "preview_next_kk": "Next time: “The Closer, the Better”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Repairs: 'in the fifth floor', 'two-bedrooms flat', 'first floor' (UK = one above ground; explain once), 'flat with 2 rooms' (fine)."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Repairs: 'in the fifth floor', 'two-bedrooms flat', 'first floor' (UK = one above ground; explain once), 'flat with 2 rooms' (fine)."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Свой дом",
-    "kk": "Өз үйің"
+    "ru": "A Home of Your Own",
+    "kk": "A Home of Your Own"
   }
 }

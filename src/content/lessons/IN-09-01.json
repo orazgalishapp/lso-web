@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 189,
   "title_en": "We Missed Our Connection",
-  "objective_ru": "Вы научитесь рассказывать о проблемах в дороге: «Our flight was delayed», «We missed our connection», «Our luggage got lost», «We were stuck in Istanbul for six hours», «The bus broke down».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about travel problems: “Our flight was delayed”, “We missed our connection”, “Our luggage got lost”, “We were stuck in Istanbul for six hours”, “The bus broke down”.",
+  "objective_kk": "You will learn to talk about travel problems: “Our flight was delayed”, “We missed our connection”, “Our luggage got lost”, “We were stuck in Istanbul for six hours”, “The bus broke down”.",
   "checklist": [
     {
       "chunk_en": "Our [flight] was [delayed] by [three hours]",
@@ -172,17 +172,17 @@
     "relevance_rule": "Use weak areas about past tenses and travel words.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «If we'd left earlier, we wouldn't have missed it»: третий тип условных.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “If We'd Left Earlier”.",
+  "preview_next_kk": "Next time: “If We'd Left Earlier”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Repairs: 'late on three hours', 'our luggages', 'we lost the connection' (missed), 'the bus broke' (broke down)."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Repairs: 'late on three hours', 'our luggages', 'we lost the connection' (missed), 'the bus broke' (broke down)."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Путешествие Элли и Тома",
-    "kk": "Элли мен Томның саяхаты"
+    "ru": "Ellie and Tom's Trip",
+    "kk": "Ellie and Tom's Trip"
   }
 }

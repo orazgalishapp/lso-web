@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 237,
   "title_en": "It Is Said That…",
-  "objective_ru": "Вы научитесь передавать то, что «говорят» и «считают»: «It is said that kumis is good for you», «He is believed to be the best coach», «The run is expected to attract 5,000 people», «She is thought to have broken the record».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to report what people say and believe: “It is said that kumis is good for you”, “He is believed to be the best coach”, “The run is expected to attract 5,000 people”, “She is thought to have broken the record”.",
+  "objective_kk": "You will learn to report what people say and believe: “It is said that kumis is good for you”, “He is believed to be the best coach”, “The run is expected to attract 5,000 people”, “She is thought to have broken the record”.",
   "checklist": [
     {
       "chunk_en": "It is said that [kumis is good for you]",
@@ -167,8 +167,8 @@
     "relevance_rule": "Use weak areas about the passive and reporting.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Keeping fit»: «I work out three times a week», «I can't keep up with the others».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Keeping Fit”.",
+  "preview_next_kk": "Next time: “Keeping Fit”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -177,7 +177,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Здоровье и спорт",
-    "kk": "Денсаулық және спорт"
+    "ru": "Health and Sport",
+    "kk": "Health and Sport"
   }
 }

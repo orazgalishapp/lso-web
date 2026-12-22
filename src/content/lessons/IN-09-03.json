@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 191,
   "title_en": "Remember to Bring Snacks",
-  "objective_ru": "Вы научитесь не путать глаголы с -ing и to: «Remember to bring snacks» / «I remember seeing the steppe», «We stopped to buy water» / «Stop worrying!», «Try opening the window» / «I tried to sleep».",
-  "objective_kk": null,
+  "objective_ru": "You will learn not to confuse verbs with -ing and with “to”: “Remember to bring snacks”, “I remember seeing the steppe”, “We stopped to buy water”, “Stop worrying!”, “Try opening the window”, “I tried to sleep”.",
+  "objective_kk": "You will learn not to confuse verbs with -ing and with “to”: “Remember to bring snacks”, “I remember seeing the steppe”, “We stopped to buy water”, “Stop worrying!”, “Try opening the window”, “I tried to sleep”.",
   "checklist": [
     {
       "chunk_en": "Remember to [bring snacks]",
@@ -160,17 +160,17 @@
     "relevance_rule": "Use weak areas about verb patterns.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Feeling tired, we went to bed»: причастные обороты.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Feeling Tired, We Went to Bed”.",
+  "preview_next_kk": "Next time: “Feeling Tired, We Went to Bed”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: verbs that change meaning with -ing / to (remember, forget, stop, try, regret). Check meaning before correcting (R3a): 'Is it a memory, or something you need to do?'. Repairs: 'remember to see' (memory), 'stopped to smoke' (when meaning quit), 'regret to not'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: verbs that change meaning with -ing / to (remember, forget, stop, try, regret). Check meaning before correcting (R3a): 'Is it a memory, or something you need to do?'. Repairs: 'remember to see' (memory), 'stopped to smoke' (when meaning quit), 'regret to not'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Путешествие Элли и Тома",
-    "kk": "Элли мен Томның саяхаты"
+    "ru": "Ellie and Tom's Trip",
+    "kk": "Ellie and Tom's Trip"
   }
 }

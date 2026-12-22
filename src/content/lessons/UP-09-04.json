@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 257,
   "title_en": "Having Saved for Months",
-  "objective_ru": "Вы научитесь строить сложные фразы: «Having saved for months, she finally bought a laptop», «Despite the price…», «Although it was expensive…», «Due to high demand…», «Made by hand, these bowls are unique», «Whereas my brother spends everything, I save».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to build complex sentences: “Having saved for months, she finally bought a laptop”, “Despite the price…”, “Although it was expensive…”, “Due to high demand…”, “Made by hand, these bowls are unique”, “Whereas my brother spends everything, I save”.",
+  "objective_kk": "You will learn to build complex sentences: “Having saved for months, she finally bought a laptop”, “Despite the price…”, “Although it was expensive…”, “Due to high demand…”, “Made by hand, these bowls are unique”, “Whereas my brother spends everything, I save”.",
   "checklist": [
     {
       "chunk_en": "Having saved for months, [Dana] finally [bought a laptop]",
@@ -176,8 +176,8 @@
     "relevance_rule": "Use weak areas about participle clauses and linkers.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — выбрать подарок другу: «I'd be inclined to go for…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Present for a Friend”.",
+  "preview_next_kk": "Next time: “A Present for a Friend”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -186,7 +186,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Деньги и реклама",
-    "kk": "Ақша және жарнама"
+    "ru": "Money and Advertising",
+    "kk": "Money and Advertising"
   }
 }

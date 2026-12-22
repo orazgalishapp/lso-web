@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 273,
   "title_en": "Well Worth Watching",
-  "objective_ru": "Вы напишете рецензию на фильм, сериал или книгу (16–20 предложений): «… is a moving drama set in…», «The story centres on…», «What makes it stand out is…», «If I had one criticism, it would be that…», «It's well worth watching», «I'd recommend it to anyone who…».",
-  "objective_kk": null,
+  "objective_ru": "You will write a review of a film, series or book (16–20 sentences): “… is a moving drama set in…”, “The story centres on…”, “What makes it stand out is…”, “If I had one criticism, it would be that…”, “It's well worth watching”, “I'd recommend it to anyone who…”.",
+  "objective_kk": "You will write a review of a film, series or book (16–20 sentences): “… is a moving drama set in…”, “The story centres on…”, “What makes it stand out is…”, “If I had one criticism, it would be that…”, “It's well worth watching”, “I'd recommend it to anyone who…”.",
   "checklist": [
     {
       "chunk_en": "[The Long Road] is a [moving] [drama] set in [1990s Almaty]",
@@ -160,8 +160,8 @@
     "relevance_rule": "Use weak areas from this block: narrative tenses, compound adjectives, comparing.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — повторение блоков 1–2.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 1: topics 1–2”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 1: topics 1–2”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -170,7 +170,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Истории на экране и в книгах",
-    "kk": "Экран мен кітаптағы әңгімелер"
+    "ru": "Stories on Screen and in Books",
+    "kk": "Stories on Screen and in Books"
   }
 }

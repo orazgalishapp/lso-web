@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 164,
   "title_en": "It Keeps Crashing",
-  "objective_ru": "Вы научитесь говорить о технике и проблемах с ней: «My laptop keeps crashing», «I've run out of storage», «Have you backed it up?», «Try logging out and in again».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about technology and its problems: “My laptop keeps crashing”, “I've run out of storage”, “Have you backed it up?”, “Try logging out and in again”.",
+  "objective_kk": "You will learn to talk about technology and its problems: “My laptop keeps crashing”, “I've run out of storage”, “Have you backed it up?”, “Try logging out and in again”.",
   "checklist": [
     {
       "chunk_en": "My [laptop] keeps [crashing]",
@@ -181,17 +181,17 @@
     "relevance_rule": "Use weak areas about phrasal verbs and present perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — every, each, both, neither: сравниваем телефоны.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Neither of Them Works”.",
+  "preview_next_kk": "Next time: “Neither of Them Works”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Repairs: 'keeps freeze', 'the memory is finished', 'switch off it' (switch it off), 'I loaded the app' (downloaded)."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Repairs: 'keeps freeze', 'the memory is finished', 'switch off it' (switch it off), 'I loaded the app' (downloaded)."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Технологии",
-    "kk": "Технологиялар"
+    "ru": "Technology",
+    "kk": "Technology"
   }
 }

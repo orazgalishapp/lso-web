@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 182,
   "title_en": "Well Worth Seeing",
-  "objective_ru": "Повторение блока и письмо: вы пишете отзыв (8–12 предложений) о концерте, спектакле, выставке, фильме или книге — где и кем, что понравилось, что нет, и стоит ли идти.",
-  "objective_kk": null,
+  "objective_ru": "Topic review and writing: you write a review (8–12 sentences) of a concert, play, exhibition, film or book — where it was and who it was by, what you liked, what you didn't, and whether it is worth seeing.",
+  "objective_kk": "Topic review and writing: you write a review (8–12 sentences) of a concert, play, exhibition, film or book — where it was and who it was by, what you liked, what you didn't, and whether it is worth seeing.",
   "checklist": [
     {
       "chunk_en": "[The concert] was held at [the university hall] on [Friday]",
@@ -163,17 +163,17 @@
     "relevance_rule": "Use the student's top weak areas from this block.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Блок «Искусство вокруг нас» закончен! Дальше — «Сообщения»: косвенная речь и «He asked where I lived».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Messages”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Messages”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Collect 2–3 repeated errors for closing_memory."
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Collect 2–3 repeated errors for closing_memory."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Искусство вокруг нас",
-    "kk": "Айналадағы өнер"
+    "ru": "Art Around Us",
+    "kk": "Art Around Us"
   }
 }

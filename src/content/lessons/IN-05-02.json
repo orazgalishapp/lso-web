@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 165,
   "title_en": "Neither of Them Works",
-  "objective_ru": "Вы научитесь точно говорить «каждый», «оба», «ни один»: «Every phone has a camera», «Each of us has a laptop», «Both of them are old», «Neither of them works», «None of my friends…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to use “every”, “each”, “both” and “neither” correctly: “Every phone has a camera”, “Each of us has a laptop”, “Both of them are old”, “Neither of them works”, “None of my friends…”.",
+  "objective_kk": "You will learn to use “every”, “each”, “both” and “neither” correctly: “Every phone has a camera”, “Each of us has a laptop”, “Both of them are old”, “Neither of them works”, “None of my friends…”.",
   "checklist": [
     {
       "chunk_en": "Every [student] has [a laptop] now",
@@ -173,17 +173,17 @@
     "relevance_rule": "Use weak areas about quantifiers and singular / plural.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «It must have been the update»: догадки о прошлом.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “It Must Have Been the Update”.",
+  "preview_next_kk": "Next time: “It Must Have Been the Update”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: quantifiers. Repairs: 'every students', 'the both', 'neither of them doesn't', 'none of my friend', 'each students'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: quantifiers. Repairs: 'every students', 'the both', 'neither of them doesn't', 'none of my friend', 'each students'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Технологии",
-    "kk": "Технологиялар"
+    "ru": "Technology",
+    "kk": "Technology"
   }
 }

@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 230,
   "title_en": "Never Have I Seen Him So Nervous",
-  "objective_ru": "Вы научитесь подчёркивать удивление: «Never have I seen Timur so nervous», «Not only did she cook, but she also…», «Little did I know that…», «Under no circumstances should you…», «Hardly had we sat down when…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to emphasise surprise: “Never have I seen Timur so nervous”, “Not only did she cook, but she also…”, “Little did I know that…”, “Under no circumstances should you…”, “Hardly had we sat down when…”.",
+  "objective_kk": "You will learn to emphasise surprise: “Never have I seen Timur so nervous”, “Not only did she cook, but she also…”, “Little did I know that…”, “Under no circumstances should you…”, “Hardly had we sat down when…”.",
   "checklist": [
     {
       "chunk_en": "Never have I seen [Timur] so [nervous]",
@@ -166,8 +166,8 @@
     "relevance_rule": "Use weak areas about word order and past perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Don't you think we should call her?»: отрицательные вопросы.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Don't You Think…?”",
+  "preview_next_kk": "Next time: “Don't You Think…?”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -176,7 +176,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Отношения",
-    "kk": "Қарым-қатынас"
+    "ru": "Relationships",
+    "kk": "Relationships"
   }
 }

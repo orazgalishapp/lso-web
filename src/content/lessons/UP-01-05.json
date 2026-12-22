@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 207,
   "title_en": "Two Photos, Two Lives",
-  "objective_ru": "Вы научитесь сравнивать две фотографии и строить догадки: «Both photos show…», «In the first photo she seems absolutely thrilled, whereas in the second…», «It's hard to say, but I'd guess…», «Personally, I'd rather…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to compare two photos and make guesses: “Both photos show…”, “In the first photo she seems absolutely thrilled, whereas in the second…”, “It's hard to say, but I'd guess…”, “Personally, I'd rather…”.",
+  "objective_kk": "You will learn to compare two photos and make guesses: “Both photos show…”, “In the first photo she seems absolutely thrilled, whereas in the second…”, “It's hard to say, but I'd guess…”, “Personally, I'd rather…”.",
   "checklist": [
     {
       "chunk_en": "Both photos show [people who are in the public eye]",
@@ -166,8 +166,8 @@
     "relevance_rule": "Use weak areas about describing pictures and comparing.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — официальное письмо в редакцию: «I am writing with regard to your article…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Letter to the Editor”.",
+  "preview_next_kk": "Next time: “A Letter to the Editor”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -176,7 +176,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Слава и блоги",
-    "kk": "Атақ және блогтар"
+    "ru": "Fame and Blogs",
+    "kk": "Fame and Blogs"
   }
 }

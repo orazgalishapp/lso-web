@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 260,
   "title_en": "Review 4: Story Night",
-  "objective_ru": "Повторение блоков 7–9: вечер историй у Сэма — его книга почти готова. Перескажите, кто что сказал и признал, расскажите, что было бы, если бы…, и выделите главное в своей истории.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 7–9: a story night at Sam's — his book is almost ready. Report who said and admitted what, say what would have happened if…, and highlight the main point of your story.",
+  "objective_kk": "Review of topics 7–9: a story night at Sam's — his book is almost ready. Report who said and admitted what, say what would have happened if…, and highlight the main point of your story.",
   "checklist": [
     {
       "chunk_en": "[Erik] denied [making the story up]",
@@ -203,8 +203,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 7–9 (truth and lies words, reported speech with and without backshift, reporting verbs, rumours and evidence, unless / provided that / as long as / otherwise, mixed conditionals, discourse markers, verb + object + to / -ing, shopping words, cleft sentences, participle clauses, despite / although / due to / whereas) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — последний урок уровня: «The Big Interview».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 5: the whole level”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 5: the whole level”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
@@ -213,7 +213,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Повторение 4: блоки 7–9",
-    "kk": "4-қайталау: 7–9 блоктар"
+    "ru": "Review 4: topics 7–9",
+    "kk": "Review 4: topics 7–9"
   }
 }

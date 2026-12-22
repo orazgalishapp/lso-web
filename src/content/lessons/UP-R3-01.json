@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 241,
   "title_en": "Review 3: The Charity Run",
-  "objective_ru": "Повторение блоков 5–6: день благотворительного забега. Удивляйтесь, спорьте мягко, расскажите, что вам дали и что «говорят» о забеге, и кто кого уговорил бежать.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 5–6: it is the day of a charity run. Show surprise, argue gently, say what you were given, what people say about the run and who talked whom into running.",
+  "objective_kk": "Review of topics 5–6: it is the day of a charity run. Show surprise, argue gently, say what you were given, what people say about the run and who talked whom into running.",
   "checklist": [
     {
       "chunk_en": "Never have I seen [so many runners]!",
@@ -191,8 +191,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (relationship verbs and phrasal verbs, negative adverbials with inversion, negative questions, not to / not -ing, articles and quantifiers, food and sport words, the passive with two objects, It is said that… / He is believed to…, asking for clarification) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Правда и выдумки»: «He denied taking it», «She accused me of lying».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Truth and Fiction”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Truth and Fiction”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
@@ -201,7 +201,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Повторение 3: блоки 5–6",
-    "kk": "3-қайталау: 5–6 блоктар"
+    "ru": "Review 3: topics 5–6",
+    "kk": "Review 3: topics 5–6"
   }
 }

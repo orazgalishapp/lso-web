@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 317,
   "title_en": "Not Knowing What to Say",
-  "objective_ru": "Вы научитесь причастным оборотам в рассказе: «Not knowing what to say, I…», «Having heard the rumour, she…», «Asked about the photo, he…», «Having been told in confidence, I…», «Seen from a distance, it…», «Feeling guilty, he…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn participle clauses for storytelling: “Not knowing what to say, I…”, “Having heard the rumour, she…”, “Asked about the photo, he…”, “Having been told in confidence, I…”, “Seen from a distance, it…”, “Feeling guilty, he…”.",
+  "objective_kk": "You will learn participle clauses for storytelling: “Not knowing what to say, I…”, “Having heard the rumour, she…”, “Asked about the photo, he…”, “Having been told in confidence, I…”, “Seen from a distance, it…”, “Feeling guilty, he…”.",
   "checklist": [
     {
       "chunk_en": "Not knowing what to say, I [just laughed]",
@@ -169,8 +169,8 @@
     "relevance_rule": "Use weak areas about participle clauses.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — делать выводы по фото: «It would appear that…», «All the evidence points to…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “All the Evidence Points To…”",
+  "preview_next_kk": "Next time: “All the Evidence Points To…”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -179,7 +179,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Слухи и доверие",
-    "kk": "Өсек және сенім"
+    "ru": "Rumours and Trust",
+    "kk": "Rumours and Trust"
   }
 }

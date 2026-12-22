@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 280,
   "title_en": "What Makes a True Friend?",
-  "objective_ru": "Вы напишете статью для сайта (16–20 предложений) «What makes a true friend?»: «We all know someone who…», «At its heart, friendship is about…», «It goes without saying that…», «Take my friend…», «What really matters is…», «So, next time…».",
-  "objective_kk": null,
+  "objective_ru": "You will write an article for a website (16–20 sentences), “What makes a true friend?”: “We all know someone who…”, “At its heart, friendship is about…”, “It goes without saying that…”, “Take my friend…”, “What really matters is…”, “So, next time…”.",
+  "objective_kk": "You will write an article for a website (16–20 sentences), “What makes a true friend?”: “We all know someone who…”, “At its heart, friendship is about…”, “It goes without saying that…”, “Take my friend…”, “What really matters is…”, “So, next time…”.",
   "checklist": [
     {
       "chunk_en": "We all know someone who [only calls when they need something]",
@@ -154,8 +154,8 @@
     "relevance_rule": "Use weak areas from this block: perfect tenses, verb patterns, collocations.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — новый блок: перемены и условные предложения без if («Had I known…»).",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Change”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Change”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -164,7 +164,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Люди рядом",
-    "kk": "Жанымыздағы адамдар"
+    "ru": "People Close to Us",
+    "kk": "People Close to Us"
   }
 }

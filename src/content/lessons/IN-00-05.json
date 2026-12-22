@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 136,
   "title_en": "I'll Help You Move!",
-  "objective_ru": "Вы научитесь различать will и going to: план («I'm going to move next month»), решение и предложение прямо сейчас («I'll help you!»), мнение о будущем («I think it'll be fine»).",
-  "objective_kk": null,
+  "objective_ru": "You will learn when to use “will” and “going to”: a plan, a decision or offer made right now, an opinion about the future: “I'm going to move next month”, “I'll help you!”, “I think it'll be fine”.",
+  "objective_kk": "You will learn when to use “will” and “going to”: a plan, a decision or offer made right now, an opinion about the future: “I'm going to move next month”, “I'll help you!”, “I think it'll be fine”.",
   "checklist": [
     {
       "chunk_en": "I'm going to [move] [next month]",
@@ -169,17 +169,17 @@
     "relevance_rule": "Use weak areas about future forms.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Последний урок блока — «My Year Ahead»: рассказать о себе и своих планах на год.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “My Year Ahead”.",
+  "preview_next_kk": "Next time: “My Year Ahead”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Both forms are often possible; correct only when the meaning is clearly wrong (a decided plan with will, an instant offer with going to). Repairs: 'I will move' as a plan, 'I'm going to help!' as an offer, 'will to be'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Both forms are often possible; correct only when the meaning is clearly wrong (a decided plan with will, an instant offer with going to). Repairs: 'I will move' as a plan, 'I'm going to help!' as an offer, 'will to be'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Новая глава",
-    "kk": "Жаңа тарау"
+    "ru": "A New Chapter",
+    "kk": "A New Chapter"
   }
 }

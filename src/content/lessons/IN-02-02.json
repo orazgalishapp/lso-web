@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 145,
   "title_en": "Have You Ever Tried It?",
-  "objective_ru": "Вы научитесь рассказывать об опыте и тут же добавлять подробности: «Have you ever been skiing?» — «Yes, I've been twice. I went last winter», «I've done three marathons — the last one was in May».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about your experience and add details straight away: “Have you ever been skiing?”, “Yes, I've been twice. I went last winter”, “I've done three marathons — the last one was in May”.",
+  "objective_kk": "You will learn to talk about your experience and add details straight away: “Have you ever been skiing?”, “Yes, I've been twice. I went last winter”, “I've done three marathons — the last one was in May”.",
   "checklist": [
     {
       "chunk_en": "Have you ever been [skiing]?",
@@ -156,17 +156,17 @@
     "relevance_rule": "Use weak areas about present perfect vs past simple.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — в кафе: заказать, спросить совет и описать вкус.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “What Would You Recommend?”",
+  "preview_next_kk": "Next time: “What Would You Recommend?”",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Pre-Intermediate already contrasted the two tenses; here push for the natural pattern: experience question -> short answer -> past-simple details -> follow-up. Repairs: 'I've been last winter', 'When have you…?', 'How did you find it?' misunderstood as 'look for' (explain once)."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Pre-Intermediate already contrasted the two tenses; here push for the natural pattern: experience question -> short answer -> past-simple details -> follow-up. Repairs: 'I've been last winter', 'When have you…?', 'How did you find it?' misunderstood as 'look for' (explain once)."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Свободное время",
-    "kk": "Бос уақыт"
+    "ru": "Free Time",
+    "kk": "Free Time"
   }
 }

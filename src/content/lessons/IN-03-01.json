@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 151,
   "title_en": "I Think I've Sprained It",
-  "objective_ru": "Вы научитесь описывать травмы и боль: «I've sprained my ankle», «I cut my finger», «My back is killing me», «I've got a pain in my shoulder», «It hurts when I walk».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe injuries and pain: “I've sprained my ankle”, “I cut my finger”, “My back is killing me”, “I've got a pain in my shoulder”, “It hurts when I walk”.",
+  "objective_kk": "You will learn to describe injuries and pain: “I've sprained my ankle”, “I cut my finger”, “My back is killing me”, “I've got a pain in my shoulder”, “It hurts when I walk”.",
   "checklist": [
     {
       "chunk_en": "I think I've [sprained my ankle]",
@@ -171,17 +171,17 @@
     "relevance_rule": "Use weak areas about past tenses and body words.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «It might be a sprain»: насколько вы уверены в прогнозе.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “It Might Be a Sprain”.",
+  "preview_next_kk": "Next time: “It Might Be a Sprain”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Repairs: 'my shoulder is ill', 'I have broken leg', 'I cut me', 'it pains'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Repairs: 'my shoulder is ill', 'I have broken leg', 'I cut me', 'it pains'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Тело и здоровье",
-    "kk": "Дене және денсаулық"
+    "ru": "Body and Health",
+    "kk": "Body and Health"
   }
 }

@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 320,
   "title_en": "A Breakthrough",
-  "objective_ru": "Вы научитесь говорить о науке и открытиях: «Scientists have made a breakthrough in…», «The findings suggest that…», «The research is still in its infancy», «It raises ethical questions», «It's a double-edged sword», «There's a long way to go before…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about science and discoveries: “Scientists have made a breakthrough in…”, “The findings suggest that…”, “The research is still in its infancy”, “It raises ethical questions”, “It's a double-edged sword”, “There's a long way to go before…”.",
+  "objective_kk": "You will learn to talk about science and discoveries: “Scientists have made a breakthrough in…”, “The findings suggest that…”, “The research is still in its infancy”, “It raises ethical questions”, “It's a double-edged sword”, “There's a long way to go before…”.",
   "checklist": [
     {
       "chunk_en": "Scientists have made a breakthrough in [understanding sleep]",
@@ -151,8 +151,8 @@
     "relevance_rule": "Use weak areas about science vocabulary.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — предлоги в придаточных: «the professor with whom…», «by which time…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “The Professor With Whom She Works”.",
+  "preview_next_kk": "Next time: “The Professor With Whom She Works”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -161,7 +161,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Наука и вечные вопросы",
-    "kk": "Ғылым және мәңгілік сұрақтар"
+    "ru": "Science and Eternal Questions",
+    "kk": "Science and Eternal Questions"
   }
 }

@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 255,
   "title_en": "It Was Erik Who Found It",
-  "objective_ru": "Вы научитесь выделять главное: «It was Erik who found the flights», «It's the quality that matters, not the price», «What I really like is…», «What annoys me is…», «All I want is…», «One thing I really can't stand is…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to emphasise what matters most: “It was Erik who found the flights”, “It's the quality that matters, not the price”, “What I really like is…”, “What annoys me is…”, “All I want is…”, “One thing I really can't stand is…”.",
+  "objective_kk": "You will learn to emphasise what matters most: “It was Erik who found the flights”, “It's the quality that matters, not the price”, “What I really like is…”, “What annoys me is…”, “All I want is…”, “One thing I really can't stand is…”.",
   "checklist": [
     {
       "chunk_en": "It was [Erik] who [found the cheap flights]",
@@ -163,8 +163,8 @@
     "relevance_rule": "Use weak areas about word order and relative clauses.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — месяц без покупок: факты и мнения.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Buy Nothing Month”.",
+  "preview_next_kk": "Next time: “Buy Nothing Month”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -173,7 +173,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Деньги и реклама",
-    "kk": "Ақша және жарнама"
+    "ru": "Money and Advertising",
+    "kk": "Money and Advertising"
   }
 }

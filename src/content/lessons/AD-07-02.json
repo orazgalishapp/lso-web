@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 302,
   "title_en": "They Came to See Me Off",
-  "objective_ru": "Вы научитесь фразовым глаголам о поездках: «Could you drop me off at…?», «The whole family came to see me off», «I'll stop by…», «We ran out of…», «We ran into…», «He walked out on…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn phrasal verbs about travel: “Could you drop me off at…?”, “The whole family came to see me off”, “I'll stop by…”, “We ran out of…”, “We ran into…”, “He walked out on…”.",
+  "objective_kk": "You will learn phrasal verbs about travel: “Could you drop me off at…?”, “The whole family came to see me off”, “I'll stop by…”, “We ran out of…”, “We ran into…”, “He walked out on…”.",
   "checklist": [
     {
       "chunk_en": "Could you drop me off at [the station]?",
@@ -173,8 +173,8 @@
     "relevance_rule": "Use weak areas about phrasal verbs.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «It's no use…», «It's well worth…», «It was a nightmare finding…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “It's Well Worth Getting Up For”.",
+  "preview_next_kk": "Next time: “It's Well Worth Getting Up For”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -183,7 +183,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Путешествия с умом",
-    "kk": "Ақылмен саяхат"
+    "ru": "Smart Travel",
+    "kk": "Smart Travel"
   }
 }

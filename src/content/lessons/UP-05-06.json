@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 234,
   "title_en": "An Opinion Essay",
-  "objective_ru": "Вы напишете эссе-мнение (12–16 предложений) «Можно ли дружить по-настоящему онлайн?»: «I do believe that…», «There is no doubt that…», «Admittedly,…», «Nevertheless,…», «Never before have…», «For these reasons,…».",
-  "objective_kk": null,
+  "objective_ru": "You will write an opinion essay (12–16 sentences), “Can real friendship exist online?”: “I do believe that…”, “There is no doubt that…”, “Admittedly,…”, “Nevertheless,…”, “Never before have…”, “For these reasons,…”.",
+  "objective_kk": "You will write an opinion essay (12–16 sentences), “Can real friendship exist online?”: “I do believe that…”, “There is no doubt that…”, “Admittedly,…”, “Nevertheless,…”, “Never before have…”, “For these reasons,…”.",
   "checklist": [
     {
       "chunk_en": "I do believe that [online friendships can be real]",
@@ -156,8 +156,8 @@
     "relevance_rule": "Use weak areas from this block: inversion, articles, linkers.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Здоровье и спорт»: «He is believed to be the best coach in the city».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Health and Sport”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Health and Sport”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -166,7 +166,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Отношения",
-    "kk": "Қарым-қатынас"
+    "ru": "Relationships",
+    "kk": "Relationships"
   }
 }

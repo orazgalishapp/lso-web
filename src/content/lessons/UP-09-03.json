@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 256,
   "title_en": "Buy Nothing Month",
-  "objective_ru": "Вы научитесь отделять факты от мнений: «The fact is that…», «According to…», «As far as I'm concerned,…», «It seems to me that…», «There's no denying that…», «That's a matter of opinion».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to separate facts from opinions: “The fact is that…”, “According to…”, “As far as I'm concerned,…”, “It seems to me that…”, “There's no denying that…”, “That's a matter of opinion”.",
+  "objective_kk": "You will learn to separate facts from opinions: “The fact is that…”, “According to…”, “As far as I'm concerned,…”, “It seems to me that…”, “There's no denying that…”, “That's a matter of opinion”.",
   "checklist": [
     {
       "chunk_en": "The fact is that [we buy more than we need]",
@@ -155,8 +155,8 @@
     "relevance_rule": "Use weak areas about giving opinions.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Having saved for months, she finally bought it»: причастные обороты и союзы.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Having Saved for Months”.",
+  "preview_next_kk": "Next time: “Having Saved for Months”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -165,7 +165,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Деньги и реклама",
-    "kk": "Ақша және жарнама"
+    "ru": "Money and Advertising",
+    "kk": "Money and Advertising"
   }
 }

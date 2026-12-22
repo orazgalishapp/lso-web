@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 247,
   "title_en": "What I Didn't Know",
-  "objective_ru": "Вы напишете рассказ (12–16 предложений) о том, как вас (или героя) обманули или разыграли: «It all began on…», «What I didn't know was that…», «Suddenly,…», «What happened next surprised everyone», «Only later did I find out…», «Looking back, I can't believe I fell for it».",
-  "objective_kk": null,
+  "objective_ru": "You will write a story (12–16 sentences) about how you (or your character) were tricked or pranked: “It all began on…”, “What I didn't know was that…”, “Suddenly,…”, “What happened next surprised everyone”, “Only later did I find out…”, “Looking back, I can't believe I fell for it”.",
+  "objective_kk": "You will write a story (12–16 sentences) about how you (or your character) were tricked or pranked: “It all began on…”, “What I didn't know was that…”, “Suddenly,…”, “What happened next surprised everyone”, “Only later did I find out…”, “Looking back, I can't believe I fell for it”.",
   "checklist": [
     {
       "chunk_en": "It all began on [a cold evening in January]",
@@ -153,8 +153,8 @@
     "relevance_rule": "Use weak areas from this block: reported speech, reporting verbs, narrative tenses.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Изменить мир — рядом с домом»: «If I hadn't volunteered, I wouldn't be a doctor now».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Changing the World Close to Home”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Changing the World Close to Home”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -163,7 +163,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Правда и выдумки",
-    "kk": "Шындық пен өтірік"
+    "ru": "Truth and Fiction",
+    "kk": "Truth and Fiction"
   }
 }

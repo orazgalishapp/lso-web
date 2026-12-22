@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 201,
   "title_en": "A Lovely Old Wooden House",
-  "objective_ru": "Вы научитесь описывать вещи и места точно и естественно: «a lovely old wooden house», «a beautiful little blue Kazakh bowl», «something unusual», «a ten-minute walk», «the best option available».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe things and places precisely and naturally: “a lovely old wooden house”, “a beautiful little blue Kazakh bowl”, “something unusual”, “a ten-minute walk”, “the best option available”.",
+  "objective_kk": "You will learn to describe things and places precisely and naturally: “a lovely old wooden house”, “a beautiful little blue Kazakh bowl”, “something unusual”, “a ten-minute walk”, “the best option available”.",
   "checklist": [
     {
       "chunk_en": "It's a [lovely] [old] [wooden] [house]",
@@ -190,8 +190,8 @@
     "relevance_rule": "Use weak areas about adjectives and describing places.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — письмо старому другу: «It's been ages since we last spoke!»",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “It's Been Ages!”",
+  "preview_next_kk": "Next time: “It's Been Ages!”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -200,7 +200,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Снова вместе",
-    "kk": "Қайта бірге"
+    "ru": "Together Again",
+    "kk": "Together Again"
   }
 }

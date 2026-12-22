@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 204,
   "title_en": "Before It Went Viral",
-  "objective_ru": "Вы научитесь рассказывать, что происходило до какого-то момента в прошлом: «Sam had been writing the blog for three years before it went viral», «I'd been waiting for an hour when…», «By then, the video had got a million views».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to say what had been going on before a certain moment in the past: “Sam had been writing the blog for three years before it went viral”, “I'd been waiting for an hour when…”, “By then, the video had got a million views”.",
+  "objective_kk": "You will learn to say what had been going on before a certain moment in the past: “Sam had been writing the blog for three years before it went viral”, “I'd been waiting for an hour when…”, “By then, the video had got a million views”.",
   "checklist": [
     {
       "chunk_en": "[Sam] had been [writing the blog] for [three years] before [it went viral]",
@@ -185,8 +185,8 @@
     "relevance_rule": "Use weak areas about past perfect and past continuous.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — журналисты у дверей бабушки: «The story was blown out of proportion».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Blown Out of Proportion”.",
+  "preview_next_kk": "Next time: “Blown Out of Proportion”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -195,7 +195,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Слава и блоги",
-    "kk": "Атақ және блогтар"
+    "ru": "Fame and Blogs",
+    "kk": "Fame and Blogs"
   }
 }

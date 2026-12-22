@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 268,
   "title_en": "A Real Page-Turner",
-  "objective_ru": "Вы научитесь говорить о книгах и фильмах точными составными прилагательными: «It's a real page-turner», «It's thought-provoking», «The plot is a bit far-fetched», «a heart-warming ending», «The acting was over-the-top», «It's a must-see».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about books and films with precise compound adjectives: “It's a real page-turner”, “It's thought-provoking”, “The plot is a bit far-fetched”, “a heart-warming ending”, “The acting was over-the-top”, “It's a must-see”.",
+  "objective_kk": "You will learn to talk about books and films with precise compound adjectives: “It's a real page-turner”, “It's thought-provoking”, “The plot is a bit far-fetched”, “a heart-warming ending”, “The acting was over-the-top”, “It's a must-see”.",
   "checklist": [
     {
       "chunk_en": "It's a real page-turner — I [read it in two days]",
@@ -146,8 +146,8 @@
     "relevance_rule": "Use weak areas about adjectives and opinions.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «I was going to…», «I was about to…»: будущее в прошлом.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I Was Going to Call You”.",
+  "preview_next_kk": "Next time: “I Was Going to Call You”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -156,7 +156,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Истории на экране и в книгах",
-    "kk": "Экран мен кітаптағы әңгімелер"
+    "ru": "Stories on Screen and in Books",
+    "kk": "Stories on Screen and in Books"
   }
 }

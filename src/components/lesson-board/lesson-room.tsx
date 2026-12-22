@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeftIcon, Loader2Icon, PresentationIcon, SendIcon, SparklesIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Lesson } from "@/lib/lessons";
+import { lessonLang } from "@/lib/lesson-lang";
 import { api } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { useAiConsent } from "@/components/app/ai-consent";
@@ -66,6 +67,31 @@ const T = {
     remaining: "Бүгін ЖИ сабақтары қалды: {n}",
     legal: "{name} — ЖИ, адам емес. Сабақ мәтіні серверде сақталмайды.",
   },
+  en: {
+    choose: "How would you like to do the lesson?",
+    video: "First watch a short video for this lesson",
+    start: "Start the lesson",
+    withAi: "Lesson with {name}",
+    withAiHint: "The AI teacher runs the lesson in a chat: she explains, asks you to say the phrases and corrects mistakes.",
+    board: "Lesson board",
+    boardHint: "A step-by-step lesson without AI: phrases, examples and answer checks.",
+    steps: "Step-by-step lesson",
+    stepsHint: "Without AI: a story, choosing by meaning, building sentences, fixing mistakes and talking about yourself.",
+    ai: "AI",
+    placeholder: "Write your answer…",
+    send: "Send",
+    toBoard: "Open the board",
+    back: "Back to the course",
+    topic: "Topic from your teacher: {t}",
+    done: "Lesson complete — it is marked in your course.",
+    stopped: "The lesson has stopped. You can come back to it later.",
+    declined: "Without consent to AI, the lesson takes place on the board.",
+    limit: "You have used all your AI lessons for today, so let's continue on the board.",
+    failed: "The AI didn't answer. Try again or open the board.",
+    retry: "Try again",
+    remaining: "AI lessons left today: {n}",
+    legal: "{name} is an AI, not a human. The lesson text is not saved on the server.",
+  },
 };
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
@@ -83,8 +109,11 @@ type BoardProps = React.ComponentProps<typeof LessonBoard> & { video?: LessonVid
  * otherwise straight to the board, as before. The chat transcript lives only in this page.
  */
 export function LessonRoom({ video = null, practice = null, ...props }: BoardProps) {
-  const { lang, lesson, teacher, courseHref } = props;
-  const t = T[lang];
+  const { lang, lesson, courseHref } = props;
+  // Intermediate and higher: the whole lesson is in English, whatever language the site is in.
+  const ui = lessonLang(lesson.lso_course, lang);
+  const t = T[ui];
+  const teacher = ui === "en" ? { ...props.teacher, name: "Assel" } : props.teacher;
   const [status, setStatus] = useState<Status | null>(null);
   const [mode, setMode] = useState<"choose" | "chat" | "board">("choose");
   const [note, setNote] = useState<string | null>(null);
@@ -97,13 +126,13 @@ export function LessonRoom({ video = null, practice = null, ...props }: BoardPro
 
   const ai = status !== null && status.ai !== "fake";
   if (mode === "board" || (status?.ai === "fake" && !video))
-    return practice ? <LessonSteps practice={practice} lesson={lesson} lang={lang} teacher={teacher} courseHref={courseHref} /> : <LessonBoard {...props} />;
+    return practice ? <LessonSteps practice={practice} lesson={lesson} lang={ui} teacher={teacher} courseHref={courseHref} /> : <LessonBoard {...props} teacher={teacher} />;
   if (!status) return <div className="fixed inset-0 grid place-items-center bg-[#F5F5F5]"><Loader2Icon className="size-6 animate-spin text-muted-foreground" /></div>;
   if (mode === "chat") return <LessonChat lang={lang} lesson={lesson} teacher={teacher} courseHref={courseHref} onBoard={(n) => (setNote(n), setMode("board"))} />;
 
   const left = status.remaining.max === null ? null : Math.max(0, status.remaining.max - status.remaining.used);
   return (
-    <div className="fixed inset-0 overflow-auto bg-[#F5F5F5] p-4">
+    <div className="fixed inset-0 overflow-auto bg-[#F5F5F5] p-4" lang={ui}>
       <div className="mx-auto grid max-w-xl gap-4 py-10">
         <Link href={courseHref} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline">
           <ArrowLeftIcon className="size-4" /> {t.back}
@@ -141,7 +170,8 @@ export function LessonRoom({ video = null, practice = null, ...props }: BoardPro
 }
 
 function LessonChat({ lang, lesson, teacher, courseHref, onBoard }: { lang: Locale; lesson: Lesson; teacher: Teacher; courseHref: string; onBoard: (note: string | null) => void }) {
-  const t = T[lang];
+  const ui = lessonLang(lesson.lso_course, lang);
+  const t = T[ui];
   const { ask } = useAiConsent();
   const [lines, setLines] = useState<Line[]>([]);
   const [text, setText] = useState("");
@@ -174,7 +204,7 @@ function LessonChat({ lang, lesson, teacher, courseHref, onBoard }: { lang: Loca
       if (message) setText("");
       if (r.done) setEnd(r.endReason === "completed" ? "completed" : "user_requested");
     } catch (err) {
-      setError(errorText(err, lang));
+      setError(ui === "en" ? t.failed : errorText(err, lang));
     } finally {
       setBusy(false);
     }
@@ -196,7 +226,7 @@ function LessonChat({ lang, lesson, teacher, courseHref, onBoard }: { lang: Loca
   };
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-[#F5F5F5]">
+    <div className="fixed inset-0 flex flex-col bg-[#F5F5F5]" lang={ui}>
       <header className="flex items-center gap-3 border-b bg-background px-4 py-3">
         <Link href={courseHref} aria-label={t.back} className="rounded-full p-1 hover:bg-muted">
           <ArrowLeftIcon className="size-5" />

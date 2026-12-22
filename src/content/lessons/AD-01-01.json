@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 262,
   "title_en": "It Brings Back Memories",
-  "objective_ru": "Вы научитесь говорить о воспоминаниях точными словами о чувствах: «I vividly remember…», «It brings back memories of…», «I was completely bewildered», «I felt overawed by…», «It seemed like a never-ending summer», «I feel nostalgic for…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about memories with precise words for feelings: “I vividly remember…”, “It brings back memories of…”, “I was completely bewildered”, “I felt overawed by…”, “It seemed like a never-ending summer”, “I feel nostalgic for…”.",
+  "objective_kk": "You will learn to talk about memories with precise words for feelings: “I vividly remember…”, “It brings back memories of…”, “I was completely bewildered”, “I felt overawed by…”, “It seemed like a never-ending summer”, “I feel nostalgic for…”.",
   "checklist": [
     {
       "chunk_en": "I vividly remember [the smell of Grandma's kitchen]",
@@ -162,8 +162,8 @@
     "relevance_rule": "Use weak areas from Upper-Intermediate: past habits, feelings words.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — привычки милые и раздражающие: «He'll sit there for hours», «She's forever losing her keys».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “He'll Sit There for Hours”.",
+  "preview_next_kk": "Next time: “He'll Sit There for Hours”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -172,7 +172,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Память и истоки",
-    "kk": "Жад және тамырлар"
+    "ru": "Memory and Roots",
+    "kk": "Memory and Roots"
   }
 }

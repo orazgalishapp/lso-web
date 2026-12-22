@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 298,
   "title_en": "Over the Moon",
-  "objective_ru": "Вы научитесь сравнивать фото с яркими выражениями радости и уступки: «She looks over the moon», «They must be thrilled to bits», «Granted,…, but…», «All the same,…», «Mind you,…», «Both photos capture…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to compare photos with vivid expressions of joy and concession: “She looks over the moon”, “They must be thrilled to bits”, “Granted,…, but…”, “All the same,…”, “Mind you,…”, “Both photos capture…”.",
+  "objective_kk": "You will learn to compare photos with vivid expressions of joy and concession: “She looks over the moon”, “They must be thrilled to bits”, “Granted,…, but…”, “All the same,…”, “Mind you,…”, “Both photos capture…”.",
   "checklist": [
     {
       "chunk_en": "[She] looks over the moon",
@@ -160,8 +160,8 @@
     "relevance_rule": "Use weak areas about comparing photos and idioms.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — вы напишете статью «Мой день в 2040 году» (16–20 предложений).",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Day in 2040”.",
+  "preview_next_kk": "Next time: “A Day in 2040”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -170,7 +170,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Будущее и мечты",
-    "kk": "Болашақ пен арман"
+    "ru": "The Future and Dreams",
+    "kk": "The Future and Dreams"
   }
 }

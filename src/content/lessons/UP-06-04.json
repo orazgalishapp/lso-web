@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 238,
   "title_en": "Keeping Fit",
-  "objective_ru": "Вы научитесь говорить о спорте и форме: «I work out three times a week», «I'm trying to build up my stamina», «She's in great shape», «Swimming is a great way to unwind», «I can't keep up with the others».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about sport and keeping fit: “I work out three times a week”, “I'm trying to build up my stamina”, “She's in great shape”, “Swimming is a great way to unwind”, “I can't keep up with the others”.",
+  "objective_kk": "You will learn to talk about sport and keeping fit: “I work out three times a week”, “I'm trying to build up my stamina”, “She's in great shape”, “Swimming is a great way to unwind”, “I can't keep up with the others”.",
   "checklist": [
     {
       "chunk_en": "I work out [three times a week]",
@@ -167,8 +167,8 @@
     "relevance_rule": "Use weak areas about sport words and present continuous / perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — у врача: «Could you explain what that means in plain English?».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “In Plain English, Please”.",
+  "preview_next_kk": "Next time: “In Plain English, Please”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -177,7 +177,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Здоровье и спорт",
-    "kk": "Денсаулық және спорт"
+    "ru": "Health and Sport",
+    "kk": "Health and Sport"
   }
 }

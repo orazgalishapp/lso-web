@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 168,
   "title_en": "Could You Walk Me Through It?",
-  "objective_ru": "Вы научитесь звонить в техподдержку: объяснить проблему, сказать, что уже пробовали, и попросить помощи: «I'm having trouble with…», «It says…», «I've already tried…», «Could you walk me through it?».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to call technical support: explain the problem, say what you have already tried and ask for help: “I'm having trouble with…”, “It says…”, “I've already tried…”, “Could you walk me through it?”.",
+  "objective_kk": "You will learn to call technical support: explain the problem, say what you have already tried and ask for help: “I'm having trouble with…”, “It says…”, “I've already tried…”, “Could you walk me through it?”.",
   "checklist": [
     {
       "chunk_en": "I'm having trouble with [my internet]",
@@ -151,17 +151,17 @@
     "relevance_rule": "Use weak areas about polite questions and present perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Последний урок блока — пост на форуме: просим помощи с техникой.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Has Anyone Else Had This Problem?”",
+  "preview_next_kk": "Next time: “Has Anyone Else Had This Problem?”",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Role-play lesson: R10 during the call, then at most 4 errors. The 'SMS code' moment is part of the role-play to practise refusing; praise a clear refusal. Repairs: 'trouble in', 'I already tried', 'Can you explain me', 'repeat again'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Role-play lesson: R10 during the call, then at most 4 errors. The 'SMS code' moment is part of the role-play to practise refusing; praise a clear refusal. Repairs: 'trouble in', 'I already tried', 'Can you explain me', 'repeat again'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Технологии",
-    "kk": "Технологиялар"
+    "ru": "Technology",
+    "kk": "Technology"
   }
 }

@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 197,
   "title_en": "Long Time No See",
-  "objective_ru": "Вы научитесь говорить о друзьях и встречах после долгой разлуки: «We've kept in touch since university», «We've drifted apart», «I managed to…», «I can't help laughing», «She persuaded me to come».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about friends and about meeting again after a long time: “We've kept in touch since university”, “We've drifted apart”, “I managed to…”, “I can't help laughing”, “She persuaded me to come”.",
+  "objective_kk": "You will learn to talk about friends and about meeting again after a long time: “We've kept in touch since university”, “We've drifted apart”, “I managed to…”, “I can't help laughing”, “She persuaded me to come”.",
   "checklist": [
     {
       "chunk_en": "We've kept in touch since [university]",
@@ -172,8 +172,8 @@
     "relevance_rule": "Use weak areas about verb patterns (-ing / to) and present perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «I'm constantly checking my phone»: настоящие и будущие времена на новом уровне.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I'm Constantly Checking My Phone”.",
+  "preview_next_kk": "Next time: “I'm Constantly Checking My Phone”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -182,7 +182,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Снова вместе",
-    "kk": "Қайта бірге"
+    "ru": "Together Again",
+    "kk": "Together Again"
   }
 }

@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 139,
   "title_en": "When We Arrived, Everyone Was Dancing",
-  "objective_ru": "Вы научитесь точно передавать порядок событий в прошлом: «When we arrived, they were dancing / they started dancing / they had already eaten», «I'd never seen her so happy».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to show clearly what happened first and what happened next in the past: “When we arrived, they were dancing / they started dancing / they had already eaten”, “I'd never seen her so happy”.",
+  "objective_kk": "You will learn to show clearly what happened first and what happened next in the past: “When we arrived, they were dancing / they started dancing / they had already eaten”, “I'd never seen her so happy”.",
   "checklist": [
     {
       "chunk_en": "When we arrived, everyone was [dancing]",
@@ -159,17 +159,17 @@
     "relevance_rule": "Use weak areas about past tenses.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «My grandma used to…»: как жили раньше.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “She Used to Walk to School”.",
+  "preview_next_kk": "Next time: “She Used to Walk to School”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Main point: the three past forms change the meaning (was dancing / danced / had danced). Check the meaning before correcting (R3a): 'Were they already dancing, or did they start when you came?'. Repairs: 'we already ate' (earlier), 'everyone danced' (in progress), 'I never saw her so happy'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Main point: the three past forms change the meaning (was dancing / danced / had danced). Check the meaning before correcting (R3a): 'Were they already dancing, or did they start when you came?'. Repairs: 'we already ate' (earlier), 'everyone danced' (in progress), 'I never saw her so happy'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Три поколения",
-    "kk": "Үш буын"
+    "ru": "Three Generations",
+    "kk": "Three Generations"
   }
 }
