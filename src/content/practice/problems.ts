@@ -18,12 +18,13 @@ export function problems(p: LessonPracticeContent): string[] {
   }
   for (const t of choose) if (t.gap?.split("___").length !== 2) bad("needs one ___", String(t.ask));
   for (const t of build) {
-    const left = [...t.tiles.map(norm)];
+    const raw = (s: string) => s.toLowerCase().replace(/[.,!?;:]/g, "").split(/\s+/);
+    const have = t.tiles.flatMap(raw);
     for (const a of [t.answer, ...(t.also ?? [])]) {
       if (checkBuild(t, a).kind !== "ok") bad("answer not accepted", a);
       // Every other order must be possible with these tiles.
-      const have = left.join(" ").split(" ").sort().join(" ");
-      if (norm(a).split(" ").some((w) => !have.split(" ").includes(w))) bad("tiles can't make", a);
+      const left = [...have];
+      if (raw(a).some((w) => left.splice(left.indexOf(w), left.includes(w) ? 1 : 0).length === 0)) bad("tiles can't make", a);
     }
     if (t.tiles.length < 4) bad("too few tiles", t.answer);
     if (checkBuild(t, t.tiles.join(" ")).kind === "ok") bad("tiles are already in order", t.answer);

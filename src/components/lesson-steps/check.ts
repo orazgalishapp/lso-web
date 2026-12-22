@@ -78,11 +78,13 @@ type Found = { right: string; why: Msg; tag: string };
 const PARTICIPLE: Record<string, string> = {
   go: "gone", went: "gone", come: "come", came: "come", do: "done", did: "done", see: "seen", saw: "seen", take: "taken", took: "taken", write: "written", wrote: "written",
   eat: "eaten", ate: "eaten", cut: "cut", buy: "bought", tell: "told", meet: "met", learn: "learned", study: "studied", get: "got",
+  give: "given", gave: "given", make: "made", made: "made", show: "shown", know: "known", knew: "known", begin: "begun", began: "begun", choose: "chosen", chose: "chosen",
+  break: "broken", broke: "broken", lose: "lost", send: "sent", find: "found",
 };
 const FORMS: Record<string, (w: string) => string> = {
-  ing: (w) => (/^(get|swim|run|sit|stop|cut|put|plan|shop)$/.test(w) ? w + w.at(-1) : /ie$/.test(w) ? w.slice(0, -2) + "y" : /[^e]e$/.test(w) && w !== "be" ? w.slice(0, -1) : w) + "ing",
+  ing: (w) => (/^(get|swim|run|sit|stop|cut|put|plan|shop|win|hit|let|quit|drop|chat|forget|begin|admit|travel)$/.test(w) ? w + w.at(-1) : /ie$/.test(w) ? w.slice(0, -2) + "y" : /[^e]e$/.test(w) && w !== "be" ? w.slice(0, -1) : w) + "ing",
   pp: (w) => PARTICIPLE[w] ?? (/(ed|ought|old|one)$/.test(w) ? w : /e$/.test(w) ? w + "d" : w + "ed"),
-  s: (w) => (w === "have" ? "has" : w + "s"),
+  s: (w) => (w === "have" ? "has" : /(s|sh|ch|x|o)$/.test(w) ? w + "es" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : w + "s"),
 };
 /** Applies a lesson's rule. «{$1:ing}» in `fix` makes a form of the word: ing, pp (gone, seen) or s. */
 export function applyRule(s: string, re: RegExp, fix: string) {
@@ -109,7 +111,7 @@ function commonMistake(s: string): Found | null {
   if (r && r !== s && !/\bhighlight[^.!?]*? (was|is) to /i.test(s)) return { right: r, tag: "verb_form", why: { ru: "После was нужна форма -ing.", kk: "was сөзінен кейін -ing формасы керек.", en: "After was, use the -ing form here." } };
   r = sub(s, /\b(we|they) was\b/i, (_, w) => `${w} were`);
   if (r) return { right: r, tag: "to_be", why: { ru: "С we и they — were, а не was.", kk: "we, they сөздерімен — was емес, were.", en: "Use were, not was, with we and they." } };
-  r = sub(s, /(?<!\b(?:and|if|wish) )\bi were\b/i, () => "I was");
+  r = sub(s, /(?<!\b(?:and|if|wish|supposing|though) )\bi were\b/i, () => "I was");
   if (r) return { right: r, tag: "to_be", why: { ru: "С I — was, а не were.", kk: "I сөзімен — were емес, was.", en: "Use was, not were, with I." } };
   r = sub(s, /\bmore (better|worse|hotter|cheaper|bigger|easier)\b/i, (_, w) => w);
   if (r) return { right: r, tag: "word_order", why: { ru: "Слово уже в сравнительной форме, more лишнее.", kk: "Сөз салыстырмалы түрде тұр, more артық.", en: "The word is already comparative, so you don't need more." } };

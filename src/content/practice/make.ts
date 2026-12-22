@@ -73,3 +73,13 @@ export const lesson = (lessonId: string, goal: string, phrases: string[], steps:
   phrases: phrases.map((p) => ({ en: split(p)[0], l1: split(p)[1] })),
   steps,
 });
+
+/** «as soon as he will come» → «as soon as he comes». `after` = the words that take the present, e.g. "when|until". */
+export const noWill = (after: string, why: string) => {
+  const will = "(?: will|'ll)";
+  return [
+    rule(new RegExp(`\\b(?:${after}) (?:I|we|you|they|he|she|it|everyone)${will} be\\b`, "i"), "…", why, "tenses"),
+    rule(new RegExp(`\\b(${after}) (he|she|it|everyone)${will} (?!not\\b)(\\w+)`, "i"), "$1 $2 {$3:s}", why, "tenses"),
+    rule(new RegExp(`\\b(${after}) (I|we|you|they)${will} (?!not\\b)(\\w+)`, "i"), "$1 $2 $3", why, "tenses"),
+  ];
+};

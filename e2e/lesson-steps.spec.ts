@@ -124,8 +124,8 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
 
 /** Lessons without written practice still open the older board: English from Intermediate up, the site's language below. */
 for (const [lang, id, start, english] of [
-  ["ru", "UP-01-01", "Start the lesson", true],
-  ["kk", "UP-05-02", "Start the lesson", true],
+  ["ru", "AD-01-01", "Start the lesson", true],
+  ["kk", "AD-05-02", "Start the lesson", true],
   ["ru", "AD-04-02", "Start the lesson", true],
   ["ru", "PI-01-01", "Начать урок", false],
   ["kk", "EL-02-01", "Сабақты бастау", false],
@@ -155,6 +155,9 @@ for (const [lang, id, line] of [
   ["kk", "IN-09-06", "Dear Sir or Madam"],
   ["ru", "IN-04-06", "Guess what"],
   ["ru", "IN-R4-01", "Dana"],
+  ["ru", "UP-00-01", "Ellie"],
+  ["kk", "UP-04-06", "I am writing to complain"],
+  ["ru", "UP-07-06", "Sam"],
 ] as const)
   test(`practice of ${id} opens on the ${lang} site in English`, async ({ page }, info) => {
     const now = page.locator(".lw.now");
@@ -169,7 +172,7 @@ for (const [lang, id, line] of [
   });
 
 /** Whole lessons, answered from their own content: every right answer must be accepted on the screen. */
-for (const id of ["IN-05-03", "IN-09-04", "IN-R5-01"])
+for (const id of ["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "UP-09-04", "UP-R5-01"])
   test(`the whole of ${id} can be done`, async ({ page }, info) => {
     const { steps } = LESSON_PRACTICE[id]!;
     const now = page.locator(".lw.now");
