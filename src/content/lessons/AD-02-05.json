@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 272,
   "title_en": "Judging by Their Faces",
-  "objective_ru": "Вы научитесь сравнивать два фото и строить догадки: «It looks as if…», «They could well be…», «I'd imagine…», «Judging by…», «It's hard to tell, but…», «The first photo conveys…, while the second…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to compare two photos and speculate about them: “It looks as if…”, “They could well be…”, “I'd imagine…”, “Judging by…”, “It's hard to tell, but…”, “The first photo conveys…, while the second…”.",
+  "objective_kk": "You will learn to compare two photos and speculate about them: “It looks as if…”, “They could well be…”, “I'd imagine…”, “Judging by…”, “It's hard to tell, but…”, “The first photo conveys…, while the second…”.",
   "checklist": [
     {
       "chunk_en": "It looks as if [they're filming a scene]",
@@ -157,8 +157,8 @@
     "relevance_rule": "Use weak areas about speculating and comparing.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — вы напишете рецензию на фильм или книгу (16–20 предложений).",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Well Worth Watching”.",
+  "preview_next_kk": "Next time: “Well Worth Watching”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -167,7 +167,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Истории на экране и в книгах",
-    "kk": "Экран мен кітаптағы әңгімелер"
+    "ru": "Stories on Screen and in Books",
+    "kk": "Stories on Screen and in Books"
   }
 }

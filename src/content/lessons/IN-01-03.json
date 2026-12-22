@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 140,
   "title_en": "She Used to Walk to School",
-  "objective_ru": "Вы научитесь рассказывать, как было раньше: «My grandma used to walk to school», «We didn't use to have a TV», «There used to be a cinema here», «Did you use to…?».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about how things used to be: “My grandma used to walk to school”, “We didn't use to have a TV”, “There used to be a cinema here”, “Did you use to…?”.",
+  "objective_kk": "You will learn to talk about how things used to be: “My grandma used to walk to school”, “We didn't use to have a TV”, “There used to be a cinema here”, “Did you use to…?”.",
   "checklist": [
     {
       "chunk_en": "My grandma used to [walk five kilometres to school]",
@@ -158,17 +158,17 @@
     "relevance_rule": "Use weak areas about used to and present habits.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «I'm used to…» и «I'm getting used to…»: привыкнуть к новому.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I'm Getting Used to It”.",
+  "preview_next_kk": "Next time: “I'm Getting Used to It”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Talk about the past only as everyday life (school, home, food, technology) — no political judgements about historical periods (rule 3); if the student brings them up, one polite sentence and back to everyday life. Repairs: 'was used to walk', 'didn't used to', 'I use to' for the present."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Talk about the past only as everyday life (school, home, food, technology) — no political judgements about historical periods (rule 3); if the student brings them up, one polite sentence and back to everyday life. Repairs: 'was used to walk', 'didn't used to', 'I use to' for the present."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Три поколения",
-    "kk": "Үш буын"
+    "ru": "Three Generations",
+    "kk": "Three Generations"
   }
 }

@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 259,
   "title_en": "A Letter to a Newspaper",
-  "objective_ru": "Вы напишете письмо в газету (12–16 предложений) о рекламе для детей: «I am writing in response to…», «I strongly agree with the view that…», «To put it another way,…», «Many parents feel that…», «This is not to say that…», «I would urge readers to…».",
-  "objective_kk": null,
+  "objective_ru": "You will write a letter to a newspaper (12–16 sentences) about advertising aimed at children: “I am writing in response to…”, “I strongly agree with the view that…”, “To put it another way,…”, “Many parents feel that…”, “This is not to say that…”, “I would urge readers to…”.",
+  "objective_kk": "You will write a letter to a newspaper (12–16 sentences) about advertising aimed at children: “I am writing in response to…”, “I strongly agree with the view that…”, “To put it another way,…”, “Many parents feel that…”, “This is not to say that…”, “I would urge readers to…”.",
   "checklist": [
     {
       "chunk_en": "I am writing in response to [your article about advertising]",
@@ -155,8 +155,8 @@
     "relevance_rule": "Use weak areas from this block: emphasis, linkers, formal writing.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — повторение блоков 7–9: «Story Night» у Сэма.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 4: topics 7–9”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 4: topics 7–9”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -165,7 +165,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Деньги и реклама",
-    "kk": "Ақша және жарнама"
+    "ru": "Money and Advertising",
+    "kk": "Money and Advertising"
   }
 }

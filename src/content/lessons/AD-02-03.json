@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 270,
   "title_en": "We'd Been Walking for Hours",
-  "objective_ru": "Вы научитесь строить живой рассказ: длительные и простые времена, «We'd been walking for hours when…», «She was standing by the window, watching…» и разговорные сочетания: «hang out with», «skip school», «get kicked out of».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to build a lively story with continuous and simple tenses and informal collocations (hang out with, skip school, get kicked out of): “We'd been walking for hours when…”, “She was standing by the window, watching…”.",
+  "objective_kk": "You will learn to build a lively story with continuous and simple tenses and informal collocations (hang out with, skip school, get kicked out of): “We'd been walking for hours when…”, “She was standing by the window, watching…”.",
   "checklist": [
     {
       "chunk_en": "We'd been [walking] for [hours] when [we saw the lights]",
@@ -186,8 +186,8 @@
     "relevance_rule": "Use weak areas about narrative tenses and phrasal verbs.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сериалы и ТВ: «Unlike my parents, I…», «Like most people…», «binge-watch».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Unlike My Parents”.",
+  "preview_next_kk": "Next time: “Unlike My Parents”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -196,7 +196,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Истории на экране и в книгах",
-    "kk": "Экран мен кітаптағы әңгімелер"
+    "ru": "Stories on Screen and in Books",
+    "kk": "Stories on Screen and in Books"
   }
 }

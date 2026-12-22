@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 322,
   "title_en": "Which Explains Why…",
-  "objective_ru": "Вы научитесь сложным придаточным: «…, which explains why…» (о целом предложении), «a scientist whose work…», «a system whereby…», «the extent to which…», «Whoever invented this…», «Whatever happens,…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn complex relative clauses, including ones about a whole sentence: “…, which explains why…”, “a scientist whose work…”, “a system whereby…”, “the extent to which…”, “Whoever invented this…”, “Whatever happens,…”.",
+  "objective_kk": "You will learn complex relative clauses, including ones about a whole sentence: “…, which explains why…”, “a scientist whose work…”, “a system whereby…”, “the extent to which…”, “Whoever invented this…”, “Whatever happens,…”.",
   "checklist": [
     {
       "chunk_en": "[She stayed up all night], which explains why [she's so tired]",
@@ -156,8 +156,8 @@
     "relevance_rule": "Use weak areas about relative clauses and emphasis.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — дискуссия: «If people lived to 150…», «I'm in two minds about…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “If People Lived to 150”.",
+  "preview_next_kk": "Next time: “If People Lived to 150”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -166,7 +166,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Наука и вечные вопросы",
-    "kk": "Ғылым және мәңгілік сұрақтар"
+    "ru": "Science and Eternal Questions",
+    "kk": "Science and Eternal Questions"
   }
 }

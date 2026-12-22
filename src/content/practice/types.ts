@@ -1,12 +1,15 @@
 /**
  * Written practice for a course lesson (2026-12-21): five steps — understand the story, choose by meaning, build the
  * sentence, fix a typical mistake, talk about yourself. A lesson that has this file is taught with it instead of the
- * old «retype the phrase» board. Everything is plain data (no functions): the server page passes it to the browser.
+ * old «retype the phrase» board. Elementary and Pre-Intermediate: every text in ru and kk. Intermediate and higher:
+ * plain English strings, no Russian or Kazakh (see src/lib/lesson-lang.ts). Everything is plain data (no functions): the server page passes it to the browser.
  */
-export type L1 = { ru: string; kk: string };
+export type L1 = string | { ru: string; kk: string };
+/** A message shared by all levels (the answer checks): always in three languages. */
+export type Msg = { ru: string; kk: string; en: string };
 
 /** `wrong` options always explain what the student would really be saying. */
-export type Option = { text: string | L1; ok?: true; why: L1 };
+export type Option = { text: L1; ok?: true; why: L1 };
 
 export type ChoiceTask = {
   kind: "choice";
@@ -56,8 +59,9 @@ export type Task = ChoiceTask | BuildTask | FixTask | TalkTask;
 export type LessonPracticeContent = {
   lessonId: string;
   goal: L1;
-  /** One translation per line of the lesson's `lso_story.episode_en`. */
-  story: L1[];
+  /** One translation per line of the lesson's `lso_story.episode_en`; left out at the English-only levels. */
+  story?: L1[];
+  /** `l1`: the translation, or at the English-only levels the meaning in simple English. */
   phrases: { en: string; l1: L1 }[];
   /** Exactly five, in this order. */
   steps: { understand: ChoiceTask[]; choose: ChoiceTask[]; build: BuildTask[]; fix: FixTask[]; talk: TalkTask[] };

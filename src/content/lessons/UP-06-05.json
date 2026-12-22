@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 239,
   "title_en": "In Plain English, Please",
-  "objective_ru": "Вы научитесь переспрашивать и уточнять (у врача, в банке, в любом офисе): «Sorry, I didn't quite catch…», «Could you explain what that means in plain English?», «So, if I've understood correctly…», «What exactly do you mean by…?», «Could you write that down?».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to ask again and check that you have understood — at the doctor's, at the bank, in any office: “Sorry, I didn't quite catch…”, “Could you explain what that means in plain English?”, “So, if I've understood correctly…”, “What exactly do you mean by…?”, “Could you write that down?”.",
+  "objective_kk": "You will learn to ask again and check that you have understood — at the doctor's, at the bank, in any office: “Sorry, I didn't quite catch…”, “Could you explain what that means in plain English?”, “So, if I've understood correctly…”, “What exactly do you mean by…?”, “Could you write that down?”.",
   "checklist": [
     {
       "chunk_en": "Sorry, I didn't quite catch [the name of the test]",
@@ -152,8 +152,8 @@
     "relevance_rule": "Use weak areas about questions and polite requests.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — статья «Why the park is the new gym».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “An Article: The Park Is the New Gym”.",
+  "preview_next_kk": "Next time: “An Article: The Park Is the New Gym”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -162,7 +162,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Здоровье и спорт",
-    "kk": "Денсаулық және спорт"
+    "ru": "Health and Sport",
+    "kk": "Health and Sport"
   }
 }

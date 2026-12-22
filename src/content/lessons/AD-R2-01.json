@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 287,
   "title_en": "Review 2: Grandma's 75th",
-  "objective_ru": "Повторение блоков 3–4: юбилей бабушки Гульнар в Шымкенте. Расскажите, как вы познакомились с семьёй, что изменилось за годы, скажите тост и мягко договоритесь о планах.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 3–4: Grandma Gulnar's birthday party in Shymkent. Say how you met the family and what has changed over the years, make a toast and gently agree on plans.",
+  "objective_kk": "Review of topics 3–4: Grandma Gulnar's birthday party in Shymkent. Say how you met the family and what has changed over the years, make a toast and gently agree on plans.",
   "checklist": [
     {
       "chunk_en": "We hit it off straight away when [we met at Dana's graduation]",
@@ -190,8 +190,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (friendship collocations, present perfect simple vs continuous, verb patterns with a change of meaning, negotiating, set phrases like pitch black, words for change, conditionals with inversion, advanced comparatives, reduced relative clauses, giving opinions) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — новый блок: спор без ссоры — «I'd love to», «It's important for him to…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Disagreeing Without a Fight”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Disagreeing Without a Fight”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
@@ -200,7 +200,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Повторение 2: блоки 3–4",
-    "kk": "2-қайталау: 3–4 блоктар"
+    "ru": "Review 2: topics 3–4",
+    "kk": "Review 2: topics 3–4"
   }
 }

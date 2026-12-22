@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 225,
   "title_en": "As Soon As We Land",
-  "objective_ru": "Вы научитесь говорить о будущем с «когда», «как только», «к тому времени как»: «I'll call you as soon as we land», «By the time you get here, we'll have left», «If it rains, we'll visit the museum instead».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about the future with “when”, “as soon as” and “by the time”: “I'll call you as soon as we land”, “By the time you get here, we'll have left”, “If it rains, we'll visit the museum instead”.",
+  "objective_kk": "You will learn to talk about the future with “when”, “as soon as” and “by the time”: “I'll call you as soon as we land”, “By the time you get here, we'll have left”, “If it rains, we'll visit the museum instead”.",
   "checklist": [
     {
       "chunk_en": "I'll call you as soon as [we land]",
@@ -166,8 +166,8 @@
     "relevance_rule": "Use weak areas about future time clauses and first conditional.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — выбрать тур и объяснить почему: «What appeals to me most is…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Choosing a Tour”.",
+  "preview_next_kk": "Next time: “Choosing a Tour”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -176,7 +176,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Туризм Ерика",
-    "kk": "Еріктің туризмі"
+    "ru": "Erik's Tours",
+    "kk": "Erik's Tours"
   }
 }

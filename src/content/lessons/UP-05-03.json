@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 231,
   "title_en": "Don't You Think…?",
-  "objective_ru": "Вы научитесь мягко настаивать и выражать удивление: «Don't you think we should call her?», «Haven't you met…yet?», «Isn't it a bit early?», «I decided not to say anything», «I'm sorry for not replying sooner», «Why not ask her?».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to insist gently and to show surprise: “Don't you think we should call her?”, “Haven't you met…yet?”, “Isn't it a bit early?”, “I decided not to say anything”, “I'm sorry for not replying sooner”, “Why not ask her?”.",
+  "objective_kk": "You will learn to insist gently and to show surprise: “Don't you think we should call her?”, “Haven't you met…yet?”, “Isn't it a bit early?”, “I decided not to say anything”, “I'm sorry for not replying sooner”, “Why not ask her?”.",
   "checklist": [
     {
       "chunk_en": "Don't you think [we should call her]?",
@@ -160,8 +160,8 @@
     "relevance_rule": "Use weak areas about questions and negative forms.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Sibling rivalry»: Дана и Тимур в детстве.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Sibling Rivalry”.",
+  "preview_next_kk": "Next time: “Sibling Rivalry”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -170,7 +170,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Отношения",
-    "kk": "Қарым-қатынас"
+    "ru": "Relationships",
+    "kk": "Relationships"
   }
 }

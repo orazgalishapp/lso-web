@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 216,
   "title_en": "Body Language",
-  "objective_ru": "Вы научитесь говорить о жестах и звуках: «people shake hands when they meet», «He nodded», «She sighed», «Pointing at people is considered rude», «What does it mean when someone raises their eyebrows?».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about gestures and sounds: “people shake hands when they meet”, “He nodded”, “She sighed”, “Pointing at people is considered rude”, “What does it mean when someone raises their eyebrows?”.",
+  "objective_kk": "You will learn to talk about gestures and sounds: “people shake hands when they meet”, “He nodded”, “She sighed”, “Pointing at people is considered rude”, “What does it mean when someone raises their eyebrows?”.",
   "checklist": [
     {
       "chunk_en": "In [Kazakhstan], many people [shake hands] when [they meet]",
@@ -178,8 +178,8 @@
     "relevance_rule": "Use weak areas about present simple for customs and describing people.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «You mustn't wear shoes inside»: что нужно, нельзя и не обязательно делать в гостях.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “You Mustn't Wear Shoes Inside”.",
+  "preview_next_kk": "Next time: “You Mustn't Wear Shoes Inside”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -188,7 +188,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Обычаи и этикет",
-    "kk": "Салт-дәстүр және әдеп"
+    "ru": "Customs and Manners",
+    "kk": "Customs and Manners"
   }
 }

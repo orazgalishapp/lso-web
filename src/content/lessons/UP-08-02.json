@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 249,
   "title_en": "Unless We Sort It",
-  "objective_ru": "Вы научитесь говорить об условиях разными словами: «Unless we sort the rubbish…», «Provided that enough people come…», «As long as it doesn't rain…», «…, otherwise…», «Supposing nobody turns up…», «If we hadn't asked…, we wouldn't have…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about conditions in different ways: “Unless we sort the rubbish…”, “Provided that enough people come…”, “As long as it doesn't rain…”, “…, otherwise…”, “Supposing nobody turns up…”, “If we hadn't asked…, we wouldn't have…”.",
+  "objective_kk": "You will learn to talk about conditions in different ways: “Unless we sort the rubbish…”, “Provided that enough people come…”, “As long as it doesn't rain…”, “…, otherwise…”, “Supposing nobody turns up…”, “If we hadn't asked…, we wouldn't have…”.",
   "checklist": [
     {
       "chunk_en": "Unless [we sort the rubbish], [it all goes to landfill]",
@@ -169,8 +169,8 @@
     "relevance_rule": "Use weak areas about conditionals.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — онлайн-кампании и слова-связки: «Basically…», «Mind you…», «Having said that…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Hashtag Kindness”.",
+  "preview_next_kk": "Next time: “Hashtag Kindness”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -179,7 +179,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Изменить мир — рядом с домом",
-    "kk": "Әлемді өзгерту — үйдің жанында"
+    "ru": "Changing the World Close to Home",
+    "kk": "Changing the World Close to Home"
   }
 }

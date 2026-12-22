@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 171,
   "title_en": "The Teacher Who Changed My Life",
-  "objective_ru": "Вы научитесь уточнять, о ком или о чём речь: «She's the teacher who changed my life», «the school where my mum works», «a doctor whose patients love her», «the book (that) I read last year».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to make it clear who or what you are talking about: “She's the teacher who changed my life”, “the school where my mum works”, “a doctor whose patients love her”, “the book (that) I read last year”.",
+  "objective_kk": "You will learn to make it clear who or what you are talking about: “She's the teacher who changed my life”, “the school where my mum works”, “a doctor whose patients love her”, “the book (that) I read last year”.",
   "checklist": [
     {
       "chunk_en": "She's the [teacher] who [changed my life]",
@@ -176,17 +176,17 @@
     "relevance_rule": "Use weak areas about relative pronouns.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «My grandmother, who is 72, …»: дополнительная информация с запятыми.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “My Grandmother, Who Is 72, …”",
+  "preview_next_kk": "Next time: “My Grandmother, Who Is 72, …”",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: defining relative clauses. Repairs: 'the man which', 'who's' for whose, 'the book which I read it' (no extra pronoun), 'the place which I was born' (where)."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: defining relative clauses. Repairs: 'the man which', 'who's' for whose, 'the book which I read it' (no extra pronoun), 'the place which I was born' (where)."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Люди, которые вдохновляют",
-    "kk": "Шабыттандыратын адамдар"
+    "ru": "People Who Inspire Us",
+    "kk": "People Who Inspire Us"
   }
 }

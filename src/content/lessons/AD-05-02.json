@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 289,
   "title_en": "I'd Love To, But…",
-  "objective_ru": "Вы научитесь сокращать ответы как носители (эллипсис): «I'd love to, but…», «I didn't mean to», «You don't have to if you don't want to», «He said he would, but he didn't», «I hope not / I'm afraid so», «I'd rather not».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to shorten your answers the way native speakers do (ellipsis): “I'd love to, but…”, “I didn't mean to”, “You don't have to if you don't want to”, “He said he would, but he didn't”, “I hope not / I'm afraid so”, “I'd rather not”.",
+  "objective_kk": "You will learn to shorten your answers the way native speakers do (ellipsis): “I'd love to, but…”, “I didn't mean to”, “You don't have to if you don't want to”, “He said he would, but he didn't”, “I hope not / I'm afraid so”, “I'd rather not”.",
   "checklist": [
     {
       "chunk_en": "I'd love to, but [I'm working that day]",
@@ -148,8 +148,8 @@
     "relevance_rule": "Use weak areas about short answers.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «It's important for him to…», «There's no need for you to…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “There's No Need for You to Apologise”.",
+  "preview_next_kk": "Next time: “There's No Need for You to Apologise”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -158,7 +158,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Спор без ссоры",
-    "kk": "Ұрыссыз дау"
+    "ru": "Disagreeing Without a Fight",
+    "kk": "Disagreeing Without a Fight"
   }
 }

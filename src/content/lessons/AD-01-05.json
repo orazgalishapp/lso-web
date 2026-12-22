@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 266,
   "title_en": "That's a Fair Point",
-  "objective_ru": "Вы научитесь вежливо и твёрдо отвечать на противоположное мнение в споре: «That's a fair point, I suppose. But in my view…», «I see where you're coming from, but…», «I'm not sure I'd go along with that», «You've got a point there», «With respect,…», «Let's agree to disagree».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to respond politely but firmly to an opposing opinion: “That's a fair point, I suppose. But in my view…”, “I see where you're coming from, but…”, “I'm not sure I'd go along with that”, “You've got a point there”, “With respect,…”, “Let's agree to disagree”.",
+  "objective_kk": "You will learn to respond politely but firmly to an opposing opinion: “That's a fair point, I suppose. But in my view…”, “I see where you're coming from, but…”, “I'm not sure I'd go along with that”, “You've got a point there”, “With respect,…”, “Let's agree to disagree”.",
   "checklist": [
     {
       "chunk_en": "That's a fair point, I suppose. But in my view, [traditions need to change]",
@@ -142,8 +142,8 @@
     "relevance_rule": "Use weak areas about agreeing and disagreeing.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — вы напишете о месте из детства (16–20 предложений).",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Place I Remember”.",
+  "preview_next_kk": "Next time: “A Place I Remember”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -152,7 +152,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Память и истоки",
-    "kk": "Жад және тамырлар"
+    "ru": "Memory and Roots",
+    "kk": "Memory and Roots"
   }
 }

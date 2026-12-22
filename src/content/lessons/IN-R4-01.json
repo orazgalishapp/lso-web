@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 195,
   "title_en": "Review 4: The Farewell Dinner",
-  "objective_ru": "Повторение блоков 7–9: прощальный ужин для Элли и Тома у родителей Даны. Расскажите, как всё готовится, передайте, что говорили и спрашивали родные, вспомните поездку и что было бы, если бы…",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 7–9: a farewell dinner for Ellie and Tom at Dana's parents' home. Explain how the food is made, pass on what the family said and asked, remember the trip and say what would have happened if…",
+  "objective_kk": "Review of topics 7–9: a farewell dinner for Ellie and Tom at Dana's parents' home. Explain how the food is made, pass on what the family said and asked, remember the trip and say what would have happened if…",
   "checklist": [
     {
       "chunk_en": "[The beshbarmak] is being [cooked] by [my mum]",
@@ -207,17 +207,17 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 7–9 (the passive in all tenses and with modals, have something done, reflexive and indefinite pronouns, reported statements and questions, reporting verbs, third conditional, verbs with -ing / to, participle clauses, polite problem-solving) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — последний урок уровня: «My Year in English» — что изменилось за год.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 5: the whole level”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 5: the whole level”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review lesson for blocks 7–9: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'is cooking' for the passive, 'I printed my photos' (have something done), 'asked did you', 'suggested you to', 'If you would stay' about the past, 'remember to see' for memories. Travel: no prices, timetables or visa rules as facts. Art: no invented facts about real artists. Messages: never ask for real private messages. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    "notes": "Review lesson for blocks 7–9: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'is cooking' for the passive, 'I printed my photos' (have something done), 'asked did you', 'suggested you to', 'If you would stay' about the past, 'remember to see' for memories. Travel: no prices, timetables or visa rules as facts. Art: no invented facts about real artists. Messages: never ask for real private messages. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Повторение 4: блоки 7–9",
-    "kk": "4-қайталау: 7–9 блоктар"
+    "ru": "Review 4: topics 7–9",
+    "kk": "Review 4: topics 7–9"
   }
 }

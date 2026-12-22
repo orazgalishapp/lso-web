@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 190,
   "title_en": "If We'd Left Earlier",
-  "objective_ru": "Вы научитесь говорить о прошлом, которое могло быть другим: «If we'd left earlier, we wouldn't have missed the train», «What would you have done if…?», «If I hadn't met Dana, I wouldn't have come».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about a past that could have been different: “If we'd left earlier, we wouldn't have missed the train”, “What would you have done if…?”, “If I hadn't met Dana, I wouldn't have come”.",
+  "objective_kk": "You will learn to talk about a past that could have been different: “If we'd left earlier, we wouldn't have missed the train”, “What would you have done if…?”, “If I hadn't met Dana, I wouldn't have come”.",
   "checklist": [
     {
       "chunk_en": "If we'd [left earlier], we wouldn't have [missed the train]",
@@ -157,17 +157,17 @@
     "relevance_rule": "Use weak areas about conditionals.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «remember to» или «remember doing»: глаголы с -ing и to.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Remember to Bring Snacks”.",
+  "preview_next_kk": "Next time: “Remember to Bring Snacks”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: third conditional. Show the three conditionals once if needed (If I find… I'll / If I found… I'd / If I'd found… I'd have). Repairs: 'If I would have known', 'If I knew, I would come' (about the past), 'would had', 'If I had know'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: third conditional. Show the three conditionals once if needed (If I find… I'll / If I found… I'd / If I'd found… I'd have). Repairs: 'If I would have known', 'If I knew, I would come' (about the past), 'would had', 'If I had know'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Путешествие Элли и Тома",
-    "kk": "Элли мен Томның саяхаты"
+    "ru": "Ellie and Tom's Trip",
+    "kk": "Ellie and Tom's Trip"
   }
 }

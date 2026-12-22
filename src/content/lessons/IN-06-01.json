@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 170,
   "title_en": "What I Admire Most",
-  "objective_ru": "Вы научитесь описывать характер существительными и прилагательными: «She's very determined — her determination amazes me», «What I admire most about him is his patience», «He showed real courage».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe people's qualities with nouns and adjectives: “She's very determined — her determination amazes me”, “What I admire most about him is his patience”, “He showed real courage”.",
+  "objective_kk": "You will learn to describe people's qualities with nouns and adjectives: “She's very determined — her determination amazes me”, “What I admire most about him is his patience”, “He showed real courage”.",
   "checklist": [
     {
       "chunk_en": "She's very [determined]",
@@ -183,17 +183,17 @@
     "relevance_rule": "Use weak areas about adjectives and nouns of character.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «the teacher who changed my life»: who, which, where, whose.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “The Teacher Who Changed My Life”.",
+  "preview_next_kk": "Next time: “The Teacher Who Changed My Life”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Repairs: adjective where a noun is needed ('I admire her generous'), 'brave' vs 'courage' as nouns, 'ambitious' as negative (in English it's often positive)."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Repairs: adjective where a noun is needed ('I admire her generous'), 'brave' vs 'courage' as nouns, 'ambitious' as negative (in English it's often positive)."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Люди, которые вдохновляют",
-    "kk": "Шабыттандыратын адамдар"
+    "ru": "People Who Inspire Us",
+    "kk": "People Who Inspire Us"
   }
 }

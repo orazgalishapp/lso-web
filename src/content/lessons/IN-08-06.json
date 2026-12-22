@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 188,
   "title_en": "It All Started with a Message",
-  "objective_ru": "Повторение блока и письмо: вы пишете рассказ (10–14 предложений) о недоразумении из-за сообщения — с пересказом слов и вопросов, вводными «It all started when…», «To my surprise…», «In the end…».",
-  "objective_kk": null,
+  "objective_ru": "Topic review and writing: you write a story (10–14 sentences) about a misunderstanding caused by a message, reporting what people said and asked: “It all started when…”, “To my surprise…”, “In the end…”.",
+  "objective_kk": "Topic review and writing: you write a story (10–14 sentences) about a misunderstanding caused by a message, reporting what people said and asked: “It all started when…”, “To my surprise…”, “In the end…”.",
   "checklist": [
     {
       "chunk_en": "It all started when [I got a strange message]",
@@ -159,17 +159,17 @@
     "relevance_rule": "Use the student's top weak areas from this block.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Блок «Сообщения» закончен! Дальше — «Путешествие Элли и Тома»: «If I had known…» и проблемы в дороге.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Ellie and Tom's Trip”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Ellie and Tom's Trip”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Collect 2–3 repeated errors for closing_memory."
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Collect 2–3 repeated errors for closing_memory."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Сообщения",
-    "kk": "Хабарламалар"
+    "ru": "Messages",
+    "kk": "Messages"
   }
 }

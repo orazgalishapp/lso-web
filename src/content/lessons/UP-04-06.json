@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 227,
   "title_en": "A Letter of Complaint",
-  "objective_ru": "Вы напишете официальную жалобу (12–16 предложений): «I am writing to complain about…», «Firstly…», «To make matters worse…», «I insist that the company review…», «It is essential that guides be trained…».",
-  "objective_kk": null,
+  "objective_ru": "You will write a formal complaint (12–16 sentences): “I am writing to complain about…”, “Firstly…”, “To make matters worse…”, “I insist that the company review…”, “It is essential that guides be trained…”.",
+  "objective_kk": "You will write a formal complaint (12–16 sentences): “I am writing to complain about…”, “Firstly…”, “To make matters worse…”, “I insist that the company review…”, “It is essential that guides be trained…”.",
   "checklist": [
     {
       "chunk_en": "I am writing to complain about [the tour I took on 12 May]",
@@ -163,8 +163,8 @@
     "relevance_rule": "Use weak areas from this block: future forms, time clauses, formal language.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — повторение блоков 3–4: первый тур Тома по Казахстану.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -173,7 +173,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Туризм Ерика",
-    "kk": "Еріктің туризмі"
+    "ru": "Erik's Tours",
+    "kk": "Erik's Tours"
   }
 }

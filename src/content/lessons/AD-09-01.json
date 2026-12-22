@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 314,
   "title_en": "Word Has It…",
-  "objective_ru": "Вы научитесь говорить о слухах и секретах: «Word has it that…», «I heard it on the grapevine», «She told me in confidence», «Keep it under your hat», «Don't spread it around», «It's just idle gossip».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about rumours and secrets: “Word has it that…”, “I heard it on the grapevine”, “She told me in confidence”, “Keep it under your hat”, “Don't spread it around”, “It's just idle gossip”.",
+  "objective_kk": "You will learn to talk about rumours and secrets: “Word has it that…”, “I heard it on the grapevine”, “She told me in confidence”, “Keep it under your hat”, “Don't spread it around”, “It's just idle gossip”.",
   "checklist": [
     {
       "chunk_en": "Word has it that [Erik is opening a new office]",
@@ -146,8 +146,8 @@
     "relevance_rule": "Use weak areas about rumours and reporting.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сложный пассив: «He is thought to have left…», «There are believed to be…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “He Is Thought to Have Left”.",
+  "preview_next_kk": "Next time: “He Is Thought to Have Left”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -156,7 +156,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Слухи и доверие",
-    "kk": "Өсек және сенім"
+    "ru": "Rumours and Trust",
+    "kk": "Rumours and Trust"
   }
 }

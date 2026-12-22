@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 209,
   "title_en": "It Drives Me Crazy",
-  "objective_ru": "Вы научитесь говорить о чувствах ярче: «Traffic jams drive me crazy», «I was over the moon», «I've been on edge all week», «Loud music gets on my nerves», «What really stresses me out is…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about feelings more vividly: “Traffic jams drive me crazy”, “I was over the moon”, “I've been on edge all week”, “Loud music gets on my nerves”, “What really stresses me out is…”.",
+  "objective_kk": "You will learn to talk about feelings more vividly: “Traffic jams drive me crazy”, “I was over the moon”, “I've been on edge all week”, “Loud music gets on my nerves”, “What really stresses me out is…”.",
   "checklist": [
     {
       "chunk_en": "[Traffic jams] drive me crazy",
@@ -165,8 +165,8 @@
     "relevance_rule": "Use weak areas about adjectives for feelings.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «nowhere near as stressful as my last job»: сравнения на новом уровне.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Nowhere Near as Stressful”.",
+  "preview_next_kk": "Next time: “Nowhere Near as Stressful”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -175,7 +175,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Нервы и стресс",
-    "kk": "Жүйке және стресс"
+    "ru": "Nerves and Stress",
+    "kk": "Nerves and Stress"
   }
 }

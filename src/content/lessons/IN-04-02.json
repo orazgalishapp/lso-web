@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 158,
   "title_en": "The Closer, the Better",
-  "objective_ru": "Вы научитесь подробно сравнивать: «far cheaper», «slightly bigger», «not nearly as bright as», «the most convenient by far», «The closer it is, the better».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to compare things in detail: “far cheaper”, “slightly bigger”, “not nearly as bright as”, “the most convenient by far”, “The closer it is, the better”.",
+  "objective_kk": "You will learn to compare things in detail: “far cheaper”, “slightly bigger”, “not nearly as bright as”, “the most convenient by far”, “The closer it is, the better”.",
   "checklist": [
     {
       "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
@@ -178,17 +178,17 @@
     "relevance_rule": "Use weak areas about comparatives.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — звоним хозяину квартиры: «Is it still available?» и «worried about the noise».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Is It Still Available?”",
+  "preview_next_kk": "Next time: “Is It Still Available?”",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Main point: the + comparative, the + comparative and modifiers (far, much, slightly, not nearly as). Repairs: 'more cheaper', 'the more better', 'very cheaper', 'the most convenient from all'."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Main point: the + comparative, the + comparative and modifiers (far, much, slightly, not nearly as). Repairs: 'more cheaper', 'the more better', 'very cheaper', 'the most convenient from all'."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Свой дом",
-    "kk": "Өз үйің"
+    "ru": "A Home of Your Own",
+    "kk": "A Home of Your Own"
   }
 }

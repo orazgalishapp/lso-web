@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 160,
   "title_en": "If We Had a Balcony",
-  "objective_ru": "Вы научитесь говорить о воображаемом: «If we had a balcony, we'd grow tomatoes», «If I lived closer, I wouldn't need a car», «What would you do if…?» — и не путать с реальными планами (If we find…, we'll…).",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about imaginary situations and not to confuse them with real plans (If we find…, we'll…): “If we had a balcony, we'd grow tomatoes”, “If I lived closer, I wouldn't need a car”, “What would you do if…?”.",
+  "objective_kk": "You will learn to talk about imaginary situations and not to confuse them with real plans (If we find…, we'll…): “If we had a balcony, we'd grow tomatoes”, “If I lived closer, I wouldn't need a car”, “What would you do if…?”.",
   "checklist": [
     {
       "chunk_en": "If we had [a balcony], we'd [grow tomatoes]",
@@ -175,17 +175,17 @@
     "relevance_rule": "Use weak areas about conditionals.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «I wish we had more space»: желания и сожаления.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I Wish We Had More Space”.",
+  "preview_next_kk": "Next time: “I Wish We Had More Space”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Second conditional was introduced in Pre-Intermediate; here: more verbs, negatives, questions and the real vs imaginary contrast. Repairs: 'If we would have', 'If I was you' (accept, show were), 'we will' in the result of an imaginary condition."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Second conditional was introduced in Pre-Intermediate; here: more verbs, negatives, questions and the real vs imaginary contrast. Repairs: 'If we would have', 'If I was you' (accept, show were), 'we will' in the result of an imaginary condition."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Свой дом",
-    "kk": "Өз үйің"
+    "ru": "A Home of Your Own",
+    "kk": "A Home of Your Own"
   }
 }

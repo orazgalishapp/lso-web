@@ -8,11 +8,11 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
   const shot = (n: string) => (process.env.SHOTS ? page.waitForTimeout(900).then(() => page.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-${n}.png` })) : null);
   // The widget the camera is on; finished widgets stay on the board.
   const now = page.locator(".lw.now");
-  const next = () => now.getByRole("button", { name: "Дальше", exact: true }).click();
+  const next = () => now.getByRole("button", { name: "Next", exact: true }).click();
   const pick = (name: string) => now.getByRole("button", { name, exact: true }).click();
-  const check = () => pick("Проверить");
+  const check = () => pick("Check");
   const answer = async (text: string) => {
-    await now.getByPlaceholder("Напишите по-английски…").fill(text);
+    await now.getByPlaceholder("Write in English…").fill(text);
     await check();
   };
   const build = async (...words: string[]) => {
@@ -20,19 +20,23 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
     await check();
   };
 
+  // From Intermediate up the lesson has no Russian or Kazakh, even on the Russian site.
+  const english = async () => expect(await page.locator(".lw-board").innerText()).not.toMatch(/[а-яёәғқңөұүһі]/i);
+
   await page.goto("/ru/app/lesson/IN-00-01");
-  await expect(now.getByText("Поймите историю")).toBeVisible();
+  await expect(now.getByText("Understand the story")).toBeVisible();
   await shot("1-intro");
-  await pick("Начать");
-  await pick("Перевод");
-  await expect(now.getByText("Дана! Ты вернулась!")).toBeVisible();
+  await english();
+  await pick("Start");
+  await expect(now.getByText("Did you do anything exciting over the summer?")).toBeVisible();
+  await expect(now.getByRole("button", { name: "Перевод" })).toHaveCount(0);
   await shot("2-story");
-  await page.getByRole("button", { name: "Прочитал(а)" }).click();
+  await page.getByRole("button", { name: "I've read it" }).click();
 
   // 1. Understand
-  await pick("Показать разговор"); // looks back at the story widget
+  await pick("Show the conversation"); // looks back at the story widget
   await expect(page.getByText("Sounds amazing.")).toBeInViewport();
-  await page.getByRole("button", { name: "К заданию" }).click();
+  await page.getByRole("button", { name: "Back to the task" }).click();
   // Dragging the board from an answer moves the board and does not choose the answer.
   await page.waitForTimeout(900);
   const box = (await now.getByRole("button", { name: "Madina", exact: true }).boundingBox())!;
@@ -41,21 +45,21 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
   await page.mouse.move(box.x + 90, box.y - 60, { steps: 6 });
   await page.mouse.up();
   await expect(now.getByRole("status")).toHaveCount(0);
-  await page.getByRole("button", { name: "К заданию" }).click();
+  await page.getByRole("button", { name: "Back to the task" }).click();
   await pick("Dana");
-  await expect(now.getByText("Дана как раз была на Алтае")).toBeVisible();
+  await expect(now.getByText("Dana was in the Altai")).toBeVisible();
   await pick("Madina");
   await next();
-  await pick("Плавала на байдарке вокруг озера");
+  await pick("She went round the lake in a kayak");
   await next();
-  await pick("Она ждала спокойное лето, а оно оказалось утомительным");
+  await pick("She expected a quiet summer, but it was tiring");
   await next();
   await shot("3-phrases");
-  await page.getByRole("button", { name: "Понятно, к заданиям" }).click();
+  await page.getByRole("button", { name: "Got it, on to the tasks" }).click();
 
   // 2. Choose
   await pick("crowded");
-  await expect(now.getByText("людей было меньше, чем вы ждали")).toBeVisible();
+  await expect(now.getByText("there were fewer people than you expected")).toBeVisible();
   await shot("4-choose");
   await pick("relaxing");
   await next();
@@ -66,9 +70,9 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
 
   // 3. Build
   await build("you", "did", "do", "anything", "exciting", "over", "the summer");
-  await expect(now.getByText("Вопрос начинается с did")).toBeVisible();
+  await expect(now.getByText("The question starts with did")).toBeVisible();
   await shot("5-build");
-  await pick("Сбросить");
+  await pick("Clear");
   await build("did", "you", "do", "anything", "exciting", "over", "the summer");
   await next();
   await build("we", "hired", "a kayak", "and", "went", "round", "the lake");
@@ -78,7 +82,7 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
 
   // 4. Fix
   await answer("I didn't do nothing");
-  await expect(now.getByText("Второе отрицание nothing лишнее")).toBeVisible();
+  await expect(now.getByText("You don't need a second negative word")).toBeVisible();
   await answer("I didn’t do much");
   await shot("6-fix");
   await next();
@@ -96,21 +100,50 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
   await answer("Yes, we went to Burabay with my cousins. We hired bikes.");
   await next();
   await answer("It was very hot there");
-  await expect(now.getByText("А теперь сравните")).toBeVisible();
+  await expect(now.getByText("Now compare")).toBeVisible();
   await answer("It wasn't as hot as I'd expected");
   await next();
 
-  await expect(now.getByText("Урок пройден!")).toBeVisible();
-  await expect(now.getByText("Сохранено на странице «Прогресс».")).toBeVisible();
+  await expect(now.getByText("Lesson complete!")).toBeVisible();
+  await expect(now.getByText("Saved on your Progress page.")).toBeVisible();
   await page.waitForLoadState("networkidle");
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-8-end.png` });
   const mine = await (await api(page, "get", "/me/mistakes")).json();
   expect(mine.recent.map((m: { right: string }) => m.right)).toContain("The highlight was swimming in Kapchagay");
+  expect(mine.recent.find((m: { right: string }) => m.right === "The highlight was swimming in Kapchagay").explain.ru).toMatch(/^After was/);
+  await english();
   // Every widget is still on the board.
-  await page.getByRole("button", { name: "Вся доска" }).click();
+  await page.getByRole("button", { name: "Whole board" }).click();
   await expect(page.locator(".lw.done")).toHaveCount(19);
   await page.waitForTimeout(900);
   await shot("9-board");
-  await page.getByRole("button", { name: "К заданию" }).click();
-  await expect(page.getByText("Урок пройден!")).toBeInViewport();
+  await page.getByRole("button", { name: "Back to the task" }).click();
+  await expect(page.getByText("Lesson complete!")).toBeInViewport();
 });
+
+/** Lessons without written practice still open the older board: English from Intermediate up, the site's language below. */
+for (const [lang, id, start, english] of [
+  ["ru", "IN-00-02", "Start the lesson", true],
+  ["kk", "UP-05-02", "Start the lesson", true],
+  ["ru", "AD-04-02", "Start the lesson", true],
+  ["ru", "PI-01-01", "Начать урок", false],
+  ["kk", "EL-02-01", "Сабақты бастау", false],
+] as const)
+  test(`board of ${id} on the ${lang} site is ${english ? "in English only" : "in the student's language"}`, async ({ page }) => {
+    await page.goto(`/${lang}/app/lesson/${id}`);
+    const board = page.locator(".lb");
+    await page.getByRole("button", { name: start }).click();
+    const hint = board.locator(".lb-hint");
+    const skip = board.locator(".lb-chip").last();
+    await expect(async () => {
+      if (await skip.isVisible()) await skip.click({ timeout: 500 }).catch(() => {});
+      await expect(hint.first()).toBeVisible({ timeout: 300 });
+    }).toPass({ timeout: 45_000 });
+    // A wrong answer shows the correction.
+    await board.locator(".lb-typer input").fill("banana");
+    await board.locator(".lb-send").click();
+    await expect(board.locator(".sticky.st-p")).toBeVisible();
+    const text = await board.innerText();
+    if (english) expect(text).not.toMatch(/[а-яёәғқңөұүһі]/i);
+    else expect(text).toMatch(/[а-яё]/i);
+  });

@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 215,
   "title_en": "Review 1: The Surprise Party",
-  "objective_ru": "Повторение блоков 0–2: друзья готовят вечеринку-сюрприз для Мадины — год работы врачом. Договоритесь, кто что делает, вспомните прошлое, опишите Мадину и решите, где праздновать.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 0–2: friends are planning a surprise party for Madina — a year of working as a doctor. Agree on who does what, remember the past, describe Madina and decide where to celebrate.",
+  "objective_kk": "Review of topics 0–2: friends are planning a surprise party for Madina — a year of working as a doctor. Agree on who does what, remember the past, describe Madina and decide where to celebrate.",
   "checklist": [
     {
       "chunk_en": "We're [meeting at Dana's] at [seven] — it's all arranged",
@@ -215,8 +215,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 0–2 (present and future forms, past tenses and present perfect, verb patterns, adjective order, past perfect simple and continuous, used to / would, personality and media words, comparisons with nowhere near / far / almost, I'd rather / I'd sooner / you'd better, feelings idioms, diplomatic language) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Обычаи и этикет»: «You needn't have brought anything!» и что принято в гостях.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Customs and Manners”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Customs and Manners”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
@@ -225,7 +225,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Повторение 1: блоки 0–2",
-    "kk": "1-қайталау: 0–2 блоктар"
+    "ru": "Review 1: topics 0–2",
+    "kk": "Review 1: topics 0–2"
   }
 }

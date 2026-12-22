@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 214,
   "title_en": "For and Against",
-  "objective_ru": "Вы напишете эссе «за и против» (12–16 предложений) на тему «Нужно ли запретить рабочие письма после 7 вечера?»: «One argument in favour of… is that…», «Provided that…», «Even if…», «Even though…», «All things considered…».",
-  "objective_kk": null,
+  "objective_ru": "You will write a for-and-against essay (12–16 sentences) on the topic “Should work messages after 7 p.m. be banned?”, with linking words such as “provided that”, “even if” and “even though”.",
+  "objective_kk": "You will write a for-and-against essay (12–16 sentences) on the topic “Should work messages after 7 p.m. be banned?”, with linking words such as “provided that”, “even if” and “even though”.",
   "checklist": [
     {
       "chunk_en": "It is often said that [stress is always harmful]",
@@ -165,8 +165,8 @@
     "relevance_rule": "Use weak areas from this block: comparisons, infinitive vs -ing, linkers.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — повторение блоков 0–2: вечеринка-сюрприз для Мадины.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 1: topics 0–2”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 1: topics 0–2”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -175,7 +175,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Нервы и стресс",
-    "kk": "Жүйке және стресс"
+    "ru": "Nerves and Stress",
+    "kk": "Nerves and Stress"
   }
 }

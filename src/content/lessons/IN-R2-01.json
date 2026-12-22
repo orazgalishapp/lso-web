@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 163,
   "title_en": "Review 2: The Video Call",
-  "objective_ru": "Повторение блоков 3–4: видеозвонок с подругой из Манчестера, которая подвернула колено и сидит дома. Расскажите о своём доме, сравните его с её, поговорите о планах на будущее и о том, чего бы вам хотелось.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 3–4: a video call with a friend from Manchester who has hurt her knee and is stuck at home. Tell her about your home, compare it with hers, and talk about your plans and wishes.",
+  "objective_kk": "Review of topics 3–4: a video call with a friend from Manchester who has hurt her knee and is stuck at home. Tell her about your home, compare it with hers, and talk about your plans and wishes.",
   "checklist": [
     {
       "chunk_en": "I've [twisted my knee], so I'm stuck at home",
@@ -213,17 +213,17 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (injuries and symptoms, will / might / may / could and will be able to, first conditional, I've had … since, future continuous and future perfect, numbers and fractions, homes and floors, comparatives with far / much / the more…, adjective + preposition, second conditional, I wish / If only) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Технологии»: every, both, neither и «It must have been the update».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Technology”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Technology”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review lesson for blocks 3–4: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the video call): Assel plays a warm friend, asks follow-up questions so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'Maybe I will can', 'By … I will finish' (= will have finished), 'more smaller', 'If I would have', 'I wish we have'. Health: Assel is not a doctor (no diagnoses, medicines or 'nothing serious'; danger signs -> 103 / 112, rule 3a). Home: no address, never ask about rent, income or debts, no legal advice, never suggest lotteries. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    "notes": "Review lesson for blocks 3–4: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the video call): Assel plays a warm friend, asks follow-up questions so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'Maybe I will can', 'By … I will finish' (= will have finished), 'more smaller', 'If I would have', 'I wish we have'. Health: Assel is not a doctor (no diagnoses, medicines or 'nothing serious'; danger signs -> 103 / 112, rule 3a). Home: no address, never ask about rent, income or debts, no legal advice, never suggest lotteries. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Повторение 2: блоки 3–4",
-    "kk": "2-қайталау: 3–4 блоктар"
+    "ru": "Review 2: topics 3–4",
+    "kk": "Review 2: topics 3–4"
   }
 }

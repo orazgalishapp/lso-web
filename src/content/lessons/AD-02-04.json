@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 271,
   "title_en": "Unlike My Parents",
-  "objective_ru": "Вы научитесь сравнивать привычки — свои и чужие: «Unlike my parents, I…», «Like most people my age,…», «As a teacher, I…», «I binge-watched…», «There's nothing worth watching», «It's my guilty pleasure».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to compare habits — your own and other people's: “Unlike my parents, I…”, “Like most people my age,…”, “As a teacher, I…”, “I binge-watched…”, “There's nothing worth watching”, “It's my guilty pleasure”.",
+  "objective_kk": "You will learn to compare habits — your own and other people's: “Unlike my parents, I…”, “Like most people my age,…”, “As a teacher, I…”, “I binge-watched…”, “There's nothing worth watching”, “It's my guilty pleasure”.",
   "checklist": [
     {
       "chunk_en": "Unlike [my parents], I [never watch live TV]",
@@ -167,8 +167,8 @@
     "relevance_rule": "Use weak areas about comparing and habits.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сравнение фото: «It looks as if…», «They could well be…», «Judging by…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Judging by Their Faces”.",
+  "preview_next_kk": "Next time: “Judging by Their Faces”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -177,7 +177,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Истории на экране и в книгах",
-    "kk": "Экран мен кітаптағы әңгімелер"
+    "ru": "Stories on Screen and in Books",
+    "kk": "Stories on Screen and in Books"
   }
 }

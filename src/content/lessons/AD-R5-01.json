@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 326,
   "title_en": "Review 5: The Book Launch Panel",
-  "objective_ru": "Итог уровня Advanced: вы — участник панельной дискуссии на презентации второй книги Сэма. Ответьте на вопросы о языке, переменах, правде и будущем: точно, взвешенно и в нужном регистре.",
-  "objective_kk": null,
+  "objective_ru": "Final review of Advanced: you are on a discussion panel at the launch of Sam's second book. Answer questions about language, change, truth and the future — precisely, fairly and in the right register.",
+  "objective_kk": "Final review of Advanced: you are on a discussion panel at the launch of Sam's second book. Answer questions about language, change, truth and the future — precisely, fairly and in the right register.",
   "checklist": [
     {
       "chunk_en": "[The story] is thought to have been [exaggerated]",
@@ -188,8 +188,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 9–10 and the whole Advanced level (gossip and trust idioms, advanced passive with perfect and continuous infinitives, critical-thinking phrases, participle phrases, drawing conclusions, prepositions in relative clauses, which / whose / whereby / whoever, discussing ethics, rephrasing; plus habits with will / would, future in the past, conditionals with inversion, ellipsis, reporting with tone, fronting, modals in the past, register) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Уровень Advanced пройден — вся программа UiLearn от Elementary до Advanced! Поздравляем.",
-  "preview_next_kk": null,
+  "preview_next_ru": "You have finished Advanced, the last level of the course. Congratulations!",
+  "preview_next_kk": "You have finished Advanced, the last level of the course. Congratulations!",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
@@ -198,7 +198,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Повторение 5: итог уровня",
-    "kk": "5-қайталау: деңгей қорытындысы"
+    "ru": "Review 5: the whole level",
+    "kk": "Review 5: the whole level"
   }
 }

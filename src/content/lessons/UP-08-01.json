@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 248,
   "title_en": "Making a Difference",
-  "objective_ru": "Вы научитесь говорить о волонтёрстве и делах рядом с домом: «I volunteer at an animal shelter», «We raised awareness of…», «It makes a difference», «I'd like to get involved in…», «We set up a book swap».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about volunteering and helping your neighbourhood: “I volunteer at an animal shelter”, “We raised awareness of…”, “It makes a difference”, “I'd like to get involved in…”, “We set up a book swap”.",
+  "objective_kk": "You will learn to talk about volunteering and helping your neighbourhood: “I volunteer at an animal shelter”, “We raised awareness of…”, “It makes a difference”, “I'd like to get involved in…”, “We set up a book swap”.",
   "checklist": [
     {
       "chunk_en": "I volunteer at [an animal shelter] [once a month]",
@@ -166,8 +166,8 @@
     "relevance_rule": "Use weak areas about phrasal verbs and present perfect.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Unless we sort the rubbish…», «Provided that enough people come…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Unless We Sort It”.",
+  "preview_next_kk": "Next time: “Unless We Sort It”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -176,7 +176,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Изменить мир — рядом с домом",
-    "kk": "Әлемді өзгерту — үйдің жанында"
+    "ru": "Changing the World Close to Home",
+    "kk": "Changing the World Close to Home"
   }
 }

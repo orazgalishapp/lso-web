@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 224,
   "title_en": "Trip of a Lifetime",
-  "objective_ru": "Вы научитесь рассказывать о поездке живо: «We set off at dawn», «We went off the beaten track», «It was just amazing», «We'd just arrived when…», «It's just round the corner», «travel light».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about a trip in a lively way: “We set off at dawn”, “We went off the beaten track”, “It was just amazing”, “We'd just arrived when…”, “It's just round the corner”, “travel light”.",
+  "objective_kk": "You will learn to talk about a trip in a lively way: “We set off at dawn”, “We went off the beaten track”, “It was just amazing”, “We'd just arrived when…”, “It's just round the corner”, “travel light”.",
   "checklist": [
     {
       "chunk_en": "We set off at [dawn]",
@@ -165,8 +165,8 @@
     "relevance_rule": "Use weak areas about past tenses in stories and travel words.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «I'll call you as soon as we land»: придаточные времени о будущем.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “As Soon As We Land”.",
+  "preview_next_kk": "Next time: “As Soon As We Land”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -175,7 +175,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Туризм Ерика",
-    "kk": "Еріктің туризмі"
+    "ru": "Erik's Tours",
+    "kk": "Erik's Tours"
   }
 }

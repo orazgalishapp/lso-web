@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 279,
   "title_en": "Pitch Black and Freezing Cold",
-  "objective_ru": "Вы научитесь ярко описывать события устойчивыми сравнениями: «It was pitch black», «freezing cold», «I was wide awake», «The hall was packed», «brand new», «fast asleep» — и говорить о праздниках: «The celebrations went on till…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe events vividly with fixed intensifiers, and to talk about celebrations: “It was pitch black”, “freezing cold”, “I was wide awake”, “The hall was packed”, “brand new”, “fast asleep”, “The celebrations went on till…”.",
+  "objective_kk": "You will learn to describe events vividly with fixed intensifiers, and to talk about celebrations: “It was pitch black”, “freezing cold”, “I was wide awake”, “The hall was packed”, “brand new”, “fast asleep”, “The celebrations went on till…”.",
   "checklist": [
     {
       "chunk_en": "By the time we left, it was pitch black",
@@ -152,8 +152,8 @@
     "relevance_rule": "Use weak areas about adjectives and describing events.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — вы напишете статью о дружбе (16–20 предложений).",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “What Makes a True Friend?”",
+  "preview_next_kk": "Next time: “What Makes a True Friend?”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -162,7 +162,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Люди рядом",
-    "kk": "Жанымыздағы адамдар"
+    "ru": "People Close to Us",
+    "kk": "People Close to Us"
   }
 }

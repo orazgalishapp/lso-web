@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 250,
   "title_en": "Hashtag Kindness",
-  "objective_ru": "Вы научитесь говорить естественно с помощью слов-связок: «Basically,…», «Mind you,…», «Anyway, the point is…», «As a matter of fact,…», «In other words,…», «Having said that,…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to sound natural with linking words: “Basically,…”, “Mind you,…”, “Anyway, the point is…”, “As a matter of fact,…”, “In other words,…”, “Having said that,…”.",
+  "objective_kk": "You will learn to sound natural with linking words: “Basically,…”, “Mind you,…”, “Anyway, the point is…”, “As a matter of fact,…”, “In other words,…”, “Having said that,…”.",
   "checklist": [
     {
       "chunk_en": "Basically, [the idea is simple]",
@@ -153,8 +153,8 @@
     "relevance_rule": "Use weak areas about linkers and giving opinions.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — смешанные условные: «If I hadn't volunteered, I wouldn't be a doctor now».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I Wouldn't Be a Doctor Now”.",
+  "preview_next_kk": "Next time: “I Wouldn't Be a Doctor Now”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -163,7 +163,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Изменить мир — рядом с домом",
-    "kk": "Әлемді өзгерту — үйдің жанында"
+    "ru": "Changing the World Close to Home",
+    "kk": "Changing the World Close to Home"
   }
 }

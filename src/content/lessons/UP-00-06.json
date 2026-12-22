@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 202,
   "title_en": "It's Been Ages!",
-  "objective_ru": "Вы напишете письмо другу, с которым давно не общались (12–16 предложений): «It's been ages since we last spoke», «So much has happened», «I've been meaning to write», «I'm thinking of visiting».",
-  "objective_kk": null,
+  "objective_ru": "You will write a letter to a friend you haven't been in touch with for a long time (12–16 sentences): “It's been ages since we last spoke”, “So much has happened”, “I've been meaning to write”, “I'm thinking of visiting”.",
+  "objective_kk": "You will write a letter to a friend you haven't been in touch with for a long time (12–16 sentences): “It's been ages since we last spoke”, “So much has happened”, “I've been meaning to write”, “I'm thinking of visiting”.",
   "checklist": [
     {
       "chunk_en": "It's been ages since [we last spoke]!",
@@ -153,8 +153,8 @@
     "relevance_rule": "Use weak areas from this block: verb patterns, tenses, adjective order.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Слава и блоги»: «I'd been working there for years» и «we would spend hours…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Fame and Blogs”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Fame and Blogs”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -163,7 +163,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Снова вместе",
-    "kk": "Қайта бірге"
+    "ru": "Together Again",
+    "kk": "Together Again"
   }
 }

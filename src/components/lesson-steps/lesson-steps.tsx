@@ -5,12 +5,12 @@ import "./board.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeftIcon, CheckIcon, LanguagesIcon, LightbulbIcon, MinusIcon, PlusIcon, ScanIcon, Volume2Icon, XIcon } from "lucide-react";
-import type { Locale } from "@/i18n/config";
 import type { Lesson } from "@/lib/lessons";
-import type { BuildTask, ChoiceTask, FixTask, L1, LessonPracticeContent, TalkTask, Task } from "@/content/practice/types";
+import type { BuildTask, ChoiceTask, FixTask, L1, LessonPracticeContent, Msg, TalkTask, Task } from "@/content/practice/types";
 import { api } from "@/lib/api/client";
 import { sayAloud } from "@/lib/lesson-notes";
 import { useQuiet } from "@/lib/quiet-mode";
+import { tx, type LessonLang } from "@/lib/lesson-lang";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { markLessonDone } from "@/components/lesson-board/progress";
@@ -109,15 +109,60 @@ const T = {
     again: "Қайта өту",
     legal: "Тапсырмалар алдын ала жазылған және ЖИ-сіз, ереже бойынша тексеріледі. {name} — кейіпкер, адам емес.",
   },
+  en: {
+    back: "Back to the course",
+    step: "Step {i} of 5",
+    steps: ["Understand the story", "Choose by meaning", "Build the sentence", "Fix the mistake", "Talk about yourself"],
+    start: "Start",
+    minutes: "about 10 minutes",
+    storyAsk: "Read the conversation. Then I'll ask you three questions.",
+    translate: "",
+    listen: "Listen",
+    read: "I've read it",
+    phrasesAsk: "Here are the phrases from the story. You don't need to copy them: you'll use them in the next tasks.",
+    phrasesGo: "Got it, on to the tasks",
+    showStory: "Show the conversation",
+    toTask: "Back to the task",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    all: "Whole board",
+    story: "Story",
+    phrases: "Lesson phrases",
+    finish: "Summary",
+    check: "Check",
+    next: "Next",
+    clear: "Clear",
+    tilesHint: "Tap the words in the right order",
+    show: "Show the answer",
+    skip: "Skip",
+    placeholder: "Write in English…",
+    ok: ["Correct!", "Great!", "That's right!", "Excellent!"],
+    no: "Not quite.",
+    almost: "Almost!",
+    fixIt: "Correct it and send it again.",
+    answer: "Correct answer:",
+    model: "You can also say:",
+    talkOk: "Good! I didn't find any mistakes that I know.",
+    done: "Lesson complete!",
+    canSay: "Now you can say",
+    yours: "What you said about yourself",
+    mistakes: "What to work on",
+    saved: "Saved on your Progress page.",
+    notSaved: "We couldn't save your mistakes to your account.",
+    clean: "Nothing here: no mistakes were found in your sentences.",
+    nextLesson: "Next in the course",
+    again: "Do it again",
+    legal: "The tasks were written in advance and are checked by rules, without AI. {name} is a character, not a real person.",
+  },
 };
 type Text = (typeof T)["ru"];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
-type Mistake = { wrong: string; right: string; why: L1; tag: string };
+type Mistake = { wrong: string; right: string; why: L1 | Msg; tag: string };
 const STEP_KEYS = ["understand", "choose", "build", "fix", "talk"] as const;
 type Screen = { kind: "intro" } | { kind: "story" } | { kind: "phrases" } | { kind: "task"; step: number; n: number; of: number; task: Task } | { kind: "end" };
 
-type Props = { practice: LessonPracticeContent; lesson: Lesson; lang: Locale; teacher: Teacher; courseHref: string };
+type Props = { practice: LessonPracticeContent; lesson: Lesson; lang: LessonLang; teacher: Teacher; courseHref: string };
 
 /**
  * A lesson in five steps with written tasks (src/content/practice), on the board: every task is a widget, a row per
@@ -151,7 +196,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
   const onMistake = (m: Mistake) => {
     setMistakes((cur) => [...cur, m]);
     api("/me/mistakes", {
-      body: { tag: m.tag, wrong: m.wrong.slice(0, 300), right: m.right.slice(0, 300), explain: { ru: m.why.ru, kk: m.why.kk } },
+      body: { tag: m.tag, wrong: m.wrong.slice(0, 300), right: m.right.slice(0, 300), explain: lang === "en" ? { ru: tx(m.why, lang), kk: tx(m.why, lang) } : { ru: tx(m.why, "ru"), kk: tx(m.why, "kk") } },
     }).catch(() => setSaveFailed(true));
   };
   const restart = () => {
@@ -171,7 +216,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
     <>
         {screen.kind === "intro" && (
           <>
-            <Says teacher={teacher}>{practice.goal[lang]}</Says>
+            <Says teacher={teacher}>{tx(practice.goal, lang)}</Says>
             <section className="grid gap-4 rounded-3xl bg-background p-5 shadow-soft">
               <div>
                 <h1 className="text-2xl font-semibold tracking-tight">{lesson.title_en}</h1>
@@ -209,7 +254,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
                 <li key={p.en} className="flex items-center gap-3 rounded-2xl bg-background p-4 shadow-soft">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{p.en}</p>
-                    <p className="text-sm text-muted-foreground">{p.l1[lang]}</p>
+                    <p className="text-sm text-muted-foreground">{tx(p.l1, lang)}</p>
                   </div>
                   <Listen text={p.en} label={t.listen} />
                 </li>
@@ -267,7 +312,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
                       <p>
                         <s className="text-destructive">{m.wrong}</s> → <b>{m.right}</b>
                       </p>
-                      <p className="text-sm text-muted-foreground">{m.why[lang]}</p>
+                      <p className="text-sm text-muted-foreground">{tx(m.why, lang)}</p>
                     </div>
                   ))}
                   <p className="text-sm text-muted-foreground">{saveFailed ? t.notSaved : t.saved}</p>
@@ -291,7 +336,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
   );
 
   return (
-    <div className="lb lw-board">
+    <div className="lb lw-board" lang={lang}>
       <header className="lw-head">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
           <Link href={courseHref} aria-label={t.back} className="rounded-full p-1 hover:bg-muted">
@@ -403,7 +448,7 @@ function Listen({ text, label }: { text: string; label: string }) {
   );
 }
 
-function Story({ lesson, practice, lang, t }: { lesson: Lesson; practice: LessonPracticeContent; lang: Locale; t: Text }) {
+function Story({ lesson, practice, lang, t }: { lesson: Lesson; practice: LessonPracticeContent; lang: LessonLang; t: Text }) {
   const [tr, setTr] = useState(false);
   const lines = (lesson.lso_story?.episode_en ?? []).map((l) => {
     const i = l.indexOf(": ");
@@ -412,15 +457,17 @@ function Story({ lesson, practice, lang, t }: { lesson: Lesson; practice: Lesson
   const first = lines[0]?.who;
   return (
     <section className="grid gap-3 rounded-3xl bg-background p-5 shadow-soft">
-      <Button variant="outline" size="sm" className="justify-self-end" aria-pressed={tr} onClick={() => setTr(!tr)}>
-        <LanguagesIcon /> {t.translate}
-      </Button>
+      {practice.story && (
+        <Button variant="outline" size="sm" className="justify-self-end" aria-pressed={tr} onClick={() => setTr(!tr)}>
+          <LanguagesIcon /> {t.translate}
+        </Button>
+      )}
       {lines.map((l, i) => (
         <div key={i} className={cn("flex items-start gap-2", l.who !== first && "flex-row-reverse")}>
           <div className={cn("max-w-[85%] rounded-3xl px-4 py-2.5", l.who === first ? "rounded-tl-md bg-muted" : "rounded-tr-md bg-brand-soft")}>
             <p className="text-xs font-semibold text-muted-foreground">{l.who}</p>
             <p>{l.text}</p>
-            {tr && <p className="mt-1 text-sm text-muted-foreground">{practice.story[i]?.[lang]}</p>}
+            {tr && practice.story?.[i] && <p className="mt-1 text-sm text-muted-foreground">{tx(practice.story[i], lang)}</p>}
           </div>
           <Listen text={l.text} label={t.listen} />
         </div>
@@ -429,14 +476,14 @@ function Story({ lesson, practice, lang, t }: { lesson: Lesson; practice: Lesson
   );
 }
 
-type TaskProps<K> = { task: K; index: number; lang: Locale; t: Text; onNext: () => void; onMistake: (m: Mistake) => void; onSaid: (s: string) => void };
+type TaskProps<K> = { task: K; index: number; lang: LessonLang; t: Text; onNext: () => void; onMistake: (m: Mistake) => void; onSaid: (s: string) => void };
 
 function TaskView({ task, teacher, children, ...p }: TaskProps<Task> & { teacher: Teacher; children?: React.ReactNode }) {
   return (
     <>
       <Says teacher={teacher}>
         {task.kind === "talk" && <p className="text-lg font-semibold">{task.question}</p>}
-        <p className={cn(task.kind === "talk" && "text-sm text-muted-foreground")}>{task.ask[p.lang]}</p>
+        <p className={cn(task.kind === "talk" && "text-sm text-muted-foreground")}>{tx(task.ask, p.lang)}</p>
       </Says>
       {task.kind === "choice" && <Choice task={task} {...p} />}
       {task.kind === "build" && <Build task={task} {...p} />}
@@ -476,7 +523,7 @@ function Choice({ task, index, lang, t, onNext }: TaskProps<ChoiceTask>) {
   const last = tried.at(-1);
   const picked = last === undefined ? null : task.options[last]!;
   const done = !!picked?.ok;
-  const text = (o: ChoiceTask["options"][number]) => (typeof o.text === "string" ? o.text : o.text[lang]);
+  const text = (o: ChoiceTask["options"][number]) => tx(o.text, lang);
   const [before, after] = (task.gap ?? "").split("___");
   return (
     <>
@@ -513,7 +560,7 @@ function Choice({ task, index, lang, t, onNext }: TaskProps<ChoiceTask>) {
       </div>
       {picked && (
         <Feedback tone={done ? "ok" : "no"} title={done ? t.ok[index % t.ok.length] : t.no}>
-          <p>{picked.why[lang]}</p>
+          <p>{tx(picked.why, lang)}</p>
         </Feedback>
       )}
       {done && <NextButton t={t} onNext={onNext} />}
@@ -568,7 +615,7 @@ function Build({ task, index, lang, t, onNext, onMistake }: TaskProps<BuildTask>
       {v?.kind === "ok" && <Feedback tone="ok" title={t.ok[index % t.ok.length]} />}
       {v?.kind === "mistake" && !shown && (
         <Feedback tone="no" title={t.no}>
-          <p>{task.hint[lang]}</p>
+          <p>{tx(task.hint, lang)}</p>
         </Feedback>
       )}
       {done ? (
@@ -626,25 +673,25 @@ function Fix({ task, index, lang, t, onNext, onMistake }: TaskProps<FixTask>) {
       <input value={text} maxLength={200} readOnly={done} placeholder={t.placeholder} aria-label={t.placeholder} onChange={(e) => (setText(e.target.value), setV(null))} className={field} {...plain} />
       {v?.kind === "ok" && (
         <Feedback tone="ok" title={t.ok[index % t.ok.length]}>
-          <p>{task.why[lang]}</p>
+          <p>{tx(task.why, lang)}</p>
           {task.accept.length > 1 && <p className="text-sm text-muted-foreground">{t.model} {task.accept.find((a) => a.toLowerCase() !== text.trim().toLowerCase() && a.replace(/\.$/, "").toLowerCase() !== text.trim().toLowerCase())}</p>}
         </Feedback>
       )}
       {v?.kind === "compare" && (
         <Feedback tone="hint">
-          <p>{v.why[lang]}</p>
+          <p>{tx(v.why, lang)}</p>
           <p className="font-semibold">{task.accept[0]}</p>
         </Feedback>
       )}
       {shown && (
         <Feedback tone="hint" title={t.answer}>
           <p className="font-semibold">{task.accept[0]}</p>
-          <p>{task.why[lang]}</p>
+          <p>{tx(task.why, lang)}</p>
         </Feedback>
       )}
       {(v?.kind === "mistake" || v?.kind === "retry") && !shown && (
         <Feedback tone="no" title={t.no}>
-          <p>{task.hint[lang]}</p>
+          <p>{tx(task.hint, lang)}</p>
         </Feedback>
       )}
       {done ? (
@@ -721,19 +768,19 @@ function Talk({ task, lang, t, onNext, onMistake, onSaid }: TaskProps<TalkTask>)
         {...plain}
       />
       {v?.kind === "mistake" && (
-        <Feedback tone="hint" title={`${t.almost} ${v.why[lang]}`}>
+        <Feedback tone="hint" title={`${t.almost} ${tx(v.why, lang)}`}>
           <Corrected from={checked} to={v.right!} />
           <p className="text-sm">{t.fixIt}</p>
         </Feedback>
       )}
       {v?.kind === "retry" && (
         <Feedback tone="hint">
-          <p>{v.why[lang]}</p>
+          <p>{tx(v.why, lang)}</p>
         </Feedback>
       )}
       {done && (
         <Feedback tone={v.kind === "ok" ? "ok" : "hint"} title={v.kind === "ok" ? t.talkOk : undefined}>
-          {v.kind === "compare" && <p>{v.why[lang]}</p>}
+          {v.kind === "compare" && <p>{tx(v.why, lang)}</p>}
           <p className="text-sm text-muted-foreground">{t.model}</p>
           <p>{task.model}</p>
         </Feedback>

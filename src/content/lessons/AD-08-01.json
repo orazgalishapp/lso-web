@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 307,
   "title_en": "It's Making a Comeback",
-  "objective_ru": "Вы научитесь говорить о моде и трендах: «It's gone out of fashion», «It's making a comeback», «It's all the rage among…», «She has a great sense of style», «It's a bit over the top for…», «I try to steer clear of…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about fashion and trends: “It's gone out of fashion”, “It's making a comeback”, “It's all the rage among…”, “She has a great sense of style”, “It's a bit over the top for…”, “I try to steer clear of…”.",
+  "objective_kk": "You will learn to talk about fashion and trends: “It's gone out of fashion”, “It's making a comeback”, “It's all the rage among…”, “She has a great sense of style”, “It's a bit over the top for…”, “I try to steer clear of…”.",
   "checklist": [
     {
       "chunk_en": "[Flared jeans] went out of fashion [years ago]",
@@ -161,8 +161,8 @@
     "relevance_rule": "Use weak areas about vocabulary and opinions.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — модальные глаголы уровня C1: «It can't have been easy», «You should have seen his face!».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “You Should Have Seen His Face!”",
+  "preview_next_kk": "Next time: “You Should Have Seen His Face!”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -171,7 +171,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Мода, еда, поколения",
-    "kk": "Сән, тағам, ұрпақтар"
+    "ru": "Fashion, Food, Generations",
+    "kk": "Fashion, Food, Generations"
   }
 }

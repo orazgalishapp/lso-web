@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 203,
   "title_en": "Larger Than Life",
-  "objective_ru": "Вы научитесь описывать характер точнее: «She comes across as confident, but she's actually shy», «easy-going», «open-minded», «thick-skinned», «I'd hate to be in the public eye».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe personality more precisely: “She comes across as confident, but she's actually shy”, “easy-going”, “open-minded”, “thick-skinned”, “I'd hate to be in the public eye”.",
+  "objective_kk": "You will learn to describe personality more precisely: “She comes across as confident, but she's actually shy”, “easy-going”, “open-minded”, “thick-skinned”, “I'd hate to be in the public eye”.",
   "checklist": [
     {
       "chunk_en": "[Aliya] comes across as [confident], but [she's actually quite shy]",
@@ -176,8 +176,8 @@
     "relevance_rule": "Use weak areas about adjectives and describing people.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Sam had been writing the blog for three years before it went viral»: past perfect continuous.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Before It Went Viral”.",
+  "preview_next_kk": "Next time: “Before It Went Viral”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -186,7 +186,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Слава и блоги",
-    "kk": "Атақ және блогтар"
+    "ru": "Fame and Blogs",
+    "kk": "Fame and Blogs"
   }
 }

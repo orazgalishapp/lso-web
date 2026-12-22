@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 198,
   "title_en": "I'm Constantly Checking My Phone",
-  "objective_ru": "Вы научитесь точно говорить о настоящем и будущем: «I'm constantly checking my phone» (раздражает), «My train leaves at 7.40», «We're flying on Friday — it's booked», «I'm going to…» (решено) и «I'll…» (решаю сейчас).",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk precisely about the present and the future: annoying habits, timetables, arrangements, plans and decisions made on the spot: “I'm constantly checking my phone”, “My train leaves at 7.40”, “We're flying on Friday — it's booked”, “I'm going to…”, “I'll…”.",
+  "objective_kk": "You will learn to talk precisely about the present and the future: annoying habits, timetables, arrangements, plans and decisions made on the spot: “I'm constantly checking my phone”, “My train leaves at 7.40”, “We're flying on Friday — it's booked”, “I'm going to…”, “I'll…”.",
   "checklist": [
     {
       "chunk_en": "I'm constantly [checking my phone] — it drives me mad",
@@ -170,8 +170,8 @@
     "relevance_rule": "Use weak areas about present and future forms.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «Since we last met, Timur has got married»: важные события в жизни.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Since We Last Met”.",
+  "preview_next_kk": "Next time: “Since We Last Met”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -180,7 +180,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Снова вместе",
-    "kk": "Қайта бірге"
+    "ru": "Together Again",
+    "kk": "Together Again"
   }
 }

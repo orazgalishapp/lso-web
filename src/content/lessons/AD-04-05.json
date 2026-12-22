@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 285,
   "title_en": "It All Boils Down To…",
-  "objective_ru": "Вы научитесь уверенно выражать мнение в обсуждении: «To my mind,…», «The way I see it,…», «I'd argue that…», «It all boils down to…», «I take your point, but…», «That's how I see it, anyway».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to express your opinion confidently in a discussion: “To my mind,…”, “The way I see it,…”, “I'd argue that…”, “It all boils down to…”, “I take your point, but…”, “That's how I see it, anyway”.",
+  "objective_kk": "You will learn to express your opinion confidently in a discussion: “To my mind,…”, “The way I see it,…”, “I'd argue that…”, “It all boils down to…”, “I take your point, but…”, “That's how I see it, anyway”.",
   "checklist": [
     {
       "chunk_en": "To my mind, [the centre should be for people, not cars]",
@@ -145,8 +145,8 @@
     "relevance_rule": "Use weak areas about opinions and discussion.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — вы напишете предложение (proposal) для города (16–20 предложений).",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Proposal for Our Street”.",
+  "preview_next_kk": "Next time: “A Proposal for Our Street”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -155,7 +155,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Перемены",
-    "kk": "Өзгерістер"
+    "ru": "Change",
+    "kk": "Change"
   }
 }

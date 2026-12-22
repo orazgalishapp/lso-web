@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 265,
   "title_en": "Passed Down Through Generations",
-  "objective_ru": "Вы научитесь сложным фразовым глаголам, в том числе в пассиве и с инфинитивом: «I came across…», «Look it up», «I take after…», «It's been passed down…», «I was brought up by…», «The tradition seems to have died out».",
-  "objective_kk": null,
+  "objective_ru": "You will learn complex phrasal verbs, including passive and infinitive forms: “I came across…”, “Look it up”, “I take after…”, “It's been passed down…”, “I was brought up by…”, “The tradition seems to have died out”.",
+  "objective_kk": "You will learn complex phrasal verbs, including passive and infinitive forms: “I came across…”, “Look it up”, “I take after…”, “It's been passed down…”, “I was brought up by…”, “The tradition seems to have died out”.",
   "checklist": [
     {
       "chunk_en": "I came across [an old photo] in [Grandma's drawer]",
@@ -171,8 +171,8 @@
     "relevance_rule": "Use weak areas about phrasal verbs and the passive.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — дискуссия: как отвечать, когда с вами не согласны.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “That's a Fair Point”.",
+  "preview_next_kk": "Next time: “That's a Fair Point”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -181,7 +181,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Память и истоки",
-    "kk": "Жад және тамырлар"
+    "ru": "Memory and Roots",
+    "kk": "Memory and Roots"
   }
 }

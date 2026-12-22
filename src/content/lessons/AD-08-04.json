@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 310,
   "title_en": "A Sign of the Times",
-  "objective_ru": "Вы научитесь говорить о поколениях без стереотипов: «In my parents' day,…», «They grew up with…», «The generation gap is narrowing», «It's a sign of the times», «Each generation has its own…», «It's unfair to lump everyone together».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about generations without stereotypes: “In my parents' day,…”, “They grew up with…”, “The generation gap is narrowing”, “It's a sign of the times”, “Each generation has its own…”, “It's unfair to lump everyone together”.",
+  "objective_kk": "You will learn to talk about generations without stereotypes: “In my parents' day,…”, “They grew up with…”, “The generation gap is narrowing”, “It's a sign of the times”, “Each generation has its own…”, “It's unfair to lump everyone together”.",
   "checklist": [
     {
       "chunk_en": "In my parents' day, [people stayed in one job for life]",
@@ -156,8 +156,8 @@
     "relevance_rule": "Use weak areas about comparing past and present.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — графики и статистика: «have rocketed», «slumped», «in the region of».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Sales Have Rocketed”.",
+  "preview_next_kk": "Next time: “Sales Have Rocketed”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -166,7 +166,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Мода, еда, поколения",
-    "kk": "Сән, тағам, ұрпақтар"
+    "ru": "Fashion, Food, Generations",
+    "kk": "Fashion, Food, Generations"
   }
 }

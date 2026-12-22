@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 293,
   "title_en": "Is It Ever Right to Avoid an Argument?",
-  "objective_ru": "Вы напишете эссе-мнение (16–20 предложений) «Is it ever right to avoid an argument?»: «It could be argued that…», «While it is true that…,…», «This view overlooks the fact that…», «There is a strong case for…», «Ultimately,…», «On balance, the benefits outweigh the drawbacks».",
-  "objective_kk": null,
+  "objective_ru": "You will write an opinion essay (16–20 sentences), “Is it ever right to avoid an argument?”: “It could be argued that…”, “While it is true that…,…”, “This view overlooks the fact that…”, “There is a strong case for…”, “Ultimately,…”, “On balance, the benefits outweigh the drawbacks”.",
+  "objective_kk": "You will write an opinion essay (16–20 sentences), “Is it ever right to avoid an argument?”: “It could be argued that…”, “While it is true that…,…”, “This view overlooks the fact that…”, “There is a strong case for…”, “Ultimately,…”, “On balance, the benefits outweigh the drawbacks”.",
   "checklist": [
     {
       "chunk_en": "It could be argued that [avoiding arguments keeps the peace]",
@@ -150,8 +150,8 @@
     "relevance_rule": "Use weak areas from this block: ellipsis, for + infinitive, collocations, essay linkers.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — новый блок: будущее и мечты, «She sighed that…» — как передать тон.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “The Future and Dreams”.",
+  "preview_next_kk": "This topic is finished! Next topic: “The Future and Dreams”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -160,7 +160,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Спор без ссоры",
-    "kk": "Ұрыссыз дау"
+    "ru": "Disagreeing Without a Fight",
+    "kk": "Disagreeing Without a Fight"
   }
 }

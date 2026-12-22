@@ -1,4 +1,4 @@
-import type { BuildTask, FixTask, L1, TalkTask } from "../../content/practice/types";
+import type { BuildTask, FixTask, L1, Msg, TalkTask } from "../../content/practice/types";
 
 /**
  * Checks answers by rules, without AI. It never calls an answer wrong unless it knows the mistake: when it is not sure,
@@ -7,11 +7,11 @@ import type { BuildTask, FixTask, L1, TalkTask } from "../../content/practice/ty
 export type Verdict =
   | { kind: "ok"; why?: L1 }
   /** A known mistake: `right` is the student's sentence corrected (or the expected answer). */
-  | { kind: "mistake"; right?: string; why: L1; tag: string }
+  | { kind: "mistake"; right?: string; why: L1 | Msg; tag: string }
   /** Not finished yet (too short, not English, far from the task). Not a mistake. */
-  | { kind: "retry"; why: L1 }
+  | { kind: "retry"; why: L1 | Msg }
   /** Can't judge: show the model answer and go on. */
-  | { kind: "compare"; why: L1 };
+  | { kind: "compare"; why: Msg };
 
 export function norm(s: string) {
   return s
@@ -50,9 +50,10 @@ export function checkFix(task: FixTask, answer: string): Verdict {
   return close ? { kind: "compare", why: UNSURE } : { kind: "retry", why: task.hint };
 }
 
-const UNSURE: L1 = {
+const UNSURE: Msg = {
   ru: "Не уверена, что смогу проверить этот вариант. Сравните с образцом.",
   kk: "Бұл нұсқаны тексере алатыныма сенімді емеспін. Үлгімен салыстырыңыз.",
+  en: "I'm not sure I can check this version. Compare it with the model answer.",
 };
 
 /** base → [past, -ing]. Only verbs people use about free time and work; anything else is left alone. */
@@ -70,17 +71,17 @@ const PAST = Object.fromEntries(Object.entries(VERBS).map(([b, [p]]) => [p, b]))
 const pasts = Object.keys(PAST).join("|");
 const NOUNISH = new Set(["work", "travel", "dance", "fish", "drink", "camp", "help", "walk", "play", "visit", "being"]);
 
-type Found = { right: string; why: L1; tag: string };
+type Found = { right: string; why: Msg; tag: string };
 const sub = (s: string, re: RegExp, to: (...m: string[]) => string): string | null => (re.test(s) ? s.replace(re, (...m) => to(...(m as string[]))) : null);
 
 /** Mistakes that are wrong in any lesson. */
 function commonMistake(s: string): Found | null {
   let r = sub(s, new RegExp(`\\b(did(?:n['’]?t| not)) (${pasts})\\b`, "i"), (_, d, v) => `${d} ${PAST[v.toLowerCase()]}`);
-  if (r) return { right: r, tag: "tenses", why: { ru: "После didn't глагол в начальной форме: прошедшее время уже есть в did.", kk: "didn't сөзінен кейін етістік бастапқы түрде: өткен шақ did сөзінде тұр." } };
+  if (r) return { right: r, tag: "tenses", why: { ru: "После didn't глагол в начальной форме: прошедшее время уже есть в did.", kk: "didn't сөзінен кейін етістік бастапқы түрде: өткен шақ did сөзінде тұр.", en: "After didn't, use the base form of the verb: did already shows the past." } };
   r = sub(s, /\b((?:did|do|does|was|were|have|had|could)(?:n['’]?t| not)\b(?: (?!and\b|but\b|because\b|so\b|or\b)[a-z']+){0,4}? )(nothing|nobody|nowhere)\b/i, (_, head, n) => head + { nothing: "anything", nobody: "anybody", nowhere: "anywhere" }[n.toLowerCase()]);
-  if (r) return { right: r, tag: "negation", why: { ru: "В английском только одно отрицание: didn't … anything.", kk: "Ағылшын тілінде тек бір болымсыздық: didn't … anything." } };
+  if (r) return { right: r, tag: "negation", why: { ru: "В английском только одно отрицание: didn't … anything.", kk: "Ағылшын тілінде тек бір болымсыздық: didn't … anything.", en: "English uses only one negative: didn't … anything." } };
   r = sub(s, /\b(took|take) ((?:a|an|the|some|two|three)? ?[a-z]+) (?:in|on|for) rent\b/i, (_, v, thing) => `${/took/i.test(v) ? "hired" : "hire"} ${thing}`);
-  if (r) return { right: r, tag: "vocabulary", why: { ru: "Взять напрокат = hire или rent.", kk: "Жалға алу = hire немесе rent." } };
+  if (r) return { right: r, tag: "vocabulary", why: { ru: "Взять напрокат = hire или rent.", kk: "Жалға алу = hire немесе rent.", en: "When you pay to use something for a short time, you hire or rent it." } };
   r = sub(s, /\bhighlight((?: of [a-z]+(?: [a-z]+)?)?) (was|is) (?:to )?([a-z]+)\b(?! of)/i, (m, of, be, v) => {
     const low = v.toLowerCase();
     const base = VERBS[low] ? low : PAST[low];
@@ -88,13 +89,13 @@ function commonMistake(s: string): Found | null {
     return `highlight${of} ${be} ${VERBS[base][1]}`;
   });
   // «was to swim» is correct English, so only the bare or past form counts as a mistake.
-  if (r && r !== s && !/\bhighlight[^.!?]*? (was|is) to /i.test(s)) return { right: r, tag: "verb_form", why: { ru: "После was нужна форма -ing.", kk: "was сөзінен кейін -ing формасы керек." } };
+  if (r && r !== s && !/\bhighlight[^.!?]*? (was|is) to /i.test(s)) return { right: r, tag: "verb_form", why: { ru: "После was нужна форма -ing.", kk: "was сөзінен кейін -ing формасы керек.", en: "After was, use the -ing form here." } };
   r = sub(s, /\b(we|they) was\b/i, (_, w) => `${w} were`);
-  if (r) return { right: r, tag: "to_be", why: { ru: "С we и they — were, а не was.", kk: "we, they сөздерімен — was емес, were." } };
+  if (r) return { right: r, tag: "to_be", why: { ru: "С we и they — were, а не was.", kk: "we, they сөздерімен — was емес, were.", en: "Use were, not was, with we and they." } };
   r = sub(s, /(?<!\b(?:and|if|wish) )\bi were\b/i, () => "I was");
-  if (r) return { right: r, tag: "to_be", why: { ru: "С I — was, а не were.", kk: "I сөзімен — were емес, was." } };
+  if (r) return { right: r, tag: "to_be", why: { ru: "С I — was, а не were.", kk: "I сөзімен — were емес, was.", en: "Use was, not were, with I." } };
   r = sub(s, /\bmore (better|worse|hotter|cheaper|bigger|easier)\b/i, (_, w) => w);
-  if (r) return { right: r, tag: "word_order", why: { ru: "Слово уже в сравнительной форме, more лишнее.", kk: "Сөз салыстырмалы түрде тұр, more артық." } };
+  if (r) return { right: r, tag: "word_order", why: { ru: "Слово уже в сравнительной форме, more лишнее.", kk: "Сөз салыстырмалы түрде тұр, more артық.", en: "The word is already comparative, so you don't need more." } };
   return null;
 }
 
@@ -104,14 +105,14 @@ const COMMON = new Set(
 );
 
 export function checkTalk(task: TalkTask, answer: string, nudged: boolean): Verdict {
-  if (/[а-яёәғқңөұүһі]/i.test(answer)) return { kind: "retry", why: { ru: "Напишите по-английски. Простыми словами — уже хорошо.", kk: "Ағылшынша жазыңыз. Қарапайым сөздермен де жарайды." } };
+  if (/[а-яёәғқңөұүһі]/i.test(answer)) return { kind: "retry", why: { ru: "Напишите по-английски. Простыми словами — уже хорошо.", kk: "Ағылшынша жазыңыз. Қарапайым сөздермен де жарайды.", en: "Please write in English. Simple words are fine." } };
   const s = answer.replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").trim();
   const n = norm(s);
   const words = n.split(" ").filter(Boolean);
-  if (norm(task.question) === n) return { kind: "retry", why: { ru: "Это мой вопрос. А что ответите вы?", kk: "Бұл менің сұрағым. Ал сіз не дейсіз?" } };
-  if (new Set(words).size < task.minWords) return { kind: "retry", why: { ru: "Расскажите чуть подробнее: где, с кем, когда?", kk: "Сәл толығырақ айтыңыз: қайда, кіммен, қашан?" } };
+  if (norm(task.question) === n) return { kind: "retry", why: { ru: "Это мой вопрос. А что ответите вы?", kk: "Бұл менің сұрағым. Ал сіз не дейсіз?", en: "That's my question. What's your answer?" } };
+  if (new Set(words).size < task.minWords) return { kind: "retry", why: { ru: "Расскажите чуть подробнее: где, с кем, когда?", kk: "Сәл толығырақ айтыңыз: қайда, кіммен, қашан?", en: "Tell me a little more: where, who with, when?" } };
   if (words.filter((w) => COMMON.has(w)).length < Math.max(2, Math.floor(words.length * 0.2)))
-    return { kind: "retry", why: { ru: "Не получается понять предложение. Напишите полным предложением, например с I или We.", kk: "Сөйлемді түсіну қиын. Толық сөйлем жазыңыз, мысалы I немесе We сөзімен." } };
+    return { kind: "retry", why: { ru: "Не получается понять предложение. Напишите полным предложением, например с I или We.", kk: "Сөйлемді түсіну қиын. Толық сөйлем жазыңыз, мысалы I немесе We сөзімен.", en: "I can't understand this sentence. Write a full sentence, for example with I or We." } };
   for (const r of task.rules ?? []) {
     const re = new RegExp(r.find, "i");
     if (re.test(s)) return { kind: "mistake", right: s.replace(re, r.fix), why: r.why, tag: r.tag };

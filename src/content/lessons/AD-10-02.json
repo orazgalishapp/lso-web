@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 321,
   "title_en": "The Professor With Whom She Works",
-  "objective_ru": "Вы научитесь формальным придаточным с предлогом: «the lab in which she works», «the professor with whom…», «the reason for which…», «by which time…», «all of whom…», «some of which…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn formal relative clauses with a preposition: “the lab in which she works”, “the professor with whom…”, “the reason for which…”, “by which time…”, “all of whom…”, “some of which…”.",
+  "objective_kk": "You will learn formal relative clauses with a preposition: “the lab in which she works”, “the professor with whom…”, “the reason for which…”, “by which time…”, “all of whom…”, “some of which…”.",
   "checklist": [
     {
       "chunk_en": "The lab in which [she works] is [tiny]",
@@ -169,8 +169,8 @@
     "relevance_rule": "Use weak areas about relative clauses.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «which» о целом предложении, «whose», «whereby», «whoever».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Which Explains Why…”",
+  "preview_next_kk": "Next time: “Which Explains Why…”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -179,7 +179,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Наука и вечные вопросы",
-    "kk": "Ғылым және мәңгілік сұрақтар"
+    "ru": "Science and Eternal Questions",
+    "kk": "Science and Eternal Questions"
   }
 }

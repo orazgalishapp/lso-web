@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 199,
   "title_en": "Since We Last Met",
-  "objective_ru": "Вы научитесь говорить о важных событиях в жизни: «Since we last met, Timur has got married», «She's settled down», «He got promoted», «It was a turning point», «I'm at the stage where…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about important events in life: “Since we last met, Timur has got married”, “She's settled down”, “He got promoted”, “It was a turning point”, “I'm at the stage where…”.",
+  "objective_kk": "You will learn to talk about important events in life: “Since we last met, Timur has got married”, “She's settled down”, “He got promoted”, “It was a turning point”, “I'm at the stage where…”.",
   "checklist": [
     {
       "chunk_en": "Since we last met, [Timur] has [got married]",
@@ -166,8 +166,8 @@
     "relevance_rule": "Use weak areas about present perfect vs past simple.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «I was living in a dorm when I first met Madina»: все прошедшие времена вместе.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “What Happened While I Was Away”.",
+  "preview_next_kk": "Next time: “What Happened While I Was Away”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -176,7 +176,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Снова вместе",
-    "kk": "Қайта бірге"
+    "ru": "Together Again",
+    "kk": "Together Again"
   }
 }

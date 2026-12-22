@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 243,
   "title_en": "She Said It Was True",
-  "objective_ru": "Вы научитесь передавать чужие слова точно: «Sam said the story is true» (это всё ещё правда), «Aliya told me she'd checked it twice», «He asked me whether I'd ever seen…», «She said I should check the source», «He said he'd call the following day».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to report other people's words accurately: “Sam said the story is true”, “Aliya told me she'd checked it twice”, “He asked me whether I'd ever seen…”, “She said I should check the source”, “He said he'd call the following day”.",
+  "objective_kk": "You will learn to report other people's words accurately: “Sam said the story is true”, “Aliya told me she'd checked it twice”, “He asked me whether I'd ever seen…”, “She said I should check the source”, “He said he'd call the following day”.",
   "checklist": [
     {
       "chunk_en": "[Sam] said that [the story] is true",
@@ -172,8 +172,8 @@
     "relevance_rule": "Use weak areas about reported speech and reported questions.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — городские легенды: «Legend has it that…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Legend Has It”.",
+  "preview_next_kk": "Next time: “Legend Has It”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -182,7 +182,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Правда и выдумки",
-    "kk": "Шындық пен өтірік"
+    "ru": "Truth and Fiction",
+    "kk": "Truth and Fiction"
   }
 }

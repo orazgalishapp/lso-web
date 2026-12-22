@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 299,
   "title_en": "A Day in 2040",
-  "objective_ru": "Вы напишете статью-прогноз «A day in my life in 2040» (16–20 предложений): «By 2040, we will have…», «In all likelihood,…», «It's highly likely that…», «I can't help wondering whether…», «Who knows, perhaps…», «One thing is certain:…».",
-  "objective_kk": null,
+  "objective_ru": "You will write a prediction article (16–20 sentences), “A day in my life in 2040”: “By 2040, we will have…”, “In all likelihood,…”, “It's highly likely that…”, “I can't help wondering whether…”, “Who knows, perhaps…”, “One thing is certain:…”.",
+  "objective_kk": "You will write a prediction article (16–20 sentences), “A day in my life in 2040”: “By 2040, we will have…”, “In all likelihood,…”, “It's highly likely that…”, “I can't help wondering whether…”, “Who knows, perhaps…”, “One thing is certain:…”.",
   "checklist": [
     {
       "chunk_en": "By 2040, we will have [stopped using cash]",
@@ -151,8 +151,8 @@
     "relevance_rule": "Use weak areas from this block: future forms, reporting with tone, phrasal verbs.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — повторение блоков 5–6.",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Review 3: topics 5–6”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Review 3: topics 5–6”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -161,7 +161,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Будущее и мечты",
-    "kk": "Болашақ пен арман"
+    "ru": "The Future and Dreams",
+    "kk": "The Future and Dreams"
   }
 }

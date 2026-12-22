@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 251,
   "title_en": "I Wouldn't Be a Doctor Now",
-  "objective_ru": "Вы научитесь соединять прошлое и настоящее в условных: «If I hadn't volunteered at the hospital, I wouldn't be a doctor now», «If I were more organised, I would have started earlier», «If we lived closer, we'd have joined».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to connect the past and the present in conditional sentences: “If I hadn't volunteered at the hospital, I wouldn't be a doctor now”, “If I were more organised, I would have started earlier”, “If we lived closer, we'd have joined”.",
+  "objective_kk": "You will learn to connect the past and the present in conditional sentences: “If I hadn't volunteered at the hospital, I wouldn't be a doctor now”, “If I were more organised, I would have started earlier”, “If we lived closer, we'd have joined”.",
   "checklist": [
     {
       "chunk_en": "If I hadn't [volunteered at the hospital], I wouldn't be [a doctor] now",
@@ -175,8 +175,8 @@
     "relevance_rule": "Use weak areas about second, third and mixed conditionals.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — совместное задание: договориться о субботнике.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Are We Agreed?”",
+  "preview_next_kk": "Next time: “Are We Agreed?”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -185,7 +185,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Изменить мир — рядом с домом",
-    "kk": "Әлемді өзгерту — үйдің жанында"
+    "ru": "Changing the World Close to Home",
+    "kk": "Changing the World Close to Home"
   }
 }

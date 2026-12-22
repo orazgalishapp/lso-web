@@ -9,7 +9,9 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { cap, check, esc, fillSample, makeWrong, pickPractice, sayChunk, slotHtml, trapHint } from "./check";
+import { BOARD_EN } from "./en";
 import { markLessonDone } from "./progress";
+import { lessonLang } from "@/lib/lesson-lang";
 import { useQuiet } from "@/lib/quiet-mode";
 
 type BoardText = Dictionary["app"]["board"];
@@ -32,7 +34,9 @@ const firstSentence = (s: string | null | undefined) => (s ?? "").split(/(?<=[.!
  * the teacher standing at the side, and a typing bar at the bottom.
  * The board is built from the lesson file; the teacher's lines are rule-based until the AI is connected.
  */
-export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }: Props) {
+export function LessonBoard({ lesson, lang, t: siteText, langLabel, teacher, courseHref }: Props) {
+  const en = lessonLang(lesson.lso_course, lang) === "en";
+  const t = en ? BOARD_EN : siteText;
   const rootRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<() => void>(() => {});
   const skipRef = useRef<() => void>(() => {});
@@ -203,7 +207,7 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
     /* ---------- lesson ---------- */
     let name = "Asel";
     const topic = frame(0, 0, 440, `01 · ${t.frameTopic}`);
-    const tags = [lesson.level, lesson.lso_module, lesson.metadata?.duration_min ? `~${lesson.metadata.duration_min} мин` : null].filter(Boolean) as string[];
+    const tags = [lesson.level, lesson.lso_module, lesson.metadata?.duration_min ? `~${lesson.metadata.duration_min} ${en ? "min" : "мин"}` : null].filter(Boolean) as string[];
     topic.querySelector(".frame-body")!.innerHTML = `
       <div class="eyebrow">${esc(fill(t.lessonOf, { n: lesson.lesson_number }))}</div>
       <div class="h1">${esc(lesson.title_en)}</div>
@@ -223,7 +227,7 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
       for (;;) {
         const a = await ask(hintList);
         const st = await sticky(x0, y, "b", esc(a), t.you, [fr], true);
-        const res = check(a, item);
+        const res = check(a, item, en);
         if (res.ok) {
           if (res.name) name = res.name;
           const ok = await sticky(x0 + 290, y, "g", `✓ ${esc(res.say)}`, teacher.name, [fr, st]);
@@ -243,9 +247,9 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
       let x = +topic.dataset.x! + topic.offsetWidth + 80;
 
       const fP = frame(x, 0, 440, `02 · ${t.framePhrases}`);
-      await say(`Привет! Я ${teacher.name} — ИИ-учитель, не человек. Тема урока: ${lesson.title_en}.`);
+      await say(en ? `Hello! I'm ${teacher.name}, an AI teacher, not a human. Today's lesson: ${lesson.title_en}.` : `Привет! Я ${teacher.name} — ИИ-учитель, не человек. Тема урока: ${lesson.title_en}.`);
       await Promise.all([
-        say(firstSentence(lesson.objective_ru) || "Вот фразы урока."),
+        say(firstSentence(lesson.objective_ru) || (en ? "Here are the phrases of the lesson." : "Вот фразы урока.")),
         (async () => {
           await row(fP, `<div class="eyebrow">${esc(t.framePhrases)}</div>`, [topic, fP]);
           for (const c of lesson.checklist) await row(fP, `<div class="phrase">${slotHtml(c.chunk_en)}</div>`, [topic, fP]);
@@ -261,11 +265,11 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
         const c = items[i].chunk_en;
         const f = frame(x, 0, 420, `${String(i + 3).padStart(2, "0")} · ${fill(t.framePractice, { i: i + 1, n: items.length })}`);
         await Promise.all([
-          say(`Напишите по-английски: ${sayChunk(c)}${/\[/.test(c) ? " — подставьте свои данные." : ""}`),
+          say(en ? `Write this phrase: ${sayChunk(c)}${/\[/.test(c) ? " — use your own details." : ""}` : `Напишите по-английски: ${sayChunk(c)}${/\[/.test(c) ? " — подставьте свои данные." : ""}`),
           (async () => {
             await row(f, `<div class="eyebrow">${esc(t.writePhrase)}</div>`, [f]);
             await row(f, `<div class="h2">${slotHtml(c)}</div>`, [f]);
-            if (items[i].l1_interference) await row(f, `<div class="warn">⚠ ${trapHint(c)}</div>`, [f]);
+            if (items[i].l1_interference) await row(f, `<div class="warn">⚠ ${trapHint(c, en)}</div>`, [f]);
           })(),
         ]);
         const sample = fillSample(c);
@@ -277,7 +281,7 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
       const fS = frame(x, 0, 400, `${String(items.length + 3).padStart(2, "0")} · ${t.frameSummary}`);
       const preview = lang === "kk" ? lesson.preview_next_kk || lesson.preview_next_ru : lesson.preview_next_ru;
       await Promise.all([
-        say(`Урок пройден, ${cap(name)}! Ошибки я сохранила в «Мои ошибки». ${lesson.preview_next_ru ?? ""} Goodbye!`),
+        say(en ? `Lesson complete! ${lesson.preview_next_ru ?? ""} Goodbye!` : `Урок пройден, ${cap(name)}! Ошибки я сохранила в «Мои ошибки». ${lesson.preview_next_ru ?? ""} Goodbye!`),
         (async () => {
           await row(fS, '<div class="eyebrow">Today we learned</div>', [fS]);
           for (const it of items) await row(fS, `<div class="check"><b>✓</b><span>${slotHtml(it.chunk_en)}</span></div>`, [fS]);
@@ -314,12 +318,12 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
       cursor.style.opacity = "";
       prog.style.width = "0";
     };
-  }, [lesson, lang, t, teacher]);
+  }, [lesson, lang, en, t, teacher]);
 
   const face = { backgroundImage: `url(${teacher.face})` };
 
   return (
-    <div className="lb" ref={rootRef}>
+    <div className="lb" ref={rootRef} lang={en ? "en" : undefined}>
       <div className="lb-prog"><i /></div>
 
       <div className="lb-vp">
@@ -362,7 +366,7 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
         <span className="lb-presence"><i className="lb-mini" style={face} />{teacher.name} {t.onBoard}</span>
         <span className="lb-pill ai">● {t.aiLabel}</span>
         <span className="lb-pill time">00:00 / 20:00</span>
-        <Suspense fallback={null}><LangSwitch lang={lang} label={langLabel} /></Suspense>
+        {!en && <Suspense fallback={null}><LangSwitch lang={lang} label={langLabel} /></Suspense>}
         <Link href={courseHref} className="lb-btn dark">{t.finish}</Link>
       </div>
 
@@ -394,7 +398,7 @@ export function LessonBoard({ lesson, lang, t, langLabel, teacher, courseHref }:
               <div className="lb-chips">
                 <button type="button" className="lb-chip">{t.repeat}</button>
                 <button type="button" className="lb-chip">{t.slower}</button>
-                <button type="button" className="lb-chip">{t.translate}</button>
+                {!en && <button type="button" className="lb-chip">{t.translate}</button>}
                 <button type="button" className="lb-chip" onClick={() => skipRef.current()}>{t.next}</button>
               </div>
               <div className="lb-finish">

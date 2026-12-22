@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 254,
   "title_en": "Shop Till You Drop",
-  "objective_ru": "Вы научитесь говорить о покупках: «I can't afford…», «I'm on a tight budget», «I splashed out on…», «It was a real bargain / It's a rip-off», «I'd like a refund», «I tend to shop around».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about shopping: “I can't afford…”, “I'm on a tight budget”, “I splashed out on…”, “It was a real bargain / It's a rip-off”, “I'd like a refund”, “I tend to shop around”.",
+  "objective_kk": "You will learn to talk about shopping: “I can't afford…”, “I'm on a tight budget”, “I splashed out on…”, “It was a real bargain / It's a rip-off”, “I'd like a refund”, “I tend to shop around”.",
   "checklist": [
     {
       "chunk_en": "I can't afford [a new phone] at the moment",
@@ -155,8 +155,8 @@
     "relevance_rule": "Use weak areas about shopping words.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — «It was Erik who found it», «What I really like is…»: как выделить главное.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “It Was Erik Who Found It”.",
+  "preview_next_kk": "Next time: “It Was Erik Who Found It”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -165,7 +165,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Деньги и реклама",
-    "kk": "Ақша және жарнама"
+    "ru": "Money and Advertising",
+    "kk": "Money and Advertising"
   }
 }

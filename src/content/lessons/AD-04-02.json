@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 282,
   "title_en": "Had I Known",
-  "objective_ru": "Вы научитесь условным предложениям уровня C1, включая инверсию без if: «Had I known…, I'd have…», «Should you need…, …», «Were I in your shoes…», «Were it not for…», «Supposing…?», «But for…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn C1 conditional sentences, including inversion without “if”: “Had I known…, I'd have…”, “Should you need…, …”, “Were I in your shoes…”, “Were it not for…”, “Supposing…?”, “But for…”.",
+  "objective_kk": "You will learn C1 conditional sentences, including inversion without “if”: “Had I known…, I'd have…”, “Should you need…, …”, “Were I in your shoes…”, “Were it not for…”, “Supposing…?”, “But for…”.",
   "checklist": [
     {
       "chunk_en": "Had I known [it would take so long], I'd have [started earlier]",
@@ -173,8 +173,8 @@
     "relevance_rule": "Use weak areas about conditionals.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сравнения уровня C1: «The more…, the more…», «a far cry from…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “The More, the Better”.",
+  "preview_next_kk": "Next time: “The More, the Better”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -183,7 +183,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Перемены",
-    "kk": "Өзгерістер"
+    "ru": "Change",
+    "kk": "Change"
   }
 }

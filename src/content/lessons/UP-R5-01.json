@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 261,
   "title_en": "Review 5: The Big Interview",
-  "objective_ru": "Итог уровня Upper-Intermediate: собеседование на английском — на стажировку или учёбу за рубежом (выдуманную). Расскажите о себе и своём пути, о планах, сильных сторонах и о том, что изменилось.",
-  "objective_kk": null,
+  "objective_ru": "Final review of Upper-Intermediate: an interview in English for an (imaginary) internship or course abroad. Talk about yourself and your path, your plans, your strengths and what has changed.",
+  "objective_kk": "Final review of Upper-Intermediate: an interview in English for an (imaginary) internship or course abroad. Talk about yourself and your path, your plans, your strengths and what has changed.",
   "checklist": [
     {
       "chunk_en": "I'd been [working as a nurse] for [five years] before [I decided to change careers]",
@@ -203,8 +203,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from the whole Upper-Intermediate level (past perfect continuous, would / used to, comparisons, I'd rather, modals of obligation and probability, needn't have, future perfect continuous, time clauses, inversion, negative questions, quantifiers, the advanced passive, reporting verbs, mixed conditionals, cleft sentences, participle clauses, register) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Уровень Upper-Intermediate пройден! Поздравляем. Дальше — Advanced: «Память и истоки».",
-  "preview_next_kk": null,
+  "preview_next_ru": "You have finished Upper-Intermediate. Congratulations! Next level: Advanced.",
+  "preview_next_kk": "You have finished Upper-Intermediate. Congratulations! Next level: Advanced.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
@@ -213,7 +213,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Повторение 5: итог уровня",
-    "kk": "5-қайталау: деңгей қорытындысы"
+    "ru": "Review 5: the whole level",
+    "kk": "Review 5: the whole level"
   }
 }

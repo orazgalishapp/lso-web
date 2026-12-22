@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 301,
   "title_en": "More of a Pilgrimage Than a Holiday",
-  "objective_ru": "Вы научитесь точно говорить о поездках — от нейтрального до разговорного: «It was more of a pilgrimage than a holiday», «an expedition to…», «a whistle-stop tour of…», «a seasoned traveller», «The station was heaving», «Stop whingeing about…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk precisely about travel, from neutral to informal: “It was more of a pilgrimage than a holiday”, “an expedition to…”, “a whistle-stop tour of…”, “a seasoned traveller”, “The station was heaving”, “Stop whingeing about…”.",
+  "objective_kk": "You will learn to talk precisely about travel, from neutral to informal: “It was more of a pilgrimage than a holiday”, “an expedition to…”, “a whistle-stop tour of…”, “a seasoned traveller”, “The station was heaving”, “Stop whingeing about…”.",
   "checklist": [
     {
       "chunk_en": "It was more of a [pilgrimage] than a holiday",
@@ -157,8 +157,8 @@
     "relevance_rule": "Use weak areas about travel vocabulary.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — фразовые глаголы в дороге: «drop me off», «see me off», «run into».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “They Came to See Me Off”.",
+  "preview_next_kk": "Next time: “They Came to See Me Off”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -167,7 +167,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Путешествия с умом",
-    "kk": "Ақылмен саяхат"
+    "ru": "Smart Travel",
+    "kk": "Smart Travel"
   }
 }

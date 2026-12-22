@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 316,
   "title_en": "I'd Take That with a Pinch of Salt",
-  "objective_ru": "Вы научитесь критически проверять утверждения: «Where's the evidence for that?», «That's a sweeping generalisation», «It doesn't stand up to scrutiny», «That's a coincidence, not proof», «Who benefits if people believe it?», «I'd take that with a pinch of salt».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to question claims critically: “Where's the evidence for that?”, “That's a sweeping generalisation”, “It doesn't stand up to scrutiny”, “That's a coincidence, not proof”, “Who benefits if people believe it?”, “I'd take that with a pinch of salt”.",
+  "objective_kk": "You will learn to question claims critically: “Where's the evidence for that?”, “That's a sweeping generalisation”, “It doesn't stand up to scrutiny”, “That's a coincidence, not proof”, “Who benefits if people believe it?”, “I'd take that with a pinch of salt”.",
   "checklist": [
     {
       "chunk_en": "Where's the evidence for that?",
@@ -144,8 +144,8 @@
     "relevance_rule": "Use weak areas about doubt and evidence.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — причастные обороты: «Not knowing what to say…», «Having heard the rumour…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Not Knowing What to Say”.",
+  "preview_next_kk": "Next time: “Not Knowing What to Say”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -154,7 +154,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Слухи и доверие",
-    "kk": "Өсек және сенім"
+    "ru": "Rumours and Trust",
+    "kk": "Rumours and Trust"
   }
 }

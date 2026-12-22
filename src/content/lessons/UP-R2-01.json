@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 228,
   "title_en": "Review 2: Tom's First Tour",
-  "objective_ru": "Повторение блоков 3–4: Том впервые приезжает в Казахстан. Объясните ему правила в гостях, предскажите, что будет, обсудите план тура и помогите выбрать маршрут.",
-  "objective_kk": null,
+  "objective_ru": "Review of topics 3–4: Tom is coming to Kazakhstan for the first time. Explain the rules for guests, predict what will happen, discuss the tour plan and help him choose a route.",
+  "objective_kk": "Review of topics 3–4: Tom is coming to Kazakhstan for the first time. Explain the rules for guests, predict what will happen, discuss the tour plan and help him choose a route.",
   "checklist": [
     {
       "chunk_en": "You don't have to [bring anything], but you mustn't [wear shoes inside]",
@@ -194,8 +194,8 @@
     "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (gestures and customs, mustn't / don't have to / ought to / be expected to, bound to / likely to / may well / can't be, formal vs informal requests, needn't have / didn't need to / should have / could have, accommodation and travel words, future continuous and perfect, future time clauses, giving reasons for a choice, the subjunctive in formal letters) come first.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Дальше — блок «Отношения»: «Never have I seen Timur so nervous!» и вопросы «Don't you think…?».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “Relationships”.",
+  "preview_next_kk": "This topic is finished! Next topic: “Relationships”.",
   "metadata": {
     "duration_min": 15,
     "audited_by_human": false,
@@ -204,7 +204,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Повторение 2: блоки 3–4",
-    "kk": "2-қайталау: 3–4 блоктар"
+    "ru": "Review 2: topics 3–4",
+    "kk": "Review 2: topics 3–4"
   }
 }

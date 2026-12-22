@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 245,
   "title_en": "He Denied Taking It",
-  "objective_ru": "Вы научитесь передавать речь глаголами: «He denied taking the photo», «She accused me of lying», «He admitted making it up», «They insisted on checking», «She apologised for getting it wrong», «He threatened to delete the post».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to report speech with precise verbs: “He denied taking the photo”, “She accused me of lying”, “He admitted making it up”, “They insisted on checking”, “She apologised for getting it wrong”, “He threatened to delete the post”.",
+  "objective_kk": "You will learn to report speech with precise verbs: “He denied taking the photo”, “She accused me of lying”, “He admitted making it up”, “They insisted on checking”, “She apologised for getting it wrong”, “He threatened to delete the post”.",
   "checklist": [
     {
       "chunk_en": "[He] denied [taking the photo]",
@@ -175,8 +175,8 @@
     "relevance_rule": "Use weak areas about reporting verbs and verb patterns.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — презентация «Fake or real?»: как приводить примеры.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Fake or Real?”",
+  "preview_next_kk": "Next time: “Fake or Real?”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -185,7 +185,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Правда и выдумки",
-    "kk": "Шындық пен өтірік"
+    "ru": "Truth and Fiction",
+    "kk": "Truth and Fiction"
   }
 }

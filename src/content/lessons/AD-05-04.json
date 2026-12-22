@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 291,
   "title_en": "I Try Not to Lose My Temper",
-  "objective_ru": "Вы научитесь точным сочетаниям глагола и существительного: «lose your temper», «take offence at», «make a fuss about», «raise an objection to», «pay someone a compliment», «hold your tongue».",
-  "objective_kk": null,
+  "objective_ru": "You will learn precise verb and noun collocations: “lose your temper”, “take offence at”, “make a fuss about”, “raise an objection to”, “pay someone a compliment”, “hold your tongue”.",
+  "objective_kk": "You will learn precise verb and noun collocations: “lose your temper”, “take offence at”, “make a fuss about”, “raise an objection to”, “pay someone a compliment”, “hold your tongue”.",
   "checklist": [
     {
       "chunk_en": "I try not to lose my temper when [people are late]",
@@ -159,8 +159,8 @@
     "relevance_rule": "Use weak areas about collocations and feelings.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — презентация: сменить тему, признать и отклонить чужой довод.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “That Argument Doesn't Hold Water”.",
+  "preview_next_kk": "Next time: “That Argument Doesn't Hold Water”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -169,7 +169,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Спор без ссоры",
-    "kk": "Ұрыссыз дау"
+    "ru": "Disagreeing Without a Fight",
+    "kk": "Disagreeing Without a Fight"
   }
 }

@@ -6,8 +6,8 @@
   "level": "B2",
   "lesson_number": 252,
   "title_en": "Are We Agreed?",
-  "objective_ru": "Вы научитесь договариваться в паре: «Shall we start by…?», «Sorry to interrupt, but…», «What do you think about…?», «Fair enough, but what if…?», «We'd like everyone to bring…», «I saw some kids picking up litter», «So, are we agreed that…?».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to reach an agreement in pairs: “Shall we start by…?”, “Sorry to interrupt, but…”, “What do you think about…?”, “Fair enough, but what if…?”, “We'd like everyone to bring…”, “I saw some kids picking up litter”, “So, are we agreed that…?”.",
+  "objective_kk": "You will learn to reach an agreement in pairs: “Shall we start by…?”, “Sorry to interrupt, but…”, “What do you think about…?”, “Fair enough, but what if…?”, “We'd like everyone to bring…”, “I saw some kids picking up litter”, “So, are we agreed that…?”.",
   "checklist": [
     {
       "chunk_en": "Shall we start by [deciding the date]?",
@@ -154,8 +154,8 @@
     "relevance_rule": "Use weak areas about polite discussion and verb patterns.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — отчёт о субботнике: «The aim of this report is to…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “A Report”.",
+  "preview_next_kk": "Next time: “A Report”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -164,7 +164,7 @@
   },
   "lso_course": "upper-intermediate",
   "lso_module_title": {
-    "ru": "Изменить мир — рядом с домом",
-    "kk": "Әлемді өзгерту — үйдің жанында"
+    "ru": "Changing the World Close to Home",
+    "kk": "Changing the World Close to Home"
   }
 }

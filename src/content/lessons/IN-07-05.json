@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 181,
   "title_en": "Enjoy Yourselves!",
-  "objective_ru": "Вы научитесь выбирать, куда пойти вечером, и говорить с местоимениями: «Is there anything on tonight?», «Let's go somewhere new», «Nobody wants to stay in», «I went by myself», «Enjoy yourselves!».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to choose where to go in the evening and to use pronouns such as “somewhere” and “yourselves”: “Is there anything on tonight?”, “Let's go somewhere new”, “Nobody wants to stay in”, “I went by myself”, “Enjoy yourselves!”.",
+  "objective_kk": "You will learn to choose where to go in the evening and to use pronouns such as “somewhere” and “yourselves”: “Is there anything on tonight?”, “Let's go somewhere new”, “Nobody wants to stay in”, “I went by myself”, “Enjoy yourselves!”.",
   "checklist": [
     {
       "chunk_en": "Is there anything on [tonight]?",
@@ -161,17 +161,17 @@
     "relevance_rule": "Use weak areas about pronouns and suggestions.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Последний урок блока — пишем отзыв о концерте, фильме или книге.",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Well Worth Seeing”.",
+  "preview_next_kk": "Next time: “Well Worth Seeing”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Speaking lesson: Assel plays a friend with different tastes; R10 during the discussion, then at most 4 errors. Repairs: 'Is there something?', 'nobody doesn't', 'We enjoyed' without an object, 'I went alone myself', 'help you' (help yourself)."
+    "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Speaking lesson: Assel plays a friend with different tastes; R10 during the discussion, then at most 4 errors. Repairs: 'Is there something?', 'nobody doesn't', 'We enjoyed' without an object, 'I went alone myself', 'help you' (help yourself)."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Искусство вокруг нас",
-    "kk": "Айналадағы өнер"
+    "ru": "Art Around Us",
+    "kk": "Art Around Us"
   }
 }

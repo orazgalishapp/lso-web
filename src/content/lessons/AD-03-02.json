@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 276,
   "title_en": "I've Been Meaning to Tell You",
-  "objective_ru": "Вы научитесь различать результат и процесс: «I've read three chapters» vs «I've been reading all morning», «You've been crying — what's wrong?», «How long have you been…?», «I've known her for…», «I've been meaning to…».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to tell a result from a process: “I've read three chapters”, “I've been reading all morning”, “You've been crying — what's wrong?”, “How long have you been…?”, “I've known her for…”, “I've been meaning to…”.",
+  "objective_kk": "You will learn to tell a result from a process: “I've read three chapters”, “I've been reading all morning”, “You've been crying — what's wrong?”, “How long have you been…?”, “I've known her for…”, “I've been meaning to…”.",
   "checklist": [
     {
       "chunk_en": "I've been [reading] all [morning] and I've [finished three chapters]",
@@ -180,8 +180,8 @@
     "relevance_rule": "Use weak areas about perfect tenses.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — сложные модели глаголов: «suggest doing», «regret telling», «stop to talk».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I Regret Not Telling Her”.",
+  "preview_next_kk": "Next time: “I Regret Not Telling Her”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -190,7 +190,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Люди рядом",
-    "kk": "Жанымыздағы адамдар"
+    "ru": "People Close to Us",
+    "kk": "People Close to Us"
   }
 }

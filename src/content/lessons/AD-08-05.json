@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 311,
   "title_en": "Sales Have Rocketed",
-  "objective_ru": "Вы научитесь описывать графики и статистику: «… have rocketed», «… has slumped», «The figure stands at…», «in the region of…», «There was a slight dip in…», «It has levelled off».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to describe charts and statistics: “… have rocketed”, “… has slumped”, “The figure stands at…”, “in the region of…”, “There was a slight dip in…”, “It has levelled off”.",
+  "objective_kk": "You will learn to describe charts and statistics: “… have rocketed”, “… has slumped”, “The figure stands at…”, “in the region of…”, “There was a slight dip in…”, “It has levelled off”.",
   "checklist": [
     {
       "chunk_en": "[Sales of plant milk] have rocketed since [2020]",
@@ -159,8 +159,8 @@
     "relevance_rule": "Use weak areas about numbers and trends.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — вы напишете отчёт по опросу (16–20 предложений).",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “Three Generations at the Table”.",
+  "preview_next_kk": "Next time: “Three Generations at the Table”.",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -169,7 +169,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Мода, еда, поколения",
-    "kk": "Сән, тағам, ұрпақтар"
+    "ru": "Fashion, Food, Generations",
+    "kk": "Fashion, Food, Generations"
   }
 }

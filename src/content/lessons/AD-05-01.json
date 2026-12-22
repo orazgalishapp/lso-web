@@ -6,8 +6,8 @@
   "level": "C1",
   "lesson_number": 288,
   "title_en": "A Storm in a Teacup",
-  "objective_ru": "Вы научитесь говорить о ссорах и примирении точными выражениями: «We had a heated argument about…», «It was a storm in a teacup», «He dropped a bombshell», «We cleared the air», «We reached a compromise», «There's no point in holding a grudge».",
-  "objective_kk": null,
+  "objective_ru": "You will learn to talk about arguments and making up with precise expressions: “We had a heated argument about…”, “It was a storm in a teacup”, “He dropped a bombshell”, “We cleared the air”, “We reached a compromise”, “There's no point in holding a grudge”.",
+  "objective_kk": "You will learn to talk about arguments and making up with precise expressions: “We had a heated argument about…”, “It was a storm in a teacup”, “He dropped a bombshell”, “We cleared the air”, “We reached a compromise”, “There's no point in holding a grudge”.",
   "checklist": [
     {
       "chunk_en": "We had a heated argument about [where to spend the holidays]",
@@ -148,8 +148,8 @@
     "relevance_rule": "Use weak areas about relationships and feelings.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "В следующий раз — короткие ответы как у носителей: «I'd love to», «I didn't mean to», «I hope not».",
-  "preview_next_kk": null,
+  "preview_next_ru": "Next time: “I'd Love To, But…”",
+  "preview_next_kk": "Next time: “I'd Love To, But…”",
   "metadata": {
     "duration_min": 20,
     "audited_by_human": false,
@@ -158,7 +158,7 @@
   },
   "lso_course": "advanced",
   "lso_module_title": {
-    "ru": "Спор без ссоры",
-    "kk": "Ұрыссыз дау"
+    "ru": "Disagreeing Without a Fight",
+    "kk": "Disagreeing Without a Fight"
   }
 }

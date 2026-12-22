@@ -6,8 +6,8 @@
   "level": "B1",
   "lesson_number": 156,
   "title_en": "Should Everyone Do Sport?",
-  "objective_ru": "Повторение блока и письмо: вы пишете эссе-мнение (8–12 предложений) — «Should everyone do sport?» или похожую тему: мнение, два довода, другая сторона, вывод.",
-  "objective_kk": null,
+  "objective_ru": "Topic review and writing: you write an opinion essay (8–12 sentences) — “Should everyone do sport?” or a similar topic: your opinion, two reasons, the other side and a conclusion.",
+  "objective_kk": "Topic review and writing: you write an opinion essay (8–12 sentences) — “Should everyone do sport?” or a similar topic: your opinion, two reasons, the other side and a conclusion.",
   "checklist": [
     {
       "chunk_en": "In my view, [everyone should do some exercise]",
@@ -158,17 +158,17 @@
     "relevance_rule": "Use the student's top weak areas from this block.",
     "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
   },
-  "preview_next_ru": "Блок «Тело и здоровье» закончен! Дальше — «Свой дом»: сравнения, «the more…, the more…» и «I wish…».",
-  "preview_next_kk": null,
+  "preview_next_ru": "This topic is finished! Next topic: “A Home of Your Own”.",
+  "preview_next_kk": "This topic is finished! Next topic: “A Home of Your Own”.",
   "metadata": {
     "duration_min": 18,
     "audited_by_human": false,
     "authored_by": "UiLearn",
-    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). If the student writes about their own illness or disability, accept it respectfully and correct only the language. Collect 2–3 repeated errors for closing_memory."
+    "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). If the student writes about their own illness or disability, accept it respectfully and correct only the language. Collect 2–3 repeated errors for closing_memory."
   },
   "lso_course": "intermediate",
   "lso_module_title": {
-    "ru": "Тело и здоровье",
-    "kk": "Дене және денсаулық"
+    "ru": "Body and Health",
+    "kk": "Body and Health"
   }
 }
