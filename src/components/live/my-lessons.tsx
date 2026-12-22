@@ -27,6 +27,7 @@ import { kzTime, kzWhen } from "@/lib/kz-time";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { avatarColor, downloadIcs, fmtDate, useNow, useRatings } from "./helpers";
+import { LessonOffers } from "./lesson-offers";
 import { LessonRecordings } from "./recording";
 import { LessonComplaints } from "./complaints";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -120,6 +121,7 @@ export function MyLessons({ lang, t }: { lang: Locale; t: T }) {
         )}
       </div>
 
+      {!plans && <LessonOffers lang={lang} onBooked={load} onToast={say} />}
       {!plans && <AssignedSets lang={lang} />}
 
       <div role="tablist" className="mt-6 inline-flex rounded-full bg-background p-1 shadow-soft">

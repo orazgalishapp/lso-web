@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { as } from "./helpers";
+import { as, skipTour } from "./helpers";
 import { addLesson, approveTutor, sql, userId } from "./db";
 
 const acc = (role: "student" | "tutor") => JSON.parse(readFileSync(`e2e/.auth/${role}.json`, "utf8")) as { email: string };
@@ -20,6 +20,8 @@ test.beforeAll(({}, info) => {
   addLesson(s, t, -3);
   addLesson(s, t, -30, "missed");
 });
+
+test.beforeEach(({ page }) => skipTour(page));
 
 test.describe("student", () => {
   test.use({ storageState: as("student") });
@@ -42,6 +44,28 @@ test.describe("student", () => {
     await page.getByRole("button", { name: "Отправить жалобу" }).click();
     await expect(done.getByText("Ваша жалоба")).toBeVisible();
     await expect(done.getByRole("button", { name: "Пожаловаться" })).toHaveCount(0);
+  });
+
+  test("a lesson the tutor suggested: accept books it, decline removes it", async ({ page }) => {
+    const offer = (days: number) => {
+      // 14:00 Kazakhstan time, on the booking grid and inside the tutor's hours below.
+      const when = `date_trunc('day', now() + interval '${days} days') + interval '9 hours'`;
+      sql(`insert into lesson_offers (tutor_id, student_id, starts_at, expires_at) values ('${userId(acc("tutor").email)}', '${userId(acc("student").email)}', ${when}, now() + interval '20 hours')`);
+    };
+    const tutor = userId(acc("tutor").email);
+    sql(`insert into tutor_availability_rules (tutor_id, weekday, start_min, end_min) select '${tutor}', d, 0, 1440 from generate_series(1, 7) d where not exists (select 1 from tutor_availability_rules where tutor_id = '${tutor}')`);
+    offer(6);
+    offer(7);
+    await page.goto("/ru/app/lessons");
+    const offers = page.getByRole("region", { name: "Преподаватель предлагает урок" });
+    await expect(offers.getByRole("article")).toHaveCount(2);
+    await offers.getByRole("button", { name: "Принять" }).first().click();
+    await expect(page.getByText("Урок записан")).toBeVisible();
+    await expect(offers.getByRole("article")).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Отменить" })).toHaveCount(1);
+    await offers.getByRole("button", { name: "Отклонить" }).click();
+    await expect(offers).toHaveCount(0);
+    sql(`delete from bookings where tutor_id = '${tutor}' and room_name not like 'e2e-%'`);
   });
 
   test("billing says the platform is free for students", async ({ page }) => {

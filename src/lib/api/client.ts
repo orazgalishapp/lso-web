@@ -62,6 +62,7 @@ export type Challenge = Schemas["Challenge"];
 export type NextStep = Schemas["NextStep"];
 export type SignedIn = Schemas["SignedIn"];
 export type Booking = Schemas["Booking"];
+export type LessonOffer = Schemas["LessonOffer"];
 export type BookingStatus = Schemas["BookingStatus"];
 /** Students pay the tutor directly (UiLearn never holds this money). Kaspi details only for this lesson's student. */
 export type BookingPayment = Booking["payment"];
