@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { LESSON_PRACTICE } from "../src/content/practice/index";
 import { api, as } from "./helpers";
 
 test.use({ storageState: as("student"), actionTimeout: 6000 });
@@ -34,7 +35,7 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
   await page.getByRole("button", { name: "I've read it" }).click();
 
   // 1. Understand
-  await pick("Show the conversation"); // looks back at the story widget
+  await pick("Show the story"); // looks back at the story widget
   await expect(page.getByText("Sounds amazing.")).toBeInViewport();
   await page.getByRole("button", { name: "Back to the task" }).click();
   // Dragging the board from an answer moves the board and does not choose the answer.
@@ -123,7 +124,7 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
 
 /** Lessons without written practice still open the older board: English from Intermediate up, the site's language below. */
 for (const [lang, id, start, english] of [
-  ["ru", "IN-00-02", "Start the lesson", true],
+  ["ru", "UP-01-01", "Start the lesson", true],
   ["kk", "UP-05-02", "Start the lesson", true],
   ["ru", "AD-04-02", "Start the lesson", true],
   ["ru", "PI-01-01", "Начать урок", false],
@@ -146,4 +147,66 @@ for (const [lang, id, start, english] of [
     const text = await board.innerText();
     if (english) expect(text).not.toMatch(/[а-яёәғқңөұүһі]/i);
     else expect(text).toMatch(/[а-яё]/i);
+  });
+
+/** Every story opens, also those without speakers (posts, letters, essays), and the first task follows. */
+for (const [lang, id, line] of [
+  ["ru", "IN-00-02", "Timur"],
+  ["kk", "IN-09-06", "Dear Sir or Madam"],
+  ["ru", "IN-04-06", "Guess what"],
+  ["ru", "IN-R4-01", "Dana"],
+] as const)
+  test(`practice of ${id} opens on the ${lang} site in English`, async ({ page }, info) => {
+    const now = page.locator(".lw.now");
+    await page.goto(`/${lang}/app/lesson/${id}`);
+    await now.getByRole("button", { name: "Start", exact: true }).click();
+    await expect(now.getByText(line).first()).toBeVisible();
+    if (process.env.SHOTS) await page.waitForTimeout(900).then(() => page.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-${id}.png` }));
+    expect((await page.locator(".lw-board").innerText()).replace(/Әже/g, "")).not.toMatch(/[а-яёәғқңөұүһі]/i);
+    await page.getByRole("button", { name: "I've read it" }).click();
+    await expect(now.getByRole("button", { name: "Show the story" })).toBeVisible();
+    await expect(now.locator("button")).not.toHaveCount(1);
+  });
+
+/** Whole lessons, answered from their own content: every right answer must be accepted on the screen. */
+for (const id of ["IN-05-03", "IN-09-04", "IN-R5-01"])
+  test(`the whole of ${id} can be done`, async ({ page }, info) => {
+    const { steps } = LESSON_PRACTICE[id]!;
+    const now = page.locator(".lw.now");
+    const pick = (name: string) => now.getByRole("button", { name, exact: true }).click();
+    const write = async (text: string) => {
+      await now.getByPlaceholder("Write in English…").fill(text);
+      await pick("Check");
+      await pick("Next");
+    };
+    await page.goto(`/ru/app/lesson/${id}`);
+    await pick("Start");
+    await page.getByRole("button", { name: "I've read it" }).click();
+    const choose = async (list: typeof steps.choose) => {
+      for (const t of list) {
+        await pick(String(t.options.find((o) => o.ok)!.text));
+        await pick("Next");
+      }
+    };
+    await choose(steps.understand);
+    await page.getByRole("button", { name: "Got it, on to the tasks" }).click();
+    await choose(steps.choose);
+    for (const t of steps.build) {
+      // The longest tile that fits comes first: «the» before «the lake» would be a dead end.
+      let left = t.answer.replace(/[.,!?]/g, "").toLowerCase();
+      const tiles = [...t.tiles].sort((a, b) => b.length - a.length);
+      while (left.trim()) {
+        const w = tiles.find((x) => (left + " ").startsWith(x.toLowerCase() + " "))!;
+        tiles.splice(tiles.indexOf(w), 1);
+        await now.getByRole("button", { name: w, exact: true }).and(page.locator(":enabled")).last().click();
+        left = left.slice(w.length).trim();
+      }
+      await pick("Check");
+      await pick("Next");
+    }
+    for (const t of steps.fix) await write(t.accept[0]!);
+    for (const t of steps.talk) await write(t.model);
+    await expect(now.getByText("Lesson complete!")).toBeVisible();
+    await expect(now.getByText("no mistakes were found")).toBeVisible();
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-${id}-end.png` });
   });

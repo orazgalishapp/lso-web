@@ -22,6 +22,8 @@ export function norm(s: string) {
     .replace(/n't\b/g, " not")
     .replace(/\b(did|was|were|do|does|is|are|have|has|had|could|would)nt\b/g, "$1 not")
     .replace(/\bi'm\b/g, "i am")
+    // «it's» = it is, but not in «it's been»
+    .replace(/\b(it|that|there|what|who|where|he|she)'s\b(?! (?:been|got|had|just|already|never|always)\b)/g, "$1 is")
     .replace(/'(re)\b/g, " are")
     .replace(/'(ve)\b/g, " have")
     .replace(/'(ll)\b/g, " will")
@@ -72,6 +74,21 @@ const pasts = Object.keys(PAST).join("|");
 const NOUNISH = new Set(["work", "travel", "dance", "fish", "drink", "camp", "help", "walk", "play", "visit", "being"]);
 
 type Found = { right: string; why: Msg; tag: string };
+
+const PARTICIPLE: Record<string, string> = {
+  go: "gone", went: "gone", come: "come", came: "come", do: "done", did: "done", see: "seen", saw: "seen", take: "taken", took: "taken", write: "written", wrote: "written",
+  eat: "eaten", ate: "eaten", cut: "cut", buy: "bought", tell: "told", meet: "met", learn: "learned", study: "studied", get: "got",
+};
+const FORMS: Record<string, (w: string) => string> = {
+  ing: (w) => (/^(get|swim|run|sit|stop|cut|put|plan|shop)$/.test(w) ? w + w.at(-1) : /ie$/.test(w) ? w.slice(0, -2) + "y" : /[^e]e$/.test(w) && w !== "be" ? w.slice(0, -1) : w) + "ing",
+  pp: (w) => PARTICIPLE[w] ?? (/(ed|ought|old|one)$/.test(w) ? w : /e$/.test(w) ? w + "d" : w + "ed"),
+  s: (w) => (w === "have" ? "has" : w + "s"),
+};
+/** Applies a lesson's rule. «{$1:ing}» in `fix` makes a form of the word: ing, pp (gone, seen) or s. */
+export function applyRule(s: string, re: RegExp, fix: string) {
+  const right = s.replace(re, fix).replace(/\{(\w+):(ing|pp|s)\}/g, (_, w: string, f: string) => FORMS[f]!(w.toLowerCase()));
+  return /^[A-Z]/.test(s) ? right.replace(/(^|[a-z]{3}[.!?] )([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase()) : right;
+}
 const sub = (s: string, re: RegExp, to: (...m: string[]) => string): string | null => (re.test(s) ? s.replace(re, (...m) => to(...(m as string[]))) : null);
 
 /** Mistakes that are wrong in any lesson. */
@@ -110,12 +127,15 @@ export function checkTalk(task: TalkTask, answer: string, nudged: boolean): Verd
   const n = norm(s);
   const words = n.split(" ").filter(Boolean);
   if (norm(task.question) === n) return { kind: "retry", why: { ru: "Это мой вопрос. А что ответите вы?", kk: "Бұл менің сұрағым. Ал сіз не дейсіз?", en: "That's my question. What's your answer?" } };
-  if (new Set(words).size < task.minWords) return { kind: "retry", why: { ru: "Расскажите чуть подробнее: где, с кем, когда?", kk: "Сәл толығырақ айтыңыз: қайда, кіммен, қашан?", en: "Tell me a little more: where, who with, when?" } };
+  if (new Set(words).size < task.minWords) return { kind: "retry", why: { ru: "Расскажите чуть подробнее: где, с кем, когда?", kk: "Сәл толығырақ айтыңыз: қайда, кіммен, қашан?", en: "Tell me a little more. One more detail is enough." } };
   if (words.filter((w) => COMMON.has(w)).length < Math.max(2, Math.floor(words.length * 0.2)))
     return { kind: "retry", why: { ru: "Не получается понять предложение. Напишите полным предложением, например с I или We.", kk: "Сөйлемді түсіну қиын. Толық сөйлем жазыңыз, мысалы I немесе We сөзімен.", en: "I can't understand this sentence. Write a full sentence, for example with I or We." } };
   for (const r of task.rules ?? []) {
     const re = new RegExp(r.find, "i");
-    if (re.test(s)) return { kind: "mistake", right: s.replace(re, r.fix), why: r.why, tag: r.tag };
+    if (!re.test(s)) continue;
+    // «…» in the correction: we know the rule but can't write the sentence for the student.
+    if (r.fix.includes("…")) return { kind: "retry", why: r.why };
+    return { kind: "mistake", right: applyRule(s, re, r.fix), why: r.why, tag: r.tag };
   }
   // Every known mistake is corrected at once; the explanation is about the first one.
   const first = commonMistake(s);

@@ -115,13 +115,13 @@ const T = {
     steps: ["Understand the story", "Choose by meaning", "Build the sentence", "Fix the mistake", "Talk about yourself"],
     start: "Start",
     minutes: "about 10 minutes",
-    storyAsk: "Read the conversation. Then I'll ask you three questions.",
+    storyAsk: "Read the story. Then I'll ask you three questions.",
     translate: "",
     listen: "Listen",
     read: "I've read it",
     phrasesAsk: "Here are the phrases from the story. You don't need to copy them: you'll use them in the next tasks.",
     phrasesGo: "Got it, on to the tasks",
-    showStory: "Show the conversation",
+    showStory: "Show the story",
     toTask: "Back to the task",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
@@ -451,8 +451,9 @@ function Listen({ text, label }: { text: string; label: string }) {
 function Story({ lesson, practice, lang, t }: { lesson: Lesson; practice: LessonPracticeContent; lang: LessonLang; t: Text }) {
   const [tr, setTr] = useState(false);
   const lines = (lesson.lso_story?.episode_en ?? []).map((l) => {
-    const i = l.indexOf(": ");
-    return { who: l.slice(0, i), text: l.slice(i + 2) };
+    // Letters, posts and essays have lines without a speaker.
+    const i = /^[^.:!?«]{1,60}: /.exec(l)?.[0].length ?? 0;
+    return { who: l.slice(0, Math.max(0, i - 2)), text: l.slice(i) };
   });
   const first = lines[0]?.who;
   return (
@@ -463,9 +464,9 @@ function Story({ lesson, practice, lang, t }: { lesson: Lesson; practice: Lesson
         </Button>
       )}
       {lines.map((l, i) => (
-        <div key={i} className={cn("flex items-start gap-2", l.who !== first && "flex-row-reverse")}>
-          <div className={cn("max-w-[85%] rounded-3xl px-4 py-2.5", l.who === first ? "rounded-tl-md bg-muted" : "rounded-tr-md bg-brand-soft")}>
-            <p className="text-xs font-semibold text-muted-foreground">{l.who}</p>
+        <div key={i} className={cn("flex items-start gap-2", l.who && l.who !== first && "flex-row-reverse")}>
+          <div className={cn("max-w-[85%] rounded-3xl px-4 py-2.5", !l.who || l.who === first ? "rounded-tl-md bg-muted" : "rounded-tr-md bg-brand-soft")}>
+            {l.who && <p className="text-xs font-semibold text-muted-foreground">{l.who}</p>}
             <p>{l.text}</p>
             {tr && practice.story?.[i] && <p className="mt-1 text-sm text-muted-foreground">{tx(practice.story[i], lang)}</p>}
           </div>
