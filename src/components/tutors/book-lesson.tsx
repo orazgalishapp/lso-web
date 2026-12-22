@@ -8,7 +8,7 @@ import { href, type Locale } from "@/i18n/config";
 import { api, ApiError, type Booking, type TutorCard, type TutorSlots } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { addDays, kzDate, kzDay, kzTime } from "@/lib/kz-time";
-import { Avatar } from "@/components/live/my-lessons";
+import { CertificateBadges, CvFacts, SpecialtyChips, TutorCvView, TutorPhoto } from "./tutor-cv";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ExplainLangChips } from "./explain-langs";
@@ -205,13 +205,20 @@ export function BookLesson({ tutorId, lang, inviteCode, moveId }: { tutorId: str
     <div className="mx-auto max-w-4xl">
       {back}
       <div className="mt-4 flex items-center gap-4">
-        <Avatar name={tutor.displayName || "?"} className="size-14 text-xl" />
-        <div className="min-w-0">
+        <TutorPhoto name={tutor.displayName} photoUrl={tutor.photoUrl} className="size-20 text-3xl" />
+        <div className="min-w-0 [overflow-wrap:anywhere]">
           <h1 className="text-2xl font-semibold">{tutor.displayName}</h1>
+          {tutor.headline && <p className="font-medium text-brand-dark">{tutor.headline}</p>}
+          <CvFacts cv={tutor} lang={lang} />
           <ExplainLangChips langs={tutor.explainLanguages} lang={lang} className="my-1" />
-          {tutor.bio && <p className="text-sm text-muted-foreground">{tutor.bio}</p>}
+          <SpecialtyChips items={tutor.specialties} lang={lang} className="mt-1" />
+          <CertificateBadges items={tutor.certificates} className="mt-1.5" />
         </div>
       </div>
+      {(tutor.bio || tutor.lessonStyle || tutor.workHistory.length > 0 || tutor.education.length > 0) && <details className="mt-3 rounded-2xl bg-background p-4 text-sm shadow-soft">
+        <summary className="cursor-pointer font-medium text-brand">{lang === "kk" ? "Оқытушының толық түйіндемесі" : "Всё резюме преподавателя"}</summary>
+        <TutorCvView cv={{ ...tutor, englishLevel: tutor.englishLevel ?? null }} lang={lang} header={false} hide={["specialties", "certificates"]} className="mt-3" />
+      </details>}
       {moveId && (
         <div className="mt-4 rounded-2xl bg-brand-soft/60 px-4 py-3 text-sm">
           <p className="font-semibold">{t.moveTitle}</p>

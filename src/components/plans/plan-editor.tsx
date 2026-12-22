@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CheckIcon, LoaderCircleIcon, PlusIcon, SparklesIcon, XIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CheckIcon, ChevronDownIcon, LoaderCircleIcon, PlusIcon, SparklesIcon, XIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import { api, ApiError, asPlanLevel, type LessonPlan, type LessonPlanContent, type LessonPlanInput, type PlanLevel, type Schemas } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
@@ -20,6 +20,11 @@ const T = {
   ru: {
     back: "Мои планы",
     main: "Основное",
+    contents: "Содержание",
+    navImages: "Картинки",
+    navWrapup: "Итог и домашка",
+    openAll: "Развернуть всё",
+    closeAll: "Свернуть всё",
     newTitle: "Новый план урока",
     title: "Название урока",
     titlePh: "Например: Small talk at work",
@@ -52,6 +57,7 @@ const T = {
     save: "Сохранить",
     saving: "Сохраняем…",
     saved: "Сохранено",
+    inPlans: "Сохранено в «Мои планы». Измените что-нибудь — и кнопка станет активной.",
     unsaved: "Есть несохранённые изменения",
     leave: "Есть несохранённые изменения. Уйти без сохранения?",
     up: "Выше",
@@ -98,6 +104,11 @@ const T = {
   kk: {
     back: "Менің жоспарларым",
     main: "Негізгі",
+    contents: "Мазмұны",
+    navImages: "Суреттер",
+    navWrapup: "Қорытынды мен үй жұмысы",
+    openAll: "Бәрін ашу",
+    closeAll: "Бәрін жабу",
     newTitle: "Жаңа сабақ жоспары",
     title: "Сабақтың атауы",
     titlePh: "Мысалы: Small talk at work",
@@ -130,6 +141,7 @@ const T = {
     save: "Сақтау",
     saving: "Сақталуда…",
     saved: "Сақталды",
+    inPlans: "«Менің жоспарларым» бөліміне сақталды. Бір нәрсені өзгертсеңіз, батырма белсенді болады.",
     unsaved: "Сақталмаған өзгерістер бар",
     leave: "Сақталмаған өзгерістер бар. Сақтамай шығасыз ба?",
     up: "Жоғары",
@@ -273,16 +285,58 @@ type Assist = Schemas["LessonPlanAssist"];
 type AssistPart = Assist["part"];
 const youglish = (en: string) => `https://youglish.com/pronounce/${encodeURIComponent(en.trim())}/english`;
 
-function Section({ title, hint, action, children }: { title: string; hint?: string; action?: React.ReactNode; children: React.ReactNode }) {
+type SectionId = "main" | "stages" | "slides" | "words" | "grammar" | "exercises" | "images" | "wrapup";
+
+/** One block of the plan: folds to its title and a short summary; the list on the left opens and jumps to it. */
+function Section({
+  id,
+  title,
+  hint,
+  action,
+  open,
+  filled,
+  count,
+  onToggle,
+  children,
+}: {
+  id: SectionId;
+  title: string;
+  hint?: string;
+  action?: React.ReactNode;
+  open: boolean;
+  filled: boolean;
+  count?: string;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="rounded-3xl bg-background p-5 shadow-soft sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">{title}</h2>
-        {action}
+    <section id={`plan-${id}`} className="scroll-mt-20 rounded-3xl bg-background shadow-soft">
+      <div className="flex flex-wrap items-center gap-2 p-5 sm:px-6">
+        <button type="button" aria-expanded={open} onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+          <StatusDot filled={filled} />
+          <h2 className="text-lg font-semibold">{title}</h2>
+          {count && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">{count}</span>}
+          <ChevronDownIcon className={cn("ml-auto size-5 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
+        </button>
+        {open && action}
       </div>
-      {hint && <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>}
-      <div className="mt-4 grid gap-4">{children}</div>
+      {open && (
+        <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+          {hint && <p className="-mt-2 text-sm text-muted-foreground">{hint}</p>}
+          <div className="mt-4 grid gap-4">{children}</div>
+        </div>
+      )}
     </section>
+  );
+}
+
+function StatusDot({ filled }: { filled: boolean }) {
+  return filled ? (
+    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-success text-white">
+      <CheckIcon className="size-3.5" />
+    </span>
+  ) : (
+    <span className="size-5 shrink-0 rounded-full border-2 border-border" />
   );
 }
 
@@ -322,6 +376,19 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
   const [aiBusy, setAiBusy] = useState<string | null>(null);
   const [wish, setWish] = useState("");
   const titleRef = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState<Set<SectionId>>(() => new Set<SectionId>(["main", "stages"]));
+  const toggle = (id: SectionId) =>
+    setOpen((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  /** The list on the left: open the block and scroll to it. */
+  const go = (id: SectionId) => {
+    setOpen((cur) => new Set(cur).add(id));
+    requestAnimationFrame(() => document.getElementById(`plan-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
   const justCreated = useRef<string | null>(null);
   useEffect(() => {
     let off = false;
@@ -386,7 +453,8 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
     const f = form!;
     if (f.title.trim().length < 3) {
       setStatus({ kind: "error", text: t.aiNeedTitle });
-      titleRef.current?.focus();
+      go("main");
+      setTimeout(() => titleRef.current?.focus(), 300);
       return;
     }
     const filled =
@@ -447,8 +515,25 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
     }
   }
 
+  const stagesDone = form.stages.filter((x) => x.say.trim()).length;
+  const sections: { id: SectionId; title: string; nav?: string; filled: boolean; count?: string }[] = [
+    { id: "main", title: t.main, filled: form.title.trim().length >= 3 && form.goal.trim().length > 0 },
+    { id: "stages", title: t.stagesTitle, filled: stagesDone > 0, count: `${stagesDone}/${form.stages.length}` },
+    { id: "slides", title: t.slidesTitle, filled: form.slides.length > 0, count: form.slides.length ? String(form.slides.length) : undefined },
+    { id: "words", title: t.wordsTitle, filled: form.vocab.length > 0, count: form.vocab.length ? String(form.vocab.length) : undefined },
+    { id: "grammar", title: t.grammarTitle, filled: !!form.grammar?.title.trim() },
+    { id: "exercises", title: t.exercisesTitle, filled: form.exercises.length > 0, count: form.exercises.length ? String(form.exercises.length) : undefined },
+    ...(form.images.length > 0 ? [{ id: "images" as const, title: t.imagesTitle, nav: t.navImages, filled: true, count: String(form.images.length) }] : []),
+    { id: "wrapup", title: `${t.checklist} · ${t.homework}`, nav: t.navWrapup, filled: !!(form.checklist.trim() || form.homework.trim()) },
+  ];
+  const sec = (id: SectionId) => {
+    const x = sections.find((y) => y.id === id)!;
+    return { id, filled: x.filled, count: x.count, open: open.has(id), onToggle: () => toggle(id) };
+  };
+  const allOpen = sections.every((x) => open.has(x.id));
+
   return (
-    <div className="mx-auto max-w-3xl pb-28">
+    <div className="mx-auto max-w-5xl pb-28">
       <BackLink lang={lang} t={t} dirty={dirty} />
       {ai && (
         <p className="mt-4 flex items-center gap-2 rounded-2xl bg-ai-soft p-3 text-sm">
@@ -458,8 +543,39 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
       )}
       <h1 className="mt-3 text-2xl font-semibold sm:text-3xl">{form.title.trim() || t.newTitle}</h1>
 
-      <div className="mt-6 grid gap-4">
-        <Section title={t.main} hint={t.aiHelp}>
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[200px_minmax(0,1fr)]">
+        <nav aria-label={t.contents} className="min-w-0 lg:sticky lg:top-20 lg:self-start">
+          <p className="mb-2 hidden text-xs font-semibold tracking-wide text-muted-foreground uppercase lg:block">{t.contents}</p>
+          <ol className="flex min-w-0 gap-1.5 overflow-x-auto pb-1 lg:grid lg:grid-cols-1 lg:gap-0.5 lg:overflow-visible lg:pb-0">
+            {sections.map((x) => (
+              <li key={x.id} className="shrink-0 lg:min-w-0">
+                <button
+                  type="button"
+                  onClick={() => go(x.id)}
+                  className={cn(
+                    "flex w-full items-center gap-2 rounded-full px-3 py-1.5 text-left text-sm transition hover:bg-muted lg:rounded-xl",
+                    open.has(x.id) ? "font-medium text-foreground" : "text-muted-foreground",
+                    "max-lg:border max-lg:bg-background",
+                  )}
+                >
+                  <StatusDot filled={x.filled} />
+                  <span className="min-w-0 flex-1 whitespace-nowrap lg:truncate">{x.nav ?? x.title}</span>
+                  {x.count && <span className="text-xs text-muted-foreground tabular-nums">{x.count}</span>}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <button
+            type="button"
+            onClick={() => setOpen(allOpen ? new Set<SectionId>() : new Set(sections.map((x) => x.id)))}
+            className="mt-2 hidden px-3 text-xs font-medium text-brand hover:underline lg:block"
+          >
+            {allOpen ? t.closeAll : t.openAll}
+          </button>
+        </nav>
+
+      <div className="grid min-w-0 content-start gap-4">
+        <Section {...sec("main")} title={t.main} hint={t.aiHelp}>
           <Label text={t.title}>
             <input ref={titleRef} className={cn(field, "text-base")} value={form.title} maxLength={LIMIT.title} placeholder={t.titlePh} onChange={(e) => set({ title: e.target.value })} />
           </Label>
@@ -506,7 +622,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           </Label>
         </Section>
 
-        <Section title={t.stagesTitle} hint={t.stagesHint}>
+        <Section {...sec("stages")} title={t.stagesTitle} hint={t.stagesHint}>
           {form.stages.map((s, i) => (
             <div key={i} className="rounded-2xl border p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -532,7 +648,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           ))}
         </Section>
 
-        <Section title={t.slidesTitle} hint={t.slidesHint} action={form.slides.length < LIMIT.slides && aiBtn("slides", t.aiSlides)}>
+        <Section {...sec("slides")} title={t.slidesTitle} hint={t.slidesHint} action={form.slides.length < LIMIT.slides && aiBtn("slides", t.aiSlides)}>
           {form.slides.map((s, i) => (
             <div key={i} className="grid gap-3 rounded-2xl border p-4 sm:grid-cols-[1fr_15rem]">
               <div className="grid content-start gap-3">
@@ -579,7 +695,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           )}
         </Section>
 
-        <Section title={t.wordsTitle} hint={t.wordsHint} action={form.vocab.length < LIMIT.words && aiBtn("words", t.aiWords)}>
+        <Section {...sec("words")} title={t.wordsTitle} hint={t.wordsHint} action={form.vocab.length < LIMIT.words && aiBtn("words", t.aiWords)}>
           {form.vocab.length > 0 && (
             <div className="grid gap-2">
               {form.vocab.map((v, i) => (
@@ -618,7 +734,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           )}
         </Section>
 
-        <Section title={t.grammarTitle} hint={t.grammarHint} action={aiBtn("grammar", t.aiGrammar)}>
+        <Section {...sec("grammar")} title={t.grammarTitle} hint={t.grammarHint} action={aiBtn("grammar", t.aiGrammar)}>
           {form.grammar ? (
             <>
               <Label text={t.grammarName}>
@@ -642,7 +758,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           )}
         </Section>
 
-        <Section title={t.exercisesTitle} hint={t.exercisesHint} action={form.exercises.length < 8 && aiBtn("exercises", t.aiExercise)}>
+        <Section {...sec("exercises")} title={t.exercisesTitle} hint={t.exercisesHint} action={form.exercises.length < 8 && aiBtn("exercises", t.aiExercise)}>
           {form.exercises.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t.noExercises}</p>
           ) : (
@@ -670,7 +786,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
         </Section>
 
         {form.images.length > 0 && (
-          <Section title={t.imagesTitle} hint={t.imagesHint}>
+          <Section {...sec("images")} title={t.imagesTitle} hint={t.imagesHint}>
             <ul className="grid gap-1 text-sm">
               {form.images.map((im, i) => (
                 <li key={i}>
@@ -681,7 +797,7 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           </Section>
         )}
 
-        <Section title={`${t.checklist} · ${t.homework}`} action={aiBtn("wrapup", t.aiWrapup)}>
+        <Section {...sec("wrapup")} title={`${t.checklist} · ${t.homework}`} action={aiBtn("wrapup", t.aiWrapup)}>
           <Label text={t.checklist}>
             <textarea className={field} rows={rowsFor(form.checklist, 3)} value={form.checklist} onChange={(e) => set({ checklist: e.target.value })} />
           </Label>
@@ -690,13 +806,14 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
           </Label>
         </Section>
       </div>
+      </div>
 
       {/* Save bar */}
       <div className="fixed inset-x-0 bottom-16 z-40 border-t bg-background/95 backdrop-blur lg:bottom-0 lg:left-64">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
           <p
             role="status"
-            className={cn("min-w-0 flex-1 text-sm", status.kind === "error" ? "text-destructive" : status.kind === "info" ? "text-ai" : status.kind === "saved" && !dirty ? "text-success" : "text-muted-foreground")}
+            className={cn("min-w-0 flex-1 text-sm", status.kind === "error" ? "text-destructive" : status.kind === "info" ? "text-ai" : (status.kind === "saved" || !isNew) && !dirty ? "text-success" : "text-muted-foreground")}
           >
             {status.kind === "error" || (status.kind === "info" && !aiBusy)
               ? status.text
@@ -704,17 +821,17 @@ export function PlanEditor({ id, sample, lang, ai = false }: { id: string; sampl
                 ? t.saving
                 : dirty
                   ? t.unsaved
-                  : status.kind === "saved"
+                  : status.kind === "saved" || !isNew
                     ? (
                         <span className="inline-flex items-center gap-1">
                           <CheckIcon className="size-4" />
-                          {t.saved}
+                          {status.kind === "saved" ? t.saved : t.inPlans}
                         </span>
                       )
                     : null}
           </p>
           <button className={cn(buttonVariants({ size: "lg" }), "h-11 px-6")} disabled={status.kind === "saving" || (!dirty && !isNew)} onClick={save}>
-            {status.kind === "saving" ? t.saving : t.save}
+            {status.kind === "saving" ? t.saving : !dirty && !isNew ? t.saved : t.save}
           </button>
         </div>
       </div>

@@ -1566,6 +1566,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/tutor-photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload my profile photo (the raw image is the request body)
+         * @description JPEG, PNG or WebP, ≤ 1 MB, checked by its first bytes. Students see it on the card and the CV.
+         */
+        put: operations["setMyTutorPhoto"];
+        post?: never;
+        /** Remove my profile photo */
+        delete: operations["removeMyTutorPhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tutors/{tutorId}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A tutor's profile photo (for the tutor, and for anyone signed in while the tutor is in the catalogue) */
+        get: operations["getTutorPhoto"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/tutor-profile": {
         parameters: {
             query?: never;
@@ -1576,8 +1614,9 @@ export interface paths {
         /** My tutor status and "about me" */
         get: operations["getMyTutorProfile"];
         /**
-         * Save "about me", explanation languages, lesson price and Kaspi payment details
-         * @description Every field is optional: left out → unchanged, `null` → cleared. `kaspiPhone` must be a Kazakh number
+         * Save the CV ("about me", certificates, …), explanation languages, lesson price and Kaspi payment details
+         * @description Every field is optional: left out → unchanged, `null` → cleared. The CV texts are shown to students and may not
+         *     carry a phone number, email, link or messenger handle (`contacts_not_allowed`). `kaspiPhone` must be a Kazakh number
          *     (`phone_invalid` otherwise); `kaspiPayUrl` must be https on kaspi.kz. The Kaspi details are shown only to
          *     the tutor's own students inside a booked lesson, and only after the tutor agreed to it: saving a number without the
          *     consent `tutor_payment_display` (`POST /v1/me/consents`) → `422 consent_required`.
@@ -2102,6 +2141,27 @@ export interface paths {
          * @description Only for `manual` payments; partial refunds add up to at most the amount paid (`422 validation_failed`, `params.maxKzt`).
          */
         post: operations["adminRefundSubscription"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/subscription-urgent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tutor «Срочно» — ask the admins to send the subscription payment details now
+         * @description Every active admin gets an email with the tutor's name and email (at most once an hour per tutor).
+         *     `sent: false` when the subscription is already paid. Only tutors (`403 forbidden` otherwise).
+         */
+        post: operations["subscriptionUrgent"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3060,7 +3120,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed" | "picture_not_found";
+        ErrorCode: "validation_failed" | "phone_invalid" | "contacts_not_allowed" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed" | "picture_not_found";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;
@@ -4252,6 +4312,19 @@ export interface components {
         ExplainLanguage: "kk" | "ru" | "en" | "uz" | "ky" | "tr" | "zh";
         /** @description Only approved tutors with a paid UiLearn subscription are listed. No Kaspi details here. */
         TutorCard: {
+            /** @description One line under the name, e.g. «IELTS-тренер, 7 лет опыта» */
+            headline: string;
+            experienceYears: number | null;
+            /** @enum {string|null} */
+            englishLevel: "b2" | "c1" | "c2" | "native" | null;
+            specialties: components["schemas"]["TutorSpecialty"][];
+            certificates: components["schemas"]["TutorCertificate"][];
+            education: components["schemas"]["TutorEducation"][];
+            workHistory: components["schemas"]["TutorWorkPlace"][];
+            /** @description «Как проходят мои уроки» */
+            lessonStyle: string;
+            /** @description API path of the photo (`/v1/tutors/{id}/photo?v=…`), null without one */
+            photoUrl: string | null;
             /** Format: uuid */
             id: string;
             /** @description First name only */
@@ -4266,6 +4339,25 @@ export interface components {
             /** @description Price of one lesson */
             lessonPriceKzt: number | null;
             paymentMethods: components["schemas"]["TutorPaymentMethod"][];
+        };
+        /** @enum {string} */
+        TutorSpecialty: "general" | "speaking" | "grammar" | "beginners" | "ielts" | "toefl" | "cambridge" | "ent" | "business" | "it" | "kids" | "teens" | "interview" | "travel";
+        TutorCertificate: {
+            /** @description CELTA, TKT, IELTS … */
+            name: string;
+            /** @description Score or year, e.g. «8.0» or «2021» */
+            detail: string;
+        };
+        TutorEducation: {
+            place: string;
+            degree: string;
+            year: string;
+        };
+        TutorWorkPlace: {
+            place: string;
+            role: string;
+            /** @description e.g. «2018–2023» */
+            years: string;
         };
         AvailabilityRule: {
             /** @description 1 = Monday … 7 = Sunday */
@@ -4287,6 +4379,19 @@ export interface components {
             }[];
         };
         MyTutorProfile: {
+            /** @description One line under the name, e.g. «IELTS-тренер, 7 лет опыта» */
+            headline: string;
+            experienceYears: number | null;
+            /** @enum {string|null} */
+            englishLevel: "b2" | "c1" | "c2" | "native" | null;
+            specialties: components["schemas"]["TutorSpecialty"][];
+            certificates: components["schemas"]["TutorCertificate"][];
+            education: components["schemas"]["TutorEducation"][];
+            workHistory: components["schemas"]["TutorWorkPlace"][];
+            /** @description «Как проходят мои уроки» */
+            lessonStyle: string;
+            /** @description API path of the photo (`/v1/tutors/{id}/photo?v=…`), null without one */
+            photoUrl: string | null;
             /** @enum {string} */
             status: "applicant" | "approved" | "suspended" | "disabled";
             bio: string;
@@ -7143,6 +7248,8 @@ export interface operations {
                         mediaType: "image/jpeg" | "image/png" | "image/webp";
                         data: string;
                     }[];
+                    /** @description «Ещё варианты» — titles already shown; the AI offers other ones (it may repeat when it has no more) */
+                    avoid?: string[];
                 };
             };
         };
@@ -7514,6 +7621,92 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    setMyTutorPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "image/jpeg": string;
+                "image/png": string;
+                "image/webp": string;
+            };
+        };
+        responses: {
+            /** @description Profile with the new photo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyTutorProfile"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    removeMyTutorPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Profile without a photo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyTutorProfile"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    getTutorPhoto: {
+        parameters: {
+            query?: {
+                /** @description Changes with each new photo */
+                v?: string;
+            };
+            header?: never;
+            path: {
+                tutorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The image */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                    "image/png": string;
+                    "image/webp": string;
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
     getMyTutorProfile: {
         parameters: {
             query?: never;
@@ -7550,6 +7743,26 @@ export interface operations {
             content: {
                 "application/json": {
                     bio?: string;
+                    headline?: string;
+                    experienceYears?: number | null;
+                    /** @enum {string|null} */
+                    englishLevel?: "b2" | "c1" | "c2" | "native" | null;
+                    specialties?: components["schemas"]["TutorSpecialty"][];
+                    certificates?: {
+                        name: string;
+                        detail?: string;
+                    }[];
+                    education?: {
+                        place: string;
+                        degree?: string;
+                        year?: string;
+                    }[];
+                    workHistory?: {
+                        place: string;
+                        role?: string;
+                        years?: string;
+                    }[];
+                    lessonStyle?: string;
                     /** @description Languages I explain in, in my order; the whole list is replaced */
                     explainLanguages?: components["schemas"]["ExplainLanguage"][];
                     lessonPriceKzt?: number | null;
@@ -8592,6 +8805,33 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["Unprocessable"];
+        };
+    };
+    subscriptionUrgent: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Done */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sent: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
         };
     };
     getNotificationSettings: {

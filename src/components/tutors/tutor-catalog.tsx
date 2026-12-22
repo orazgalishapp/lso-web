@@ -8,7 +8,7 @@ import { href, type Locale } from "@/i18n/config";
 import { api, ApiError, type TutorCard } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { kzWhen } from "@/lib/kz-time";
-import { Avatar } from "@/components/live/my-lessons";
+import { CertificateBadges, CvFacts, SpecialtyChips, TutorCvView, TutorPhoto } from "./tutor-cv";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -161,15 +161,23 @@ export function TutorCatalog({ lang }: { lang: Locale }) {
           {filtered.map((tu) => (
             <article key={tu.id} className="rounded-3xl bg-background p-5 shadow-soft">
               <div className="flex items-start gap-4">
-                <Avatar name={tu.displayName || "?"} className="size-14 text-xl" />
-                <div className="min-w-0 flex-1">
+                <TutorPhoto name={tu.displayName} photoUrl={tu.photoUrl} className="size-20 text-3xl" />
+                <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   <h2 className="text-lg font-semibold">{tu.displayName}</h2>
+                  {tu.headline && <p className="font-medium text-brand-dark">{tu.headline}</p>}
                   <p className="inline-flex items-center gap-1 text-xs font-medium text-success">
                     <ShieldCheckIcon className="size-3.5" />
                     {t.checked}
                   </p>
+                  <CvFacts cv={tu} lang={lang} />
+                  <SpecialtyChips items={tu.specialties} lang={lang} max={4} className="mt-2" />
+                  <CertificateBadges items={tu.certificates.slice(0, 3)} className="mt-2" />
                   <ExplainLangChips langs={tu.explainLanguages} lang={lang} className="mt-2" />
-                  {tu.bio && <p className="mt-2 text-sm text-muted-foreground">{tu.bio}</p>}
+                  {tu.bio && <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{tu.bio}</p>}
+                  {(tu.lessonStyle || tu.workHistory.length > 0 || tu.education.length > 0) && <details className="group mt-2 text-sm">
+                    <summary className="w-fit cursor-pointer font-medium text-brand hover:underline">{lang === "kk" ? "Толық түйіндеме" : "Всё резюме"}</summary>
+                    <TutorCvView cv={{ ...tu, englishLevel: tu.englishLevel ?? null }} lang={lang} header={false} hide={["specialties", "certificates", "bio"]} className="mt-3 rounded-2xl bg-page p-4" />
+                  </details>}
                   {tu.lessonPriceKzt != null && (
                     <p className="mt-2 text-sm font-semibold">
                       {tu.lessonPriceKzt.toLocaleString("ru-RU")} ₸ <span className="font-normal text-muted-foreground">{lang === "kk" ? "/ сабақ · Kaspi арқылы тікелей" : "/ урок · напрямую через Kaspi"}</span>

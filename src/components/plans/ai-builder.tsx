@@ -49,6 +49,8 @@ const T = {
     pickHint: "Цель урока одна и та же — меняется только подача.",
     choose: "Собрать этот урок",
     more: "Ещё варианты",
+    noMore: "Новых вариантов больше нет — ИИ предлагает те же. Измените тему, «Чему учит урок» или уровень, чтобы получить другие.",
+    fresh: "Новые варианты",
     back: "Изменить запрос",
     seen: "Что ИИ увидел на фото",
     words: "Слова",
@@ -84,6 +86,8 @@ const T = {
     pickHint: "Сабақ мақсаты бірдей — тек ұсыну жолы өзгереді.",
     choose: "Осы сабақты құрастыру",
     more: "Басқа нұсқалар",
+    noMore: "Жаңа нұсқалар жоқ — ЖИ сол нұсқаларды ұсынады. Басқасын алу үшін тақырыпты, «Сабақ неге үйретеді» өрісін немесе деңгейді өзгертіңіз.",
+    fresh: "Жаңа нұсқалар",
     back: "Сұрауды өзгерту",
     seen: "ЖИ фотодан не көрді",
     words: "Сөздер",
@@ -123,6 +127,9 @@ export function AiLessonBuilder({ lang }: { lang: Locale }) {
   const [form, setForm] = useState({ topic: "", teaches: "", level: "A2" as (typeof LEVELS)[number], durationMin: 50 as (typeof DURATIONS)[number], explainLang: lang });
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [ideas, setIdeas] = useState<Ideas | null>(null);
+  // Titles already shown for this request: «Ещё варианты» asks for other ones; `noMore` when nothing new came back.
+  const [seen, setSeen] = useState<string[]>([]);
+  const [round, setRound] = useState<"first" | "fresh" | "noMore">("first");
   const [busy, setBusy] = useState<null | "ideas" | "plan">(null);
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<{ text: string; subscription: boolean } | null>(null);
@@ -153,7 +160,7 @@ export function AiLessonBuilder({ lang }: { lang: Locale }) {
     if (fileRef.current) fileRef.current.value = "";
   }
 
-  async function suggest(e?: React.FormEvent) {
+  async function suggest(e?: React.FormEvent, more = false) {
     e?.preventDefault();
     if (!ready) return setError({ text: t.needInput, subscription: false });
     setElapsed(0);
@@ -167,8 +174,14 @@ export function AiLessonBuilder({ lang }: { lang: Locale }) {
         ...(form.topic.trim() ? { topic: form.topic.trim() } : {}),
         ...(form.teaches.trim() ? { teaches: form.teaches.trim() } : {}),
         ...(photos.length ? { photos: photos.map((p) => ({ mediaType: p.mediaType, data: p.data })) } : {}),
+        ...(more && seen.length ? { avoid: seen.slice(-12) } : {}),
       };
-      setIdeas(await run(() => api<Ideas>("/lesson-plans/ideas", { body })));
+      const got = await run(() => api<Ideas>("/lesson-plans/ideas", { body }));
+      const before = more ? seen : [];
+      const isNew = got.ideas.some((i) => !before.includes(i.title));
+      setSeen([...before, ...got.ideas.map((i) => i.title).filter((x) => !before.includes(x))]);
+      setRound(!more ? "first" : isNew ? "fresh" : "noMore");
+      setIdeas(got);
       setBusy(null);
     } catch (err) {
       fail(err);
@@ -191,6 +204,11 @@ export function AiLessonBuilder({ lang }: { lang: Locale }) {
         ...(ideas.material ? { material: ideas.material } : {}),
       };
       const plan = await run(() => api<LessonPlan>("/lesson-plans/generate", { body }));
+      // Close and reset: the page keeps this component alive, so «назад» must not find it still «собирает».
+      setBusy(null);
+      setOpen(false);
+      setIdeas(null);
+      setSeen([]);
       router.push(`${href(lang, "/app/lessons/plans/edit")}?id=${plan.id}&ai=1`);
     } catch (err) {
       fail(err);
@@ -265,6 +283,11 @@ export function AiLessonBuilder({ lang }: { lang: Locale }) {
                   </article>
                 ))}
               </div>
+              {round !== "first" && (
+                <p role="status" className={cn("rounded-2xl px-4 py-3 text-sm", round === "noMore" ? "bg-sun-soft text-foreground" : "bg-ai-soft text-ai")}>
+                  {round === "noMore" ? t.noMore : t.fresh}
+                </p>
+              )}
               {ideas.material && (
                 <details className="rounded-2xl bg-muted/50 px-4 py-3 text-sm">
                   <summary className="cursor-pointer font-medium">{t.seen}</summary>
@@ -273,10 +296,10 @@ export function AiLessonBuilder({ lang }: { lang: Locale }) {
               )}
               {errorBox}
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
-                <Button variant="outline" onClick={() => setIdeas(null)}>
+                <Button variant="outline" onClick={() => { setIdeas(null); setSeen([]); setRound("first"); }}>
                   <ArrowLeftIcon /> {t.back}
                 </Button>
-                <Button variant="outline" onClick={() => suggest()}>
+                <Button variant="outline" onClick={() => suggest(undefined, true)}>
                   <RefreshCwIcon /> {t.more}
                 </Button>
               </div>

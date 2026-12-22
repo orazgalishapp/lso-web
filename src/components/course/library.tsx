@@ -147,11 +147,11 @@ export function CourseLibrary({ lang }: { lang: Locale }) {
           <Loader2Icon className="size-6 animate-spin" />
         </div>
       ) : (
-        <div className="mt-6 grid gap-8">
+        <div className="mt-6 grid grid-cols-1 gap-8">
           {modules.map(([m, ls]) => (
             <section
               key={m}
-              className="grid gap-3"
+              className="grid min-w-0 grid-cols-1 gap-3"
               aria-labelledby={`module-${m}`}
             >
               <h2
@@ -243,7 +243,7 @@ function LessonCard({
   return (
     <article
       id={`lesson-${lesson.id}`}
-      className="scroll-mt-20 rounded-3xl bg-background shadow-soft"
+      className="min-w-0 scroll-mt-20 rounded-3xl bg-background shadow-soft [overflow-wrap:anywhere]"
     >
       <button
         type="button"
@@ -273,7 +273,7 @@ function LessonCard({
         />
       </button>
       {open && (
-        <div className="grid gap-5 border-t px-5 pt-4 pb-5 text-sm">
+        <div className="grid grid-cols-1 gap-5 border-t px-5 pt-4 pb-5 text-sm">
           {error && <p className="rounded-2xl bg-muted p-3">{error}</p>}
           {!full && !error && (
             <Loader2Icon className="mx-auto size-5 animate-spin text-muted-foreground" />

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckIcon, Loader2Icon } from "lucide-react";
+import { CheckIcon, Loader2Icon, ZapIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { api, type Booking, type MyTutorProfile } from "@/lib/api/client";
@@ -87,10 +87,46 @@ function TutorBilling({ lang, t }: { lang: Locale; t: Text }) {
       <section className="rounded-3xl bg-background p-6 shadow-soft">
         <h2 className="font-semibold">{t.howTitle}</h2>
         <p className="mt-2 text-muted-foreground">{t.how}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{t.refund}</p>
-        <p className="mt-4 text-sm text-muted-foreground">{t.historySoon}</p>
+        {(sub.status === "none" || sub.status === "expired") && <UrgentPay lang={lang} t={t} />}
+        <p className="mt-4 text-sm text-muted-foreground">{t.refund}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{t.historySoon}</p>
       </section>
     </>
+  );
+}
+
+/** «Срочно»: the admins get an email to send the payment details now (once an hour, the server keeps it so). */
+function UrgentPay({ lang, t }: { lang: Locale; t: Text }) {
+  const [state, setState] = useState<"idle" | "busy" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+  async function send() {
+    setState("busy");
+    try {
+      await api<{ sent: boolean }>("/me/subscription-urgent", { method: "POST" });
+      setState("sent");
+    } catch (err) {
+      setError(errorText(err, lang));
+      setState("error");
+    }
+  }
+  return (
+    <div className="mt-4 rounded-2xl bg-sun-soft p-4">
+      {state === "sent" ? (
+        <p className="flex items-start gap-2 text-sm font-medium">
+          <CheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
+          {t.urgentSent}
+        </p>
+      ) : (
+        <>
+          <p className="text-sm">{t.urgentHint}</p>
+          <Button className="mt-3 h-11 px-5" disabled={state === "busy"} onClick={send}>
+            {state === "busy" ? <Loader2Icon className="size-4 animate-spin" /> : <ZapIcon className="size-4" />}
+            {t.urgent}
+          </Button>
+          {state === "error" && <p className="mt-2 text-sm text-destructive">{error}</p>}
+        </>
+      )}
+    </div>
   );
 }
 
