@@ -21,6 +21,8 @@ export type CallMsg =
   /** The slide travels with its text, so the student's screen is right even if the tutor changed the plan. */
   | { type: "slide"; index: number | null; slide?: { title: string; lines: string[] }; total?: number }
   | { type: "stage"; index: number }
+  /** The tutor picked another lesson during the call: the new title for the student's top bar. */
+  | { type: "topic"; topic: string }
   | { type: "chat"; text: string }
   | { type: "vocab"; words: { en: string; tr: string }[] }
   /** A game round, sent whole (with its answer), so the student's screen needs nothing else. */

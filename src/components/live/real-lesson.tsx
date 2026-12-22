@@ -69,15 +69,18 @@ export function RealTutorRoom(props: {
   const { id, lang } = props;
   const router = useRouter();
   const s = useBooking(id, lang);
+  // The lesson picked inside the call replaces the one loaded with the page.
+  const [picked, setPicked] = useState<{ booking: Booking; plan: LessonPlan } | null>(null);
   const wrongSide = s && "booking" in s && s.booking.myRole === "student";
   useEffect(() => {
     if (wrongSide) router.replace(href(lang, `/app/room/${id}/check`));
   }, [wrongSide, router, lang, id]);
   if (!s || wrongSide) return <Dark />;
   if ("error" in s) return <RoomClosed error={s.error} params={{}} lang={lang} backHref={href(lang, "/app/lessons")} />;
-  const c = s.plan?.content;
+  const { booking, plan } = picked ?? s;
+  const c = plan?.content;
   const lesson: TutorLessonView = {
-    ...withPlan(bookingLessonView(s.booking, lang), s.plan),
+    ...withPlan(bookingLessonView(booking, lang), plan),
     // No plan picked → the room shows "no plan" in the stage panel.
     stages: c?.stages ?? [],
     checklist: c?.checklist ?? [],
@@ -99,6 +102,7 @@ export function RealTutorRoom(props: {
       lang={lang}
       langLabel={props.langLabel}
       afterHref={href(lang, `/tutor/lessons/${id}/after`)}
+      onLesson={(booking, plan) => setPicked({ booking, plan })}
       live={{ bookingId: id, recording: s.booking.recording }}
     />
   );

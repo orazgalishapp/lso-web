@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangleIcon,
+  BookOpenIcon,
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -34,9 +35,10 @@ import { Ctl, RoomClosed, SlideView, TutorTile, VideoTrackView } from "./live-ro
 import { useLessonCall } from "./use-lesson-call";
 import { Whiteboard, applyBoardOp, boardSyncOps, type BoardItem, type BoardOp } from "./whiteboard";
 import { LessonGame } from "./lesson-game";
+import { LessonPicker } from "./lesson-picker";
 import { GAMES, canPlay, isChoice, isCorrect, makeRound, phrasesFrom, roundKey, type Answer, type GameKind, type Round } from "@/lib/lesson-games";
 import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
-import { api, ApiError } from "@/lib/api/client";
+import { api, ApiError, type Booking, type LessonPlan } from "@/lib/api/client";
 import { MISTAKE_TAGS, type LessonNote, type LessonNoteInput } from "@/lib/lesson-notes";
 
 type T = Dictionary["app"]["tutorRoom"];
@@ -61,6 +63,7 @@ export function TutorRoom({
   controls,
   demoAction,
   live,
+  onLesson,
 }: {
   lesson: TutorLessonView;
   t: T;
@@ -71,6 +74,8 @@ export function TutorRoom({
   afterHref: string;
   /** A real lesson: connect to its video room (the scripted student is off). */
   live?: { bookingId: string; recording: Consent };
+  /** Real lesson: the tutor picked another lesson inside the call (already saved on the booking). */
+  onLesson?: (booking: Booking, plan: LessonPlan) => void;
 }) {
   const router = useRouter();
   const student = lesson.student?.name ?? t.student;
@@ -99,6 +104,7 @@ export function TutorRoom({
   const [mType, setMType] = useState(0);
   const [mSaid, setMSaid] = useState("");
   const [mCorrect, setMCorrect] = useState("");
+  const [picking, setPicking] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   // Whiteboard: shown on both screens while open; each board is saved to the lesson notes («Конспект»).
   const [boardOpen, setBoardOpen] = useState(false);
@@ -239,6 +245,15 @@ export function TutorRoom({
     if (shown !== null && lesson.slides[shown]) void note({ kind: "slide", index: shown, title: lesson.slides[shown].title.slice(0, 120) || `${shown + 1}` });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown]);
+  /** Another lesson: start from its first slide (hidden until the tutor shows it); stage, timer, words, chat and board stay. */
+  function lessonPicked(booking: Booking, plan: LessonPlan) {
+    setSlide(0);
+    setShowSlide(false);
+    setPicking(false);
+    onLesson?.(booking, plan);
+    call.send({ type: "topic", topic: plan.title });
+    say(lang === "kk" ? "Сабақ таңдалды" : "Урок выбран");
+  }
   useEffect(() => {
     if (!live) return;
     call.send({ type: "stage", index: stage });
@@ -284,6 +299,7 @@ export function TutorRoom({
     if (!live || !otherId) return;
     const id = setTimeout(() => {
       call.send({ type: "stage", index: stage });
+      call.send({ type: "topic", topic: lesson.topic });
       call.send(slideMsg());
       call.send({ type: "vocab", words });
       if (game && game.answer === null) call.send({ type: "game:start", round: game.round });
@@ -320,14 +336,14 @@ export function TutorRoom({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() !== "b" && e.key.toLowerCase() !== "и") return;
-      if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
+      if (picking || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
       e.preventDefault();
       showBoard(!boardOpen);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardOpen, boardNo, board]);
+  }, [boardOpen, boardNo, board, picking]);
   function newBoard() {
     if (!board.length) return;
     void saveBoard();
@@ -644,6 +660,18 @@ export function TutorRoom({
 
           {/* Plan + student */}
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 text-sm lg:min-h-40">
+            {live && onLesson && (
+              <div className="flex items-center gap-2 rounded-xl bg-white/5 p-2 pl-3">
+                <BookOpenIcon className="size-4 shrink-0 text-white/50" />
+                <p className="line-clamp-2 min-w-0 flex-1 text-white/80">{lesson.plan ? lesson.topic : t.noPlan}</p>
+                <button
+                  onClick={() => setPicking(true)}
+                  className={cn("h-9 shrink-0 rounded-full px-3 text-xs font-semibold", lesson.plan ? "bg-white/10 hover:bg-white/20" : "bg-brand hover:bg-brand-dark")}
+                >
+                  {lesson.plan ? (lang === "kk" ? "Сабақты ауыстыру" : "Сменить урок") : lang === "kk" ? "Сабақты таңдау" : "Выбрать урок"}
+                </button>
+              </div>
+            )}
             {st ? (
               <>
                 <section>
@@ -705,7 +733,7 @@ export function TutorRoom({
                 )}
               </>
             ) : (
-              <p className="text-white/50">{t.noPlan}</p>
+              !(live && onLesson) && <p className="text-white/50">{t.noPlan}</p>
             )}
 
             {lesson.student && (
@@ -1018,6 +1046,10 @@ export function TutorRoom({
             )}
           </div>
         </div>
+      )}
+
+      {picking && live && (
+        <LessonPicker bookingId={live.bookingId} currentId={lesson.plan?.id ?? null} lang={lang} onPicked={lessonPicked} onClose={() => setPicking(false)} />
       )}
 
       {toast && (

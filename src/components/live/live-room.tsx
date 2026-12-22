@@ -83,6 +83,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
 
   const [elapsed, setElapsed] = useState(0);
   const [stage, setStage] = useState(0);
+  const [topic, setTopic] = useState(lesson.topic); // the tutor may pick another lesson during the call
   const [slide, setSlide] = useState<number | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [chat, setChat] = useState<Msg[]>([]);
@@ -118,6 +119,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
       setSentSlide(m.slide ? { slide: m.slide, total: m.total ?? lesson.slides.length } : null);
     }
     else if (m.type === "stage") setStage(m.index);
+    else if (m.type === "topic") setTopic(m.topic);
     else if (m.type === "chat") tutorSays(m.text);
     else if (m.type === "vocab") setVocab(m.words);
     else if (m.type === "game:start") setGame({ round: m.round, answer: null });
@@ -324,7 +326,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
       <header className="flex h-14 shrink-0 items-center gap-3 px-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <div className="min-w-0 leading-tight">
-            <p className="truncate text-sm font-semibold">{lesson.topic}</p>
+            <p className="truncate text-sm font-semibold">{topic}</p>
             <p className="truncate text-xs text-white/50">
               {tutor} · <span className="tabular-nums md:hidden">{fmtClock(elapsed)}</span>
               <span className="md:hidden"> · {t.stages[stage]}</span>
