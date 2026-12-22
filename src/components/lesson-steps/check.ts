@@ -40,8 +40,9 @@ export function checkBuild(task: BuildTask, built: string): Verdict {
 }
 
 export function checkFix(task: FixTask, answer: string): Verdict {
-  const a = norm(answer).replace(/^(to be honest|well|no|honestly) /, "");
-  if (task.accept.some((x) => norm(x) === a)) return { kind: "ok", why: task.why };
+  const full = norm(answer);
+  const a = full.replace(/^(to be honest|well|no|honestly) /, "");
+  if (task.accept.some((x) => norm(x) === a || norm(x) === full)) return { kind: "ok", why: task.why };
   if (a === norm(task.wrong) || new RegExp(task.still).test(a)) return { kind: "mistake", right: task.accept[0], why: task.hint, tag: task.tag };
   // The mistake is gone and most words are the expected ones: probably fine, but we can't be sure.
   const words = new Set(a.split(" "));

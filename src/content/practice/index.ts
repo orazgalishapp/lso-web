@@ -20,6 +20,16 @@ import { UP_06 } from "./up-06";
 import { UP_07 } from "./up-07";
 import { UP_08 } from "./up-08";
 import { UP_09 } from "./up-09";
+import { AD_01 } from "./ad-01";
+import { AD_02 } from "./ad-02";
+import { AD_03 } from "./ad-03";
+import { AD_04 } from "./ad-04";
+import { AD_05 } from "./ad-05";
+import { AD_06 } from "./ad-06";
+import { AD_07 } from "./ad-07";
+import { AD_08 } from "./ad-08";
+import { AD_09 } from "./ad-09";
+import { AD_10 } from "./ad-10";
 
 /** Lessons that have written practice. The rest still open the old board. */
-export const LESSON_PRACTICE: Record<string, LessonPracticeContent> = Object.fromEntries([IN_00_01, ...IN_00, ...IN_01, ...IN_02, ...IN_03, ...IN_04, ...IN_05, ...IN_06, ...IN_07, ...IN_08, ...IN_09, ...UP_00, ...UP_01, ...UP_02, ...UP_03, ...UP_04, ...UP_05, ...UP_06, ...UP_07, ...UP_08, ...UP_09].map((p) => [p.lessonId, p]));
+export const LESSON_PRACTICE: Record<string, LessonPracticeContent> = Object.fromEntries([IN_00_01, ...IN_00, ...IN_01, ...IN_02, ...IN_03, ...IN_04, ...IN_05, ...IN_06, ...IN_07, ...IN_08, ...IN_09, ...UP_00, ...UP_01, ...UP_02, ...UP_03, ...UP_04, ...UP_05, ...UP_06, ...UP_07, ...UP_08, ...UP_09, ...AD_01, ...AD_02, ...AD_03, ...AD_04, ...AD_05, ...AD_06, ...AD_07, ...AD_08, ...AD_09, ...AD_10].map((p) => [p.lessonId, p]));

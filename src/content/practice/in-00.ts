@@ -122,7 +122,7 @@ export const IN_00 = [
         ]),
         talk("What is your home like?", "First name it (a flat, a house), then describe it: the kitchen, the view…", "I live in a flat near a park. The flat is small, but the kitchen is big.", 9, /\bthe\b/, "Nice. Now add one detail with the: The kitchen is…"),
         talk("How do you get to work or to your studies?", "How do you travel, and how long does it take?", "I go to work by bus. It takes about forty minutes.", 6, /\bby \w+|\bon foot\b|\bwalk|\bdrive\b|\bhome\b/, "OK. Try: I go to work by…", [
-          rule(/\bby (?:the|a|my) (bus|car|metro|train|taxi|bike)\b/, "by $1", "by bus, by car: no article.", "articles"),
+          rule(/\bby (?:the|a|my) (bus|car|metro|train|taxi|bike)\b(?=[.,!?;]|$| (?:to|and|every|from|because|when|but|with|or|in)\b)/, "by $1", "by bus, by car: no article.", "articles"),
           rule(/\bto the (work|school|university)\b/, "to $1", "go to work, go to school: no article.", "articles"),
         ]),
       ],

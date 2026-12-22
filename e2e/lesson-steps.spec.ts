@@ -122,15 +122,12 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
   await expect(page.getByText("Lesson complete!")).toBeInViewport();
 });
 
-/** Lessons without written practice still open the older board: English from Intermediate up, the site's language below. */
-for (const [lang, id, start, english] of [
-  ["ru", "AD-01-01", "Start the lesson", true],
-  ["kk", "AD-05-02", "Start the lesson", true],
-  ["ru", "AD-04-02", "Start the lesson", true],
-  ["ru", "PI-01-01", "Начать урок", false],
-  ["kk", "EL-02-01", "Сабақты бастау", false],
+/** Elementary and Pre-Intermediate still open the older board, in the site's language. */
+for (const [lang, id, start] of [
+  ["ru", "PI-01-01", "Начать урок"],
+  ["kk", "EL-02-01", "Сабақты бастау"],
 ] as const)
-  test(`board of ${id} on the ${lang} site is ${english ? "in English only" : "in the student's language"}`, async ({ page }) => {
+  test(`board of ${id} on the ${lang} site is in the student's language`, async ({ page }) => {
     await page.goto(`/${lang}/app/lesson/${id}`);
     const board = page.locator(".lb");
     await page.getByRole("button", { name: start }).click();
@@ -145,8 +142,7 @@ for (const [lang, id, start, english] of [
     await board.locator(".lb-send").click();
     await expect(board.locator(".sticky.st-p")).toBeVisible();
     const text = await board.innerText();
-    if (english) expect(text).not.toMatch(/[а-яёәғқңөұүһі]/i);
-    else expect(text).toMatch(/[а-яё]/i);
+    expect(text).toMatch(/[а-яё]/i);
   });
 
 /** Every story opens, also those without speakers (posts, letters, essays), and the first task follows. */
@@ -158,6 +154,9 @@ for (const [lang, id, line] of [
   ["ru", "UP-00-01", "Ellie"],
   ["kk", "UP-04-06", "I am writing to complain"],
   ["ru", "UP-07-06", "Sam"],
+  ["ru", "AD-01-01", "Gulnar"],
+  ["kk", "AD-05-06", "Sam"],
+  ["kk", "AD-10-03", "Whoever invented"],
 ] as const)
   test(`practice of ${id} opens on the ${lang} site in English`, async ({ page }, info) => {
     const now = page.locator(".lw.now");
@@ -172,7 +171,7 @@ for (const [lang, id, line] of [
   });
 
 /** Whole lessons, answered from their own content: every right answer must be accepted on the screen. */
-for (const id of ["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "UP-09-04", "UP-R5-01"])
+for (const id of ["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "UP-09-04", "UP-R5-01", "AD-02-03", "AD-04-02", "AD-07-06", "AD-R5-01"])
   test(`the whole of ${id} can be done`, async ({ page }, info) => {
     const { steps } = LESSON_PRACTICE[id]!;
     const now = page.locator(".lw.now");

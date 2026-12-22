@@ -80,7 +80,7 @@ export const IN_07 = [
           rule(/\b(it|which) (?:is|was) make\b/, "$1 was made", "make – made – made.", "verb_form"),
         ]),
         talk("Where does it come from? Who made it, or who gave it to you?", "It was made by… / It was given to me…", "It was made by my grandfather. It was given to me on my wedding day.", 8, /\b(was|were) (\w+ )?\w+/, "Use the passive: It was made by… It was given to me…", [rule(/\bit was give to\b/, "it was given to", "give – gave – given.", "verb_form")]),
-        talk("Tell a tourist about a famous building in your city.", "When was it built? What is it used for now?", "The opera house was built in 1941. It's used for concerts and ballet.", 8, /\b(was|is|were) (built|used|opened|made|designed|visited)\b/, "Try: It was built in… It's used for…", [rule(/\b(?:it|building|theatre|mosque|museum) built in\b/, "it was built in", "was + third form: was built.", "verb_form")]),
+        talk("Tell a tourist about a famous building in your city.", "When was it built? What is it used for now?", "The opera house was built in 1941. It's used for concerts and ballet.", 8, /\b(was|is|were) (built|used|opened|made|designed|visited)\b/, "Try: It was built in… It's used for…", [rule(/\bit built in\b/, "it was built in", "was + third form: was built.", "verb_form")]),
       ],
     },
   ),

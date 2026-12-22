@@ -167,7 +167,7 @@ export const UP_07 = [
           rule(/\bdenied to (\w+)/, "denied {$1:ing}", "deny + -ing.", "verb_form"),
         ]),
         talk("What did you admit after a long time? How did people react?", "I admitted…", "I finally admitted breaking my grandmother's vase, and she just laughed because she had always known.", 12, /\badmitted\b/, "Use the verb: I admitted …ing.", [rule(/\badmitted to (break|take|eat|lose|lie|make|do)\b/, "admitted {$1:ing}", "admit + -ing.", "verb_form")]),
-        talk("Who always insists on something in your family? What do they insist on?", "… insists on …ing.", "My dad insists on driving me to the airport, even at four in the morning.", 10, /\binsist(s|ed)?\b/, "Use the pattern: … insists on …ing.", [rule(/\binsist(s|ed)? to (\w+)/, "insist$1 on {$2:ing}", "insist on + -ing.", "verb_form")]),
+        talk("Who always insists on something in your family? What do they insist on?", "… insists on …ing.", "My dad insists on driving me to the airport, even at four in the morning.", 10, /\binsist(s|ed)?\b/, "Use the pattern: … insists on …ing.", [rule(/\binsist(s|ed)? to (?!(?:me|him|her|us|them|the|my|his|their|our|everyone|everybody)\b)(\w+)/, "insist$1 on {$2:ing}", "insist on + -ing.", "verb_form")]),
       ],
     },
   ),

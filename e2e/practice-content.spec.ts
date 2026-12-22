@@ -6,7 +6,7 @@ import { falseAlarms, problems } from "../src/content/practice/problems";
 const all = Object.values(LESSON_PRACTICE);
 
 test("every written practice passes the real answer checks", () => {
-  expect(all.length).toBeGreaterThanOrEqual(130);
+  expect(all.length).toBeGreaterThanOrEqual(195);
   expect(all.flatMap(problems)).toEqual([]);
 });
 
@@ -50,6 +50,20 @@ for (const [id, i, wrong, right] of [
   ["UP-08-02", 1, "Unless we don't plant trees, the air will be bad for our children.", "Unless we plant trees, the air will be bad for our children."],
   ["UP-08-06", 1, "A number of people suggested to open the library at weekends for students.", "A number of people suggested opening the library at weekends for students."],
   ["UP-09-04", 0, "Having save money for two years, I finally bought a car and drove home.", "Having saved money for two years, I finally bought a car and drove home."],
+  ["AD-01-02", 1, "My flatmate keeps to leave dirty cups in the kitchen, and he's always losing his keys.", "My flatmate keeps leaving dirty cups in the kitchen, and he's always losing his keys."],
+  ["AD-01-04", 2, "I was grown up by my aunt in a small town, and that custom seems to have died out now.", "I was brought up by my aunt in a small town, and that custom seems to have died out now."],
+  ["AD-02-02", 0, "I was going call my friend on Sunday, but I fell asleep on the sofa.", "I was going to call my friend on Sunday, but I fell asleep on the sofa."],
+  ["AD-02-04", 0, "There is nothing worth to watch on TV, so unlike my parents I watch films on my phone.", "There is nothing worth watching on TV, so unlike my parents I watch films on my phone."],
+  ["AD-03-03", 2, "My parents made me to play the piano every day, and now I'm grateful for it.", "My parents made me play the piano every day, and now I'm grateful for it."],
+  ["AD-04-01", 1, "It took me a while to adapt to live in a noisy flat near the station.", "It took me a while to adapt to living in a noisy flat near the station."],
+  ["AD-04-02", 1, "Had I went to the lake with them, I would have met my best friend earlier.", "Had I gone to the lake with them, I would have met my best friend earlier."],
+  ["AD-05-02", 0, "I'd love, but I have to work until late, so maybe we could meet on Sunday?", "I'd love to, but I have to work until late, so maybe we could meet on Sunday?"],
+  ["AD-05-06", 1, "While it is true that honesty matters, but some truths only hurt people and help nobody at all.", "While it is true that honesty matters, some truths only hurt people and help nobody at all."],
+  ["AD-06-02", 1, "My sister is on the verge to open a small bakery, and the whole family is baking.", "My sister is on the verge of opening a small bakery, and the whole family is baking."],
+  ["AD-07-03", 0, "The lake is well worth to visit in autumn, when the trees are red and nobody is there.", "The lake is well worth visiting in autumn, when the trees are red and nobody is there."],
+  ["AD-08-03", 1, "I wish my dog wouldn't bark, and I wish you don't leave wet towels on the bed.", "I wish my dog wouldn't bark, and I wish you wouldn't leave wet towels on the bed."],
+  ["AD-09-04", 1, "Having wrote the letter, I sat down with a cup of tea and waited for my sister.", "Having written the letter, I sat down with a cup of tea and waited for my sister."],
+  ["AD-10-04", 2, "I have two minds about it. There's no easy answer, but I lean towards trying.", "I'm in two minds about it. There's no easy answer, but I lean towards trying."],
 ] as const)
   test(`${id}: «${wrong}» is corrected`, () => {
     const r = checkTalk(LESSON_PRACTICE[id]!.steps.talk[i]!, wrong, true);
@@ -77,6 +91,19 @@ for (const [id, i, answer] of [
   ["UP-08-02", 2, "Supposing I were rich for a day, I would buy a big garden for all my neighbours."],
   ["UP-08-06", 1, "A number of parents suggested to the director that the school should open earlier."],
   ["UP-R4-01", 0, "My cousin admitted to eating the cake after he had denied it for a week."],
+  ["AD-01-02", 1, "My neighbour keeps to himself, but his dog is forever barking at the moon."],
+  ["AD-02-05", 0, "It looks as if they're about to leave, judging by the bags next to the door."],
+  ["AD-03-02", 0, "These days have been work, work, work, but I've been reading a little and I've finished two books."],
+  ["AD-03-03", 1, "I'll never forget visiting the sea for the first time, and I'll never forget to thank my aunt for it."],
+  ["AD-04-01", 1, "It took me a while to adapt to work in a big office with forty people."],
+  ["AD-05-06", 1, "This view overlooks a lot. After a while the friend calms down, but some words stay with us forever."],
+  ["AD-06-01", 1, "I came up with the idea to open a café years ago, and I'm still toying with it."],
+  ["AD-07-03", 1, "It's pointless to take a car in the centre, and it's a waste of time to queue at noon."],
+  ["AD-08-06", 0, "According to my sister, who says that sleep is overrated, most of her friends go to bed after midnight."],
+  ["AD-09-06", 1, "Critics point that out very often, and there is some truth in this, as people do suffer from rumours."],
+  ["AD-10-02", 0, "The studio in which I work in the mornings is tiny, but the people with whom I share it are lovely."],
+  ["AD-10-03", 1, "You know, what makes me happy is silence, which explains why I live outside the city."],
+  ["AD-10-05", 2, "I prefer the later trains, because of the two groups, tourists and workers, the former are louder."],
 ] as const)
   test(`${id}: «${answer}» is not a mistake`, () => {
     const r = checkTalk(LESSON_PRACTICE[id]!.steps.talk[i]!, answer, true);
