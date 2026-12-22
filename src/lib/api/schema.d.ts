@@ -362,6 +362,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/telegram/enter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * «Join the lesson» in the Telegram bot; opened by the browser, not called by the site
+         * @description Always answers with a redirect to the lesson's room page. When Telegram has added its signed proof of who
+         *     pressed the button (`id`, `auth_date`, `hash`, …), the linked student or tutor of that lesson also gets a
+         *     12-hour session. The proof is accepted for 2 minutes and once. An existing session is never replaced; staff
+         *     accounts are never signed in this way. Without a valid proof the room page asks to sign in.
+         */
+        get: operations["enterFromTelegram"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/reauth": {
         parameters: {
             query?: never;
@@ -5634,6 +5657,28 @@ export interface operations {
             422: components["responses"]["Unprocessable"];
             429: components["responses"]["TooManyRequests"];
             503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    enterFromTelegram: {
+        parameters: {
+            query?: {
+                lesson?: string;
+                as?: "tutor" | "student";
+                lang?: "ru" | "kk";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description To the room page (to «My lessons» when the address is broken) */
+            302: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     startReauth: {
