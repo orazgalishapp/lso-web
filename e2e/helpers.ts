@@ -18,3 +18,12 @@ const H = { "X-LSO-Client": "web" };
 export async function api(page: Page, method: "get" | "post" | "put" | "delete", path: string, data?: unknown) {
   return page.request[method](`/api/v1${path}`, { headers: H, ...(data === undefined ? {} : { data }) });
 }
+
+/** New accounts see the welcome tour, which covers the page. Call before the first `goto`. */
+export const skipTour = (page: Page) =>
+  page.addInitScript(() => {
+    const get = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key: string) {
+      return key.startsWith("uilearn_guide_") ? "seen" : get.call(this, key);
+    };
+  });

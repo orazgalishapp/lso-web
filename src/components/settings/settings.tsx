@@ -14,6 +14,8 @@ import { FormError } from "@/components/auth/fields";
 import { isLearner, useSession } from "@/components/app/session";
 import { OnboardingForm } from "@/components/learning/onboarding-form";
 import { cn } from "@/lib/utils";
+import { StudentLanguages } from "./student-languages";
+import { TelegramCard } from "./telegram-card";
 
 type Text = Dictionary["settings"];
 type Tab = keyof Text["tabs"];
@@ -88,7 +90,12 @@ export function Settings({ lang, t, onboardingText }: { lang: Locale; t: Text; o
       </div>
       <div className="mt-6">
         {tab === "profile" && <Profile lang={lang} t={t} onboardingText={onboardingText} />}
-        {tab === "notifications" && <Notifications lang={lang} t={t} />}
+        {tab === "notifications" && (
+          <div className="grid gap-6">
+            <TelegramCard lang={lang} t={t} />
+            <Notifications lang={lang} t={t} />
+          </div>
+        )}
         {tab === "consents" && <Consents lang={lang} t={t} />}
         {tab === "devices" && <Devices lang={lang} t={t} />}
         {tab === "privacy" && <Privacy lang={lang} t={t} />}
@@ -114,7 +121,7 @@ function Profile({ lang, t, onboardingText }: { lang: Locale; t: Text; onboardin
   const rows = [
     { label: t.profile.name, value: me.displayName },
     { label: t.profile.email, value: me.emailMasked ?? "—" },
-    { label: t.profile.explainLang, value: t.profile.langs[me.explainLang as Locale] ?? me.explainLang },
+    ...(isLearner(me) ? [] : [{ label: t.profile.explainLang, value: t.profile.langs[me.explainLang as Locale] ?? me.explainLang }]),
   ];
   return (
     <div className="grid gap-6">
@@ -129,6 +136,7 @@ function Profile({ lang, t, onboardingText }: { lang: Locale; t: Text; onboardin
         </dl>
         <p className="mt-4 text-sm text-muted-foreground">{t.profile.changeSoon}</p>
       </section>
+      {isLearner(me) && <StudentLanguages lang={lang} t={t} />}
       {isLearner(me) && (
         <section className={card}>
           <h2 className="font-semibold">{t.profile.learning}</h2>

@@ -305,6 +305,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/languages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The language my lessons are explained in, and the languages I speak (students) */
+        get: operations["getLanguages"];
+        /** Save both */
+        put: operations["saveLanguages"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/telegram": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is the UiLearn Telegram bot linked to my account */
+        get: operations["getTelegram"];
+        put?: never;
+        post?: never;
+        /** Disconnect Telegram (the consent is withdrawn; messages go by email again) */
+        delete: operations["unlinkTelegram"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/telegram/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Agree to the `telegram_link` document and get a one-time link that opens the bot
+         * @description The person opens the link and presses Start; the bot then knows the account. Works once, for 10 minutes.
+         *     `422 consent_outdated` when a newer version of the document exists.
+         */
+        post: operations["startTelegramLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/reauth": {
         parameters: {
             query?: never;
@@ -3157,7 +3214,7 @@ export interface components {
             };
         };
         /** @enum {string} */
-        ConsentKind: "personal_data" | "offer" | "rules" | "marketing" | "lesson_recording" | "ai_analysis_recording" | "ai_external_processing" | "tutor_contract" | "tutor_payment_display" | "social_login_google" | "social_login_telegram" | "social_login_vk_id" | "social_login_yandex" | "b2b_lead_processing" | "employer_progress_sharing";
+        ConsentKind: "personal_data" | "offer" | "rules" | "marketing" | "lesson_recording" | "ai_analysis_recording" | "ai_external_processing" | "tutor_contract" | "tutor_payment_display" | "telegram_link" | "social_login_google" | "social_login_telegram" | "social_login_vk_id" | "social_login_yandex" | "b2b_lead_processing" | "employer_progress_sharing";
         LegalDocument: {
             kind: components["schemas"]["ConsentKind"];
             /** @example 2026-12-01 */
@@ -4483,6 +4540,32 @@ export interface components {
                 tutorReceivedAt: string | null;
             };
         };
+        StudentLanguages: {
+            /**
+             * @description Lessons are explained in this language
+             * @enum {string}
+             */
+            explainLang: "kk" | "ru";
+            spokenLanguages: ("kk" | "ru" | "en" | "uz" | "ky" | "tr" | "zh")[];
+        };
+        TelegramStatus: {
+            /** @description false = the bot is switched off on this server; hide it */
+            available: boolean;
+            botUsername: string;
+            linked: boolean;
+            /** @description The person blocked the bot in Telegram; messages go by email */
+            blocked: boolean;
+            /** @description Lesson messages go to Telegram (switched in the bot) */
+            notifications: boolean;
+            /** Format: date-time */
+            linkedAt: string | null;
+            /** @description The document to agree to before linking */
+            consent: null | {
+                version: string;
+                title: components["schemas"]["Localized"];
+                url: components["schemas"]["Localized"];
+            };
+        };
         NotificationSettings: {
             /** @description 24 hours and 1 hour before a lesson, and «room open» 10 minutes before (each with the person's own link into the call) */
             lessonReminders: boolean;
@@ -5333,6 +5416,144 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+        };
+    };
+    getLanguages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentLanguages"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    saveLanguages: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentLanguages"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentLanguages"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    getTelegram: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelegramStatus"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    unlinkTelegram: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Disconnected (also when it was not linked) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    startTelegramLink: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description `consent.version` from `GET /v1/me/telegram` */
+                    consentVersion: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Open `url` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                        /** Format: date-time */
+                        expiresAt: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["Unprocessable"];
+            429: components["responses"]["TooManyRequests"];
+            503: components["responses"]["ServiceUnavailable"];
         };
     };
     startReauth: {

@@ -6,6 +6,7 @@ export const legalSlugs = [
   "ai",
   "recording",
   "tutor-agreement",
+  "telegram",
 ] as const;
 
 export type LegalSlug = (typeof legalSlugs)[number];

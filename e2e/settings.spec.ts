@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { api, as, freshAccount } from "./helpers";
+import { api, as, freshAccount, skipTour } from "./helpers";
+
+test.beforeEach(({ page }) => skipTour(page));
 
 test.describe("settings", () => {
   test.use({ storageState: as("student") });
