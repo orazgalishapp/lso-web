@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { LockIcon, Loader2Icon, MonitorSmartphoneIcon } from "lucide-react";
+import Link from "next/link";
+import { ChevronRightIcon, LockIcon, Loader2Icon, MonitorSmartphoneIcon, SendIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { api, ApiError, type Challenge, type Schemas } from "@/lib/api/client";
@@ -100,6 +101,12 @@ export function Settings({ lang, t, onboardingText }: { lang: Locale; t: Text; o
         {tab === "devices" && <Devices lang={lang} t={t} />}
         {tab === "privacy" && <Privacy lang={lang} t={t} />}
       </div>
+      {/* Phones have no side menu, so the Telegram section is reached from here. */}
+      <Link href={href(lang, "/app/telegram")} className={cn(card, "mt-6 flex min-h-11 items-center gap-3 font-medium lg:hidden")}>
+        <SendIcon className="size-5 text-brand" aria-hidden />
+        {t.telegram.title}
+        <ChevronRightIcon className="ml-auto size-5 text-muted-foreground" aria-hidden />
+      </Link>
       <Button
         variant="ghost"
         size="lg"

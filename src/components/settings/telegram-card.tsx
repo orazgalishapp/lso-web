@@ -9,11 +9,20 @@ import { useSession } from "@/components/app/session";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { api, type Schemas } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
+import { cn } from "@/lib/utils";
+import { TelegramQr } from "./telegram-qr";
 
 type Status = Schemas["TelegramStatus"];
 
-/** Connect the UiLearn Telegram bot. Shows nothing while the bot is switched off on the server. */
-export function TelegramCard({ lang, t }: { lang: Locale; t: Dictionary["settings"] }) {
+/** The same bot link in Telegram Web, for computers without the Telegram app (t.me only opens the app). */
+function webLink(url: string): string {
+  const u = new URL(url);
+  const app = `tg://resolve?domain=${u.pathname.slice(1)}&start=${u.searchParams.get("start") ?? ""}`;
+  return `https://web.telegram.org/a/#?tgaddr=${encodeURIComponent(app)}`;
+}
+
+/** Connect the UiLearn Telegram bot. While the bot is switched off on the server: nothing, or a note on its own page. */
+export function TelegramCard({ lang, t, page = false }: { lang: Locale; t: Dictionary["settings"]; page?: boolean }) {
   const { me } = useSession();
   const s = t.telegram;
   const [status, setStatus] = useState<Status | null>(null);
@@ -44,7 +53,19 @@ export function TelegramCard({ lang, t }: { lang: Locale; t: Dictionary["setting
     };
   }, [load]);
 
-  if (!status?.available || !status.consent) return null;
+  // The bot may be opened on another device (QR code), so keep asking while the link is valid.
+  useEffect(() => {
+    if (!url) return;
+    const ask = setInterval(() => document.visibilityState === "visible" && void load(), 4000);
+    const expire = setTimeout(() => setUrl(null), 10 * 60_000);
+    return () => {
+      clearInterval(ask);
+      clearTimeout(expire);
+    };
+  }, [url, load]);
+
+  if (!status) return null;
+  if (!status.available || !status.consent) return page ? <p className="text-muted-foreground">{s.off}</p> : null;
   const { consent } = status;
   const bot = (text: string) => text.replace("{bot}", status.botUsername);
 
@@ -85,11 +106,23 @@ export function TelegramCard({ lang, t }: { lang: Locale; t: Dictionary["setting
         <>
           <p className="mt-1 text-sm text-muted-foreground">{s.text}</p>
           {url ? (
-            <div className="mt-4">
-              <a href={url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: "lg" })}>
-                {bot(s.open)}
-              </a>
-              <p className="mt-2 text-sm text-muted-foreground">{s.openHint}</p>
+            <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="hidden w-44 shrink-0 sm:block">
+                <TelegramQr url={url} label={s.qrLabel} />
+              </div>
+              <div>
+                <p className="mb-3 hidden text-sm sm:block">{s.scan}</p>
+                <div className="flex flex-wrap gap-2">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: "lg" })}>
+                    {bot(s.open)}
+                  </a>
+                  <a href={webLink(url)} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>
+                    {s.openWeb}
+                  </a>
+                </div>
+                <p className="mt-3 text-sm text-muted-foreground">{s.openHint}</p>
+                <p className="mt-1 hidden text-sm text-muted-foreground sm:block">{s.openWebHint}</p>
+              </div>
             </div>
           ) : (
             <>

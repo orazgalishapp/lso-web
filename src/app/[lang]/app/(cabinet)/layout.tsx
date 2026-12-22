@@ -21,7 +21,7 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
   return (
     <CabinetGuide lang={lang}>
     <div className="flex min-h-dvh">
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 border-r bg-background px-4 py-5 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r bg-background px-4 py-5 lg:flex">
         <div className="px-2">
           <Logo lang={lang} />
         </div>

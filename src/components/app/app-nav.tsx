@@ -14,6 +14,7 @@ import {
   HomeIcon,
   MessagesSquareIcon,
   MessageCircleIcon,
+  SendIcon,
   SettingsIcon,
   SparklesIcon,
   TrendingUpIcon,
@@ -89,10 +90,9 @@ function useActive(lang: Locale, paths: string[]) {
 export function AppSidebar({ lang, nav }: { lang: Locale; nav: NavText }) {
   const { me } = useSession();
   const list = items(nav, me);
-  const isActive = useActive(lang, list.map((i) => i.path));
-  return (
-    <nav className="flex flex-col gap-1">
-      {list.map(({ path, label, icon: Icon, ai, soon }) => (
+  const telegram: Item = { path: "/app/telegram", label: nav.telegram, icon: SendIcon };
+  const isActive = useActive(lang, [...list, telegram].map((i) => i.path));
+  const link = ({ path, label, icon: Icon, ai, soon }: Item) => (
         <Link
           key={path}
           href={href(lang, path)}
@@ -109,7 +109,11 @@ export function AppSidebar({ lang, nav }: { lang: Locale; nav: NavText }) {
           {label}
           {soon && <span className="ml-auto rounded-full bg-sun-soft px-1.5 py-0.5 text-[10px] font-semibold text-warning">{nav.soonBadge}</span>}
         </Link>
-      ))}
+  );
+  return (
+    <nav className="flex flex-col gap-1">
+      {list.map(link)}
+      <div className="mt-2 border-t pt-3">{link(telegram)}</div>
     </nav>
   );
 }
