@@ -69,6 +69,8 @@ export type BookingPayment = Booking["payment"];
 export type TutorPaymentMethod = Schemas["TutorPaymentMethod"];
 /** The tutor's own profile: price, Kaspi details and the UiLearn subscription (14 673 ₸/month). */
 export type MyTutorProfile = Schemas["MyTutorProfile"];
+/** The student's sets of lessons with Асель: nothing is charged automatically. */
+export type StudentPlan = Schemas["StudentPlan"];
 /** A tutor's lesson plan (school template: always 5 stages). The student gets only goal, slides and words. */
 export type LessonPlanContent = Schemas["LessonPlanContent"];
 export type PlanStage = LessonPlanContent["stages"][number];

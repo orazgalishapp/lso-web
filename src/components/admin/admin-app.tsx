@@ -7,7 +7,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Logo } from "@/components/site/logo";
 import { href, type Locale } from "@/i18n/config";
-import { api, ApiError } from "@/lib/api/client";
+import { api, ApiError, type StudentPlan } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { cn } from "@/lib/utils";
 import { AT, AuditDetails, CancelLessonButton, ComplaintsTab, ConfirmAction, ConsentHistory, DataRequestsTab, DeleteOnRequest, DocumentCheck, RefundButton, ViewAsBlock, type ATx } from "./admin-more";
@@ -38,13 +38,17 @@ type AdminBooking = {
   cancelledAt: string | null;
   lateCancel: boolean;
 };
-type AdminPayment = { id: string; amountKzt: number; months: number; method: "manual" | "trial"; periodFrom: string; periodTo: string; note: string | null; createdAt: string };
+type AdminPayment = { id: string; amountKzt: number; months: number; method: "manual" | "trial" | "refund"; periodFrom: string; periodTo: string; note: string | null; createdAt: string };
+type PlanPayment = Omit<AdminPayment, "months"> & { lessons: number; clubPasses: number };
+type PlanOrder = NonNullable<StudentPlan["order"]> & { id: string; student: Person; email: string | null };
 type Detail = {
   user: AdminUser & { birthDate: string | null; lastLoginAt: string | null; blockedReason: string | null };
   student: { level: string | null; explainLang: string; goals: string[]; onboardingCompletedAt: string | null } | null;
   tutor: AdminTutor | null;
   lessons: AdminBooking[];
   subscriptionPayments: AdminPayment[];
+  plan: StudentPlan | null;
+  planPayments: PlanPayment[];
 };
 type Overview = {
   users: number;
@@ -57,6 +61,7 @@ type Overview = {
   lessonsMarkedPaid30d: number;
   subscriptionRevenue30dKzt: number;
   subscriptionPriceKzt: number;
+  planPaymentsToCheck: number;
 };
 type Audit = { id: string; action: string; admin: Person | null; target: Person | null; details: Record<string, unknown> | null; createdAt: string };
 
@@ -65,7 +70,7 @@ type Audit = { id: string; action: string; admin: Person | null; target: Person 
 const T = {
   ru: {
     title: "Админ-панель",
-    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Подписки", requests: "Запросы данных", log: "Журнал" },
+    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Оплаты", requests: "Запросы данных", log: "Журнал" },
     notFound: "Страница не найдена.",
     signedOut: "Войдите в аккаунт администратора.",
     reauth: "Для админ-панели нужен свежий вход (сессия администратора — 12 часов). Выйдите и войдите снова.",
@@ -92,7 +97,22 @@ const T = {
     suspend: "Приостановить",
     disable: "Отключить",
     toApplicant: "Вернуть в заявки",
-    addPayment: "Записать оплату подписки",
+    addPayment: "Записать оплату",
+    studentPlan: "Уроки с Асель",
+    left: "Осталось уроков: {n}, пропусков: {p}",
+    set: "Набор",
+    lessonsShort: "ур.",
+    toCheck: "Проверить оплату в Kaspi",
+    toCheckHint: "Найдите код в Kaspi Pay: История → Оплачено. Сверьте сумму и подтвердите — уроки откроются сразу.",
+    toCheckEmpty: "Новых оплат для проверки нет.",
+    picked: "Выбрали набор, но ещё не нажали «Я оплатил»",
+    cameIn: "Пришло, ₸",
+    confirm: "Подтвердить",
+    notFoundPay: "Не найдена",
+    confirmed: "Готово: уроки открыты.",
+    rejected: "Ученику отправлено письмо, что оплата не найдена.",
+    tutorPayments: "Подписки преподавателей",
+    planStatus: { trial: "Пробный период до", active: "Действует до", expiring: "Скоро закончится", paused: "На паузе с" },
     months: "Месяцев",
     amount: "Сумма, ₸",
     method: "Как",
@@ -127,6 +147,7 @@ const T = {
     confirmBlock: "Заблокировать этого человека? Он сразу выйдет из всех сессий.",
     ov: {
       users: "Аккаунтов",
+      planPaymentsToCheck: "Оплат на проверке",
       students: "Учеников",
       tutors: "Преподавателей",
       tutorApplicants: "Заявок преподавателей",
@@ -141,7 +162,7 @@ const T = {
   },
   kk: {
     title: "Әкімші панелі",
-    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Жазылымдар", requests: "Деректер сұраулары", log: "Журнал" },
+    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Төлемдер", requests: "Деректер сұраулары", log: "Журнал" },
     notFound: "Бет табылмады.",
     signedOut: "Әкімші аккаунтына кіріңіз.",
     reauth: "Әкімші панеліне жаңа кіру керек (әкімші сессиясы — 12 сағат). Шығып, қайта кіріңіз.",
@@ -168,7 +189,22 @@ const T = {
     suspend: "Тоқтата тұру",
     disable: "Өшіру",
     toApplicant: "Өтінімге қайтару",
-    addPayment: "Жазылым төлемін жазу",
+    addPayment: "Төлемді жазу",
+    studentPlan: "Әсельмен сабақтар",
+    left: "Қалған сабақ: {n}, рұқсат: {p}",
+    set: "Жинақ",
+    lessonsShort: "саб.",
+    toCheck: "Kaspi-ден төлемді тексеру",
+    toCheckHint: "Kaspi Pay-ден кодты табыңыз: Тарих → Төленген. Соманы салыстырып, растаңыз — сабақтар бірден ашылады.",
+    toCheckEmpty: "Тексеретін жаңа төлем жоқ.",
+    picked: "Жинақ таңдады, бірақ «Мен төледім» батырмасын әлі баспады",
+    cameIn: "Түскені, ₸",
+    confirm: "Растау",
+    notFoundPay: "Табылмады",
+    confirmed: "Дайын: сабақтар ашылды.",
+    rejected: "Оқушыға төлем табылмағаны туралы хат жіберілді.",
+    tutorPayments: "Оқытушылардың жазылымдары",
+    planStatus: { trial: "Сынақ кезеңі аяқталады", active: "Төленген мерзім аяқталады", expiring: "Жақында аяқталады", paused: "Тоқтаған күні" },
     months: "Ай саны",
     amount: "Сома, ₸",
     method: "Қалай",
@@ -203,6 +239,7 @@ const T = {
     confirmBlock: "Бұл адамды бұғаттау керек пе? Ол барлық сессиялардан бірден шығады.",
     ov: {
       users: "Аккаунттар",
+      planPaymentsToCheck: "Тексерілетін төлемдер",
       students: "Оқушылар",
       tutors: "Оқытушылар",
       tutorApplicants: "Оқытушы өтінімдері",
@@ -606,7 +643,10 @@ function LessonsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: str
 function PaymentsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string) => void }) {
   const { data, error } = useLoad<{ items: (AdminPayment & { tutor: Person })[] }>("/admin/subscription-payments");
   return (
+    <div className="grid gap-4">
+    <PlanOrders t={t} lang={lang} onOpen={onOpen} />
     <Box>
+      <h3 className="mb-3 font-semibold">{t.tutorPayments}</h3>
       <Err error={error} lang={lang} />
       <Table head={[t.created, t.tutor, t.amount, t.months, t.method, t.period, t.note]}>
         {data?.items.map((p) => (
@@ -627,6 +667,172 @@ function PaymentsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: st
       </Table>
       {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.empty}</p>}
     </Box>
+    </div>
+  );
+}
+
+/** Students who pressed «Я оплатил»: the admin looks for the code in Kaspi and opens the lessons. */
+function PlanOrders({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string) => void }) {
+  const { data, error, reload } = useLoad<{ items: PlanOrder[] }>("/admin/plan-orders");
+  const [msg, setMsg] = useState<string | null>(null);
+  const claimed = data?.items.filter((o) => o.status === "claimed") ?? [];
+  const picked = data?.items.filter((o) => o.status === "new") ?? [];
+  const done = (text: string) => {
+    setMsg(text);
+    reload();
+  };
+  return (
+    <Box>
+      <h3 className="font-semibold">{t.toCheck}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{t.toCheckHint}</p>
+      <Err error={error} lang={lang} />
+      {msg && (
+        <p role="status" className="mt-3 rounded-xl bg-mint-soft p-3 text-sm">
+          {msg}
+        </p>
+      )}
+      {data && claimed.length === 0 && <p className="mt-3 text-sm text-muted-foreground">{t.toCheckEmpty}</p>}
+      <ul className="mt-3 grid gap-3">
+        {claimed.map((o) => (
+          <PlanOrderRow key={o.id} o={o} t={t} lang={lang} onOpen={onOpen} onDone={done} />
+        ))}
+      </ul>
+      {picked.length > 0 && (
+        <details className="mt-4 text-sm">
+          <summary className="cursor-pointer text-muted-foreground">
+            {t.picked}: {picked.length}
+          </summary>
+          <ul className="mt-2 grid gap-3">
+            {picked.map((o) => (
+              <PlanOrderRow key={o.id} o={o} t={t} lang={lang} onOpen={onOpen} onDone={done} />
+            ))}
+          </ul>
+        </details>
+      )}
+    </Box>
+  );
+}
+
+function PlanOrderRow({ o, t, lang, onOpen, onDone }: { o: PlanOrder; t: Tx; lang: Locale; onOpen: (id: string) => void; onDone: (text: string) => void }) {
+  const [amount, setAmount] = useState(String(o.amountKzt));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  async function act(what: "confirm" | "reject") {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await api<{ warning?: string | null }>(`/admin/plan-orders/${o.id}/${what}`, { method: "POST", ...(what === "confirm" ? { body: { amountKzt: Number(amount) } } : {}) });
+      onDone(what === "confirm" ? `${t.confirmed}${r.warning ? ` (${r.warning})` : ""}` : t.rejected);
+    } catch (err) {
+      setError(err);
+      setBusy(false);
+    }
+  }
+  return (
+    <li className="rounded-2xl border p-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="text-sm">
+          <p className="text-lg font-semibold tabular-nums">
+            {o.code} · {kzt(o.amountKzt)}
+          </p>
+          <p>
+            <PersonLink p={o.student} onOpen={onOpen} /> <span className="text-muted-foreground">{o.email}</span>
+          </p>
+          <p className="text-muted-foreground">
+            {o.lessons} {t.lessonsShort} · {dt(o.claimedAt ?? o.createdAt, lang)}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="text-xs">
+            {t.cameIn}
+            <input className="mt-1 block h-9 w-24 rounded-xl border px-2 text-sm" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} />
+          </label>
+          <button disabled={busy || !Number(amount)} onClick={() => void act("confirm")} className={cn(buttonVariants(), "h-9")}>
+            {t.confirm}
+          </button>
+          {o.status === "claimed" && (
+            <button disabled={busy} onClick={() => void act("reject")} className={cn(buttonVariants({ variant: "outline" }), "h-9")}>
+              {t.notFoundPay}
+            </button>
+          )}
+        </div>
+      </div>
+      <Err error={error} lang={lang} />
+    </li>
+  );
+}
+
+/** Records a payment (or free time): one form for teachers (months) and students (a set of lessons). */
+function PaymentForm({ t, busy, priceKzt, sets, onRecord }: { t: Tx; busy: boolean; priceKzt: number; sets?: StudentPlan["sets"]; onRecord: (body: Record<string, unknown>, done: () => void) => void }) {
+  const empty = { months: String(sets?.[0]?.lessons ?? 1), amount: "", method: "manual" as "manual" | "trial", note: "" };
+  const [sub, setSub] = useState(empty);
+  const months = Number(sub.months) || 1;
+  const expected = sets ? (sets.find((s) => s.lessons === months)?.priceKzt ?? 0) : months * priceKzt;
+  return (
+    <form
+      className="mt-4 grid gap-2 rounded-2xl bg-page p-3 sm:grid-cols-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const amountKzt = sub.method === "trial" ? 0 : Number(sub.amount || expected);
+        onRecord({ [sets ? "lessons" : "months"]: months, amountKzt, method: sub.method, ...(sub.note.trim() ? { note: sub.note.trim() } : {}) }, () => setSub(empty));
+      }}
+    >
+      <p className="text-sm font-medium sm:col-span-4">{t.addPayment}</p>
+      <label className="text-xs">
+        {t.method}
+        <select className="mt-1 h-9 w-full rounded-xl border px-2 text-sm" value={sub.method} onChange={(e) => setSub({ ...sub, method: e.target.value as "manual" | "trial" })}>
+          <option value="manual">{t.manual}</option>
+          <option value="trial">{t.trial}</option>
+        </select>
+      </label>
+      <label className="text-xs">
+        {sets ? t.set : t.months}
+        {sets ? (
+          <select className="mt-1 h-9 w-full rounded-xl border px-2 text-sm" value={sub.months} onChange={(e) => setSub({ ...sub, months: e.target.value })}>
+            {sets.map((s) => (
+              <option key={s.lessons} value={s.lessons}>
+                {s.lessons} {t.lessonsShort}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input className="mt-1 h-9 w-full rounded-xl border px-2 text-sm" inputMode="numeric" value={sub.months} onChange={(e) => setSub({ ...sub, months: e.target.value.replace(/\D/g, "") })} />
+        )}
+      </label>
+      <label className="text-xs">
+        {t.amount}
+        <input
+          className="mt-1 h-9 w-full rounded-xl border px-2 text-sm"
+          inputMode="numeric"
+          disabled={sub.method === "trial"}
+          placeholder={String(expected)}
+          value={sub.method === "trial" ? "0" : sub.amount}
+          onChange={(e) => setSub({ ...sub, amount: e.target.value.replace(/\D/g, "") })}
+        />
+      </label>
+      <button disabled={busy} className={cn(buttonVariants(), "h-9 self-end")}>
+        {t.record}
+      </button>
+      <input className="h-9 rounded-xl border px-2 text-sm sm:col-span-4" placeholder={t.note} value={sub.note} onChange={(e) => setSub({ ...sub, note: e.target.value })} />
+    </form>
+  );
+}
+
+function PaymentList({ items, path, t, at, lang, onDone }: { items: (AdminPayment | PlanPayment)[]; path: string; t: Tx; at: React.ComponentProps<typeof RefundButton>["t"]; lang: Locale; onDone: (text: string) => void }) {
+  if (!items.length) return null;
+  return (
+    <div className="mt-3">
+      <p className="mb-1 text-sm font-medium">{t.payments}</p>
+      <ul className="space-y-1 text-sm">
+        {items.map((p) => (
+          <li key={p.id}>
+            {dt(p.createdAt, lang, false)} · {p.method === "trial" ? t.trial : p.method === "refund" ? `${at.refund}: ${kzt(p.amountKzt)}` : kzt(p.amountKzt)} · {"lessons" in p ? `${p.lessons} ${t.lessonsShort}` : p.months} · {dt(p.periodFrom, lang, false)} → {dt(p.periodTo, lang, false)}
+            {p.note && <span className="text-muted-foreground"> · {p.note}</span>}
+            {p.method === "manual" && p.amountKzt > 0 && <RefundButton set={"lessons" in p} path={path} paymentId={p.id} amountKzt={p.amountKzt} t={at} lang={lang} onDone={onDone} />}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -662,7 +868,6 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
   const [error, setError] = useState<unknown>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [sub, setSub] = useState({ months: "1", amount: "", method: "manual" as "manual" | "trial", note: "" });
 
   useEffect(() => {
     api<Detail>(`/admin/users/${id}`).then(setD, setError);
@@ -697,8 +902,6 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
   }
 
   const u = d?.user;
-  const months = Number(sub.months) || 1;
-  const priceFor = (m: number) => (d ? m * 14_673 : 0);
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/30" onClick={onClose}>
@@ -777,6 +980,18 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
               </div>
             </Box>
 
+            {d.plan && (
+              <Box>
+                <h3 className="font-semibold">{t.studentPlan}</h3>
+                <p className={cn("mt-1 text-sm", d.plan.status === "paused" && "text-destructive")}>
+                  {t.planStatus[d.plan.status]} · {dt(d.plan.endsAt, lang)}
+                </p>
+                <p className="text-sm">{t.left.replace("{n}", String(d.plan.lessonsLeft)).replace("{p}", String(d.plan.clubPassesLeft))}</p>
+                <PaymentForm t={t} busy={busy} priceKzt={0} sets={d.plan.sets} onRecord={(body, done) => run(`/admin/students/${id}/plan`, body, done)} />
+                <PaymentList items={d.planPayments} path="/admin/student-payments" t={t} at={at} lang={lang} onDone={reload} />
+              </Box>
+            )}
+
             {d.tutor && (
               <Box>
                 <h3 className="font-semibold">
@@ -810,58 +1025,8 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
                       </button>
                     ))}
                 </div>
-                <form
-                  className="mt-4 grid gap-2 rounded-2xl bg-page p-3 sm:grid-cols-4"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const amount = sub.method === "trial" ? 0 : Number(sub.amount || priceFor(months));
-                    run(`/admin/tutors/${id}/subscription`, { months, amountKzt: amount, method: sub.method, ...(sub.note.trim() ? { note: sub.note.trim() } : {}) }, () =>
-                      setSub({ months: "1", amount: "", method: "manual", note: "" }),
-                    );
-                  }}
-                >
-                  <p className="text-sm font-medium sm:col-span-4">{t.addPayment}</p>
-                  <label className="text-xs">
-                    {t.method}
-                    <select className="mt-1 h-9 w-full rounded-xl border px-2 text-sm" value={sub.method} onChange={(e) => setSub({ ...sub, method: e.target.value as "manual" | "trial" })}>
-                      <option value="manual">{t.manual}</option>
-                      <option value="trial">{t.trial}</option>
-                    </select>
-                  </label>
-                  <label className="text-xs">
-                    {t.months}
-                    <input className="mt-1 h-9 w-full rounded-xl border px-2 text-sm" inputMode="numeric" value={sub.months} onChange={(e) => setSub({ ...sub, months: e.target.value.replace(/\D/g, "") })} />
-                  </label>
-                  <label className="text-xs">
-                    {t.amount}
-                    <input
-                      className="mt-1 h-9 w-full rounded-xl border px-2 text-sm"
-                      inputMode="numeric"
-                      disabled={sub.method === "trial"}
-                      placeholder={String(priceFor(months))}
-                      value={sub.method === "trial" ? "0" : sub.amount}
-                      onChange={(e) => setSub({ ...sub, amount: e.target.value.replace(/\D/g, "") })}
-                    />
-                  </label>
-                  <button disabled={busy} className={cn(buttonVariants(), "h-9 self-end")}>
-                    {t.record}
-                  </button>
-                  <input className="h-9 rounded-xl border px-2 text-sm sm:col-span-4" placeholder={t.note} value={sub.note} onChange={(e) => setSub({ ...sub, note: e.target.value })} />
-                </form>
-                {d.subscriptionPayments.length > 0 && (
-                  <div className="mt-3">
-                    <p className="mb-1 text-sm font-medium">{t.payments}</p>
-                    <ul className="space-y-1 text-sm">
-                      {d.subscriptionPayments.map((p) => (
-                        <li key={p.id}>
-                          {dt(p.createdAt, lang, false)} · {p.method === "trial" ? t.trial : kzt(p.amountKzt)} · {p.months} · {dt(p.periodFrom, lang, false)} → {dt(p.periodTo, lang, false)}
-                          {p.note && <span className="text-muted-foreground"> · {p.note}</span>}
-                          {p.method === "manual" && p.amountKzt > 0 && <RefundButton paymentId={p.id} amountKzt={p.amountKzt} t={at} lang={lang} onDone={reload} />}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <PaymentForm t={t} busy={busy} priceKzt={14_673} onRecord={(body, done) => run(`/admin/tutors/${id}/subscription`, body, done)} />
+                <PaymentList items={d.subscriptionPayments} path="/admin/subscription-payments" t={t} at={at} lang={lang} onDone={reload} />
               </Box>
             )}
 

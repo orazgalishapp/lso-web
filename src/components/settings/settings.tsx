@@ -181,14 +181,13 @@ function Switch({ on, onChange, label, hint, disabled }: { on: boolean; onChange
 }
 
 function Notifications({ lang, t }: { lang: Locale; t: Text }) {
-  const { me } = useSession();
   const r = useResource<Schemas["NotificationSettings"]>("/me/notification-settings", lang);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   if (r.error && !r.data) return <Problem text={r.error} onRetry={r.load} retry={t.retry} />;
   if (!r.data) return <Spinner />;
   const n = t.notifications;
-  const keys = (["lessonReminders", "lessonUpdates", ...(isLearner(me) ? [] : ["subscriptionReminders"])] as const) as readonly (keyof Schemas["NotificationSettings"])[];
+  const keys = ["lessonReminders", "lessonUpdates", "subscriptionReminders"] as const satisfies readonly (keyof Schemas["NotificationSettings"])[];
 
   async function set(k: keyof Schemas["NotificationSettings"], v: boolean) {
     const before = r.data!;

@@ -52,9 +52,9 @@ type AiRemaining = { used: number; max: number | null };
 /** POST /v1/club/reply (lso-api): the AI partner through the AI gateway, or `demo` + why — then the rules answer. */
 type AiReply =
   | { source: "ai"; lines: Line[]; fixed: string; fixes: Fix[]; emotion: Emotion; argument: boolean; remaining: AiRemaining }
-  | { source: "demo"; note: "demo" | "consent_required" | "limit_reached" | "ai_failed"; remaining?: AiRemaining };
+  | { source: "demo"; note: "demo" | "consent_required" | "pass_required" | "limit_reached" | "ai_failed"; remaining?: AiRemaining };
 /** Shown under the partner when the AI is not answering for a reason the student can act on. */
-type AiNote = { kind: "consent_required" | "declined" | "limit_reached" | "ai_failed"; max?: number | null };
+type AiNote = { kind: "consent_required" | "declined" | "pass_required" | "limit_reached" | "ai_failed"; max?: number | null };
 const API_HEADERS = { "Content-Type": "application/json", "X-LSO-Client": "web" };
 const EMOJI: Record<Emotion, string> = { happy: "😊", proud: "🎉", thinking: "🤔", surprised: "😮", laughing: "😄", encouraging: "💪" };
 
@@ -669,6 +669,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
               )}
               {aiNote.kind === "declined" && <p>{s.aiDeclined}</p>}
               {aiNote.kind === "limit_reached" && <p>{s.aiLimit.replace("{max}", String(aiNote.max ?? ""))}</p>}
+              {aiNote.kind === "pass_required" && <p>{s.aiPass}</p>}
               {aiNote.kind === "ai_failed" && <p>{s.aiFailed}</p>}
             </div>
           )}

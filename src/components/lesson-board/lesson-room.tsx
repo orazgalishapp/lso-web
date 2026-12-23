@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeftIcon, Loader2Icon, PresentationIcon, SendIcon, SparklesIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
-import type { Locale } from "@/i18n/config";
+import { href, type Locale } from "@/i18n/config";
 import type { Lesson } from "@/lib/lessons";
 import { lessonLang } from "@/lib/lesson-lang";
 import { api } from "@/lib/api/client";
@@ -39,10 +39,13 @@ const T = {
     done: "Урок пройден — он отмечен в вашем курсе.",
     stopped: "Урок остановлен. Можно вернуться к нему позже.",
     declined: "Без согласия на ИИ урок пройдёт на доске.",
-    limit: "На сегодня уроки с ИИ закончились — продолжим на доске.",
+    limit: "Урок с ИИ сейчас недоступен — продолжим на доске.",
     failed: "ИИ сейчас не ответил. Попробуйте ещё раз или откройте доску.",
     retry: "Ещё раз",
     remaining: "Сегодня осталось уроков с ИИ: {n}",
+    inSet: "Уроков в вашем наборе: {n}",
+    getSet: "Уроки с Асель на паузе — выбрать набор",
+    again: "Этот урок уже открыт",
     legal: "{name} — ИИ, не человек. Текст урока не сохраняется на сервере.",
   },
   kk: {
@@ -66,10 +69,13 @@ const T = {
     done: "Сабақ өтті — курсыңызда белгіленді.",
     stopped: "Сабақ тоқтатылды. Кейін қайта оралуға болады.",
     declined: "ЖИ-ге келісімсіз сабақ тақтада өтеді.",
-    limit: "Бүгінгі ЖИ сабақтары таусылды — тақтада жалғастырамыз.",
+    limit: "ЖИ сабағы қазір қолжетімсіз — тақтада жалғастырамыз.",
     failed: "ЖИ қазір жауап бермеді. Қайталап көріңіз немесе тақтаны ашыңыз.",
     retry: "Қайталау",
     remaining: "Бүгін ЖИ сабақтары қалды: {n}",
+    inSet: "Жинағыңыздағы сабақ саны: {n}",
+    getSet: "Әсельмен сабақтар тоқтап тұр — жинақ таңдау",
+    again: "Бұл сабақ ашылған",
     legal: "{name} — ЖИ, адам емес. Сабақ мәтіні серверде сақталмайды.",
   },
   en: {
@@ -93,16 +99,19 @@ const T = {
     done: "Lesson complete — it is marked in your course.",
     stopped: "The lesson has stopped. You can come back to it later.",
     declined: "Without consent to AI, the lesson takes place on the board.",
-    limit: "You have used all your AI lessons for today, so let's continue on the board.",
+    limit: "The AI lesson is not available right now, so let's continue on the board.",
     failed: "The AI didn't answer. Try again or open the board.",
     retry: "Try again",
     remaining: "AI lessons left today: {n}",
+    inSet: "Lessons left in your set: {n}",
+    getSet: "Lessons with Assel are paused — choose a set",
+    again: "This lesson is already open",
     legal: "{name} is an AI, not a human. The lesson text is not saved on the server.",
   },
 };
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
-type Status = { ai: "fake" | "consent_required" | "ready"; remaining: { used: number; max: number | null } };
+type Status = { ai: "fake" | "consent_required" | "ready"; remaining: { used: number; max: number | null }; set: { lessonsLeft: number | null; openLessonIds: string[] } };
 type Fix = { wrong: string; right: string; why: string };
 type Turn =
   | { source: "ai"; say: string; fixes: Fix[]; stage: string; done: boolean; endReason: "none" | "completed" | "user_requested"; topic: { text: string } | null }
@@ -137,7 +146,10 @@ export function LessonRoom({ video = null, practice = null, ...props }: BoardPro
   if (!status) return <div className="fixed inset-0 grid place-items-center bg-[#F5F5F5]"><Loader2Icon className="size-6 animate-spin text-muted-foreground" /></div>;
   if (mode === "chat") return <LessonChat lang={lang} lesson={lesson} teacher={teacher} courseHref={courseHref} onBoard={(n) => (setNote(n), setMode("board"))} />;
 
-  const left = status.remaining.max === null ? null : Math.max(0, status.remaining.max - status.remaining.used);
+  // A set of lessons decides when there is one; a lesson that is already paid for opens again for free.
+  const inSet = status.set.lessonsLeft;
+  const again = status.set.openLessonIds.includes(lesson.lso_lesson);
+  const left = again ? null : inSet !== null ? inSet : status.remaining.max === null ? null : Math.max(0, status.remaining.max - status.remaining.used);
   return (
     <div className="fixed inset-0 overflow-auto bg-[#F5F5F5] p-4" lang={ui}>
       <div className="mx-auto grid max-w-xl gap-4 py-10">
@@ -161,9 +173,15 @@ export function LessonRoom({ video = null, practice = null, ...props }: BoardPro
               {fill(t.withAi, { name: teacher.name })} <SparklesIcon className="size-4 text-brand" />
             </span>
             <span className="text-sm text-muted-foreground">{t.withAiHint}</span>
-            {left !== null && <span className="mt-1 block text-xs text-muted-foreground">{fill(t.remaining, { n: left })}</span>}
+            {left !== null && <span className="mt-1 block text-xs text-muted-foreground">{fill(inSet !== null ? t.inSet : t.remaining, { n: left })}</span>}
+            {again && <span className="mt-1 block text-xs text-muted-foreground">{t.again}</span>}
           </span>
         </button>}
+        {ai && left === 0 && (
+          <Link href={href(lang, "/app/billing")} className="-mt-2 text-sm font-medium text-brand hover:underline">
+            {t.getSet}
+          </Link>
+        )}
         <button type="button" onClick={() => setMode("board")} className="flex items-start gap-3 rounded-3xl border bg-background p-4 text-left hover:bg-muted">
           <PresentationIcon className="mt-1 size-6 text-muted-foreground" />
           <span>

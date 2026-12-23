@@ -2098,6 +2098,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/students/{id}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a set of lessons by hand (paid, or a gift); it opens at once and pauses by itself
+         * @description Lessons are added to what is left. 30 days run from now, or from the end of the trial or of a set that still has lessons.
+         */
+        post: operations["adminAddStudentPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/plan-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sets picked by students, «Я оплатил» first (find the code in Kaspi, then confirm or reject) */
+        get: operations["adminListPlanOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/plan-orders/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The money is in Kaspi — the lessons open at once
+         * @description `422 offer_closed` when it is confirmed already.
+         */
+        post: operations["adminConfirmPlanOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/plan-orders/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The money is not in Kaspi — the student is told and may press «Я оплатил» again */
+        post: operations["adminRejectPlanOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/student-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Student plan payments, newest first */
+        get: operations["adminListStudentPayments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/student-payments/{id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Return money for one student payment (or undo one recorded by mistake); lessons and club passes go back in proportion */
+        post: operations["adminRefundStudentPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/bookings": {
         parameters: {
             query?: never;
@@ -2300,6 +2408,64 @@ export interface paths {
          *     `sent: false` when the subscription is already paid. Only tutors (`403 forbidden` otherwise).
          */
         post: operations["subscriptionUrgent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sets of lessons with Асель: what is left, what can be bought, the payment being made */
+        get: operations["getMyPlan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/plan/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pick a set of lessons and get the code for the Kaspi message
+         * @description Picking another set before paying keeps the code. `403 forbidden` while the sets are not on sale (`enabled: false`)
+         *     or for people who are not students; `422 limit_reached` while a payment is being checked.
+         */
+        post: operations["orderMyPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/plan/order/paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * «Я оплатил»: every admin gets an email to find the payment in Kaspi
+         * @description Opens nothing by itself. A second press while the payment is being checked changes nothing.
+         */
+        post: operations["claimMyPlanPayment"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2635,6 +2801,7 @@ export interface paths {
          *     last 12 turns go to the AI with the topic and the partner's persona — never a name or id; no text is stored.
          *     Always 200. `source: ai` counts one turn of `club_turns_per_day`. `source: demo` = the site answers with its
          *     built-in rules this turn: `note: demo` (local fake AI), `consent_required` (AI not allowed yet — nothing sent),
+         *     `pass_required` (no club pass; a pass opens the AI partner for 30 minutes and is taken by the first phrase),
          *     `limit_reached` (with `remaining`), `ai_failed`.
          */
         post: operations["clubReply"];
@@ -3111,7 +3278,7 @@ export interface components {
                     totalKzt: number;
                     /** @description Fixed costs per month now + AI at this period's pace */
                     perMonthNowKzt: number;
-                    /** @description Tutor subscriptions paid in the period */
+                    /** @description Teacher and student payments in the period */
                     revenueKzt: number;
                     netKzt: number;
                     perLearnerKzt: number | null;
@@ -3129,11 +3296,13 @@ export interface components {
             upcomingLessons: number;
             lessonsCompleted30d: number;
             lessonsMarkedPaid30d: number;
-            /** @description Payments minus refunds */
+            /** @description Teacher and student payments minus refunds */
             subscriptionRevenue30dKzt: number;
             subscriptionPriceKzt: number;
             /** @description new + in_review */
             openComplaints: number;
+            /** @description Students who pressed «Я оплатил» and wait */
+            planPaymentsToCheck: number;
             /** @description Teachers with 3+ no-shows or late cancellations in 30 days. Never switched off automatically. */
             tutorStrikeAlerts: {
                 tutor: components["schemas"]["PersonRef"];
@@ -3237,6 +3406,75 @@ export interface components {
             tutor: components["schemas"]["AdminTutor"] | null;
             lessons: components["schemas"]["AdminBooking"][];
             subscriptionPayments: components["schemas"]["AdminPayment"][];
+            plan: components["schemas"]["StudentPlan"] | null;
+            planPayments: components["schemas"]["AdminPlanPayment"][];
+        };
+        AdminPlanPayment: {
+            /** Format: uuid */
+            id: string;
+            /** @description For a refund */
+            amountKzt: number;
+            /** @description For a refund */
+            lessons: number;
+            clubPasses: number;
+            /** @enum {string} */
+            method: "manual" | "trial" | "refund";
+            /** Format: uuid */
+            refundOf: string | null;
+            /** Format: date-time */
+            periodFrom: string;
+            /** Format: date-time */
+            periodTo: string;
+            note: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PlanOrder: {
+            /** @description Goes into the Kaspi message, e.g. UL-48271 */
+            code: string;
+            lessons: number;
+            clubPasses: number;
+            amountKzt: number;
+            /**
+             * @description claimed = «Я оплатил», being checked; rejected = not found in Kaspi
+             * @enum {string}
+             */
+            status: "new" | "claimed" | "rejected";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            claimedAt: string | null;
+        };
+        StudentPlan: {
+            /** @description The site offers the sets */
+            enabled: boolean;
+            /**
+             * @description expiring = 3 days or less, or the last lesson; paused = no lessons left or the time is over
+             * @enum {string}
+             */
+            status: "trial" | "active" | "expiring" | "paused";
+            /**
+             * Format: date-time
+             * @description When the trial or the set ends (or ended)
+             */
+            endsAt: string;
+            wasPaid: boolean;
+            lessonsLeft: number;
+            clubPassesLeft: number;
+            /**
+             * Format: date-time
+             * @description A club pass in use runs until then
+             */
+            clubPassUntil: string | null;
+            sets: {
+                lessons: number;
+                priceKzt: number;
+                clubPasses: number;
+            }[];
+            validDays: number;
+            /** @description The school's Kaspi Pay link (button and QR) */
+            payUrl: string | null;
+            order: components["schemas"]["PlanOrder"] | null;
         };
         AdminAuditEntry: {
             /** Format: uuid */
@@ -4674,7 +4912,7 @@ export interface components {
             lessonReminders: boolean;
             /** @description New booking (tutor; the student gets a confirmation), cancellation (the other side), "I paid" (tutor) */
             lessonUpdates: boolean;
-            /** @description Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended */
+            /** @description Students: 3 days and 1 day before a set of lessons ends, when it has ended, last day of the trial. Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended */
             subscriptionReminders: boolean;
         };
         AdminConsent: {
@@ -4832,7 +5070,7 @@ export interface components {
             /** @enum {string} */
             source: "ai" | "demo";
             /** @enum {string} */
-            note?: "demo" | "consent_required" | "limit_reached" | "ai_failed";
+            note?: "demo" | "consent_required" | "pass_required" | "limit_reached" | "ai_failed";
             lines?: {
                 en: string;
                 ru: string;
@@ -6822,6 +7060,12 @@ export interface operations {
                         remaining: {
                             used: number;
                             max: number | null;
+                        };
+                        set: {
+                            /** @description Lessons left in the student's set; null = no set counts now (trial, or never bought) */
+                            lessonsLeft: number | null;
+                            /** @description Already paid for - opening them again within 48 hours costs nothing */
+                            openLessonIds: string[];
                         };
                     };
                 };
@@ -8824,6 +9068,223 @@ export interface operations {
             422: components["responses"]["Unprocessable"];
         };
     };
+    adminAddStudentPlan: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {integer} */
+                    lessons: 3 | 6 | 9 | 12;
+                    amountKzt: number;
+                    /** @enum {string} */
+                    method: "manual" | "trial";
+                    note?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        paidUntil: string;
+                        warning: string | null;
+                        detail: components["schemas"]["AdminUserDetail"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    adminListPlanOrders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: (components["schemas"]["PlanOrder"] & {
+                            /** Format: uuid */
+                            id: string;
+                            student: components["schemas"]["PersonRef"];
+                            email: string | null;
+                        })[];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminConfirmPlanOrder: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description What really arrived; default the price of the set */
+                    amountKzt?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        paidUntil: string;
+                        lessonsLeft: number;
+                        warning: string | null;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    adminRejectPlanOrder: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListStudentPayments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: (components["schemas"]["AdminPlanPayment"] & {
+                            student: components["schemas"]["PersonRef"];
+                        })[];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminRefundStudentPlan: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    amountKzt: number;
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        paidUntil: string;
+                        /** @enum {string} */
+                        hint: "within_7_days" | "after_7_days";
+                        daysSincePayment: number;
+                        detail: components["schemas"]["AdminUserDetail"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
     adminListBookings: {
         parameters: {
             query?: {
@@ -9259,6 +9720,87 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+        };
+    };
+    getMyPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentPlan"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    orderMyPlan: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {integer} */
+                    lessons: 3 | 6 | 9 | 12;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentPlan"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    claimMyPlanPayment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`. */
+                "X-LSO-Client": components["parameters"]["XLsoClient"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentPlan"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getNotificationSettings: {

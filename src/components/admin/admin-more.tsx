@@ -57,10 +57,11 @@ export const AT = {
     docSave: "Отметить проверенным",
     docDone: "Проверен: {type}, …{last4}",
     refund: "Вернуть деньги",
+    refundSetText: "Уроки и пропуски вернутся пропорционально сумме. Деньги переведите сами — сайт их не отправляет.",
     refundText: "Период подписки сократится пропорционально. Деньги переведите сами — сайт их не отправляет.",
     refundAmount: "Сумма возврата, ₸",
     refundHint: { within_7_days: "В течение 7 дней — по оферте полный возврат.", after_7_days: "Прошло больше 7 дней." },
-    refunded: "Возврат записан. Подписка теперь до {date}.",
+    refunded: "Возврат записан. Доступ теперь до {date}.",
     before: "было",
     after: "стало",
   },
@@ -109,10 +110,11 @@ export const AT = {
     docSave: "Тексерілді деп белгілеу",
     docDone: "Тексерілді: {type}, …{last4}",
     refund: "Ақшаны қайтару",
+    refundSetText: "Сабақтар мен рұқсаттар сомаға пропорционалды қайтарылады. Ақшаны өзіңіз аударыңыз — сайт оны жібермейді.",
     refundText: "Жазылым мерзімі пропорционалды қысқарады. Ақшаны өзіңіз аударыңыз — сайт оны жібермейді.",
     refundAmount: "Қайтару сомасы, ₸",
     refundHint: { within_7_days: "7 күн ішінде — оферта бойынша толық қайтару.", after_7_days: "7 күннен көп өтті." },
-    refunded: "Қайтару жазылды. Жазылым енді {date} дейін.",
+    refunded: "Қайтару жазылды. Қолжетімділік енді {date} дейін.",
     before: "бұрын",
     after: "қазір",
   },
@@ -509,17 +511,17 @@ export function DocumentCheck({ id, check, t, lang, onDone }: { id: string; chec
   );
 }
 
-export function RefundButton({ paymentId, amountKzt, t, lang, onDone }: { paymentId: string; amountKzt: number; t: ATx; lang: Locale; onDone: (text: string) => void }) {
+export function RefundButton({ path, paymentId, amountKzt, t, lang, onDone, set }: { set?: boolean; path: string; paymentId: string; amountKzt: number; t: ATx; lang: Locale; onDone: (text: string) => void }) {
   const [amount, setAmount] = useState(String(amountKzt));
   return (
     <ConfirmAction
       t={t}
       lang={lang}
       title={t.refund}
-      text={t.refundText}
+      text={set ? t.refundSetText : t.refundText}
       reasonLabel={t.reason}
       onConfirm={async (reason) => {
-        const r = await api<{ paidUntil: string; hint: keyof ATx["refundHint"] }>(`/admin/subscription-payments/${paymentId}/refund`, { body: { amountKzt: Number(amount), reason } });
+        const r = await api<{ paidUntil: string; hint: keyof ATx["refundHint"] }>(`${path}/${paymentId}/refund`, { body: { amountKzt: Number(amount), reason } });
         onDone(`${fill(t.refunded, { date: when(r.paidUntil, lang) })} ${t.refundHint[r.hint] ?? ""}`);
       }}
       trigger={(o) => (

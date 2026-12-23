@@ -2,15 +2,17 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckIcon, Loader2Icon, ZapIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { CheckIcon, Loader2Icon, XIcon, ZapIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
-import { api, type Booking, type MyTutorProfile } from "@/lib/api/client";
+import { api, type Booking, type MyTutorProfile, type StudentPlan } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { kzDay, kzWhen } from "@/lib/kz-time";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { isTutor, useOptionalSession, useSession } from "@/components/app/session";
+import { isLearner, isTutor, useOptionalSession, useSession } from "@/components/app/session";
 import { cn } from "@/lib/utils";
+import { LessonSets } from "./lesson-sets";
 
 type Text = Dictionary["billing"];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -34,7 +36,7 @@ function useLoad<T>(load: () => Promise<T>, lang: Locale) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- first load
     void run();
   }, [run]);
-  return { data, error, run };
+  return { data, error, run, setData };
 }
 
 function State({ error, retry, onRetry }: { error: string | null; retry: string; onRetry: () => void }) {
@@ -135,23 +137,35 @@ const loadBookings = async () => {
   return [...u.items, ...p.items].filter((b) => b.myRole === "student");
 };
 
+const loadPlan = () => api<StudentPlan>("/me/plan");
+
 function StudentBilling({ lang, t }: { lang: Locale; t: Text }) {
   const { me } = useSession();
   const r = useLoad(loadBookings, lang);
   const e = me.entitlements;
   const lim = e.limits;
   const n = (v: number | null | undefined) => (v == null ? t.unlimited : v);
+  const plan = useLoad(loadPlan, lang);
+  const offered = plan.data?.enabled;
+  const { run: reloadPlan } = plan;
+  // Back from the Kaspi app, or later the same day: the payment may be confirmed by now.
+  useEffect(() => {
+    const again = () => document.visibilityState === "visible" && void reloadPlan();
+    document.addEventListener("visibilitychange", again);
+    return () => document.removeEventListener("visibilitychange", again);
+  }, [reloadPlan]);
   return (
     <>
+      {plan.data?.enabled && <LessonSets plan={plan.data} onPlan={plan.setData} lang={lang} t={t} />}
       <section className="rounded-3xl bg-mint-soft/60 p-6">
-        <h2 className="text-lg font-semibold">{t.studentTitle}</h2>
-        <p className="mt-2">{t.studentText}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{t.studentSoon}</p>
+        {!offered && <h2 className="text-lg font-semibold">{t.studentTitle}</h2>}
+        <p className={cn(!offered && "mt-2")}>{offered ? t.setsTutor : t.studentText}</p>
+        {!offered && <p className="mt-2 text-sm text-muted-foreground">{t.studentSoon}</p>}
       </section>
       <section className="rounded-3xl bg-background p-6 shadow-soft">
         <h2 className="font-semibold">{t.plan}</h2>
-        <p className="mt-2">{e.status === "trialing" && e.periodEnd ? fill(t.trial, { date: longDate(e.periodEnd, lang) }) : t.freePlan}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{fill(t.limits, { chat: n(lim.aiChatSessionsPerDay), games: n(lim.gamesPerDay), stories: n(lim.storiesPerDay) })}</p>
+        <p className="mt-2">{e.periodEnd && e.status === "trialing" ? fill(t.trial, { date: longDate(e.periodEnd, lang) }) : e.periodEnd && e.status === "active" ? fill(t.paidUntil, { date: longDate(e.periodEnd, lang) }) : t.freePlan}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{fill(offered ? t.setsLimits : t.limits, { chat: n(lim.aiChatSessionsPerDay), games: n(lim.gamesPerDay), stories: n(lim.storiesPerDay) })}</p>
       </section>
       <section className="rounded-3xl bg-background p-6 shadow-soft">
         <h2 className="font-semibold">{t.lessonsTitle}</h2>
@@ -180,6 +194,60 @@ function StudentBilling({ lang, t }: { lang: Locale; t: Text }) {
         </Link>
       </section>
     </>
+  );
+}
+
+const HIDE_KEY = "uilearn_plan_banner";
+const about = (p: StudentPlan) => [p.status, p.lessonsLeft, p.endsAt, p.order?.status].join("|");
+function isHidden(p: StudentPlan): boolean {
+  try {
+    const h = JSON.parse(localStorage.getItem(HIDE_KEY) ?? "null") as { about: string; until: number } | null;
+    return !!h && h.about === about(p) && h.until > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+/** Students, while the sets are offered: a quiet line when lessons with Асель are paused or about to be.
+ * Closing it hides it for a week, or until something changes. */
+export function PlanBanner({ lang, t }: { lang: Locale; t: Text }) {
+  const s = useOptionalSession();
+  const learner = !!s && isLearner(s.me);
+  const pathname = usePathname();
+  const [plan, setPlan] = useState<StudentPlan | null>(null);
+  const [closed, setClosed] = useState(false);
+  useEffect(() => {
+    if (!learner) return;
+    loadPlan()
+      .then((p) => {
+        setClosed(isHidden(p));
+        setPlan(p);
+      })
+      .catch(() => undefined);
+  }, [learner]);
+  if (closed || !plan?.enabled || (plan.status !== "paused" && plan.status !== "expiring") || pathname.endsWith("/app/billing")) return null;
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sun-soft p-4 text-sm">
+      <p>{plan.order?.status === "claimed" ? t.setsChecking : plan.status === "paused" ? t.setsPaused : `${t.setsTitle}: ${fill(t.setsLeft, { n: plan.lessonsLeft }).toLowerCase()}, ${fill(t.setsUntil, { date: longDate(plan.endsAt, lang) }).toLowerCase()}`}</p>
+      <div className="flex items-center gap-1">
+      <Link href={href(lang, "/app/billing")} className={cn(buttonVariants({ variant: "outline" }), "h-9 bg-background")}>
+        {t.bannerCta}
+      </Link>
+      <button
+        type="button"
+        aria-label={t.setsHide}
+        className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-background"
+        onClick={() => {
+          setClosed(true);
+          try {
+            localStorage.setItem(HIDE_KEY, JSON.stringify({ about: about(plan), until: Date.now() + 7 * 86_400_000 }));
+          } catch {}
+        }}
+      >
+        <XIcon className="size-4" />
+      </button>
+      </div>
+    </div>
   );
 }
 

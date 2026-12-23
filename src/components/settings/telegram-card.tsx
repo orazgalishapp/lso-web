@@ -10,7 +10,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { api, type Schemas } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { cn } from "@/lib/utils";
-import { TelegramQr } from "./telegram-qr";
+import { QrCode } from "./telegram-qr";
 
 type Status = Schemas["TelegramStatus"];
 
@@ -108,7 +108,7 @@ export function TelegramCard({ lang, t, page = false }: { lang: Locale; t: Dicti
           {url ? (
             <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
               <div className="hidden w-44 shrink-0 sm:block">
-                <TelegramQr url={url} label={s.qrLabel} />
+                <QrCode url={url} label={s.qrLabel} />
               </div>
               <div>
                 <p className="mb-3 hidden text-sm sm:block">{s.scan}</p>

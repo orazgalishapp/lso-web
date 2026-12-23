@@ -10,7 +10,7 @@ import { join } from "node:path";
 export function sql(query: string): string {
   return execFileSync(
     "docker",
-    ["compose", "-f", join(homedir(), "lso-api", "docker-compose.yml"), "exec", "-T", "postgres", "psql", "-U", "lso", "-d", "lso", "-tAc", query],
+    ["compose", "-f", join(homedir(), "lso-api", "docker-compose.yml"), "exec", "-T", "postgres", "psql", "-U", "lso", "-d", process.env.LSO_E2E_DB ?? "lso", "-tAc", query],
     { encoding: "utf8" },
   ).trim();
 }

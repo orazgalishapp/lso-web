@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { KeyboardIcon, MessageCircleIcon, MicIcon, ShuffleIcon, SparklesIcon, SwordsIcon, XIcon } from "lucide-react";
-import type { Locale } from "@/i18n/config";
+import { href, type Locale } from "@/i18n/config";
+import { api, type StudentPlan } from "@/lib/api/client";
+import { kzTime } from "@/lib/kz-time";
 import type { Dictionary } from "@/i18n/ru";
 import type { ClubTopic } from "@/lib/club";
 import { buttonVariants } from "@/components/ui/button";
@@ -89,6 +92,8 @@ export function ClubPicker({
         ))}
       </div>
       <p className="mt-2 text-sm text-muted-foreground">{s.channelHint[channel]}</p>
+
+      {voice && <ClubPassNote s={s} lang={lang} />}
 
       {/* How it works */}
       <ol className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -398,5 +403,27 @@ function Choice({ on, onClick, children }: { on: boolean; onClick: () => void; c
     >
       {children}
     </button>
+  );
+}
+
+/** While the lesson sets are on sale: how many club passes are left, before the talk takes one. Nothing during the trial. */
+function ClubPassNote({ s, lang }: { s: SpeakText; lang: Locale }) {
+  const [plan, setPlan] = useState<StudentPlan | null>(null);
+  useEffect(() => {
+    api<StudentPlan>("/me/plan")
+      .then(setPlan)
+      .catch(() => undefined);
+  }, []);
+  if (!plan?.enabled || plan.status === "trial") return null;
+  const text = plan.clubPassUntil ? s.passOn.replace("{time}", kzTime(plan.clubPassUntil, lang)) : plan.clubPassesLeft > 0 ? s.passLeft.replace("{n}", String(plan.clubPassesLeft)) : s.passNone;
+  return (
+    <p className="mt-4 rounded-2xl bg-sun-soft px-4 py-3 text-sm">
+      {text}{" "}
+      {!plan.clubPassUntil && plan.clubPassesLeft === 0 && (
+        <Link href={href(lang, "/app/billing")} className="font-medium underline">
+          {s.passGet}
+        </Link>
+      )}
+    </p>
   );
 }
