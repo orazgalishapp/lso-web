@@ -46,7 +46,7 @@ test("Асель reads each lesson step aloud; the sound button stops her", asyn
   if (await board.isVisible()) await board.click();
   await now.getByRole("button", { name: "Начать", exact: true }).click();
 
-  await expect.poll(() => asked.at(-1)).toMatchObject({ partner: "assel", lang: "ru", text: "Прочитайте разговор. Потом я задам три вопроса." });
+  await expect.poll(() => asked.at(-1)).toMatchObject({ partner: "assel", lang: "ru", lesson: true, text: "Прочитайте разговор. Потом я задам три вопроса." });
   // Really played to the end (slow to start on a busy machine).
   await expect.poll(played, { timeout: 30_000 }).toBeGreaterThan(0);
 

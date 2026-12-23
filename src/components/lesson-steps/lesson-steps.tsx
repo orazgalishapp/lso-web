@@ -195,7 +195,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
   // What Асель says on this widget; she reads it aloud when the widget opens.
   const spoken = (s: Screen) =>
     s.kind === "intro" ? tx(practice.goal, lang) : s.kind === "story" ? t.storyAsk : s.kind === "phrases" ? t.phrasesAsk : s.kind === "end" ? t.done : s.task.kind === "talk" ? `${s.task.question} ${tx(s.task.ask, lang)}` : tx(s.task.ask, lang);
-  const voice = useTeacherVoice(spoken(screen), lang);
+  const voice = useTeacherVoice(spoken(screen), lang, true);
 
   const next = () => {
     if (screens[at + 1]?.kind === "end") markLessonDone(lesson.lso_lesson);
@@ -453,7 +453,7 @@ function Listen({ text, label, lang = "en" }: { text: string; label: string; lan
   const quiet = useQuiet();
   if (quiet.listen) return null;
   return (
-    <button type="button" aria-label={`${label}: ${text}`} onClick={() => asselSays(text, lang)} className="grid size-10 shrink-0 place-items-center rounded-full text-brand hover:bg-brand-soft">
+    <button type="button" aria-label={`${label}: ${text}`} onClick={() => asselSays(text, lang, true)} className="grid size-10 shrink-0 place-items-center rounded-full text-brand hover:bg-brand-soft">
       <Volume2Icon className="size-5" />
     </button>
   );

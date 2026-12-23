@@ -40,10 +40,10 @@ export function stopVoice() {
   if (typeof window !== "undefined" && "speechSynthesis" in window) speechSynthesis.cancel();
 }
 
-type Say = { partner: string; text: string; lang?: VoiceLang; slow?: boolean };
+type Say = { partner: string; text: string; lang?: VoiceLang; slow?: boolean; lesson?: boolean };
 
 /** Plays the line; `onEnd` is called once when it ends or cannot play, and never after stopVoice(). */
-export async function playVoice({ partner, text, lang = "en", slow = false }: Say, inBrowser: (onEnd: () => void) => void, onEnd: () => void = () => {}) {
+export async function playVoice({ partner, text, lang = "en", slow = false, lesson = false }: Say, inBrowser: (onEnd: () => void) => void, onEnd: () => void = () => {}) {
   stopVoice();
   const mine = seq;
   const end = () => {
@@ -55,7 +55,7 @@ export async function playVoice({ partner, text, lang = "en", slow = false }: Sa
       const res = await fetch("/api/v1/club/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-LSO-Client": "web" },
-        body: JSON.stringify({ partner, text, slow, ...(lang !== "en" && { lang }) }),
+        body: JSON.stringify({ partner, text, slow, ...(lang !== "en" && { lang }), ...(lesson && { lesson }) }),
       });
       if (mine !== seq) return; // stopped while loading
       if (res.status === 200) {
@@ -103,17 +103,20 @@ function asselInBrowser(text: string, lang: VoiceLang, onEnd: () => void) {
   speechSynthesis.speak(u);
 }
 
-/** Асель reads a lesson line. Text without Russian or Kazakh letters is read as English. */
-export function asselSays(text: string, lang: VoiceLang = "en") {
+/**
+ * Асель reads a lesson line. Text without Russian or Kazakh letters is read as English.
+ * `lesson`: a ready-made line, the same for everybody — the server keeps its recording. Never for AI chat lines.
+ */
+export function asselSays(text: string, lang: VoiceLang = "en", lesson = false) {
   if (isQuiet("listen") || !text.trim()) return;
   const l = /\p{Script=Cyrillic}/u.test(text) ? lang : "en";
-  void playVoice({ partner: "assel", text, lang: l }, (end) => asselInBrowser(text, l, end));
+  void playVoice({ partner: "assel", text, lang: l, lesson }, (end) => asselInBrowser(text, l, end));
 }
 
 const SOUND_KEY = "uilearn.teacher-sound";
 
 /** Асель reads each new line by herself while the sound is on (remembered in this browser; on at first). */
-export function useTeacherVoice(text: string | null, lang: VoiceLang) {
+export function useTeacherVoice(text: string | null, lang: VoiceLang, lesson = false) {
   const [sound, setSound] = useState(true);
   const quiet = useQuiet();
   const read = useRef(false);
@@ -127,12 +130,12 @@ export function useTeacherVoice(text: string | null, lang: VoiceLang) {
     }
     if (!text || !sound || quiet.listen || localStorage.getItem(SOUND_KEY) === "off") return;
     // A moment's delay: the screen settles first, and a line that is replaced at once is never sent.
-    const id = window.setTimeout(() => asselSays(text, lang), 250);
+    const id = window.setTimeout(() => asselSays(text, lang, lesson), 250);
     return () => {
       window.clearTimeout(id);
       stopVoice();
     };
-  }, [text, lang, sound, quiet.listen]);
+  }, [text, lang, lesson, sound, quiet.listen]);
   const toggle = () => {
     localStorage.setItem(SOUND_KEY, sound ? "off" : "on");
     setSound(!sound);
