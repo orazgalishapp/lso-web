@@ -61,6 +61,20 @@ const ru = {
   allow: "Включить микрофон и начать",
   // Errors
   errDenied: "Доступ к микрофону запрещён. Разрешите его в настройках браузера (значок замка у адреса сайта) и обновите страницу.",
+  /** The microphone works, but the browser refuses to turn speech into text (Apple: a separate permission). */
+  errSpeech: "Микрофон включён, но {app} не распознаёт вашу речь. Для этого нужно отдельное разрешение:",
+  speechMac: [
+    "На Mac: System Settings → Privacy & Security → Speech Recognition — включите Safari.",
+    "Там же: Keyboard → Dictation — должно быть включено.",
+    "Нажмите «Попробовать снова». Если Safari спросит, разрешите.",
+  ],
+  speechIos: [
+    "На iPhone: Settings → General → Keyboard — включите Enable Dictation.",
+    "Settings → Privacy & Security → Speech Recognition — включите свой браузер, если он есть в списке.",
+    "Нажмите «Попробовать снова». Если браузер спросит, разрешите.",
+  ],
+  speechMacElse: "Не помогло? Откройте сайт в Chrome.",
+  tryAgain: "Попробовать снова",
   errNoMic: "Микрофон не найден. Подключите наушники с микрофоном.",
   errBusy: "Микрофон занят другим приложением (Zoom, WhatsApp). Закройте его и попробуйте снова.",
   errNetwork: "Слабый интернет — распознавание речи не отвечает. Попробуйте ещё раз.",
@@ -131,6 +145,19 @@ const kk: SpeakText = {
   privacy: "Демода сөзді браузеріңіз (Google немесе Apple) таниды. Жазба еш жерде сақталмайды.",
   allow: "Микрофонды қосып, бастау",
   errDenied: "Микрофонға рұқсат жоқ. Браузер баптауларында рұқсат беріп (сайт мекенжайының жанындағы құлып белгісі), бетті жаңартыңыз.",
+  errSpeech: "Микрофон қосулы, бірақ {app} сөзіңізді тани алмай тұр. Бұған бөлек рұқсат керек:",
+  speechMac: [
+    "Mac-та: System Settings → Privacy & Security → Speech Recognition ішінде Safari-ді қосыңыз.",
+    "Сол жерде: Keyboard → Dictation қосулы болсын.",
+    "«Қайталап көру» түймесін басыңыз. Safari сұраса, рұқсат беріңіз.",
+  ],
+  speechIos: [
+    "iPhone-да: Settings → General → Keyboard ішінде Enable Dictation қосыңыз.",
+    "Settings → Privacy & Security → Speech Recognition ішінде браузеріңізді қосыңыз, егер ол тізімде болса.",
+    "«Қайталап көру» түймесін басыңыз. Браузер сұраса, рұқсат беріңіз.",
+  ],
+  speechMacElse: "Көмектеспесе, сайтты Chrome-да ашыңыз.",
+  tryAgain: "Қайталап көру",
   errNoMic: "Микрофон табылмады. Микрофоны бар құлаққапты қосыңыз.",
   errBusy: "Микрофонды басқа қолданба (Zoom, WhatsApp) пайдаланып тұр. Оны жауып, қайталап көріңіз.",
   errNetwork: "Интернет әлсіз — сөзді тану жауап бермей тұр. Қайталап көріңіз.",

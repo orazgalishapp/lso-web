@@ -146,6 +146,22 @@ function sayInBrowser(p: Partner, text: string, slow: boolean, onEnd: () => void
 
 /* ---------- Room ---------- */
 
+/** The student blocked the microphone itself (Safari may not know the answer: then it is not the microphone). */
+const micDenied = async () => {
+  try {
+    return (await navigator.permissions.query({ name: "microphone" as PermissionName })).state === "denied";
+  } catch {
+    return false;
+  }
+};
+
+/** Browsers that use Apple's speech recognition: Safari on a Mac, every browser on iPhone and iPad. */
+const appleSpeech = (): "mac" | "ios" | null => {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
+  return /Macintosh/.test(ua) && !/Chrom|Edg|Firefox/.test(ua) ? "mac" : null;
+};
+
 function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) {
   const s = speakText(lang);
   const [prefs] = useState<ClubPrefs>(() => readClubPrefs(topic.id, lang));
@@ -170,6 +186,8 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   const [heard, setHeard] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [fatal, setFatal] = useState<string | null>(canListen ? null : s.errUnsupported);
+  /** Apple browsers: the microphone is allowed, but speech recognition is not (a separate permission). */
+  const [speechOff, setSpeechOff] = useState<"mac" | "ios" | null>(null);
   const [trShown, setTrShown] = useState(false);
   const [emotion, setEmotion] = useState<Emotion | null>(null);
   /** null = not known yet; true = replies come from the AI model; false = built-in rules (demo). */
@@ -274,9 +292,21 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
       armSilence();
     };
     r.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") setFatal(s.errDenied);
-      else if (e.error === "audio-capture") setFatal(s.errNoMic);
-      else if (e.error === "network") setNotice(s.errNetwork);
+      if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") {
+        // Nothing was said: end this turn without sending, the student can try again.
+        r.onend = null;
+        if (rec.current === r) rec.current = null;
+        holding.current = false;
+        window.clearTimeout(silenceTimer.current);
+        setNotice(null);
+        setStat("yourTurn");
+        if (e.error === "audio-capture") return setFatal(s.errNoMic);
+        void micDenied().then((denied) => {
+          const apple = denied ? null : appleSpeech();
+          setSpeechOff(apple);
+          setFatal(apple ? s.errSpeech.replace("{app}", apple === "mac" ? "Safari" : "браузер") : s.errDenied);
+        });
+      } else if (e.error === "network") setNotice(s.errNetwork);
       else if (e.error === "no-speech") setNotice(modeRef.current === "free" ? s.silent : s.notHeard);
     };
     r.onend = () => {
@@ -389,6 +419,14 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
     startRef.current = startListening;
   });
 
+  /** After a microphone or speech error: the talk button works again without reloading the page. */
+  function retry() {
+    setFatal(null);
+    setSpeechOff(null);
+    // Hands-free listens at once: the browser may ask for permission only right after a tap.
+    if (modeRef.current === "free" && statusRef.current === "yourTurn") startListening();
+  }
+
   /* ----- hold to talk ----- */
 
   const holdStart = useCallback(() => {
@@ -414,7 +452,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
 
   // Space bar = the talk button (hold mode).
   useEffect(() => {
-    if (phase !== "talk" || mode !== "hold") return;
+    if (phase !== "talk" || mode !== "hold" || fatal) return;
     const down = (e: KeyboardEvent) => {
       if (e.code !== "Space" || e.repeat || (e.target instanceof Element && e.target.closest("input,textarea,a"))) return;
       e.preventDefault();
@@ -431,7 +469,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
     };
-  }, [phase, mode, holdStart, holdEnd]);
+  }, [phase, mode, fatal, holdStart, holdEnd]);
 
   /* ----- start, switch, finish ----- */
 
@@ -732,6 +770,28 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
                   {t.seeReport}
                 </button>
               </div>
+            ) : fatal ? (
+              <div role="alert" className="w-full rounded-2xl bg-destructive/10 p-4 text-sm">
+                <p className="font-medium text-destructive">{fatal}</p>
+                {speechOff && (
+                  <>
+                    <ol className="mt-2 grid list-decimal gap-1 pl-5">
+                      {(speechOff === "mac" ? s.speechMac : s.speechIos).map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ol>
+                    {speechOff === "mac" && <p className="mt-2">{s.speechMacElse}</p>}
+                  </>
+                )}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button className={cn(buttonVariants(), "h-10 px-4")} onClick={retry}>
+                    {s.tryAgain}
+                  </button>
+                  <Link href={`${chatHref}/${topic.id}`} className={cn(buttonVariants({ variant: "outline" }), "h-10 px-4")}>
+                    {s.toChat}
+                  </Link>
+                </div>
+              </div>
             ) : (
               <>
                 {help && (
@@ -766,7 +826,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
                       onPointerUp={holdEnd}
                       onPointerCancel={holdEnd}
                       onContextMenu={(e) => e.preventDefault()}
-                      disabled={busy || !!fatal}
+                      disabled={busy}
                       aria-label={s.holdToTalk}
                       className={cn(
                         "relative grid size-20 touch-none place-items-center rounded-full text-white shadow-lg transition select-none disabled:opacity-50 sm:size-24",
@@ -779,7 +839,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
                   ) : (
                     <button
                       onClick={() => (status === "listening" ? (stopListening(), setStat("yourTurn")) : startListening())}
-                      disabled={busy || status === "speaking" || !!fatal}
+                      disabled={busy || status === "speaking"}
                       aria-pressed={status === "listening"}
                       className={cn(
                         "relative grid size-20 place-items-center rounded-full text-white shadow-lg transition disabled:opacity-50 sm:size-24",
@@ -861,11 +921,6 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
             </p>
           </div>
         </div>
-      )}
-
-      {/* Mid-talk errors (microphone lost etc.) */}
-      {phase === "talk" && fatal && (
-        <div className="fixed inset-x-4 bottom-36 z-40 mx-auto max-w-md rounded-2xl bg-destructive px-4 py-3 text-sm text-white shadow-lg">{fatal}</div>
       )}
 
       {/* Switch partner */}
