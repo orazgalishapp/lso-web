@@ -27,3 +27,13 @@ export const skipTour = (page: Page) =>
       return key.startsWith("uilearn_guide_") ? "seen" : get.call(this, key);
     };
   });
+
+/** The dev server's own badge covers the bottom buttons on a phone. Call before the first `goto`. */
+export const hideDevBadge = (page: Page) =>
+  page.addInitScript(() =>
+    addEventListener("DOMContentLoaded", () => {
+      const css = document.createElement("style");
+      css.textContent = "nextjs-portal{display:none}";
+      document.head.append(css);
+    }),
+  );

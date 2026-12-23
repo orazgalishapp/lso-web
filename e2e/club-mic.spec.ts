@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { as } from "./helpers";
+import { as, hideDevBadge } from "./helpers";
 
 test.use({ storageState: as("student") });
 
@@ -9,6 +9,7 @@ const CHROME = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.
 
 /** The microphone is allowed; speech recognition fails with `error` until `w.speechOk` is set. */
 async function open(page: Page, lang: string, ua: string, error: string, mic = "granted") {
+  await hideDevBadge(page);
   await page.route("**/api/v1/club/tts", (r) => r.fulfill({ status: 503 }));
   await page.addInitScript(
     ({ ua, error, mic }) => {

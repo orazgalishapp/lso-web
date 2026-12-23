@@ -12,6 +12,7 @@ import {
   MicOffIcon,
   RepeatIcon,
   ScrollTextIcon,
+  ShuffleIcon,
   SnailIcon,
   SparklesIcon,
   SwordsIcon,
@@ -21,7 +22,7 @@ import {
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import type { ClubTopic, Line } from "@/lib/club";
-import { getPartner, partners, type Partner } from "@/lib/partners";
+import { clubPartners, getClubPartner, getPartner, partners, surprisePartner, type Partner } from "@/lib/partners";
 import { useAiConsent } from "@/components/app/ai-consent";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -118,7 +119,11 @@ function say(p: Partner, text: string, slow: boolean, onEnd: () => void) {
     window.setTimeout(onEnd, 400);
     return;
   }
-  void playVoice({ partner: p.id, text, slow }, (end) => sayInBrowser(p, text, slow, end), onEnd);
+  void playVoice(
+    { partner: p.id, text, slow: slow && !p.hd, speed: slow && p.hd ? 0.78 : 1, quickStart: true },
+    (rest, end) => sayInBrowser(p, rest, slow, end),
+    onEnd,
+  );
 }
 
 function sayInBrowser(p: Partner, text: string, slow: boolean, onEnd: () => void) {
@@ -175,7 +180,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   const elapsed = startedAt === null || now === null ? 0 : Math.max(0, (now - startedAt) / 1000);
   const timeUp = elapsed >= prefs.minutes * 60;
 
-  const [partner, setPartner] = useState<Partner>(() => getPartner(prefs.partner));
+  const [partner, setPartner] = useState<Partner>(() => getClubPartner(prefs.partner));
   const [mode, setMode] = useState<"hold" | "free">(() => readTalkMode());
   const [status, setStatus] = useState<Status>("connecting");
   const [subs, setSubs] = useState(true);
@@ -638,7 +643,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
           </div>
           <p className="mt-4 text-xl font-semibold">{name}</p>
           <p className="text-sm text-muted-foreground">
-            {partner.accent[lang]} · {t.ai}
+            {partner.tag[lang]} · {t.ai}
             {aiOn === false && <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[11px]">{s.demoReplies}</span>}
           </p>
           <button
@@ -702,7 +707,8 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
                     <SnailIcon className="size-3.5" />
                     {s.slower}
                   </Mini>
-                  {partner.id !== "assel" && (
+                  {/* Only for the partners with an accent. */}
+                  {partner.id !== "assel" && !partner.hd && (
                     <Mini onClick={() => speakLines(partners[0], lastPartner.lines)} disabled={busy}>
                       <UserRoundIcon className="size-3.5" />
                       {s.plain}
@@ -944,8 +950,12 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
                 <XIcon className="size-4" />
               </button>
             </div>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {partners.map((x) => (
+            <button className={cn(buttonVariants({ variant: "outline" }), "mt-4 h-11 w-full")} onClick={() => switchTo(surprisePartner(partner.id))}>
+              <ShuffleIcon className="size-4" />
+              {s.surprise}
+            </button>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {clubPartners.map((x) => (
                 <li key={x.id}>
                   <button
                     onClick={() => switchTo(x)}
@@ -963,7 +973,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
                         {x.name[lang]}
                         {x.id === partner.id && <span className="ml-1.5 text-xs font-medium text-brand-dark">· {s.current}</span>}
                       </span>
-                      <span className="block text-xs text-muted-foreground">{x.accent[lang]}</span>
+                      <span className="block text-xs text-muted-foreground">{x.tag[lang]}</span>
                       <span className="block text-xs text-foreground/70">{x.about[lang]}</span>
                     </span>
                   </button>

@@ -2,13 +2,13 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { KeyboardIcon, MessageCircleIcon, MicIcon, SparklesIcon, SwordsIcon, XIcon } from "lucide-react";
+import { KeyboardIcon, MessageCircleIcon, MicIcon, ShuffleIcon, SparklesIcon, SwordsIcon, XIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import type { ClubTopic } from "@/lib/club";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { partners, type Partner } from "@/lib/partners";
+import { clubPartners, surprisePartner, type Partner } from "@/lib/partners";
 import { readChannel, saveChannel, saveClubPrefs, type Channel, type ClubPrefs } from "./prefs";
 import { PartnerAvatar } from "./partner-avatar";
 import { speakText, type SpeakText } from "./speak-text";
@@ -174,14 +174,14 @@ function PartnerStrip({ s, lang }: { s: SpeakText; lang: Locale }) {
       <h2 className="text-lg font-semibold">{s.partners}</h2>
       <p className="text-sm text-muted-foreground">{s.partnersHint}</p>
       <ul className="-mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pb-2">
-        {partners.map((x) => (
+        {clubPartners.map((x) => (
           <li key={x.id} className="flex w-24 shrink-0 flex-col items-center gap-1 text-center">
             <span className="relative">
               <PartnerAvatar partner={x} size={64} />
               <span className="absolute -right-1 -bottom-1 text-lg leading-none">{x.flag}</span>
             </span>
             <span className="text-sm font-medium leading-tight">{x.name[lang]}</span>
-            <span className="text-[11px] leading-tight text-muted-foreground">{x.accent[lang]}</span>
+            <span className="text-[11px] leading-tight text-muted-foreground">{x.tag[lang]}</span>
           </li>
         ))}
       </ul>
@@ -207,7 +207,8 @@ function Setup({
   onClose: () => void;
 }) {
   const router = useRouter();
-  const [partner, setPartner] = useState<Partner>(partners[0]);
+  /** null = «Удиви меня»: the partner is drawn when the talk starts. */
+  const [partner, setPartner] = useState<Partner | null>(clubPartners[0]);
   const [mode, setMode] = useState<Mode>("discuss");
   const [side, setSide] = useState<0 | 1>(0);
   const [strict, setStrict] = useState<Strictness>("balanced");
@@ -222,7 +223,7 @@ function Setup({
       strict,
       expl,
       minutes,
-      partner: channel === "voice" ? partner.id : "assel",
+      partner: channel === "voice" ? (partner ?? surprisePartner()).id : "assel",
     };
     saveClubPrefs(prefs);
     router.push(`${href}/${topic.id}`);
@@ -255,16 +256,31 @@ function Setup({
         {channel === "voice" && (
           <Group label={s.partner}>
             <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-              {partners.map((x) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={!partner}
+                onClick={() => setPartner(null)}
+                className={cn(
+                  "flex w-20 shrink-0 flex-col items-center gap-1 rounded-2xl border p-2 text-center transition",
+                  !partner ? "border-brand bg-brand-soft" : "hover:bg-muted",
+                )}
+              >
+                <span className="grid size-11 place-items-center rounded-full bg-sun-soft">
+                  <ShuffleIcon className="size-5" />
+                </span>
+                <span className="text-xs font-medium leading-tight">{s.surprise}</span>
+              </button>
+              {clubPartners.map((x) => (
                 <button
                   key={x.id}
                   type="button"
                   role="radio"
-                  aria-checked={partner.id === x.id}
+                  aria-checked={partner?.id === x.id}
                   onClick={() => setPartner(x)}
                   className={cn(
                     "flex w-20 shrink-0 flex-col items-center gap-1 rounded-2xl border p-2 text-center transition",
-                    partner.id === x.id ? "border-brand bg-brand-soft" : "hover:bg-muted",
+                    partner?.id === x.id ? "border-brand bg-brand-soft" : "hover:bg-muted",
                   )}
                 >
                   <span className="relative">
@@ -276,7 +292,13 @@ function Setup({
               ))}
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">{partner.accent[lang]}</span> · {partner.about[lang]}
+              {partner ? (
+                <>
+                  <span className="font-medium text-foreground">{partner.tag[lang]}</span> · {partner.about[lang]}
+                </>
+              ) : (
+                s.surpriseHint
+              )}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">{s.partnerHint}</p>
           </Group>
@@ -291,7 +313,7 @@ function Setup({
                     {m === "discuss" ? <MessageCircleIcon className="size-4" /> : <SwordsIcon className="size-4" />}
                     {t.modes[m]}
                   </span>
-                  <span className="text-xs font-normal text-muted-foreground">{t.modeHints[m]}</span>
+                  <span className="text-xs font-normal text-muted-foreground">{(channel === "voice" ? s.modeHints : t.modeHints)[m]}</span>
                 </Choice>
               ))}
             </div>
@@ -355,7 +377,7 @@ function Setup({
 
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <fieldset className="mt-5">
+    <fieldset className="mt-5 min-w-0">
       <legend className="mb-2 text-sm font-medium">{label}</legend>
       {children}
     </fieldset>
