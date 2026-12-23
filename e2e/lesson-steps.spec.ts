@@ -122,29 +122,6 @@ test("lesson in five steps: right and wrong answers, then the lesson is done and
   await expect(page.getByText("Lesson complete!")).toBeInViewport();
 });
 
-/** Elementary and Pre-Intermediate still open the older board, in the site's language. */
-for (const [lang, id, start] of [
-  ["ru", "PI-01-01", "Начать урок"],
-  ["kk", "EL-02-01", "Сабақты бастау"],
-] as const)
-  test(`board of ${id} on the ${lang} site is in the student's language`, async ({ page }) => {
-    await page.goto(`/${lang}/app/lesson/${id}`);
-    const board = page.locator(".lb");
-    await page.getByRole("button", { name: start }).click();
-    const hint = board.locator(".lb-hint");
-    const skip = board.locator(".lb-chip").last();
-    await expect(async () => {
-      if (await skip.isVisible()) await skip.click({ timeout: 500 }).catch(() => {});
-      await expect(hint.first()).toBeVisible({ timeout: 300 });
-    }).toPass({ timeout: 45_000 });
-    // A wrong answer shows the correction.
-    await board.locator(".lb-typer input").fill("banana");
-    await board.locator(".lb-send").click();
-    await expect(board.locator(".sticky.st-p")).toBeVisible();
-    const text = await board.innerText();
-    expect(text).toMatch(/[а-яё]/i);
-  });
-
 /** Every story opens, also those without speakers (posts, letters, essays), and the first task follows. */
 for (const [lang, id, line] of [
   ["ru", "IN-00-02", "Timur"],
@@ -170,28 +147,66 @@ for (const [lang, id, line] of [
     await expect(now.locator("button")).not.toHaveCount(1);
   });
 
+/** The words of the lesson screen: English from Intermediate up, the site's language below it. */
+const UI = {
+  en: { start: "Start", read: "I've read it", got: "Got it, on to the tasks", check: "Check", next: "Next", write: "Write in English…", done: "Lesson complete!", clean: "no mistakes were found" },
+  ru: { start: "Начать", read: "Прочитал(а)", got: "Понятно, к заданиям", check: "Проверить", next: "Дальше", write: "Напишите по-английски…", done: "Урок пройден!", clean: "ошибок в ваших фразах не нашлось" },
+  kk: { start: "Бастау", read: "Оқып шықтым", got: "Түсінікті, тапсырмаларға", check: "Тексеру", next: "Әрі қарай", write: "Ағылшынша жазыңыз…", done: "Сабақ өтті!", clean: "қате табылмады" },
+};
+
+/** Elementary and Pre-Intermediate explain in the site's language, and the story has a translation. */
+for (const [lang, id, line, translation, hint] of [
+  ["ru", "EL-00-01", "Nice to meet you", "Перевод", "Приятно познакомиться"],
+  ["kk", "EL-04-03", "Saturday", "Аударма", "Сенбіде не істейсің"],
+  ["ru", "EL-08-05", "Are you ready to order?", "Перевод", "Готовы заказать"],
+  ["kk", "EL-10-06", "Good luck!", "Аударма", "Сәттілік"],
+  ["ru", "PI-01-01", "extremely nervous", "Перевод", "собеседование"],
+  ["kk", "PI-01-01", "extremely nervous", "Аударма", "сұхбат"],
+  ["kk", "PI-06-06", "so much rain", "Аударма", "жаңбыр"],
+  ["ru", "PI-R5-01", "Welcome home", "Перевод", "С возвращением"],
+] as const)
+  test(`practice of ${id} opens in the language of the ${lang} site`, async ({ page }, info) => {
+    const now = page.locator(".lw.now");
+    await page.goto(`/${lang}/app/lesson/${id}`);
+    await now.getByRole("button", { name: UI[lang].start, exact: true }).click();
+    await expect(now.getByText(line).first()).toBeVisible();
+    await expect(now.getByText(hint).first()).toHaveCount(0);
+    await now.getByRole("button", { name: translation }).click();
+    await expect(now.getByText(hint).first()).toBeVisible();
+    if (process.env.SHOTS) await page.waitForTimeout(900).then(() => page.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-${lang}-${id}.png` }));
+    await page.getByRole("button", { name: UI[lang].read, exact: true }).click();
+    // A wrong answer is explained in the student's language, never in the other one.
+    const task = LESSON_PRACTICE[id]!.steps.understand[0]!;
+    await now.getByRole("button", { name: String(task.options.find((o) => !o.ok)!.text), exact: true }).click();
+    await expect(now.getByRole("status")).toBeVisible();
+    const text = await page.locator(".lw-board").innerText();
+    if (lang === "ru") expect(text.replace(/Әже/g, "")).not.toMatch(/[әғқңөұүһі]/i);
+    else expect(text).toMatch(/[әғқңөұүһі]/i);
+  });
+
 /** Whole lessons, answered from their own content: every right answer must be accepted on the screen. */
-for (const id of ["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "UP-09-04", "UP-R5-01", "AD-02-03", "AD-04-02", "AD-07-06", "AD-R5-01"])
-  test(`the whole of ${id} can be done`, async ({ page }, info) => {
+for (const [id, site] of [["EL-00-02", "ru"], ["EL-02-01", "kk"], ["EL-03-04", "ru"], ["EL-05-02", "kk"], ["EL-06-06", "ru"], ["EL-07-04", "kk"], ["EL-08-03", "ru"], ["EL-09-05", "kk"], ["EL-10-05", "ru"], ["PI-00-03", "ru"], ["PI-03-03", "kk"], ["PI-05-03", "ru"], ["PI-06-04", "kk"], ["PI-08-03", "ru"], ["PI-R4-01", "kk"], ...["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "UP-09-04", "UP-R5-01", "AD-02-03", "AD-04-02", "AD-07-06", "AD-R5-01"].map((x) => [x, "ru"])] as [string, "ru" | "kk"][])
+  test(`the whole of ${id} can be done on the ${site} site`, async ({ page }, info) => {
+    const ui = /^(EL|PI)/.test(id) ? UI[site] : UI.en;
     const { steps } = LESSON_PRACTICE[id]!;
     const now = page.locator(".lw.now");
     const pick = (name: string) => now.getByRole("button", { name, exact: true }).click();
     const write = async (text: string) => {
-      await now.getByPlaceholder("Write in English…").fill(text);
-      await pick("Check");
-      await pick("Next");
+      await now.getByPlaceholder(ui.write).fill(text);
+      await pick(ui.check);
+      await pick(ui.next);
     };
-    await page.goto(`/ru/app/lesson/${id}`);
-    await pick("Start");
-    await page.getByRole("button", { name: "I've read it" }).click();
+    await page.goto(`/${site}/app/lesson/${id}`);
+    await pick(ui.start);
+    await page.getByRole("button", { name: ui.read }).click();
     const choose = async (list: typeof steps.choose) => {
       for (const t of list) {
         await pick(String(t.options.find((o) => o.ok)!.text));
-        await pick("Next");
+        await pick(ui.next);
       }
     };
     await choose(steps.understand);
-    await page.getByRole("button", { name: "Got it, on to the tasks" }).click();
+    await page.getByRole("button", { name: ui.got }).click();
     await choose(steps.choose);
     for (const t of steps.build) {
       // The longest tile that fits comes first: «the» before «the lake» would be a dead end.
@@ -203,12 +218,21 @@ for (const id of ["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "U
         await now.getByRole("button", { name: w, exact: true }).and(page.locator(":enabled")).last().click();
         left = left.slice(w.length).trim();
       }
-      await pick("Check");
-      await pick("Next");
+      await pick(ui.check);
+      await pick(ui.next);
     }
     for (const t of steps.fix) await write(t.accept[0]!);
     for (const t of steps.talk) await write(t.model);
-    await expect(now.getByText("Lesson complete!")).toBeVisible();
-    await expect(now.getByText("no mistakes were found")).toBeVisible();
+    await expect(now.getByText(ui.done)).toBeVisible();
+    await expect(now.getByText(ui.clean)).toBeVisible();
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${info.project.name}-${id}-end.png` });
+  });
+
+/** Block 1 of Elementary has a video: it comes first, then the lesson in steps. */
+for (const [lang, steps, start] of [["ru", "Урок по шагам", "Начать"], ["kk", "Қадамдық сабақ", "Бастау"]] as const)
+  test(`EL-01-02 on the ${lang} site: the video, then the steps`, async ({ page }) => {
+    await page.goto(`/${lang}/app/lesson/EL-01-02`);
+    await page.getByRole("button", { name: steps }).click();
+    await page.locator(".lw.now").getByRole("button", { name: start, exact: true }).click();
+    await expect(page.locator(".lw.now")).toContainText(/[a-z]{3}/);
   });

@@ -162,7 +162,7 @@ export const IN_06 = [
       talk: [
         talk("Who do you take after in your family?", "In character, not only in your face.", "I take after my grandmother. We're both stubborn and love cooking.", 7, /\btakes? after\b/, "Use the phrase: I take after my…"),
         talk("Has anyone ever stood up for you, or have you stood up for someone?", "What happened?", "Yes, my sister stood up for me at school when some boys laughed at my glasses.", 8, /\b(stood|stand|standing) up for\b/, "Use the phrase: … stood up for me when…"),
-        talk("What can't you put up with?", "Noise, lies, people who are late…", "I can't put up with people who talk loudly on the phone in the bus.", 7, /\bput up with\b/, "Use the phrase: I can't put up with…", [rule(/\bput up (people|noise|this|that|the|him|her|them)\b/, "put up with $1", "put up with someone or something.", "prepositions")]),
+        talk("What can't you put up with?", "Noise, lies, people who are late…", "I can't put up with people who talk loudly on the phone in the bus.", 7, /\bput up with\b/, "Use the phrase: I can't put up with…", [rule(/\bput up (people|noise|this|that|the|him|her|them)\b(?! (tent|tents|picture|pictures|poster|posters|shelf|shelves|sign|signs|wall|price|prices|money|flag|fence))/, "put up with $1", "put up with someone or something.", "prepositions")]),
       ],
     },
   ),

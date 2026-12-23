@@ -17,7 +17,7 @@ export function norm(s: string) {
   return s
     .toLowerCase()
     .replace(/[’‘`´]/g, "'")
-    .replace(/\bcan't\b/g, "can not")
+    .replace(/\b(?:can't|cannot)\b/g, "can not")
     .replace(/\bwon't\b/g, "will not")
     .replace(/n't\b/g, " not")
     .replace(/\b(did|was|were|do|does|is|are|have|has|had|could|would)nt\b/g, "$1 not")
@@ -121,7 +121,7 @@ function commonMistake(s: string): Found | null {
 
 /** Everyday words: an answer in English has several of them, «asdf qwer» has none. */
 const COMMON = new Set(
-  "i we you he she it they me my our his her their us a an the and but because so or not no yes to in on at of for with from by about over was were is are am be been do did does have had has go went get got there this that some any all very really much many as than when then also just honest highlight summer".split(" "),
+  "i we you he she it they me my our his her their us a an the and but because so or not no yes to in on at of for with from by about over was were is are am be been do did does have had has go went get got there this that some any all very really much many as than when then also just honest highlight summer can could will would should like likes live lives work works what where when who how please thank thanks hello hi nice love now here these those always usually often sometimes never".split(" "),
 );
 
 export function checkTalk(task: TalkTask, answer: string, nudged: boolean): Verdict {

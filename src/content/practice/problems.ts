@@ -1,7 +1,7 @@
 import { checkBuild, checkFix, checkTalk, norm } from "../../components/lesson-steps/check";
-import type { LessonPracticeContent } from "./types";
+import type { L1, LessonPracticeContent } from "./types";
 
-/** What is wrong with a written practice, by running the real answer checks on it. Empty = fine. English-only lessons. */
+/** What is wrong with a written practice, by running the real answer checks on it. Empty = fine. */
 export function problems(p: LessonPracticeContent): string[] {
   const out: string[] = [];
   const bad = (what: string, where: string) => out.push(`${p.lessonId}: ${what} — ${where}`);
@@ -9,8 +9,28 @@ export function problems(p: LessonPracticeContent): string[] {
   const sizes = [understand, choose, build, fix, talk].map((x) => x.length).join();
   if (sizes !== "3,4,3,3,3" && p.lessonId !== "IN-00-01") bad(`tasks per step ${sizes}`, "expected 3,4,3,3,3");
   if (p.phrases.length < 4 || p.phrases.length > 6) bad("4–6 phrases expected", String(p.phrases.length));
-  // «Әже» (grandma) is what the characters call her.
-  if (/[а-яёәғқңөұүһі]/i.test(JSON.stringify(p).replace(/Әже/g, ""))) bad("Russian or Kazakh text", "");
+  const cyr = /[а-яёәғқңөұүһі]/i;
+  if (/^(IN|UP|AD)-/.test(p.lessonId)) {
+    // «Әже» (grandma) is what the characters call her.
+    if (cyr.test(JSON.stringify(p).replace(/Әже/g, ""))) bad("Russian or Kazakh text", "");
+  } else {
+    // Elementary and Pre-Intermediate: explanations in both languages. English is fine for story questions, quotes and patterns.
+    const must: L1[] = [p.goal, ...(p.story ?? [""]), ...p.phrases.map((x) => x.l1), ...[...choose, ...build, ...fix].map((t) => t.ask), ...choose.flatMap((t) => t.options.map((o) => o.why)), ...build.map((t) => t.hint), ...fix.flatMap((t) => [t.hint, t.why]), ...talk.flatMap((t) => [...(t.nudge ? [t.nudge] : []), ...(t.rules ?? []).map((r) => r.why)])];
+    for (const x of must) if (typeof x === "string") bad("needs ru || kk", x);
+    const walk = (x: unknown): void => {
+      if (typeof x === "string") {
+        if (cyr.test(x.replace(/Әже|Қалайсыз/g, ""))) bad("Cyrillic outside ru || kk", x);
+      } else if (x && typeof x === "object") {
+        const o = x as Record<string, unknown>;
+        if ("ru" in o) {
+          if (!o.kk || o.ru === o.kk || String(o.ru + "" + o.kk).includes("||")) bad("ru || kk", String(o.ru));
+          if (/[әғқңөұүһі]/i.test(String(o.ru).replace(/Әже|Қалайсыз/g, ""))) bad("Kazakh letters in Russian", String(o.ru));
+          if (/[а-яё]{4}/i.test(String(o.kk)) && /(^|[^а-яёәғқңөұүһі])(это|для|как|вы|что|нужно|нужна|нужен|слово|после)([^а-яёәғқңөұүһі]|$)/i.test(String(o.kk))) bad("Russian in Kazakh", String(o.kk));
+        } else Object.values(o).forEach(walk);
+      }
+    };
+    walk(p);
+  }
 
   for (const t of [...understand, ...choose]) {
     if (t.options.filter((o) => o.ok).length !== 1) bad("needs exactly one right option", String(t.ask));

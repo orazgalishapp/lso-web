@@ -19,15 +19,6 @@ test("review: «Учить» and «Найди пару» use my words", async ({
   await expect(page.getByText("Нажмите слово слева, потом его перевод справа.")).toBeVisible();
 });
 
-test("lesson board: «Не могу говорить сейчас» hides the mic for 15 minutes", async ({ page }) => {
-  await page.goto("/ru/app/lesson/EL-02-01");
-  const mic = page.locator(".lb-mic");
-  await expect(mic).toHaveCount(1);
-  await page.getByRole("button", { name: /Не могу говорить сейчас/ }).click();
-  await expect(mic).toHaveCount(0);
-  await expect(page.getByText("Выключено на 15 минут")).toBeVisible();
-});
-
 test("«Скоро»: bell opens the notifications page with a link to the email settings", async ({ page }) => {
   await page.goto("/ru/app");
   await page.getByRole("link", { name: "Уведомления" }).first().click();

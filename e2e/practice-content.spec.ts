@@ -6,7 +6,7 @@ import { falseAlarms, problems } from "../src/content/practice/problems";
 const all = Object.values(LESSON_PRACTICE);
 
 test("every written practice passes the real answer checks", () => {
-  expect(all.length).toBeGreaterThanOrEqual(195);
+  expect(all.length).toBeGreaterThanOrEqual(326);
   expect(all.flatMap(problems)).toEqual([]);
 });
 
@@ -16,6 +16,28 @@ test("no correct sentence from the lessons is called a mistake", () => {
 
 /** Typical wrong answers → the correction the student sees. */
 for (const [id, i, wrong, right] of [
+  ["EL-06-01", 0, "I was at home in yesterday with my family.", "I was at home yesterday with my family."],
+  ["EL-06-03", 0, "When I was six, I could to read and swim.", "When I was six, I could read and swim."],
+  ["EL-06-05", 2, "Finally, we arrived to home at ten. It was a good day!", "Finally, we arrived home at ten. It was a good day!"],
+  ["EL-07-02", 0, "I born in a small village near Taraz.", "I was born in a small village near Taraz."],
+  ["EL-08-01", 0, "There are some milk in my fridge and there are some eggs.", "There is some milk in my fridge and there are some eggs."],
+  ["EL-08-05", 1, "I would like a cup tea with lemon, please.", "I would like a cup of tea with lemon, please."],
+  ["EL-09-01", 0, "I am just arrived at work.", "I have just arrived at work."],
+  ["EL-09-05", 0, "Hello! One ticket on Almaty, please.", "Hello! One ticket to Almaty, please."],
+  ["EL-10-01", 0, "I going to learn to drive this year.", "I am going to learn to drive this year."],
+  ["EL-10-04", 0, "You should to be on time. You should not talk too much.", "You should be on time. You should not talk too much."],
+  ["EL-10-05", 0, "I am a student. I am good at cook and talking to people.", "I am a student. I am good at cooking and talking to people."],
+  ["PI-00-01", 0, "These days I learning English and working a lot.", "These days I'm learning English and working a lot."],
+  ["PI-00-05", 1, "My mother is teacher and my brother works in a bank.", "My mother is a teacher and my brother works in a bank."],
+  ["PI-01-02", 0, "I'm interesting in history and old films.", "I'm interested in history and old films."],
+  ["PI-02-02", 0, "At nine I was watch a film with my family.", "At nine I was watching a film with my family."],
+  ["PI-03-03", 0, "We must to be on time and we mustn't use our phones.", "We must be on time and we mustn't use our phones."],
+  ["PI-04-02", 0, "My town is more quieter than Almaty, but it isn't as beautiful.", "My town is quieter than Almaty, but it isn't as beautiful."],
+  ["PI-06-05", 0, "Would you like go to the cinema with us on Sunday?", "Would you like to go to the cinema with us on Sunday?"],
+  ["PI-07-01", 2, "I left my wallet at home. Could you borrow me three thousand tenge?", "I left my wallet at home. Could you lend me three thousand tenge?"],
+  ["PI-07-04", 0, "I enjoy to cook and to play games with my family.", "I enjoy cooking and to play games with my family."],
+  ["PI-08-04", 1, "They told me don't play near the road in winter.", "They told me not to play near the road in winter."],
+  ["PI-09-05", 0, "There's a problem with my phone. It keeps to switch off at night.", "There's a problem with my phone. It keeps switching off at night."],
   ["IN-00-02", 2, "I'm thinking to move to Astana next year.", "I'm thinking about moving to Astana next year."],
   ["IN-00-04", 0, "I am teacher and my brother is engineer in Almaty.", "I am a teacher and my brother is engineer in Almaty."],
   ["IN-01-01", 0, "She was born in 1950 year in a small village.", "She was born in 1950 in a small village."],
@@ -72,6 +94,39 @@ for (const [id, i, wrong, right] of [
 
 /** Good answers a student may well write. They must never be called a mistake. */
 for (const [id, i, answer] of [
+  ["EL-06-01", 1, "I was at my friend's home. It was very nice."],
+  ["EL-06-03", 0, "When I was in school, I could run very fast."],
+  ["EL-06-04", 0, "I was at work and then I cooked dinner."],
+  ["EL-06-04", 1, "I called my aunt in Taraz. She was very happy."],
+  ["EL-06-06", 1, "OK, can I leave a message for her? Please tell her I called."],
+  ["EL-07-01", 0, "I went to the mountains last summer. It was cold there."],
+  ["EL-07-02", 2, "My mother was a teacher for thirty years."],
+  ["EL-07-04", 1, "Yes, I did. I was at home and slept a lot."],
+  ["EL-07-04", 2, "Did you go to work? Were you tired in the evening?"],
+  ["EL-07-05", 0, "I did my homework and made some soup. Then I went to the park."],
+  ["EL-08-01", 0, "There is a bread shop near my home. There is some cheese in my fridge."],
+  ["EL-08-02", 0, "I need some onions and I do not need any milk."],
+  ["EL-08-04", 0, "I bought some apples and a melon. The melon was very big."],
+  ["EL-08-05", 1, "Can I have a glass of water and a coffee, please?"],
+  ["EL-09-01", 1, "I go to work by car, but I go to the shop on foot."],
+  ["EL-09-02", 2, "I have done my homework and I have been to the shop."],
+  ["EL-09-03", 2, "I bought a ticket two weeks ago. I went to Aktau by plane."],
+  ["EL-09-04", 2, "I am on the bus. I got on the bus near my home."],
+  ["EL-10-01", 0, "I am going to Turkey in summer and I am going to buy a car."],
+  ["EL-10-03", 1, "I think I will live in Astana. I will have two children and a big flat."],
+  ["EL-10-04", 1, "You should go to bed early and you should not work at night."],
+  ["EL-10-05", 0, "I am from Shymkent. I am a cook and I am good with people."],
+  ["EL-10-06", 2, "I have already learned to talk about my life. It was difficult but interesting."],
+  ["PI-00-05", 0, "There is good food in the café near the school and nice people work there."],
+  ["PI-03-01", 0, "I like comedy. I usually watch it with my mum."],
+  ["PI-05-02", 1, "I'm going to have a day off on Friday and sleep until ten."],
+  ["PI-06-02", 0, "I've been in Almaty for two years, and I've been to Georgia."],
+  ["PI-06-03", 0, "I've been to Burabay many times. My aunt lives there."],
+  ["PI-06-04", 0, "I've been to Charyn. I went there last summer with my class."],
+  ["PI-07-01", 2, "Oh no, my wallet! Can I borrow some money? I can lend you my card later."],
+  ["PI-08-06", 1, "Timur said her cake was in the fridge. Erik told her he was busy."],
+  ["PI-09-04", 1, "I'm worried for my son because he has an exam."],
+  ["PI-09-04", 2, "Can you help me in the kitchen? I'm looking for a big plate."],
   ["UP-01-01", 0, "I come across like a very serious person, but actually I laugh a lot with my friends."],
   ["UP-01-04", 0, "Every summer we would have a picnic by the river and swim until it got dark."],
   ["UP-02-04", 0, "I'd rather stay in, because it's better to sleep than to be tired at work."],

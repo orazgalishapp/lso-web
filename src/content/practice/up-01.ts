@@ -242,7 +242,7 @@ export const UP_01 = [
       talk: [
         talk("A website has written something wrong about your school, company or city. Open your letter.", "Dear Sir or Madam, I am writing with regard to…", "Dear Sir or Madam, I am writing with regard to your article about our school of 10 May.", 12, /\bwith regard to\b|\bwriting\b/, "Use the formal opening: I am writing with regard to…", [
           rule(/\bI write (?:to )?you about\b/, "I am writing with regard to", "The formal opening: I am writing with regard to…", "tenses"),
-          rule(/\bI'm writing\b/, "I am writing", "No short forms in a formal letter.", "vocabulary"),
+          rule(/\bI'm writing\b(?! to apply)/, "I am writing", "No short forms in a formal letter.", "vocabulary"),
         ]),
         talk("Point out two mistakes.", "I would like to point out that… Furthermore, …", "I would like to point out that our school has 900 pupils, not 90. Furthermore, the photo is ten years old.", 14, /\bpoint out\b|\bfurthermore\b/, "Use both: I would like to point out that… Furthermore, …"),
         talk("Say what you want and finish the letter.", "I would be grateful if you could… Yours faithfully, …", "I would be grateful if you could publish a correction this week. Yours faithfully, A. Serik", 12, /\bgrateful\b|\bfaithfully\b/, "Finish formally: I would be grateful if you could… Yours faithfully, …", [rule(/\bgrateful if you (?:can|will)\b/, "grateful if you could", "would be grateful if you could…", "tenses")]),
