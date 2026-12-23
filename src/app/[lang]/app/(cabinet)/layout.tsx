@@ -24,7 +24,7 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r bg-background px-4 py-5 lg:flex">
         <div className="px-2">
-          <Logo lang={lang} />
+          <Logo lang={lang} to="/app" />
         </div>
         <AppSidebar lang={lang} nav={a.nav} />
         <InstallButton t={dict.install} look="sidebar" className="-mt-4" />
@@ -34,7 +34,7 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur sm:px-6">
           <div className="lg:hidden">
-            <Logo lang={lang} />
+            <Logo lang={lang} to="/app" />
           </div>
           <div className="ml-auto flex items-center gap-2">
             <StreakBadge label={a.top.streak} />

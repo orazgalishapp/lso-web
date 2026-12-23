@@ -21,7 +21,8 @@ export function MobileMenu({
   links: NavLink[];
   title: string;
   install: Dictionary["install"];
-  login: NavLink;
+  /** Absent when already signed in. */
+  login?: NavLink;
   start: NavLink;
 }) {
   const [open, setOpen] = useState(false);
@@ -52,9 +53,11 @@ export function MobileMenu({
         </nav>
         <div className="mt-auto flex flex-col gap-2 p-4">
           <InstallButton t={install} look="menu" />
-          <Link href={login.href} onClick={close} className={cn(buttonVariants({ variant: "outline", size: "xl" }))}>
-            {login.label}
-          </Link>
+          {login && (
+            <Link href={login.href} onClick={close} className={cn(buttonVariants({ variant: "outline", size: "xl" }))}>
+              {login.label}
+            </Link>
+          )}
           <Link href={start.href} onClick={close} className={cn(buttonVariants({ size: "xl" }))}>
             {start.label}
           </Link>

@@ -36,7 +36,7 @@ export function RestoreScreen({ lang, t }: { lang: Locale; t: Dictionary["restor
   return (
     <div className="min-h-dvh bg-page">
       <header className="flex h-16 items-center border-b bg-background px-4 sm:px-6">
-        <Logo lang={lang} />
+        <Logo lang={lang} to="/app" />
       </header>
       <main className="mx-auto max-w-lg px-4 py-12">
         <section className="rounded-3xl bg-background p-6 shadow-soft sm:p-8">

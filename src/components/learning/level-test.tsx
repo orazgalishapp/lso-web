@@ -92,7 +92,7 @@ export function LevelTestScreen({ lang, t }: { lang: Locale; t: Text }) {
 
   const header = (
     <header className="flex h-16 items-center gap-3 border-b bg-background px-4 sm:px-6">
-      <Logo lang={lang} />
+      <Logo lang={lang} to="/app" />
       <span className="hidden text-sm font-medium text-muted-foreground sm:inline">· {t.title}</span>
       <Link href={href(lang, "/app")} className={cn(buttonVariants({ variant: "ghost" }), "ml-auto min-h-11")}>
         <XIcon /> {t.exit}

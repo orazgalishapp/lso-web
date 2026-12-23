@@ -7,9 +7,10 @@ import { href, type Locale } from "@/i18n/config";
 const W = 357;
 const H = 120;
 
-export function Logo({ lang }: { lang: Locale }) {
+/** `to` — where a click leads: the public home page by default, "/app" or "/admin" for signed-in screens. */
+export function Logo({ lang, to = "/" }: { lang: Locale; to?: "/" | "/app" | "/admin" }) {
   return (
-    <Link href={href(lang)} className="flex min-h-11 shrink-0 items-center" aria-label="UiLearn">
+    <Link href={href(lang, to)} className="flex min-h-11 shrink-0 items-center" aria-label="UiLearn">
       <Image
         src="/brand/uilearn-logo.png"
         alt=""

@@ -15,6 +15,7 @@ const kk: Dictionary = {
     teach: "Оқытушы болу",
     business: "Компанияларға",
     login: "Кіру",
+    cabinet: "Менің кабинетім",
     start: "Тегін бастау",
     menu: "Мәзір",
     language: "Тіл",

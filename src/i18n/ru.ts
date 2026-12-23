@@ -12,6 +12,7 @@ const ru = {
     teach: "Стать преподавателем",
     business: "Для компаний",
     login: "Войти",
+    cabinet: "Мой кабинет",
     start: "Начать бесплатно",
     menu: "Меню",
     language: "Язык",

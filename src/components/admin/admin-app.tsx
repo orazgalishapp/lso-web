@@ -284,7 +284,7 @@ export function AdminApp({ lang }: { lang: Locale }) {
     <div className="min-h-dvh bg-page">
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4">
-          <Logo lang={lang} />
+          <Logo lang={lang} to="/admin" />
           <span className="rounded-full bg-destructive/10 px-2.5 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
           <nav className="ml-2 flex flex-1 gap-1 overflow-x-auto">
             {(Object.keys(t.tabs) as Tab[]).map((k) => (

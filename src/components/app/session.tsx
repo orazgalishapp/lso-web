@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { usePathname, useRouter } from "next/navigation";
 import { EyeIcon, Loader2Icon, WifiOffIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
+import { EXPIRED_PARAM } from "@/lib/session-cookie";
 import type { Dictionary } from "@/i18n/ru";
 import { api, ApiError, type Me } from "@/lib/api/client";
 import { buttonVariants } from "@/components/ui/button";
@@ -59,7 +60,8 @@ export function SessionGate({ lang, text, children }: { lang: Locale; text: Sess
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         saveReturnPath(window.location.pathname + window.location.search);
-        router.replace(href(lang, "/login"));
+        // `expired` makes the proxy drop the dead cookie (it is httpOnly), so the login form opens instead of looping back here.
+        router.replace(`${href(lang, "/login")}?${EXPIRED_PARAM}=1`);
         return;
       }
       setState({ kind: "error" });
