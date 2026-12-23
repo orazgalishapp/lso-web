@@ -5,6 +5,8 @@ import Link from "next/link";
 import { MenuIcon } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import type { Dictionary } from "@/i18n/ru";
+import { InstallButton } from "./install-app";
 import { cn } from "@/lib/utils";
 
 type NavLink = { href: string; label: string };
@@ -12,11 +14,13 @@ type NavLink = { href: string; label: string };
 export function MobileMenu({
   links,
   title,
+  install,
   login,
   start,
 }: {
   links: NavLink[];
   title: string;
+  install: Dictionary["install"];
   login: NavLink;
   start: NavLink;
 }) {
@@ -47,6 +51,7 @@ export function MobileMenu({
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-2 p-4">
+          <InstallButton t={install} look="menu" />
           <Link href={login.href} onClick={close} className={cn(buttonVariants({ variant: "outline", size: "xl" }))}>
             {login.label}
           </Link>

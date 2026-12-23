@@ -16,6 +16,7 @@ import { isLearner, useSession } from "@/components/app/session";
 import { OnboardingForm } from "@/components/learning/onboarding-form";
 import { cn } from "@/lib/utils";
 import { StudentLanguages } from "./student-languages";
+import { InstallButton } from "@/components/site/install-app";
 import { TelegramCard } from "./telegram-card";
 
 type Text = Dictionary["settings"];
@@ -62,7 +63,7 @@ function useResource<T>(path: string, lang: Locale) {
 const card = "rounded-3xl bg-background p-5 shadow-soft sm:p-6";
 
 /** /app/settings (vault: 02 Ученик/Настройки и профиль) — for students and tutors. `?tab=notifications` opens a tab. */
-export function Settings({ lang, t, onboardingText }: { lang: Locale; t: Text; onboardingText: Dictionary["onboarding"] }) {
+export function Settings({ lang, t, onboardingText, installText }: { lang: Locale; t: Text; onboardingText: Dictionary["onboarding"]; installText: Dictionary["install"] }) {
   const [tab, setTab] = useState<Tab>("profile");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("tab") as Tab | null;
@@ -107,6 +108,7 @@ export function Settings({ lang, t, onboardingText }: { lang: Locale; t: Text; o
         {t.telegram.title}
         <ChevronRightIcon className="ml-auto size-5 text-muted-foreground" aria-hidden />
       </Link>
+      <InstallButton t={installText} look="row" className="mt-3 block lg:hidden" />
       <Button
         variant="ghost"
         size="lg"

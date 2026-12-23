@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { LangSwitch } from "./lang-switch";
+import { InstallButton } from "./install-app";
 import { MobileMenu } from "./mobile-menu";
 
 /** Desktop menu (5 items so it fits on one line). The phone menu adds «Как это работает». */
@@ -38,6 +39,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <LangSwitch lang={lang} label={dict.nav.language} />
             </Suspense>
           </span>
+          <InstallButton t={dict.install} look="header" className="hidden md:inline" />
           <Link
             href={href(lang, "/login")}
             className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "hidden sm:inline-flex")}
@@ -54,6 +56,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <MobileMenu
             links={mobileLinks}
             title={dict.nav.menu}
+            install={dict.install}
             login={{ href: href(lang, "/login"), label: dict.nav.login }}
             start={{ href: href(lang, "/signup"), label: dict.nav.start }}
           />

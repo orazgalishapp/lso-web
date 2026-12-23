@@ -23,6 +23,7 @@ import { PlanCards } from "@/components/site/plan-cards";
 import { FaqList } from "@/components/site/faq-list";
 import { DemoGame } from "@/components/site/demo-game";
 import { TutorCard } from "@/components/site/tutor-card";
+import { InstallButton } from "@/components/site/install-app";
 import { GuideTour } from "@/components/app/guide-tour";
 
 const trustIcons = [MapPinIcon, CreditCardIcon, ShieldCheckIcon];
@@ -71,6 +72,7 @@ export default async function HomePage() {
                 {h.ctaHow}
               </Link>
             </div>
+            <InstallButton t={dict.install} look="hero" />
             <ul className="flex flex-col items-center gap-3 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:gap-5">
               {h.trust.map((t, i) => {
                 const Icon = trustIcons[i];
@@ -215,7 +217,7 @@ export default async function HomePage() {
         <div className="rounded-3xl bg-brand px-8 py-14 text-center text-white sm:px-12">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{h.finalTitle}</h2>
           <p className="mx-auto mt-3 max-w-xl text-lg text-white/85">{h.finalText}</p>
-          <Link href={signupTest} className={cn(buttonVariants({ variant: "sun", size: "xl" }), "mt-8")}>
+          <Link href={signupTest} className={cn(buttonVariants({ variant: "sun", size: "xl" }), "mt-8 max-w-full max-sm:h-auto max-sm:min-h-12 max-sm:px-4 max-sm:py-2 max-sm:whitespace-normal")}>
             {h.ctaTest}
             <ArrowRightIcon />
           </Link>

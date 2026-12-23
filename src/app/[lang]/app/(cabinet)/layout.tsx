@@ -6,6 +6,7 @@ import { LangSwitch } from "@/components/site/lang-switch";
 import { AppBottomNav, AppSidebar } from "@/components/app/app-nav";
 import { SidebarUser, TopBarUser } from "@/components/app/top-bar-user";
 import { StreakBadge } from "@/components/app/streak-badge";
+import { InstallButton, InstallCard } from "@/components/site/install-app";
 import { SubscriptionBanner } from "@/components/billing/billing";
 import { CabinetGuide, GuideButton } from "@/components/app/guide-tour";
 
@@ -26,6 +27,7 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
           <Logo lang={lang} />
         </div>
         <AppSidebar lang={lang} nav={a.nav} />
+        <InstallButton t={dict.install} look="sidebar" className="-mt-4" />
         <SidebarUser lang={lang} signOut={dict.session.signOut} />
       </aside>
 
@@ -47,6 +49,7 @@ export default async function CabinetLayout({ children }: LayoutProps<"/[lang]/a
         </header>
         <main className="flex-1 px-4 pt-6 pb-24 sm:px-6 lg:pb-10">
           <SubscriptionBanner lang={lang} t={dict.billing} />
+          <InstallCard t={dict.install} />
           {children}
         </main>
       </div>

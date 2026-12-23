@@ -12,5 +12,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SettingsPage() {
   const lang = await getLocale();
   const dict = await getDictionary();
-  return <Settings lang={lang} t={dict.settings} onboardingText={dict.onboarding} />;
+  return <Settings lang={lang} t={dict.settings} onboardingText={dict.onboarding} installText={dict.install} />;
 }
