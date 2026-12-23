@@ -4,11 +4,11 @@ import "@/components/lesson-board/lesson-board.css";
 import "./board.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeftIcon, CheckIcon, LanguagesIcon, LightbulbIcon, MinusIcon, PlusIcon, ScanIcon, Volume2Icon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, LanguagesIcon, LightbulbIcon, MinusIcon, PlusIcon, ScanIcon, Volume2Icon, VolumeXIcon, XIcon } from "lucide-react";
 import type { Lesson } from "@/lib/lessons";
 import type { BuildTask, ChoiceTask, FixTask, L1, LessonPracticeContent, Msg, TalkTask, Task } from "@/content/practice/types";
 import { api } from "@/lib/api/client";
-import { sayAloud } from "@/lib/lesson-notes";
+import { asselSays, useTeacherVoice } from "@/lib/voice";
 import { useQuiet } from "@/lib/quiet-mode";
 import { tx, type LessonLang } from "@/lib/lesson-lang";
 import { cn } from "@/lib/utils";
@@ -28,6 +28,7 @@ const T = {
     storyAsk: "Прочитайте разговор. Потом я задам три вопроса.",
     translate: "Перевод",
     listen: "Послушать",
+    sound: "Голос учителя",
     read: "Прочитал(а)",
     phrasesAsk: "Вот фразы из этой истории. Переписывать не нужно: дальше вы будете ими пользоваться.",
     phrasesGo: "Понятно, к заданиям",
@@ -73,6 +74,7 @@ const T = {
     storyAsk: "Әңгімені оқыңыз. Содан кейін үш сұрақ қоямын.",
     translate: "Аударма",
     listen: "Тыңдау",
+    sound: "Мұғалімнің дауысы",
     read: "Оқып шықтым",
     phrasesAsk: "Осы оқиғадағы фразалар. Көшіріп жазудың қажеті жоқ: әрі қарай оларды қолданасыз.",
     phrasesGo: "Түсінікті, тапсырмаларға",
@@ -118,6 +120,7 @@ const T = {
     storyAsk: "Read the story. Then I'll ask you three questions.",
     translate: "",
     listen: "Listen",
+    sound: "Teacher's voice",
     read: "I've read it",
     phrasesAsk: "Here are the phrases from the story. You don't need to copy them: you'll use them in the next tasks.",
     phrasesGo: "Got it, on to the tasks",
@@ -189,6 +192,11 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
   const tall = screen.kind === "story" || screen.kind === "phrases";
   const { vp, world, cursor, moved, zoom, look, home, overview } = useBoard(`${round}-${at}`, screen.kind === "task");
 
+  // What Асель says on this widget; she reads it aloud when the widget opens.
+  const spoken = (s: Screen) =>
+    s.kind === "intro" ? tx(practice.goal, lang) : s.kind === "story" ? t.storyAsk : s.kind === "phrases" ? t.phrasesAsk : s.kind === "end" ? t.done : s.task.kind === "talk" ? `${s.task.question} ${tx(s.task.ask, lang)}` : tx(s.task.ask, lang);
+  const voice = useTeacherVoice(spoken(screen), lang);
+
   const next = () => {
     if (screens[at + 1]?.kind === "end") markLessonDone(lesson.lso_lesson);
     setAt((n) => Math.min(n + 1, screens.length - 1));
@@ -216,7 +224,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
     <>
         {screen.kind === "intro" && (
           <>
-            <Says teacher={teacher}>{tx(practice.goal, lang)}</Says>
+            <Says teacher={teacher} listen={<Listen text={spoken(screen)} label={t.listen} lang={lang} />}>{tx(practice.goal, lang)}</Says>
             <section className="grid gap-4 rounded-3xl bg-background p-5 shadow-soft">
               <div>
                 <h1 className="text-2xl font-semibold tracking-tight">{lesson.title_en}</h1>
@@ -241,14 +249,14 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
 
         {screen.kind === "story" && (
           <>
-            <Says teacher={teacher}>{t.storyAsk}</Says>
+            <Says teacher={teacher} listen={<Listen text={spoken(screen)} label={t.listen} lang={lang} />}>{t.storyAsk}</Says>
             <Story lesson={lesson} practice={practice} lang={lang} t={t} />
           </>
         )}
 
         {screen.kind === "phrases" && (
           <>
-            <Says teacher={teacher}>{t.phrasesAsk}</Says>
+            <Says teacher={teacher} listen={<Listen text={spoken(screen)} label={t.listen} lang={lang} />}>{t.phrasesAsk}</Says>
             <ul className="grid gap-2">
               {practice.phrases.map((p) => (
                 <li key={p.en} className="flex items-center gap-3 rounded-2xl bg-background p-4 shadow-soft">
@@ -270,6 +278,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
             lang={lang}
             t={t}
             teacher={teacher}
+            spoken={spoken(screen)}
             onNext={next}
             onMistake={onMistake}
             onSaid={(s) => setSaid((cur) => [...cur, s])}
@@ -284,7 +293,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
 
         {screen.kind === "end" && (
           <>
-            <Says teacher={teacher}>{t.done}</Says>
+            <Says teacher={teacher} listen={<Listen text={spoken(screen)} label={t.listen} lang={lang} />}>{t.done}</Says>
             <Card title={t.canSay}>
               {practice.phrases.map((p) => (
                 <p key={p.en} className="flex gap-2">
@@ -357,6 +366,7 @@ export function LessonSteps({ practice, lesson, lang, teacher, courseHref }: Pro
             </div>
           </div>
           <div className="lw-tools">
+          <button type="button" className="lb-icon grid place-items-center" aria-label={t.sound} title={t.sound} aria-pressed={voice.sound} onClick={voice.toggle}>{voice.sound ? <Volume2Icon className="size-4" /> : <VolumeXIcon className="size-4" />}</button>
           <button type="button" className="lb-icon lw-zoom grid place-items-center" aria-label={t.zoomOut} title={t.zoomOut} onClick={() => zoom(1 / 1.2)}><MinusIcon className="size-4" /></button>
           <button type="button" className="lb-icon lw-zoom grid place-items-center" aria-label={t.zoomIn} title={t.zoomIn} onClick={() => zoom(1.2)}><PlusIcon className="size-4" /></button>
           <button type="button" className="lb-icon grid place-items-center" aria-label={t.all} title={t.all} onClick={overview}><ScanIcon className="size-4" /></button>
@@ -429,20 +439,21 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
   );
 }
 
-function Says({ teacher, children }: { teacher: Teacher; children: React.ReactNode }) {
+function Says({ teacher, listen, children }: { teacher: Teacher; listen?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="flex items-end gap-3">
       <img src={teacher.face} alt={teacher.name} className="lw-face size-12 shrink-0 rounded-full object-cover" />
       <div className="rounded-3xl rounded-bl-md bg-background px-4 py-3 shadow-soft">{children}</div>
+      {listen}
     </div>
   );
 }
 
-function Listen({ text, label }: { text: string; label: string }) {
+function Listen({ text, label, lang = "en" }: { text: string; label: string; lang?: LessonLang }) {
   const quiet = useQuiet();
   if (quiet.listen) return null;
   return (
-    <button type="button" aria-label={`${label}: ${text}`} onClick={() => sayAloud(text)} className="grid size-10 shrink-0 place-items-center rounded-full text-brand hover:bg-brand-soft">
+    <button type="button" aria-label={`${label}: ${text}`} onClick={() => asselSays(text, lang)} className="grid size-10 shrink-0 place-items-center rounded-full text-brand hover:bg-brand-soft">
       <Volume2Icon className="size-5" />
     </button>
   );
@@ -479,10 +490,10 @@ function Story({ lesson, practice, lang, t }: { lesson: Lesson; practice: Lesson
 
 type TaskProps<K> = { task: K; index: number; lang: LessonLang; t: Text; onNext: () => void; onMistake: (m: Mistake) => void; onSaid: (s: string) => void };
 
-function TaskView({ task, teacher, children, ...p }: TaskProps<Task> & { teacher: Teacher; children?: React.ReactNode }) {
+function TaskView({ task, teacher, spoken, children, ...p }: TaskProps<Task> & { teacher: Teacher; spoken: string; children?: React.ReactNode }) {
   return (
     <>
-      <Says teacher={teacher}>
+      <Says teacher={teacher} listen={<Listen text={spoken} label={p.t.listen} lang={p.lang} />}>
         {task.kind === "talk" && <p className="text-lg font-semibold">{task.question}</p>}
         <p className={cn(task.kind === "talk" && "text-sm text-muted-foreground")}>{tx(task.ask, p.lang)}</p>
       </Says>

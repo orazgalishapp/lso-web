@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeftIcon, Loader2Icon, PresentationIcon, SendIcon, SparklesIcon } from "lucide-react";
+import { ArrowLeftIcon, Loader2Icon, PresentationIcon, SendIcon, SparklesIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Lesson } from "@/lib/lessons";
 import { lessonLang } from "@/lib/lesson-lang";
 import { api } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
+import { asselSays, useTeacherVoice } from "@/lib/voice";
 import { useAiConsent } from "@/components/app/ai-consent";
 import { Button } from "@/components/ui/button";
 import { LessonBoard, type Teacher } from "./lesson-board";
@@ -30,6 +31,8 @@ const T = {
     ai: "ИИ",
     placeholder: "Напишите ответ…",
     send: "Отправить",
+    listen: "Послушать",
+    sound: "Голос учителя",
     toBoard: "Открыть доску",
     back: "К курсу",
     topic: "Тема от преподавателя: {t}",
@@ -55,6 +58,8 @@ const T = {
     ai: "ЖИ",
     placeholder: "Жауабыңызды жазыңыз…",
     send: "Жіберу",
+    listen: "Тыңдау",
+    sound: "Мұғалімнің дауысы",
     toBoard: "Тақтаны ашу",
     back: "Курсқа",
     topic: "Мұғалім тақырыбы: {t}",
@@ -80,6 +85,8 @@ const T = {
     ai: "AI",
     placeholder: "Write your answer…",
     send: "Send",
+    listen: "Listen",
+    sound: "Teacher's voice",
     toBoard: "Open the board",
     back: "Back to the course",
     topic: "Topic from your teacher: {t}",
@@ -181,6 +188,8 @@ function LessonChat({ lang, lesson, teacher, courseHref, onBoard }: { lang: Loca
   const [end, setEnd] = useState<"completed" | "user_requested" | null>(null);
   const started = useRef(false);
   const bottom = useRef<HTMLDivElement>(null);
+  const lastLine = lines.at(-1);
+  const voice = useTeacherVoice(lastLine?.who === "assel" ? lastLine.text : null, ui);
 
   async function send(history: Line[], message: string, consentAsked = false): Promise<void> {
     setBusy(true);
@@ -241,6 +250,9 @@ function LessonChat({ lang, lesson, teacher, courseHref, onBoard }: { lang: Loca
             {topic && ` · ${fill(t.topic, { t: topic })}`}
           </p>
         </div>
+        <Button variant="outline" size="icon-sm" aria-label={t.sound} title={t.sound} aria-pressed={voice.sound} onClick={voice.toggle}>
+          {voice.sound ? <Volume2Icon className="size-4" /> : <VolumeXIcon className="size-4" />}
+        </Button>
         <Button variant="outline" size="sm" onClick={() => onBoard(null)}>
           <PresentationIcon className="size-4" /> {t.toBoard}
         </Button>
@@ -253,6 +265,9 @@ function LessonChat({ lang, lesson, teacher, courseHref, onBoard }: { lang: Loca
               <div key={i} className="flex items-end gap-2">
                 <img src={teacher.face} alt="" className="size-7 rounded-full object-cover" />
                 <p className="max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-bl-md bg-background px-4 py-2.5 shadow-soft">{l.text}</p>
+                <button type="button" aria-label={t.listen} onClick={() => asselSays(l.text, ui)} className="grid size-9 shrink-0 place-items-center rounded-full text-brand hover:bg-brand-soft">
+                  <Volume2Icon className="size-4" />
+                </button>
               </div>
             ) : (
               <div key={i} className="grid justify-items-end gap-1">

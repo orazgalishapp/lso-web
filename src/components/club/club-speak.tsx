@@ -26,6 +26,7 @@ import { useAiConsent } from "@/components/app/ai-consent";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { isQuiet, useQuiet } from "@/lib/quiet-mode";
+import { playVoice, stopVoice } from "@/lib/voice";
 import { fmtClock, hideContacts, useMounted, useNow } from "@/components/live/helpers";
 import { Report } from "./club-talk";
 import { checkText, handover, initialState, opening, reply, suggestions, type Check, type EngineState, type Fix, type Greeter } from "./engine";
@@ -37,7 +38,7 @@ import { speakText, type SpeakText } from "./speak-text";
  * Voice speaking club: the student talks out loud, the partner answers out loud. No typing.
  * Speech recognition is the browser's (Chrome / Safari). Each phrase goes to lso-api POST /v1/club/reply
  * (AI gateway: consent, contacts removed, daily limit); without the AI the rule-based engine answers.
- * The partner's voice comes from POST /v1/club/tts (ElevenLabs on the server), else the browser voice.
+ * The partner's voice comes from POST /v1/club/tts (Azure or ElevenLabs on the server), else the browser voice.
  */
 
 type T = Dictionary["app"]["club"];
@@ -109,60 +110,15 @@ function pickVoice(p: Partner): SpeechSynthesisVoice | undefined {
   );
 }
 
-/* The partner's real voice (ElevenLabs via lso-api /v1/club/tts); the browser voice if it is not available. */
-let audio: HTMLAudioElement | null = null;
-let voiceSeq = 0;
-/** Partners whose real voice failed (no voice picked, plan, removed) — don't ask again this visit. */
-const noRealVoice = new Set<string>();
-
-function stopVoice() {
-  voiceSeq++;
-  if (audio) {
-    audio.onended = null;
-    audio.onerror = null;
-    audio.pause();
-    audio = null;
-  }
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-}
-
-async function say(p: Partner, text: string, slow: boolean, onEnd: () => void) {
-  stopVoice();
-  const seq = voiceSeq;
+/** The partner's real voice (Azure or ElevenLabs via lso-api); the browser voice if it is not available. */
+function say(p: Partner, text: string, slow: boolean, onEnd: () => void) {
   // «Не могу слушать сейчас»: no sound for 15 minutes; the line shows as text and the talk goes on.
   if (isQuiet("listen")) {
+    stopVoice();
     window.setTimeout(onEnd, 400);
     return;
   }
-  if (!noRealVoice.has(p.id)) {
-    try {
-      const res = await fetch("/api/v1/club/tts", {
-        method: "POST",
-        headers: API_HEADERS,
-        body: JSON.stringify({ partner: p.id, text, slow }),
-      });
-      if (seq !== voiceSeq) return; // cancelled while loading
-      if (res.status === 200) {
-        const url = URL.createObjectURL(await res.blob());
-        if (seq !== voiceSeq) return URL.revokeObjectURL(url);
-        const a = new Audio(url);
-        audio = a;
-        const done = () => {
-          URL.revokeObjectURL(url);
-          if (audio === a) audio = null;
-          onEnd();
-        };
-        a.onended = done;
-        a.onerror = done;
-        await a.play().catch(done);
-        return;
-      }
-      noRealVoice.add(p.id);
-    } catch {
-      if (seq !== voiceSeq) return;
-    }
-  }
-  sayInBrowser(p, text, slow, onEnd);
+  void playVoice({ partner: p.id, text, slow }, (end) => sayInBrowser(p, text, slow, end), onEnd);
 }
 
 function sayInBrowser(p: Partner, text: string, slow: boolean, onEnd: () => void) {

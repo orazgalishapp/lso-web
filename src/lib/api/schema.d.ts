@@ -2654,9 +2654,10 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * The partner's line read aloud (ElevenLabs)
-         * @description Only the partner's English line is sent (contacts removed); the voice is chosen by partner id on the server.
-         *     Same line again → from memory, not counted. 204 with `x-tts-fallback` (`no_key`, `no_voice`, `el_<status>`,
+         * A partner's or Асель's line read aloud (Azure, else ElevenLabs)
+         * @description Only the partner's or Асель's line is sent (contacts removed); the voice is chosen by partner id on the server.
+         *     `lang` ru / kk: Асель explains in the student's language (Azure only). Same line again → from memory, not counted.
+         *     204 with `x-tts-fallback` (`no_key`, `no_voice`, `month_limit`, `az_<status>`, `az_failed`, `el_<status>`,
          *     `el_failed`) → the site uses the browser's own voice.
          */
         post: operations["clubVoice"];
@@ -9979,6 +9980,8 @@ export interface operations {
                     partner: string;
                     text: string;
                     slow?: boolean;
+                    /** @enum {string} */
+                    lang?: "en" | "ru" | "kk";
                 };
             };
         };
