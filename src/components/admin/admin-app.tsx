@@ -4,6 +4,8 @@ import { PlatformStatusTab } from "@/components/admin/platform-status";
 import { GiftsTab, StudentTags } from "@/components/admin/gifts-tab";
 import { AnalyticsTab } from "@/components/admin/analytics-tab";
 import { useCallback, useEffect, useState } from "react";
+import { MenuIcon } from "lucide-react";
+import { SwipeDrawer } from "@/components/admin/swipe-drawer";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Logo } from "@/components/site/logo";
@@ -80,6 +82,7 @@ const T = {
     login: "Войти",
     toSite: "На сайт",
     logout: "Выйти",
+    menu: "Меню",
     search: "Имя, email или телефон",
     all: "Все роли",
     find: "Найти",
@@ -173,6 +176,7 @@ const T = {
     login: "Кіру",
     toSite: "Сайтқа",
     logout: "Шығу",
+    menu: "Мәзір",
     search: "Аты, email немесе телефон",
     all: "Барлық рөлдер",
     find: "Іздеу",
@@ -285,6 +289,7 @@ export function AdminApp({ lang }: { lang: Locale }) {
   const [gate, setGate] = useState<"loading" | "ok" | "signed_out" | "not_found" | "reauth">("loading");
   const [tab, setTab] = useState<Tab>("status");
   const [openUser, setOpenUser] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     api<Overview>("/admin/overview")
@@ -344,61 +349,81 @@ export function AdminApp({ lang }: { lang: Locale }) {
     </>
   );
 
-  return (
-    <div className="flex min-h-dvh bg-page">
-      {/* Sidebar (desktop) */}
-      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r bg-background/95 md:flex">
-        <div className="flex h-14 items-center gap-2 border-b px-4">
-          <Logo lang={lang} to="/admin" />
-          <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
-        </div>
-        <nav className="flex-1 overflow-y-auto px-3 py-4">
-          {NAV_GROUPS.map((g) => (
-            <div key={g.key} className="mb-5">
-              <p className="px-2 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground/70">{t.groups[g.key]}</p>
-              <div className="flex flex-col gap-0.5">
-                {g.items.map((k) => (
-                  <button
-                    key={k}
-                    onClick={() => setTab(k)}
-                    className={cn("rounded-xl px-3 py-2 text-left text-sm transition-colors", tab === k ? "bg-brand font-medium text-white" : "text-foreground/80 hover:bg-muted")}
-                  >
-                    {t.tabs[k]}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
-        </nav>
-        <button className="border-t px-4 py-3 text-left text-sm text-muted-foreground hover:text-foreground" onClick={relogin}>
-          {t.logout}
-        </button>
-      </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top bar (mobile) */}
-        <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur md:hidden">
-          <div className="flex h-14 items-center gap-3 px-4">
-            <Logo lang={lang} to="/admin" />
-            <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
-            <button className="ml-auto text-sm text-muted-foreground hover:text-foreground" onClick={relogin}>
-              {t.logout}
-            </button>
-          </div>
-          <nav className="flex gap-1 overflow-x-auto px-3 pb-2">
-            {NAV_GROUPS.flatMap((g) => g.items).map((k) => (
+  const nav = (onPick?: () => void) => (
+    <nav className="flex-1 overflow-y-auto px-3 py-4">
+      {NAV_GROUPS.map((g) => (
+        <div key={g.key} className="mb-5">
+          <p className="px-2 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground/70">{t.groups[g.key]}</p>
+          <div className="flex flex-col gap-0.5">
+            {g.items.map((k) => (
               <button
                 key={k}
-                onClick={() => setTab(k)}
-                className={cn("rounded-full px-3 py-1.5 text-sm whitespace-nowrap", tab === k ? "bg-brand text-white" : "text-muted-foreground hover:bg-muted")}
+                onClick={() => {
+                  setTab(k);
+                  onPick?.();
+                  scrollTo({ top: 0 });
+                }}
+                className={cn(
+                  "rounded-xl px-3 py-2.5 text-left text-sm transition-colors md:py-2",
+                  tab === k ? "bg-brand font-medium text-white" : "text-foreground/80 hover:bg-muted",
+                )}
               >
                 {t.tabs[k]}
               </button>
             ))}
-          </nav>
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
+  const brand = (
+    <div className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
+      <Logo lang={lang} to="/admin" />
+      <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
+    </div>
+  );
+  const logout = (
+    <button className="shrink-0 border-t px-4 py-3 text-left text-sm text-muted-foreground hover:text-foreground" onClick={relogin}>
+      {t.logout}
+    </button>
+  );
+
+  return (
+    <div className="flex min-h-dvh bg-page">
+      {/* Sidebar (desktop) */}
+      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r bg-background/95 md:flex">
+        {brand}
+        {nav()}
+        {logout}
+      </aside>
+
+      {/* Sidebar (phone): slides in from the left, follows the finger */}
+      <SwipeDrawer open={menu} onOpenChange={setMenu} label={t.menu}>
+        {brand}
+        {nav(() => setMenu(false))}
+        {logout}
+      </SwipeDrawer>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top bar (phone) */}
+        <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur md:hidden">
+          <div className="flex h-14 items-center gap-2 px-2">
+            <button
+              type="button"
+              aria-label={t.menu}
+              aria-expanded={menu}
+              onClick={() => setMenu(true)}
+              className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-muted"
+            >
+              <MenuIcon className="size-6" />
+            </button>
+            <p className="min-w-0 flex-1 truncate text-base font-semibold">{t.tabs[tab]}</p>
+            <span className="shrink-0 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
+          </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl px-4 py-6">{content}</main>
+        {/* Wide tables scroll inside their card instead of widening the page on phones. */}
+        <main className="mx-auto w-full min-w-0 max-w-6xl px-4 py-6 [&_.grid>*]:min-w-0 [&_section]:min-w-0">{content}</main>
       </div>
       {openUser && <UserPanel key={openUser} id={openUser} t={t} lang={lang} onClose={() => setOpenUser(null)} />}
     </div>
@@ -416,7 +441,7 @@ function useLoad<V>(path: string) {
 }
 
 function Box({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <section className={cn("rounded-3xl bg-background p-5 shadow-soft", className)}>{children}</section>;
+  return <section className={cn("min-w-0 rounded-3xl bg-background p-5 shadow-soft", className)}>{children}</section>;
 }
 
 function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
