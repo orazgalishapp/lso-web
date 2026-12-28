@@ -70,7 +70,8 @@ type Audit = { id: string; action: string; admin: Person | null; target: Person 
 const T = {
   ru: {
     title: "Админ-панель",
-    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Оплаты", requests: "Запросы данных", log: "Журнал" },
+    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", security: "Безопасность и бэкапы", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Оплаты", requests: "Запросы данных", log: "Журнал" },
+    groups: { analytics: "Аналитика", people: "Люди", ops: "Уроки и оплаты", data: "Данные" },
     notFound: "Страница не найдена.",
     signedOut: "Войдите в аккаунт администратора.",
     reauth: "Для админ-панели нужен свежий вход (сессия администратора — 12 часов). Выйдите и войдите снова.",
@@ -162,7 +163,8 @@ const T = {
   },
   kk: {
     title: "Әкімші панелі",
-    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Төлемдер", requests: "Деректер сұраулары", log: "Журнал" },
+    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", security: "Қауіпсіздік және бэкап", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Төлемдер", requests: "Деректер сұраулары", log: "Журнал" },
+    groups: { analytics: "Аналитика", people: "Адамдар", ops: "Сабақтар мен төлемдер", data: "Деректер" },
     notFound: "Бет табылмады.",
     signedOut: "Әкімші аккаунтына кіріңіз.",
     reauth: "Әкімші панеліне жаңа кіру керек (әкімші сессиясы — 12 сағат). Шығып, қайта кіріңіз.",
@@ -255,6 +257,13 @@ const T = {
 };
 type Tx = (typeof T)["ru"];
 type Tab = keyof Tx["tabs"];
+type GroupKey = keyof Tx["groups"];
+const NAV_GROUPS: { key: GroupKey; items: Tab[] }[] = [
+  { key: "analytics", items: ["status", "analytics", "overview", "security"] },
+  { key: "people", items: ["users", "tutors"] },
+  { key: "ops", items: ["lessons", "payments", "complaints"] },
+  { key: "data", items: ["requests", "log"] },
+];
 
 const dt = (iso: string | null, lang: Locale, time = true) =>
   iso
@@ -317,14 +326,65 @@ export function AdminApp({ lang }: { lang: Locale }) {
     );
   }
 
+  const content = (
+    <>
+      {tab === "status" && <PlatformStatusTab lang={lang} />}
+      {tab === "analytics" && <AnalyticsTab lang={lang} />}
+      {tab === "security" && <SecurityTab lang={lang} />}
+      {tab === "overview" && <OverviewTab t={t} />}
+      {tab === "users" && <UsersTab t={t} lang={lang} onOpen={setOpenUser} />}
+      {tab === "tutors" && <TutorsTab t={t} lang={lang} onOpen={setOpenUser} />}
+      {tab === "lessons" && <LessonsTab t={t} lang={lang} onOpen={setOpenUser} />}
+      {tab === "complaints" && <ComplaintsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
+      {tab === "payments" && <PaymentsTab t={t} lang={lang} onOpen={setOpenUser} />}
+      {tab === "requests" && <DataRequestsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
+      {tab === "log" && <LogTab t={t} lang={lang} onOpen={setOpenUser} />}
+    </>
+  );
+
   return (
-    <div className="min-h-dvh bg-page">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4">
+    <div className="flex min-h-dvh bg-page">
+      {/* Sidebar (desktop) */}
+      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r bg-background/95 md:flex">
+        <div className="flex h-14 items-center gap-2 border-b px-4">
           <Logo lang={lang} to="/admin" />
-          <span className="rounded-full bg-destructive/10 px-2.5 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
-          <nav className="ml-2 flex flex-1 gap-1 overflow-x-auto">
-            {(Object.keys(t.tabs) as Tab[]).map((k) => (
+          <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
+        </div>
+        <nav className="flex-1 overflow-y-auto px-3 py-4">
+          {NAV_GROUPS.map((g) => (
+            <div key={g.key} className="mb-5">
+              <p className="px-2 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground/70">{t.groups[g.key]}</p>
+              <div className="flex flex-col gap-0.5">
+                {g.items.map((k) => (
+                  <button
+                    key={k}
+                    onClick={() => setTab(k)}
+                    className={cn("rounded-xl px-3 py-2 text-left text-sm transition-colors", tab === k ? "bg-brand font-medium text-white" : "text-foreground/80 hover:bg-muted")}
+                  >
+                    {t.tabs[k]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </nav>
+        <button className="border-t px-4 py-3 text-left text-sm text-muted-foreground hover:text-foreground" onClick={relogin}>
+          {t.logout}
+        </button>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top bar (mobile) */}
+        <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur md:hidden">
+          <div className="flex h-14 items-center gap-3 px-4">
+            <Logo lang={lang} to="/admin" />
+            <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{t.title}</span>
+            <button className="ml-auto text-sm text-muted-foreground hover:text-foreground" onClick={relogin}>
+              {t.logout}
+            </button>
+          </div>
+          <nav className="flex gap-1 overflow-x-auto px-3 pb-2">
+            {NAV_GROUPS.flatMap((g) => g.items).map((k) => (
               <button
                 key={k}
                 onClick={() => setTab(k)}
@@ -334,23 +394,10 @@ export function AdminApp({ lang }: { lang: Locale }) {
               </button>
             ))}
           </nav>
-          <button className="text-sm text-muted-foreground hover:text-foreground" onClick={relogin}>
-            {t.logout}
-          </button>
-        </div>
-      </header>
-      <main className="mx-auto max-w-7xl px-4 py-6">
-        {tab === "status" && <PlatformStatusTab lang={lang} />}
-        {tab === "analytics" && <AnalyticsTab lang={lang} />}
-        {tab === "overview" && <OverviewTab t={t} />}
-        {tab === "users" && <UsersTab t={t} lang={lang} onOpen={setOpenUser} />}
-        {tab === "tutors" && <TutorsTab t={t} lang={lang} onOpen={setOpenUser} />}
-        {tab === "lessons" && <LessonsTab t={t} lang={lang} onOpen={setOpenUser} />}
-        {tab === "complaints" && <ComplaintsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
-        {tab === "payments" && <PaymentsTab t={t} lang={lang} onOpen={setOpenUser} />}
-        {tab === "requests" && <DataRequestsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
-        {tab === "log" && <LogTab t={t} lang={lang} onOpen={setOpenUser} />}
-      </main>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl px-4 py-6">{content}</main>
+      </div>
       {openUser && <UserPanel key={openUser} id={openUser} t={t} lang={lang} onClose={() => setOpenUser(null)} />}
     </div>
   );
@@ -1039,6 +1086,82 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
           </div>
         )}
       </aside>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Security & backups
+
+type HealthResp = {
+  health: { api: boolean; database: boolean; email: string; codesOnScreen: boolean; access: string; video: boolean; ai: boolean };
+};
+
+const SEC_T = {
+  ru: {
+    title: "Безопасность и бэкапы",
+    live: "Состояние сейчас (вживую)",
+    api: "Сервер (API)", db: "База данных", email: "Почта", codes: "Коды входа", access: "Доступ к сайту", video: "Видео (LiveKit)", ai: "ИИ Асель",
+    ok: "ОК", warn: "Внимание",
+    emailOn: "подключена (SMTP)", emailOff: "не подключена (коды на экране)",
+    codesSafe: "только на тест-адреса", codesEmail: "по почте",
+    accessOpen: "открыт для всех", accessPw: "по паролю", on: "включено", off: "выключено",
+    soon: "Резервные копии и задачи по безопасности",
+    soonNote: "Подробный обзор бэкапов и список задач ведётся отдельно (в приватных заметках владельца, не в коде). Живая телеметрия бэкапов в этой панели — следующий шаг: API пока не видит файлы резервных копий на сервере.",
+  },
+  kk: {
+    title: "Қауіпсіздік және бэкап",
+    live: "Қазіргі жағдай (тірі)",
+    api: "Сервер (API)", db: "Дерекқор", email: "Пошта", codes: "Кіру кодтары", access: "Сайтқа қолжетімділік", video: "Бейне (LiveKit)", ai: "ИИ Әсел",
+    ok: "ОК", warn: "Назар",
+    emailOn: "қосулы (SMTP)", emailOff: "қосылмаған (кодтар экранда)",
+    codesSafe: "тек тест-адрестерге", codesEmail: "пошта арқылы",
+    accessOpen: "бәріне ашық", accessPw: "құпиясөзбен", on: "қосулы", off: "өшірулі",
+    soon: "Резервтік көшірмелер және қауіпсіздік тапсырмалары",
+    soonNote: "Бэкаптардың толық шолуы мен тапсырмалар тізімі бөлек жүргізіледі (иесінің жеке жазбаларында, кодта емес). Бұл панельдегі тірі бэкап телеметриясы — келесі қадам: API әзірге сервердегі бэкап файлдарын көрмейді.",
+  },
+};
+
+type Tone = "ok" | "warn" | "off";
+function Dot({ tone }: { tone: Tone }) {
+  return <span className={cn("inline-block h-2.5 w-2.5 shrink-0 rounded-full", tone === "ok" ? "bg-emerald-500" : tone === "warn" ? "bg-amber-500" : "bg-muted-foreground/40")} />;
+}
+function SecRow({ tone, label, value }: { tone: Tone; label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl bg-muted/40 px-3 py-2 text-sm">
+      <span className="flex items-center gap-2">
+        <Dot tone={tone} />
+        {label}
+      </span>
+      <span className="text-muted-foreground">{value}</span>
+    </div>
+  );
+}
+
+function SecurityTab({ lang }: { lang: Locale }) {
+  const s = SEC_T[lang === "kk" ? "kk" : "ru"];
+  const { data } = useLoad<HealthResp>("/admin/status");
+  const h = data?.health;
+  const dash = "…";
+  return (
+    <div className="space-y-6">
+      <Box>
+        <h2 className="text-lg font-semibold">{s.title}</h2>
+        <p className="mt-0.5 text-sm text-muted-foreground">{s.live}</p>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <SecRow tone={h?.api ? "ok" : "off"} label={s.api} value={h ? (h.api ? s.ok : s.warn) : dash} />
+          <SecRow tone={h?.database ? "ok" : "off"} label={s.db} value={h ? (h.database ? s.ok : s.warn) : dash} />
+          <SecRow tone={h ? (h.email === "smtp" ? "ok" : "warn") : "off"} label={s.email} value={h ? (h.email === "smtp" ? s.emailOn : s.emailOff) : dash} />
+          <SecRow tone={h ? (h.codesOnScreen ? "warn" : "ok") : "off"} label={s.codes} value={h ? (h.codesOnScreen ? s.codesSafe : s.codesEmail) : dash} />
+          <SecRow tone="ok" label={s.access} value={h ? (h.access === "open" ? s.accessOpen : s.accessPw) : dash} />
+          <SecRow tone={h?.video ? "ok" : "off"} label={s.video} value={h ? (h.video ? s.on : s.off) : dash} />
+          <SecRow tone={h?.ai ? "ok" : "off"} label={s.ai} value={h ? (h.ai ? s.on : s.off) : dash} />
+        </div>
+      </Box>
+
+      <Box>
+        <h2 className="text-lg font-semibold">{s.soon}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{s.soonNote}</p>
+      </Box>
     </div>
   );
 }
