@@ -1,0 +1,68 @@
+/* The lesson on the board (video lessons with a tutor). Same look as the AI teacher's board (lesson-steps/board.css). */
+.pb { --pb-ink: #1E1E1E; --pb-muted: #757575; --pb-line: #E6E6E6; color: var(--pb-ink); background: #F5F5F5; overflow: hidden; }
+.pb-vp { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  background-image: radial-gradient(circle, #D4D4D4 1.1px, transparent 1.3px); background-size: 24px 24px;
+  transition: background-position .7s cubic-bezier(.4,0,.2,1), background-size .7s cubic-bezier(.4,0,.2,1); }
+.pb-vp.dragging { cursor: grabbing; transition: none; }
+.pb-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; gap: 96px; padding: 60px; width: max-content;
+  transition: transform .7s cubic-bezier(.4,0,.2,1); }
+.pb-vp.dragging .pb-world { transition: none; }
+.pb-stage { font-size: 15px; font-weight: 600; color: var(--pb-muted); margin: 0 0 40px 2px; }
+.pb-cards { display: flex; align-items: flex-start; gap: 80px; }
+.pb-card { position: relative; width: 520px; border-radius: 14px; transition: opacity .3s; }
+.pb-card.past { opacity: .55; }
+.pb-card.pick { cursor: pointer; }
+.pb-card.pick:hover .pb-body { box-shadow: 0 0 0 2px #C9C5F5; }
+.pb-label { position: absolute; top: -26px; left: 2px; font-size: 13px; font-weight: 500; color: var(--pb-muted); white-space: nowrap; }
+.pb-body { display: grid; gap: 14px; padding: 24px; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.05); }
+.pb-card.now .pb-body { box-shadow: 0 10px 30px rgba(0,0,0,.1), 0 0 0 2px var(--brand); animation: pb-pop .28s cubic-bezier(.3,1.4,.6,1); }
+.pb-card.todo { min-height: 200px; border: 2px dashed #CFCFCF; display: grid; place-items: center; }
+.pb-num { font-size: 40px; font-weight: 700; color: #D0D0D0; }
+.pb-card:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 12px); top: 90px; width: 56px; height: 12px; pointer-events: none;
+  background: linear-gradient(#8F8F8F, #8F8F8F) 0 5px / 50px 2px no-repeat, conic-gradient(from 240deg at 100% 50%, #8F8F8F 60deg, transparent 0) 100% 0 / 11px 12px no-repeat; }
+@keyframes pb-pop { from { transform: scale(.96); } to { transform: none; } }
+
+.pb-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--pb-muted); }
+.pb-h1 { font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.pb-h2 { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.pb-h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.pb-muted { font-size: 16px; line-height: 1.5; color: var(--pb-muted); }
+.pb-muted b { color: var(--pb-ink); font-weight: 600; }
+.pb-lines { display: grid; gap: 10px; font-size: 19px; line-height: 1.4; }
+.pb-lines li { display: flex; gap: 12px; align-items: baseline; }
+.pb-lines li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex: none; transform: translateY(-2px); }
+.pb-phrases { display: grid; gap: 8px; }
+.pb-phrases li { font-size: 18px; font-weight: 500; padding: 9px 12px; border-radius: 8px; background: #FAFAFA; border: 1px solid var(--pb-line); }
+.pb-items { display: grid; gap: 10px; font-size: 18px; line-height: 1.4; }
+.pb-items li { display: flex; gap: 12px; align-items: baseline; }
+.pb-items span { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: #F0EFFC; color: var(--brand); font-size: 13px; font-weight: 600; transform: translateY(-1px); }
+.pb-words { display: grid; gap: 6px; }
+.pb-words div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 12px; border-radius: 8px; background: #FAFAFA; font-size: 17px; }
+.pb-words dt { font-weight: 600; }
+.pb-words dd { color: var(--pb-muted); text-align: right; }
+.pb-checks { display: grid; gap: 10px; font-size: 18px; }
+.pb-checks li { display: flex; gap: 10px; align-items: baseline; }
+.pb-checks li::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: #14AE5C; color: #fff; font-size: 12px; font-weight: 700; }
+.pb-chat { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: #F6F6F8; }
+.pb-bubble { justify-self: start; max-width: 85%; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: #fff; font-size: 17px; line-height: 1.35; }
+.pb-bubble.right { justify-self: end; border-radius: 14px 14px 4px 14px; background: #ECEAFD; }
+.pb-bubble small { display: block; font-size: 11px; font-weight: 600; color: var(--pb-muted); }
+.pb-talk { display: grid; justify-items: center; gap: 8px; padding: 28px 0; text-align: center; color: var(--brand); }
+.pb-talk .pb-h2 { color: var(--pb-ink); }
+
+.pb-dock { position: absolute; left: 12px; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; }
+.pb-dock > * { pointer-events: auto; }
+.pb-btn { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 99px; background: #fff; color: var(--pb-ink); font-size: 13px; font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.05); }
+.pb-btn:hover { background: #F5F5F5; }
+.pb-btn.pb-primary { background: var(--brand); color: #fff; }
+.pb-btn.pb-primary:hover { background: var(--brand-dark); }
+.pb-zoom, .pb-arrows { display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 4px; border-radius: 99px; background: #fff; font-size: 13px; font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.05); }
+.pb-arrows > span { padding: 0 6px; }
+.pb-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 99px; color: var(--pb-ink); }
+.pb-icon:hover:enabled { background: #F0F0F0; }
+.pb-icon:disabled { opacity: .3; }
+@media (max-width: 640px) { .pb-dock { left: 8px; bottom: 8px; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .pb-world, .pb-vp { transition: none; } .pb-card.now .pb-body { animation: none; } }
+.pb-tl { position: absolute; left: 12px; top: 12px; z-index: 5; }

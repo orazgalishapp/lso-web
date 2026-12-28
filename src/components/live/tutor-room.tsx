@@ -1,13 +1,11 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangleIcon,
   BookOpenIcon,
   CheckIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   CircleDotIcon,
   Gamepad2Icon,
   HeadphonesIcon,
@@ -16,6 +14,7 @@ import {
   MonitorUpIcon,
   PlusIcon,
   PresentationIcon,
+  ScanFaceIcon,
   PenLineIcon,
   SendIcon,
   ShieldAlertIcon,
@@ -31,7 +30,8 @@ import { STAGE_MIN, type TutorLessonView } from "@/lib/live-lessons";
 import { LangSwitch } from "@/components/site/lang-switch";
 import { cn } from "@/lib/utils";
 import { fmtClock, hideContacts } from "./helpers";
-import { Ctl, RoomClosed, SlideView, TutorTile, VideoTrackView } from "./live-room";
+import { Ctl, RoomClosed, TutorTile, VideoTrackView } from "./live-room";
+import { DeckArrows, PlanBoard, buildDeck, type DeckCard } from "./plan-board";
 import { useLessonCall } from "./use-lesson-call";
 import { Whiteboard, applyBoardOp, boardSyncOps, type BoardItem, type BoardOp } from "./whiteboard";
 import { LessonGame } from "./lesson-game";
@@ -51,7 +51,7 @@ export const summaryKey = (id: string) => `lso_tutor_summary_${id}`;
 
 /**
  * Tutor's screen of a live lesson (spec: 05 Видеоурок — экран преподавателя).
- * Left: student's video or the slide. Right: lesson plan, student card, chat · vocabulary · game.
+ * Left: the lesson on the board (or the student's video). Right: lesson plan, student card, chat · vocabulary · game.
  * Demo: the student's side is scripted. Real version: LiveKit room on our KZ servers.
  */
 export function TutorRoom({
@@ -90,8 +90,9 @@ export function TutorRoom({
   const [cam, setCam] = useState(Boolean(live));
   const [audioOnly, setAudioOnly] = useState(false);
   const [recording, setRecording] = useState(false);
-  const [slide, setSlide] = useState(0);
-  const [showSlide, setShowSlide] = useState(false);
+  // The lesson on the board: `at` = the current card; the tutor may show the student's video big instead.
+  const [pos, setPos] = useState<{ deck: string; at: number } | null>(null);
+  const [bigVideo, setBigVideo] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [tab, setTab] = useState<"chat" | "vocab" | "game">("chat");
   const [chat, setChat] = useState<Msg[]>([]);
@@ -230,25 +231,58 @@ export function TutorRoom({
     return () => void call.localVideo?.detach(el);
   }, [live, call.localVideo]);
 
-  // Real lesson: what the student sees follows the tutor (slide, stage, words, game).
-  const shown = showSlide ? slide : null;
-  const slideMsg = () =>
-    ({
-      type: "slide",
-      index: shown,
-      slide: shown !== null ? lesson.slides[shown] : undefined,
-      total: lesson.slides.length,
-    }) as const;
+  // The plan's cards; rebuilt only when the plan itself changes (the lesson object is new on every render).
+  const deckKey = JSON.stringify([lesson.topic, lesson.goal, lesson.slides, lesson.grammar, lesson.exercises, lesson.vocab, lesson.checklist, lesson.homework, lesson.stages.length]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const deck = useMemo(() => buildDeck(lesson), [deckKey]);
+  const hasDeck = deck.cards.length > 0;
+  // Another plan: its board starts at the current stage's first card.
+  const at = pos?.deck === deckKey ? pos.at : Math.max(0, deck.slots.findIndex((x) => x.stage === stage));
+  const setAt = (i: number) => setPos({ deck: deckKey, at: i });
+  const card: DeckCard | undefined = deck.cards[at];
+  const showDeck = hasDeck && !bigVideo;
+  // Real lesson: the student gets the board's layout, then each card when the tutor first reaches it.
+  const sentCards = useRef(new Set<string>());
+  const sentDeck = useRef<typeof deck | null>(null);
+  const sendDeck = () => {
+    call.send({ type: "deck", slots: deck.slots });
+    deck.cards.filter((c) => sentCards.current.has(c.id)).forEach((c) => call.send({ type: "deck:card", card: c }));
+    call.send({ type: "deck:at", id: card?.id ?? null });
+  };
   useEffect(() => {
-    if (!live) return;
-    call.send(slideMsg());
-    if (shown !== null && lesson.slides[shown]) void note({ kind: "slide", index: shown, title: lesson.slides[shown].title.slice(0, 120) || `${shown + 1}` });
+    if (!live || !card) return;
+    if (sentDeck.current !== deck) {
+      sentDeck.current = deck;
+      sentCards.current = new Set();
+      call.send({ type: "deck", slots: deck.slots });
+    }
+    if (!sentCards.current.has(card.id)) {
+      sentCards.current.add(card.id);
+      call.send({ type: "deck:card", card });
+    }
+    call.send({ type: "deck:at", id: card.id });
+    if (card.kind === "slide") void note({ kind: "slide", index: Number(card.id.slice(6)), title: card.title.slice(0, 120) || card.id });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shown]);
-  /** Another lesson: start from its first slide (hidden until the tutor shows it); stage, timer, words, chat and board stay. */
+  }, [card?.id, deck]);
+  /** Go to a card; its stage becomes the current stage (the stage timer starts again). */
+  function goTo(i: number) {
+    const slot = deck.slots[i];
+    if (!slot) return;
+    setAt(i);
+    setBigVideo(false);
+    if (slot.stage !== stage) {
+      setStage(slot.stage);
+      setStageStart(elapsed);
+    }
+  }
+  function goStage(s: number) {
+    const i = deck.slots.findIndex((x) => x.stage === s);
+    if (i >= 0) return goTo(i);
+    setStage(s);
+    setStageStart(elapsed);
+  }
+  /** Another lesson: its board starts at the current stage; stage, timer, words, chat and drawing board stay. */
   function lessonPicked(booking: Booking, plan: LessonPlan) {
-    setSlide(0);
-    setShowSlide(false);
     setPicking(false);
     onLesson?.(booking, plan);
     call.send({ type: "topic", topic: plan.title });
@@ -300,7 +334,7 @@ export function TutorRoom({
     const id = setTimeout(() => {
       call.send({ type: "stage", index: stage });
       call.send({ type: "topic", topic: lesson.topic });
-      call.send(slideMsg());
+      sendDeck();
       call.send({ type: "vocab", words });
       if (game && game.answer === null) call.send({ type: "game:start", round: game.round });
       call.send({ type: "board", open: boardOpen, n: boardNo });
@@ -335,15 +369,18 @@ export function TutorRoom({
   // B opens and closes the board (not while typing).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== "b" && e.key.toLowerCase() !== "и") return;
+      const arrow = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+      if (!arrow && e.key.toLowerCase() !== "b" && e.key.toLowerCase() !== "и") return;
       if (picking || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
+      if (arrow && !showDeck) return;
       e.preventDefault();
+      if (arrow) return goTo(at + arrow);
       showBoard(!boardOpen);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardOpen, boardNo, board, picking]);
+  }, [boardOpen, boardNo, board, picking, showDeck, at, deck, stage, elapsed]);
   function newBoard() {
     if (!board.length) return;
     void saveBoard();
@@ -391,12 +428,9 @@ export function TutorRoom({
   const stageSec = elapsed - stageStart;
   const overtime = stageSec > STAGE_MIN[stage] * 60;
   const isLast = stage === STAGE_MIN.length - 1;
-  const current = showSlide ? lesson.slides[slide] : undefined;
 
   function nextStage() {
-    if (isLast) return;
-    setStage((s) => s + 1);
-    setStageStart(elapsed);
+    if (!isLast) goStage(stage + 1);
   }
 
   function send(e: React.FormEvent) {
@@ -523,12 +557,34 @@ export function TutorRoom({
               />
             </div>
             </>
-          ) : current ? (
-            <SlideView slide={current} roomForTiles caption={`${t.slides} ${slide + 1} / ${lesson.slides.length}`} />
+          ) : showDeck ? (
+            <PlanBoard
+              slots={deck.slots}
+              cards={deck.cards}
+              current={card?.id ?? null}
+              stageNames={t.stages}
+              lang={lang}
+              role="tutor"
+              onPick={(id) => goTo(deck.slots.findIndex((x) => x.id === id))}
+              dock={
+                <>
+                  <button type="button" onClick={() => showBoard(true)} className="pb-btn">
+                    <PenLineIcon className="size-4" />
+                    {lang === "kk" ? "Тақта" : "Доска"}
+                    <kbd className="hidden rounded bg-black/10 px-1 text-[10px] font-medium sm:inline">B</kbd>
+                  </button>
+                  <DeckArrows at={at} total={deck.cards.length} onGo={goTo} lang={lang} />
+                  <button type="button" onClick={() => setBigVideo(true)} className="pb-btn">
+                    <ScanFaceIcon className="size-4" />
+                    {lang === "kk" ? "Видеоны үлкейту" : "Видео крупно"}
+                  </button>
+                </>
+              }
+            />
           ) : (
             <TutorTile name={student} speaking={studentSpeaking} big note={waiting} track={studentTrack} />
           )}
-          {(current || boardOpen || (live && call.otherScreen)) && (
+          {(showDeck || boardOpen || (live && call.otherScreen)) && (
             <div className={cn("overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10", boardOpen ? "absolute top-2 right-2 h-[4.5rem] w-28 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 xl:top-3 xl:right-3 xl:h-28 xl:w-44" : "absolute top-3 right-3 h-24 w-36 sm:h-28 sm:w-44")}>
               <TutorTile name={student} speaking={studentSpeaking} track={studentTrack} />
             </div>
@@ -569,7 +625,7 @@ export function TutorRoom({
             </span>
           </div>
 
-          {!boardOpen && (
+          {!boardOpen && !showDeck && (
             <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-black/60 p-1 text-sm backdrop-blur">
               <button
                 onClick={() => showBoard(true)}
@@ -579,38 +635,14 @@ export function TutorRoom({
                 {lang === "kk" ? "Тақта" : "Доска"}
                 <kbd className="hidden rounded bg-black/10 px-1 text-[10px] font-medium sm:inline">B</kbd>
               </button>
-              {lesson.slides.length > 0 && (
-              <>
-              <button
-                aria-label="◀"
-                disabled={slide === 0}
-                onClick={() => (setSlide((s) => s - 1), setShowSlide(true))}
-                className="grid size-8 place-items-center rounded-full hover:bg-white/15 disabled:opacity-30"
-              >
-                <ChevronLeftIcon className="size-4" />
-              </button>
-              <span className="px-1 text-xs tabular-nums">
-                {slide + 1}/{lesson.slides.length}
-              </span>
-              <button
-                aria-label="▶"
-                disabled={slide === lesson.slides.length - 1}
-                onClick={() => (setSlide((s) => s + 1), setShowSlide(true))}
-                className="grid size-8 place-items-center rounded-full hover:bg-white/15 disabled:opacity-30"
-              >
-                <ChevronRightIcon className="size-4" />
-              </button>
-              <button
-                onClick={() => setShowSlide((v) => !v)}
-                className={cn(
-                  "flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium",
-                  showSlide ? "bg-white/15" : "bg-brand",
-                )}
-              >
-                <PresentationIcon className="size-3.5" />
-                {showSlide ? t.hideSlide : t.showSlide}
-              </button>
-              </>
+              {hasDeck && (
+                <button
+                  onClick={() => setBigVideo(false)}
+                  className="flex h-8 items-center gap-1.5 rounded-full bg-brand px-3 text-xs font-medium"
+                >
+                  <PresentationIcon className="size-3.5" />
+                  {lang === "kk" ? "Тақтадағы сабақ" : "Урок на доске"}
+                </button>
               )}
             </div>
           )}
@@ -622,12 +654,20 @@ export function TutorRoom({
           <div className="border-b border-white/10 p-3">
             <div className="flex gap-0.5">
               {STAGE_MIN.map((m, i) => (
-                <span key={i} style={{ flex: m }} className="flex flex-col gap-1">
-                  <span className={cn("h-1.5 rounded-full", i < stage ? "bg-white/40" : i === stage ? "bg-brand" : "bg-white/10")} />
-                  <span className={cn("truncate text-[10px]", i === stage ? "text-white" : "text-white/40")}>
+                <button
+                  key={i}
+                  type="button"
+                  style={{ flex: m }}
+                  onClick={() => goStage(i)}
+                  aria-current={i === stage ? "step" : undefined}
+                  title={lang === "kk" ? "Осы кезеңге өту" : "Перейти к этому этапу"}
+                  className="group flex min-w-0 flex-col gap-1 rounded py-1 text-left"
+                >
+                  <span className={cn("h-1.5 rounded-full transition group-hover:h-2", i < stage ? "bg-white/40" : i === stage ? "bg-brand" : "bg-white/10 group-hover:bg-white/25")} />
+                  <span className={cn("truncate text-[10px] group-hover:text-white", i === stage ? "text-white" : "text-white/40")}>
                     {t.stages[i]} {m}
                   </span>
-                </span>
+                </button>
               ))}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">

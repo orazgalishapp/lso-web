@@ -14,6 +14,7 @@ import {
 import { api, ApiError, type LessonTicket } from "@/lib/api/client";
 import type { Answer, Round } from "@/lib/lesson-games";
 import type { BoardItem, BoardOp } from "./whiteboard";
+import type { DeckCard, DeckSlot } from "./plan-board";
 
 
 /** Everything that travels between the two screens besides video and sound (LiveKit data messages, topic "lesson"). */
@@ -21,6 +22,10 @@ export type CallMsg =
   /** The slide travels with its text, so the student's screen is right even if the tutor changed the plan. */
   | { type: "slide"; index: number | null; slide?: { title: string; lines: string[] }; total?: number }
   | { type: "stage"; index: number }
+  /** The lesson on the board: where the cards sit, a card's text (sent when the tutor first reaches it), the current card. */
+  | { type: "deck"; slots: DeckSlot[] }
+  | { type: "deck:card"; card: DeckCard }
+  | { type: "deck:at"; id: string | null }
   /** The tutor picked another lesson during the call: the new title for the student's top bar. */
   | { type: "topic"; topic: string }
   | { type: "chat"; text: string }

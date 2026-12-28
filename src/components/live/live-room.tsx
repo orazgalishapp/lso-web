@@ -14,6 +14,8 @@ import {
   MicOffIcon,
   MonitorUpIcon,
   PhoneOffIcon,
+  PresentationIcon,
+  ScanFaceIcon,
   SendIcon,
   SettingsIcon,
   ShieldAlertIcon,
@@ -33,6 +35,7 @@ import { avatarColor, fmtClock, hideContacts, readRoomPrefs, useMounted } from "
 import { useLessonCall } from "./use-lesson-call";
 import { Whiteboard, applyBoardOp, type BoardItem } from "./whiteboard";
 import { LessonGame } from "./lesson-game";
+import { PlanBoard, type DeckCard, type DeckSlot } from "./plan-board";
 import type { Answer, Round } from "@/lib/lesson-games";
 import { RecordingControl, useRecordingConsent, type Consent } from "./recording";
 
@@ -111,6 +114,9 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
   const [game, setGame] = useState<{ round: Round; answer: Answer | null } | null>(null);
   const [sentSlide, setSentSlide] = useState<{ slide: LessonView["slides"][number]; total: number } | null>(null);
   const ended = useRef(false);
+  // The lesson on the tutor's board: the frames, the cards reached so far, the tutor's current card.
+  const [deck, setDeck] = useState<{ slots: DeckSlot[]; cards: DeckCard[]; at: string | null } | null>(null);
+  const [bigVideo, setBigVideo] = useState(false);
   // The tutor's whiteboard: shown big while the tutor has it open; the line being drawn follows the pen.
   const [board, setBoard] = useState<{ open: boolean; n: number; items: BoardItem[]; live: BoardItem | null }>({ open: false, n: 0, items: [], live: null });
   const call = useLessonCall(live?.bookingId ?? null, { mic: prefs.mic, cam: prefs.cam && !prefs.audioOnly }, (m) => {
@@ -119,6 +125,12 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
       setSentSlide(m.slide ? { slide: m.slide, total: m.total ?? lesson.slides.length } : null);
     }
     else if (m.type === "stage") setStage(m.index);
+    else if (m.type === "deck") setDeck((d) => ({ slots: m.slots, cards: [], at: d?.at ?? null }));
+    else if (m.type === "deck:card") setDeck((d) => d && { ...d, cards: [...d.cards.filter((c) => c.id !== m.card.id), m.card] });
+    else if (m.type === "deck:at") {
+      setDeck((d) => d && { ...d, at: m.id });
+      setBigVideo(false);
+    }
     else if (m.type === "topic") setTopic(m.topic);
     else if (m.type === "chat") tutorSays(m.text);
     else if (m.type === "vocab") setVocab(m.words);
@@ -315,6 +327,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
   }
 
   const current = slide !== null ? (sentSlide?.slide ?? lesson.slides[slide]) : undefined;
+  const showDeck = !!deck && deck.at !== null && !bigVideo;
   const slideCount = sentSlide?.total ?? lesson.slides.length;
   const total = lesson.durationMin;
 
@@ -398,6 +411,21 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
               <Whiteboard items={board.items} live={board.live} boardNo={board.n} lang={lang} />
             </div>
             </>
+          ) : showDeck && deck ? (
+            <PlanBoard
+              slots={deck.slots}
+              cards={deck.cards}
+              current={deck.at}
+              stageNames={t.stages}
+              lang={lang}
+              role="student"
+              dock={
+                <button type="button" onClick={() => setBigVideo(true)} className="pb-btn">
+                  <ScanFaceIcon className="size-4" />
+                  {lang === "kk" ? "Видеоны үлкейту" : "Видео крупно"}
+                </button>
+              }
+            />
           ) : current ? (
             <SlideView
               slide={current}
@@ -408,7 +436,7 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
             <TutorTile name={tutor} speaking={tutorSpeaking} big note={waiting} track={tutorTrack} />
           )}
 
-          {(current || sharing || board.open || (live && call.otherScreen)) && (
+          {(showDeck || current || sharing || board.open || (live && call.otherScreen)) && (
             <div className={cn("overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10", board.open ? "absolute top-2 right-2 h-[4.5rem] w-28 overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10 xl:top-3 xl:right-3 xl:h-28 xl:w-44" : "absolute top-3 right-3 h-24 w-36 sm:h-28 sm:w-44")}>
               <TutorTile name={tutor} speaking={tutorSpeaking} track={tutorTrack} />
             </div>
@@ -446,6 +474,16 @@ function Room({ lesson, t, lang, langLabel, leaveHref, checkHref, live, complain
             </span>
           </div>
 
+          {deck && bigVideo && !board.open && !sharing && !(live && call.otherScreen) && (
+            <button
+              type="button"
+              onClick={() => setBigVideo(false)}
+              className="absolute top-3 left-3 flex h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 text-xs font-semibold shadow-lg hover:bg-brand-dark"
+            >
+              <PresentationIcon className="size-4" />
+              {lang === "kk" ? "Тақтадағы сабақ" : "Урок на доске"}
+            </button>
+          )}
           {audioOnly && (
             <span className="absolute bottom-3 left-3 flex max-w-[55%] items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs">
               <HeadphonesIcon className="size-3.5 shrink-0" />
