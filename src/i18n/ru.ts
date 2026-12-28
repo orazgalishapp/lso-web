@@ -291,6 +291,7 @@ const ru = {
   auth: {
     signupTitle: "Регистрация",
     signupSubtitle: "Займёт минуту. Регистрация — с 16 лет.",
+    tutorSignupSubtitle: "Займёт минуту. Преподавателем можно стать с 18 лет.",
     tutorSignup: "Регистрация преподавателя",
     byPhone: "По телефону",
     byEmail: "По email",

@@ -2005,7 +2005,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Give or take a role (an admin cannot remove their own admin role) */
+        /** Give or take a role (an admin cannot remove their own admin role; a teacher must be 18+, else `under_18`) */
         post: operations["adminSetRole"];
         delete?: never;
         options?: never;
@@ -3497,7 +3497,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "contacts_not_allowed" | "email_invalid" | "under_16" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "offer_closed" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed" | "picture_not_found";
+        ErrorCode: "validation_failed" | "phone_invalid" | "contacts_not_allowed" | "email_invalid" | "under_16" | "under_18" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "offer_closed" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed" | "picture_not_found";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;
@@ -3569,7 +3569,7 @@ export interface components {
             displayName: string;
             /**
              * Format: date
-             * @description Must be 16+ by the date in Asia/Almaty, otherwise `422 under_16` (`params.minAge`) and nothing is stored.
+             * @description Must be 16+ by the date in Asia/Almaty, otherwise `422 under_16` (`params.minAge`) and nothing is stored. Teachers (`intent.role` = `tutor`) must be 18+, otherwise `422 under_18`.
              */
             birthDate: string;
             explainLang: components["schemas"]["Lang"];
@@ -5258,7 +5258,7 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`, `lesson_not_completed`, `picture_not_found`) */
+        /** @description Business rule failed (`under_16`, `under_18`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`, `lesson_not_completed`, `picture_not_found`) */
         Unprocessable: {
             headers: {
                 [name: string]: unknown;

@@ -26,6 +26,15 @@ test("sign-up refuses under 16 with the new text", async ({ page }) => {
   await expect(page).toHaveURL(/\/ru\/signup$/);
 });
 
+test("a teacher must be 18", async ({ page }) => {
+  await page.goto("/ru/signup?role=tutor");
+  await expect(page.getByText("Преподавателем можно стать с 18 лет.")).toBeVisible();
+  await fill(page, yearsAgo(17));
+  await page.getByRole("button", { name: "Создать аккаунт" }).click();
+  await expect(page.getByRole("alert").getByText("Преподавателем можно стать с 18 лет.")).toBeVisible();
+  await expect(page).toHaveURL(/role=tutor$/);
+});
+
 test("footer says 16+", async ({ page }) => {
   await page.goto("/ru");
   await expect(page.getByText("Только 16+")).toBeVisible();

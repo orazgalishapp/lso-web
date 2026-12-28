@@ -10,11 +10,11 @@ test("pricing: students free, tutors 14 673 ₸, comparison opens", async ({ pag
   await expect(page.getByRole("heading", { name: "Оқытушыларға", exact: true }).first()).toBeVisible();
 });
 
-test("public pages: hreflang, Open Graph, noindex", async ({ page }) => {
+test("public pages: hreflang, Open Graph, open to search", async ({ page }) => {
   await page.goto("/kk/tutors");
   await expect(page.locator('link[rel="alternate"][hreflang="ru"]')).toHaveAttribute("href", /\/ru\/tutors$/);
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "kk_KZ");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
   await expect(page.getByText(/Бұл — карточка үлгілері/)).toBeVisible();
 });
 

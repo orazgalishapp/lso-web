@@ -294,6 +294,7 @@ const kk: Dictionary = {
   auth: {
     signupTitle: "Тіркелу",
     signupSubtitle: "Бір минут алады. Тіркелу — 16 жастан бастап.",
+    tutorSignupSubtitle: "Бір минут алады. Оқытушы болуға 18 жастан бастап болады.",
     tutorSignup: "Оқытушы ретінде тіркелу",
     byPhone: "Телефон арқылы",
     byEmail: "Email арқылы",

@@ -14,7 +14,9 @@ import { Field, FormError, Segmented } from "./fields";
 
 /** Sign-up is open from 16 (decided 2026-12-12); the API checks the same rule by Almaty date (`under_16`). */
 const MIN_AGE = 16;
-function isOldEnough(birthDate: string) {
+/** Teachers sign a contract with UiLearn (`under_18`). */
+const TUTOR_MIN_AGE = 18;
+function isOldEnough(birthDate: string, min: number) {
   const birth = new Date(birthDate);
   if (Number.isNaN(birth.getTime())) return false;
   const now = new Date();
@@ -22,7 +24,7 @@ function isOldEnough(birthDate: string) {
     now.getFullYear() -
     birth.getFullYear() -
     (now < new Date(now.getFullYear(), birth.getMonth(), birth.getDate()) ? 1 : 0);
-  return age >= MIN_AGE;
+  return age >= min;
 }
 
 export function SignupForm({
@@ -60,8 +62,8 @@ export function SignupForm({
       setError(a.required);
       return;
     }
-    if (!isOldEnough(birth)) {
-      setError(a.under16);
+    if (!isOldEnough(birth, asTutor ? TUTOR_MIN_AGE : MIN_AGE)) {
+      setError(asTutor ? errorText(new ApiError(422, "under_18"), lang) : a.under16);
       return;
     }
     const password = String(data.get("password") ?? "");

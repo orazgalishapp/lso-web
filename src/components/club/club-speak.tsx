@@ -1025,9 +1025,9 @@ function MyLine({
 }) {
   const allSaved = m.check.fixes.every((f) => saved.has(`${f.wrong}→${f.right}`));
   return (
-    <div className="self-end text-right">
+    <div className="flex flex-col items-end">
       <p className="text-xs text-muted-foreground">{s.heard}</p>
-      <p className="mt-0.5 inline-block rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-left text-white">{m.text}</p>
+      <p className="mt-0.5 rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-left text-white">{m.text}</p>
       {m.check.fixes.length > 0 ? (
         <div className="mt-1.5 rounded-2xl border border-sun bg-sun-soft/60 px-4 py-3 text-left text-sm">
           <p className="text-xs font-semibold tracking-wide text-foreground/60 uppercase">{t.correction}</p>

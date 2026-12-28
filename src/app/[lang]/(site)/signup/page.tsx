@@ -42,7 +42,7 @@ async function SignupContent({
   return (
     <AuthCard
       title={role === "tutor" ? dict.auth.tutorSignup : dict.auth.signupTitle}
-      subtitle={dict.auth.signupSubtitle}
+      subtitle={role === "tutor" ? dict.auth.tutorSignupSubtitle : dict.auth.signupSubtitle}
     >
       <SignupForm lang={lang} dict={dict} plan={typeof plan === "string" ? plan : undefined} afterTest={next === "test"} asTutor={role === "tutor"} />
     </AuthCard>
