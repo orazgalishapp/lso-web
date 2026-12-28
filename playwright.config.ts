@@ -4,7 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
  * End-to-end tests against a local API (~/lso-api: docker compose up -d, npm run db:migrate, npm run db:seed,
  * npm run dev with DEV_SHOW_CODES=true). The site runs on port 3100 so it doesn't clash with `npm run dev`.
  */
-const PORT = 3100;
+const PORT = Number(process.env.LSO_E2E_PORT ?? 3100);
 
 export default defineConfig({
   testDir: "e2e",

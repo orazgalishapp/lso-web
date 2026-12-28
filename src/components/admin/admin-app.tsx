@@ -1,6 +1,7 @@
 "use client";
 
 import { PlatformStatusTab } from "@/components/admin/platform-status";
+import { GiftsTab, StudentTags } from "@/components/admin/gifts-tab";
 import { AnalyticsTab } from "@/components/admin/analytics-tab";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -70,7 +71,7 @@ type Audit = { id: string; action: string; admin: Person | null; target: Person 
 const T = {
   ru: {
     title: "Админ-панель",
-    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", security: "Безопасность и бэкапы", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Оплаты", requests: "Запросы данных", log: "Журнал" },
+    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", security: "Безопасность и бэкапы", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Оплаты", gifts: "Бесплатные уроки", requests: "Запросы данных", log: "Журнал" },
     groups: { analytics: "Аналитика", people: "Люди", ops: "Уроки и оплаты", data: "Данные" },
     notFound: "Страница не найдена.",
     signedOut: "Войдите в аккаунт администратора.",
@@ -163,7 +164,7 @@ const T = {
   },
   kk: {
     title: "Әкімші панелі",
-    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", security: "Қауіпсіздік және бэкап", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Төлемдер", requests: "Деректер сұраулары", log: "Журнал" },
+    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", security: "Қауіпсіздік және бэкап", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Төлемдер", gifts: "Тегін сабақтар", requests: "Деректер сұраулары", log: "Журнал" },
     groups: { analytics: "Аналитика", people: "Адамдар", ops: "Сабақтар мен төлемдер", data: "Деректер" },
     notFound: "Бет табылмады.",
     signedOut: "Әкімші аккаунтына кіріңіз.",
@@ -261,7 +262,7 @@ type GroupKey = keyof Tx["groups"];
 const NAV_GROUPS: { key: GroupKey; items: Tab[] }[] = [
   { key: "analytics", items: ["status", "analytics", "overview", "security"] },
   { key: "people", items: ["users", "tutors"] },
-  { key: "ops", items: ["lessons", "payments", "complaints"] },
+  { key: "ops", items: ["lessons", "payments", "gifts", "complaints"] },
   { key: "data", items: ["requests", "log"] },
 ];
 
@@ -337,6 +338,7 @@ export function AdminApp({ lang }: { lang: Locale }) {
       {tab === "lessons" && <LessonsTab t={t} lang={lang} onOpen={setOpenUser} />}
       {tab === "complaints" && <ComplaintsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
       {tab === "payments" && <PaymentsTab t={t} lang={lang} onOpen={setOpenUser} />}
+      {tab === "gifts" && <GiftsTab lang={lang} onOpen={setOpenUser} />}
       {tab === "requests" && <DataRequestsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
       {tab === "log" && <LogTab t={t} lang={lang} onOpen={setOpenUser} />}
     </>
@@ -1027,6 +1029,7 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
               </div>
             </Box>
 
+            {u.roles.includes("student") && <StudentTags id={id} lang={lang} />}
             {d.plan && (
               <Box>
                 <h3 className="font-semibold">{t.studentPlan}</h3>
