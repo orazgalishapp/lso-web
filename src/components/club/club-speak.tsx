@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeftRightIcon,
   CaptionsIcon,
   CheckIcon,
   LanguagesIcon,
@@ -11,7 +10,7 @@ import {
   MicIcon,
   MicOffIcon,
   RepeatIcon,
-  ScrollTextIcon,
+  MessageSquareTextIcon,
   ShuffleIcon,
   SnailIcon,
   SparklesIcon,
@@ -183,7 +182,7 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   const [partner, setPartner] = useState<Partner>(() => getClubPartner(prefs.partner));
   const [mode, setMode] = useState<"hold" | "free">(() => readTalkMode());
   const [status, setStatus] = useState<Status>("connecting");
-  const [subs, setSubs] = useState(true);
+  const [subs, setSubs] = useState(false);
   const quiet = useQuiet();
   const [showLog, setShowLog] = useState(false);
   const [help, setHelp] = useState(false);
@@ -193,7 +192,12 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   const [fatal, setFatal] = useState<string | null>(canListen ? null : s.errUnsupported);
   /** Apple browsers: the microphone is allowed, but speech recognition is not (a separate permission). */
   const [speechOff, setSpeechOff] = useState<"mac" | "ios" | null>(null);
-  const [trShown, setTrShown] = useState(false);
+  /** Partner lines with the translation opened. */
+  const [trIds, setTrIds] = useState<Set<number>>(() => new Set());
+  /** The last message seen in the chat panel; corrections after it are counted on its tab. */
+  const [seen, setSeen] = useState(0);
+  const pull = useRef<number | null>(null);
+  const logRef = useRef<HTMLDivElement>(null);
   const [emotion, setEmotion] = useState<Emotion | null>(null);
   /** null = not known yet; true = replies come from the AI model; false = built-in rules (demo). */
   const [aiOn, setAiOn] = useState<boolean | null>(null);
@@ -218,7 +222,6 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   const shortRun = useRef(0);
   const silenceTimer = useRef<number | undefined>(undefined);
   const timers = useRef<number[]>([]);
-  const stageRef = useRef<HTMLElement>(null);
   const startRef = useRef<() => void>(() => {});
   // Status changes go through setStat so speech callbacks see them at once.
   const setStat = useCallback((x: Status) => {
@@ -227,7 +230,18 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
   }, []);
 
   const lastPartner = [...msgs].reverse().find((m): m is Extract<Msg, { role: "partner" }> => m.role === "partner");
-  const lastMine = [...msgs].reverse().find((m): m is Extract<Msg, { role: "me" }> => m.role === "me");
+
+  const lastId = msgs.at(-1)?.id ?? 0;
+  const unseen = msgs.filter((m) => m.role === "me" && m.id > seen && m.check.fixes.length > 0).length;
+  function openLog(open: boolean) {
+    pull.current = null;
+    setShowLog(open);
+    setSeen(lastId);
+  }
+  // The newest line is always in view.
+  useEffect(() => {
+    if (showLog) logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
+  }, [showLog, lastId]);
 
   // Voices load asynchronously in Chrome.
   useEffect(() => {
@@ -372,7 +386,6 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
     const history = msgs.map((m) => ({ who: m.role === "me" ? "student" : "partner", text: m.role === "me" ? m.text : en(m.lines) }));
     setMsgs((m) => [...m, { id: myId, role: "me", text: safe, check }]);
     setHelp(false);
-    setTrShown(false);
     setEmotion(null);
     setStat("thinking");
     // The rules still move the topic forward (question number, debate score) and are the fallback answer.
@@ -503,7 +516,6 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
     partnerRef.current = p;
     const lines = handover(topic, prefs.mode, prefs.side, stateRef.current, greeter(p));
     setMsgs((m) => [...m, { id: nextId.current++, role: "partner", partner: p.id, lines }]);
-    setTrShown(false);
     speakLines(p, lines);
   }
 
@@ -532,10 +544,6 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
     if (timeUp && phase === "talk") stopListening();
   }, [timeUp, phase, stopListening]);
 
-  // Keep the newest lines (and the correction) in view.
-  useEffect(() => {
-    stageRef.current?.scrollTo({ top: stageRef.current.scrollHeight, behavior: "smooth" });
-  }, [msgs, heard, notice]);
 
   /* ----- report ----- */
 
@@ -577,8 +585,8 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
           : status === "speaking"
             ? fill(s.speaking, name)
             : s.yourTurn;
-  // What you said goes above the reply it got (chronological); while waiting for a reply it is last.
-  const mineFirst = !!lastMine && !!lastPartner && lastMine.id < lastPartner.id;
+  /** The partner's words on the main screen: when asked for, or when the student is lost. The face makes room for them. */
+  const caption = phase === "talk" && !!lastPartner && (!!lastPartner.showTr || ((subs || quiet.listen) && !showLog));
   const ideas = suggestions(topic, prefs.mode, prefs.side, state);
   const busy = status === "thinking" || status === "connecting";
 
@@ -608,12 +616,6 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
           {fmtClock(elapsed)}
           <span className="text-muted-foreground max-sm:hidden"> / {prefs.minutes}:00</span>
         </span>
-        <IconToggle on={subs} label={s.subtitles} onClick={() => setSubs((v) => !v)}>
-          <CaptionsIcon className="size-5" />
-        </IconToggle>
-        <IconToggle on={showLog} label={s.transcript} onClick={() => setShowLog((v) => !v)}>
-          <ScrollTextIcon className="size-5" />
-        </IconToggle>
         <button className={cn(buttonVariants({ variant: "outline" }), "h-9 px-3")} onClick={finish} disabled={phase !== "talk"}>
           {t.finish}
         </button>
@@ -623,36 +625,27 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
         {t.aiNotice} <span className="font-normal opacity-80">· {s.mightErr}</span>
       </p>
 
-      <div className={cn("grid min-h-0 flex-1", showLog && "lg:grid-cols-[1fr_360px]")}>
+      <div className={cn("grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)]", showLog && "lg:grid-cols-[1fr_400px]")}>
         {/* Stage */}
-        <main ref={stageRef} className="flex min-h-0 flex-col items-center overflow-y-auto px-4 pt-6 pb-4 sm:pt-8">
+        <main className="relative flex min-h-0 flex-col items-center overflow-y-auto px-4 pt-4 pb-4 [&>:first-child]:mt-auto [&>:last-child]:mb-auto">
           <div className="relative">
-            {/* Big while listening to the greeting, smaller once you talk — so the correction fits on screen. */}
             <PartnerAvatar
               partner={partner}
-              size={mine.length ? 112 : 176}
+              size={caption ? 120 : 208}
               state={phase === "talk" ? avatarState : "idle"}
-              className={cn("transition-[width,height]", mine.length ? "sm:size-[136px]!" : "sm:size-[208px]!")}
+              className={cn("transition-[width,height]", caption ? "sm:size-[200px]! [@media(max-height:700px)]:size-[104px]!" : "sm:size-[272px]! [@media(max-height:700px)]:size-[168px]!")}
             />
-            <span className="absolute right-0 bottom-0 grid size-10 place-items-center rounded-full bg-background text-xl shadow-soft">{partner.flag}</span>
             {emotion && status === "speaking" && (
-              <span key={lastPartner?.id} className="absolute -top-1 -left-1 animate-bounce text-3xl" aria-hidden>
+              <span key={lastPartner?.id} className="absolute -top-1 -left-1 animate-bounce text-4xl" aria-hidden>
                 {EMOJI[emotion]}
               </span>
             )}
           </div>
-          <p className="mt-4 text-xl font-semibold">{name}</p>
+          <p className="mt-4 text-2xl font-semibold">{name}</p>
           <p className="text-sm text-muted-foreground">
-            {partner.tag[lang]} · {t.ai}
+            {partner.flag} {partner.tag[lang]} · {t.ai}
             {aiOn === false && <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[11px]">{s.demoReplies}</span>}
           </p>
-          <button
-            onClick={() => setSwitching(true)}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1.5 text-sm font-medium hover:bg-muted"
-          >
-            <ArrowLeftRightIcon className="size-4" />
-            {s.change}
-          </button>
           {aiNote && (
             <div role="status" className="mt-3 max-w-md rounded-xl bg-ai-soft px-3 py-2 text-center text-sm text-ai">
               {aiNote.kind === "consent_required" && (
@@ -686,83 +679,109 @@ function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) 
             </p>
           )}
 
-          {/* Subtitles: what the partner said and what you said */}
-          <div className="mt-4 flex w-full max-w-xl flex-col gap-3">
-            {lastMine && phase === "talk" && mineFirst && <MyLine m={lastMine} s={s} t={t} ex={ex} saved={saved} onKeep={keep} />}
-            {(subs || quiet.listen) && lastPartner && phase === "talk" && (
-              <div className={cn("rounded-2xl bg-background px-4 py-3 shadow-soft", !lastPartner.showTr && "cursor-pointer")} onClick={() => !lastPartner.showTr && setTrShown((v) => !v)}>
-                <p className="text-[15px]">{en(lastPartner.lines)}</p>
-                {(lastPartner.showTr || trShown) && <p className="mt-1.5 border-t pt-1.5 text-sm text-muted-foreground">{tr(lastPartner.lines, ex)}</p>}
-                <div className="mt-2 flex flex-wrap gap-1 text-xs text-muted-foreground" onClick={(e) => e.stopPropagation()}>
-                  {!lastPartner.showTr && (
-                    <Mini onClick={() => setTrShown((v) => !v)}>
-                      <LanguagesIcon className="size-3.5" />
-                      {t.translate}
-                    </Mini>
-                  )}
-                  <Mini onClick={() => speakLines(partner, lastPartner.lines)} disabled={busy}>
-                    <RepeatIcon className="size-3.5" />
-                    {s.repeat}
+          {/* Only what helps to talk: your words while you speak, a short note, subtitles if asked for. */}
+          <div className="mt-3 flex w-full max-w-xl flex-col items-center gap-2 text-center">
+            {heard ? (
+              <p className="text-lg text-foreground/80 italic">{heard}…</p>
+            ) : (
+              caption &&
+              lastPartner && (
+                <>
+                  <p className="text-lg text-balance">{en(lastPartner.lines)}</p>
+                  {/* The student is lost: the translation opens by itself. */}
+                  {lastPartner.showTr && <p className="text-sm text-balance text-muted-foreground">{tr(lastPartner.lines, ex)}</p>}
+                </>
+              )
+            )}
+            {notice && <p className="rounded-xl bg-sun-soft px-3 py-2 text-sm">{notice}</p>}
+            {phase === "talk" && lastPartner && !busy && status !== "listening" && (
+              <div className="flex flex-wrap justify-center gap-0.5 text-[13px] text-muted-foreground sm:gap-1 sm:text-sm">
+                <Mini onClick={() => speakLines(partner, lastPartner.lines)}>
+                  <RepeatIcon className="size-4" />
+                  {s.repeat}
+                </Mini>
+                <Mini onClick={() => speakLines(partner, lastPartner.lines, true)}>
+                  <SnailIcon className="size-4" />
+                  {s.slower}
+                </Mini>
+                {/* Only for the partners with an accent. */}
+                {partner.id !== "assel" && !partner.hd && (
+                  <Mini onClick={() => speakLines(partners[0], lastPartner.lines)}>
+                    <UserRoundIcon className="size-4" />
+                    {s.plain}
                   </Mini>
-                  <Mini onClick={() => speakLines(partner, lastPartner.lines, true)} disabled={busy}>
-                    <SnailIcon className="size-3.5" />
-                    {s.slower}
-                  </Mini>
-                  {/* Only for the partners with an accent. */}
-                  {partner.id !== "assel" && !partner.hd && (
-                    <Mini onClick={() => speakLines(partners[0], lastPartner.lines)} disabled={busy}>
-                      <UserRoundIcon className="size-3.5" />
-                      {s.plain}
-                    </Mini>
-                  )}
-                </div>
+                )}
+                <Mini onClick={() => setSubs((v) => !v)} pressed={subs}>
+                  <CaptionsIcon className="size-4" />
+                  {s.subtitles}
+                </Mini>
               </div>
             )}
-
-            {heard && (
-              <p className="self-end rounded-2xl rounded-br-md bg-brand/80 px-4 py-2.5 text-white italic">{heard}…</p>
-            )}
-
-            {!heard && lastMine && phase === "talk" && !mineFirst && <MyLine m={lastMine} s={s} t={t} ex={ex} saved={saved} onKeep={keep} />}
-
-            {notice && <p className="rounded-xl bg-sun-soft px-3 py-2 text-center text-sm">{notice}</p>}
           </div>
         </main>
 
-        {/* Transcript */}
+        {/* The chat: hidden at the edge, pulled out when needed */}
+        {phase === "talk" && !showLog && (
+          <button
+            onClick={() => openLog(true)}
+            onPointerDown={(e) => (pull.current = e.clientX)}
+            onPointerMove={(e) => {
+              if (pull.current !== null && e.buttons && pull.current - e.clientX > 24) openLog(true);
+            }}
+            aria-label={unseen ? `${s.chatPanel}: ${s.chatFixes}` : s.chatPanel}
+            aria-expanded={false}
+            className="fixed top-[27%] right-0 z-30 sm:top-1/2 flex -translate-y-1/2 touch-pan-y flex-col items-center gap-2 rounded-l-2xl border border-r-0 bg-background py-4 pr-2 pl-2.5 text-sm font-medium shadow-soft transition hover:pr-4"
+          >
+            <MessageSquareTextIcon className="size-5 text-brand" />
+            <span className="[writing-mode:vertical-rl]">{s.chatPanel}</span>
+            {unseen > 0 && <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-sun text-xs font-semibold text-foreground">{unseen}</span>}
+          </button>
+        )}
         {showLog && (
-          <aside className="fixed inset-x-0 top-0 bottom-0 z-40 flex flex-col bg-background lg:static lg:z-auto lg:border-l">
-            <div className="flex h-14 shrink-0 items-center justify-between border-b px-4">
-              <h2 className="font-semibold">{s.transcript}</h2>
-              <button onClick={() => setShowLog(false)} aria-label={t.close} className="grid size-9 place-items-center rounded-full hover:bg-muted lg:hidden">
-                <XIcon className="size-4" />
-              </button>
-            </div>
-            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 text-sm">
-              {mine.length === 0 && <p className="text-muted-foreground">{s.transcriptEmpty}</p>}
-              {msgs.map((m) =>
-                m.role === "partner" ? (
-                  <div key={m.id} className="flex gap-2">
-                    <PartnerAvatar partner={getPartner(m.partner)} size={28} />
-                    <div>
-                      <p className="text-xs font-medium text-muted-foreground">{getPartner(m.partner).name[lang]}</p>
-                      <p>{en(m.lines)}</p>
+          <>
+            <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => openLog(false)} />
+            <aside
+              aria-label={s.chatPanel}
+              onPointerDown={(e) => (pull.current = e.pointerType === "touch" ? e.clientX : null)}
+              onPointerMove={(e) => {
+                if (pull.current !== null && e.clientX - pull.current > 70) openLog(false);
+              }}
+              className="fixed inset-y-0 right-0 z-50 flex w-[88vw] max-w-[400px] touch-pan-y animate-in flex-col bg-background shadow-xl duration-200 slide-in-from-right lg:static lg:z-auto lg:w-auto lg:max-w-none lg:border-l lg:shadow-none"
+            >
+              <div className="flex h-14 shrink-0 items-center justify-between border-b px-4">
+                <h2 className="font-semibold">{s.chatPanel}</h2>
+                <button onClick={() => openLog(false)} aria-label={t.close} className="grid size-9 place-items-center rounded-full hover:bg-muted">
+                  <XIcon className="size-4" />
+                </button>
+              </div>
+              <div ref={logRef} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 text-sm *:shrink-0">
+                {mine.length === 0 && <p className="text-muted-foreground">{s.transcriptEmpty}</p>}
+                {msgs.map((m) =>
+                  m.role === "partner" ? (
+                    <div key={m.id} className="flex gap-2">
+                      <PartnerAvatar partner={getPartner(m.partner)} size={32} />
+                      <div className="min-w-0 rounded-2xl rounded-tl-md bg-muted px-3 py-2">
+                        <p className="text-[15px]">{en(m.lines)}</p>
+                        {m.showTr || trIds.has(m.id) ? (
+                          <p className="mt-1.5 border-t pt-1.5 text-muted-foreground">{tr(m.lines, ex)}</p>
+                        ) : (
+                          <button
+                            onClick={() => setTrIds((x) => new Set(x).add(m.id))}
+                            className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                          >
+                            <LanguagesIcon className="size-3.5" />
+                            {t.translate}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ) : (
-                  <div key={m.id} className="ml-6 rounded-xl bg-brand-soft/60 px-3 py-2">
-                    <p className="text-xs font-medium text-muted-foreground">{s.you}</p>
-                    <p>{m.text}</p>
-                    {m.check.fixes.length > 0 && (
-                      <p className="mt-1 text-success">
-                        → {m.check.fixed}
-                      </p>
-                    )}
-                  </div>
-                ),
-              )}
-            </div>
-          </aside>
+                  ) : (
+                    <MyLine key={m.id} m={m} s={s} t={t} ex={ex} saved={saved} onKeep={keep} />
+                  ),
+                )}
+              </div>
+            </aside>
+          </>
         )}
       </div>
 
@@ -1041,27 +1060,13 @@ function MyLine({
   );
 }
 
-function IconToggle({ on, label, onClick, children }: { on: boolean; label: string; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={on}
-      aria-label={label}
-      title={label}
-      className={cn("grid size-10 place-items-center rounded-full hover:bg-muted", on ? "text-foreground" : "text-muted-foreground/60")}
-    >
-      {children}
-    </button>
-  );
-}
-
-function Mini({ children, onClick, disabled }: { children: React.ReactNode; onClick: () => void; disabled?: boolean }) {
+function Mini({ children, onClick, pressed }: { children: React.ReactNode; onClick: () => void; pressed?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={disabled}
-      className="inline-flex items-center gap-1 rounded-full px-2 py-1 hover:bg-muted hover:text-foreground disabled:opacity-50"
+      aria-pressed={pressed}
+      className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 hover:bg-muted sm:px-3 hover:text-foreground", pressed && "bg-brand-soft text-brand-dark")}
     >
       {children}
     </button>

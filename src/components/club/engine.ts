@@ -159,7 +159,20 @@ export function checkText(text: string, strict: Strictness): Check {
 
 /* ---------------- Асель's replies ---------------- */
 
-export type EngineState = { qi: number; ai: number; follow: number; args: number; turns: number; closed: boolean };
+export type EngineState = {
+  qi: number;
+  ai: number;
+  follow: number;
+  args: number;
+  turns: number;
+  closed: boolean;
+  /** The question on the table when it is not `topic.questions[qi]` (a follow-up). */
+  asked?: Line;
+  /** «I don't understand» in a row. */
+  lost?: number;
+  /** The partner has already given their opinion. */
+  told?: boolean;
+};
 export const initialState: EngineState = { qi: 0, ai: 0, follow: 0, args: 0, turns: 0, closed: false };
 
 const L = (en: string, ru: string, kk: string): Line => ({ en, ru, kk });
@@ -178,7 +191,7 @@ const REACT = {
     L("I see.", "Понятно.", "Түсінікті."),
     L("Interesting!", "Интересно!", "Қызық екен!"),
     L("Thanks for sharing.", "Спасибо, что рассказали.", "Бөліскеніңізге рахмет."),
-    L("Okay, got it.", "Хорошо, поняла.", "Жақсы, түсіндім."),
+    L("Okay, got it.", "Хорошо, ясно.", "Жақсы, түсіндім."),
   ],
   debate: [
     L("Good point!", "Хороший аргумент!", "Жақсы дәлел!"),
@@ -201,7 +214,40 @@ const isCyrillic = (s: string) => {
   const cyr = s.match(/[Ѐ-ӿ]/g) ?? [];
   return letters.length > 0 && cyr.length / letters.length > 0.4;
 };
-const asksMe = (s: string) => /\?/.test(s) && /\b(you|your|asel|assel)\b/i.test(s);
+
+/* What did the student say: an answer, «I don't understand», a question, or another topic? Speech has no question marks. */
+
+const LOST =
+  /\b(?:(?:do not|don'?t|did not|didn'?t|can not|cannot|can'?t) (?:really |quite )?(?:understand|get|follow|catch)(?: (?:you|it|this|that|a word|anything|(?:the|your|this|that) question|what you.*))?(?: (?:sorry|please|at all|again))*|what (?:do|did) you (?:mean|say)(?: by.*)?|what are you talking about|what(?:'s| is| was) (?:the|your) question|(?:can|could|would) you (?:please )?(?:repeat|say|explain|rephrase|help).*|(?:repeat|explain|say)(?: (?:it|that|this|the question|your question))?(?: (?:again|please|once more))*|say (?:it|that) again|i(?:'m| am) (?:lost|confused)|no idea what you.*|what was that)[\s.?!]*$|^(?:sorry|pardon|excuse me|what|huh|again|come again|one more time)(?: (?:what|sorry|again|please))*[\s.?!]*$|не понима|не понял|непонятно|повтори|что (?:вы|ты) имее|түсінбе|түсініксіз|қайтала/i;
+const WORD = /\bwhat (?:does|is|do)(?: the word| you mean by)? ["“]?([a-z][a-z' -]*?)["”]?(?: mean)?[\s.?!]*$/i;
+const ASK_ME = /\b(?:(?:what|how) about you(?:rself)?|and you|(?:what(?:'s| is)) your (?:opinion|answer|favou?rite.*)|(?:what|how|why) do you (?:think|feel|prefer|like).*|(?:do|are|would) you (?:agree|like|prefer|think).*|your opinion)[\s.?!]*$/i;
+const QUESTION = /^(?:(?:and|so|but|ok|okay|well|yes|no|sorry|excuse me),? )*(?:(?:what|why|how|where|when|who|which)(?:'s| is| are| was| were| do| does| did| can| should| would| will| old| much| many| long)\b|(?:do|does|did|are|is|was|were|can|could|would|will|have|has) (?:you|he|she|it|we|they|there|i|the|your|this|that)\b)/i;
+const OTHER = /\b(?:(?:talk|speak|chat) about|discuss|change (?:the |this |our )?(?:topic|subject|theme) to|(?:another|different|new) (?:topic|subject|theme)|change (?:the |this |our )?(?:topic|subject|theme))\b\s*(.*)$/i;
+const WANTS = /\b(?:let'?s|let us|want|like to|can we|could we|may we|shall we|prefer to|better|rather|instead|change)\b/i;
+/** Clearly another subject for these topics (the wide ones, like weekends or city life, accept almost anything). */
+const FAR = /\b(?:sports?|football|soccer|basketball|volleyball|tennis|hockey|boxing|gym|workout|movies?|films?|cinema|cars?|weather|music|songs?|video games?|politics)\b/i;
+const NARROW: Record<string, RegExp> = {
+  food: /\b(?:food|dish|cook|eat|ate|meal|meat|drink|taste|tasty|restaurant|cafe|breakfast|lunch|dinner|snack|hungry|recipe|tea|coffee|beshbarmak|plov|soup|bread|cheese|fruit|vegetables?)/i,
+  "remote-office": /\b(?:work|job|office|home|boss|colleague|team|company|remote|meeting|project)/i,
+  "three-languages": /\b(?:language|english|kazakh|russian|speak|learn|school|word|child|kid)/i,
+  "ai-work": /\b(?:ai|artificial|robot|work|job|computer|machine|technology|program|chat)/i,
+};
+
+const SMALL = new Set("about with that this them they what your have like more topic please some very other another different something else".split(" "));
+const stems = (s: string) => (s.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !SMALL.has(w)).map((w) => w.slice(0, 5));
+
+/** The student wants to talk about something else. `null` = no; `""` = yes, but the subject is not a known word. */
+function otherTopic(topic: ClubTopic, text: string): string | null {
+  const m = OTHER.exec(text);
+  if (m && WANTS.test(text)) {
+    const about = m[1].replace(/[.?!]+$/, "").replace(/\b(please|now|today|instead|with you)\b/gi, "").trim();
+    const own = new Set(stems([topic.id, topic.title.en, ...topic.questions.map((q) => q.en), ...topic.words.map((w) => w.en)].join(" ")));
+    if (/^(it|this|that|them)?$/i.test(about)) return /topic|subject|theme/i.test(m[0]) ? "" : null;
+    return stems(about).some((w) => own.has(w)) || NARROW[topic.id]?.test(about) ? null : (FAR.exec(about)?.[0].toLowerCase() ?? "");
+  }
+  const far = NARROW[topic.id] && !NARROW[topic.id].test(text) && words(text) <= 12 ? FAR.exec(text) : null;
+  return far ? far[0].toLowerCase() : null;
+}
 
 /** Who greets: Асель by default, or another AI character in the speaking club. */
 export type Greeter = { en: string; ru: string; kk: string; from: string; teacher: boolean };
@@ -266,20 +312,94 @@ export function reply(topic: ClubTopic, mode: Mode, side: 0 | 1, s: EngineState,
     ));
   }
 
+  /** Say the question on the table again: nothing moves forward. */
+  const arg = debate && s.ai > 0 ? topic.sides![1 - side].args[s.ai - 1] : null;
+  const current: Line = s.asked ?? (debate ? (arg ?? L("What is your first argument?", "Какой ваш первый аргумент?", "Алғашқы дәлеліңіз қандай?")) : q);
+  const starter = debate ? "I think … because …" : s.asked ? "I think …" : q.starter;
+  const stay = (lines: Line[], extra: Partial<EngineState> = {}, showTr = false): Reply => ({
+    lines: [...out, ...lines],
+    state: { ...s, lost: 0, ...extra },
+    strongArg: false,
+    showTr,
+  });
+
+  // «What does … mean?»: a word of this topic, or of the question itself.
+  const asked = WORD.exec(text)?.[1].trim().toLowerCase();
+  const word = asked && topic.words.find((w) => w.en.toLowerCase().replace(/^to /, "") === asked.replace(/^(?:a|an|the|to) /, ""));
+  if (word)
+    return stay(
+      [L(`Good question! See the word “${word.en}” in the translation.`, `Хороший вопрос! «${word.en}» — ${word.ru}.`, `Жақсы сұрақ! «${word.en}» — ${word.kk}.`), L("Now, back to my question:", "А теперь снова мой вопрос:", "Енді сұрағыма оралайық:"), current],
+      {},
+      true,
+    );
+
+  if (LOST.test(text) || (asked && / mean[\s.?!]*$/i.test(text))) {
+    const lost = (s.lost ?? 0) + 1;
+    const again = arg
+      ? L("I'll say my argument again:", "Повторю свой аргумент:", "Дәлелімді қайталайын:")
+      : L("Here is my question again:", "Вот мой вопрос ещё раз:", "Сұрағымды қайталайын:");
+    return stay(
+      [
+        lost === 1
+          ? L("Oh, sorry! Let me help you.", "Ой, простите! Давайте помогу.", "Ой, кешіріңіз! Көмектесейін.")
+          : L("No problem, let's take it slowly.", "Ничего страшного, давайте не спеша.", "Ештеңе етпейді, асықпайық."),
+        ...(/talking about/i.test(text)
+          ? [L(`We're talking about this: “${topic.title.en}”.`, `Мы говорим на тему «${topic.title.ru}».`, `Біз «${topic.title.kk}» тақырыбында сөйлесіп отырмыз.`)]
+          : []),
+        again,
+        current,
+        L(`You can start like this: ${starter}`, `Можно начать так: ${starter}`, `Былай бастауға болады: ${starter}`),
+      ],
+      { lost },
+      true, // the translation opens by itself
+    );
+  }
+
+  const other = otherTopic(topic, text);
+  if (other !== null)
+    return stay([
+      other
+        ? L(`Oh, I see you're interested in ${other}!`, "О, вижу, вам это интересно!", "О, бұл сізге қызық екен!")
+        : L("Sure, there are many good topics!", "Конечно, хороших тем много!", "Әрине, жақсы тақырып көп!"),
+      L(
+        `But here we're talking about “${topic.title.en}”. If you want something else, I'd recommend changing the topic in the club.`,
+        `Но здесь мы говорим на тему «${topic.title.ru}». Если хотите о другом, советую сменить тему в клубе.`,
+        `Бірақ мұнда «${topic.title.kk}» тақырыбында сөйлесеміз. Басқа нәрсе туралы айтқыңыз келсе, клубта тақырыпты ауыстыруға кеңес беремін.`,
+      ),
+      L("So, back to us:", "Итак, вернёмся к нашей теме:", "Ал енді өз тақырыбымызға оралайық:"),
+      current,
+    ]);
+
   if (isCyrillic(text)) {
     out.push(L("Let's try that in English! You can start like this:", "Давайте попробуем по-английски! Можно начать так:", "Ағылшынша айтып көрейік! Былай бастауға болады:"));
     out.push({ en: debate ? "I think … because …" : q.starter, ru: "", kk: "" });
     return { lines: out, state: s, strongArg: false, showTr: true };
   }
 
-  if (n < 3 && !/\?/.test(text)) {
+  const forOpinion = ASK_ME.test(text);
+  if (!forOpinion && (QUESTION.test(text) || /\?\s*$/.test(text)))
+    return stay([
+      L("Good question! I'm not sure how to answer that one, sorry.", "Хороший вопрос! Простите, не знаю, как на него ответить.", "Жақсы сұрақ! Кешіріңіз, бұған қалай жауап берерімді білмеймін."),
+      L("Let's go on with our topic:", "Давайте продолжим нашу тему:", "Тақырыбымызды жалғастырайық:"),
+      current,
+    ]);
+
+  if (n < 3 && !forOpinion) {
     out.push(L("Can you say a bit more? Try a full sentence, for example:", "Можете сказать чуть больше? Попробуйте полным предложением, например:", "Сәл толығырақ айта аласыз ба? Толық сөйлеммен айтып көріңіз, мысалы:"));
     out.push({ en: debate ? "I think … because …" : q.starter, ru: "", kk: "" });
     return { lines: out, state: s, strongArg: false };
   }
 
-  const next = { ...s, turns: s.turns + 1 };
-  if (asksMe(text)) out.push(topic.opinion);
+  const next: EngineState = { ...s, turns: s.turns + 1, lost: 0, asked: undefined };
+  if (forOpinion) {
+    out.push(s.told ? L("You already know what I think!", "Моё мнение вы уже слышали!", "Менің ойымды енді білесіз!") : topic.opinion);
+    next.told = true;
+    // «And you?» alone is not an answer: the question stays.
+    if (words(text.replace(ASK_ME, "")) < 3 && !debate) {
+      out.push(L("And you?", "А вы?", "Ал сіз ше?"), current);
+      return { lines: out, state: { ...next, turns: s.turns, asked: s.asked }, strongArg: false };
+    }
+  }
 
   if (debate) {
     const strong = n >= 8 && /\b(because|for example|example|also|on the other hand|but|first|second|so)\b/i.test(text);
@@ -311,13 +431,14 @@ export function reply(topic: ClubTopic, mode: Mode, side: 0 | 1, s: EngineState,
       : n >= 15
         ? pick(REACT.long, s.turns)
         : pick(REACT.plain, s.turns);
-  if (!asksMe(text)) out.push(react);
+  if (!forOpinion) out.push(react);
 
   if (s.qi + 1 < topic.questions.length) {
     out.push(topic.questions[s.qi + 1]);
     next.qi = s.qi + 1;
   } else if (s.follow < FOLLOW.length) {
     out.push(FOLLOW[s.follow]);
+    next.asked = FOLLOW[s.follow];
     next.follow = s.follow + 1;
     next.qi = topic.questions.length; // all topic questions asked
   } else if (!s.closed) {
@@ -328,7 +449,8 @@ export function reply(topic: ClubTopic, mode: Mode, side: 0 | 1, s: EngineState,
     ));
     next.closed = true;
   } else {
-    out.push(pick(FOLLOW, s.turns));
+    next.asked = pick(FOLLOW, s.turns);
+    out.push(next.asked);
   }
   return { lines: out, state: next, strongArg: false };
 }
