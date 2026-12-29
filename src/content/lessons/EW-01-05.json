@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_01_05",
+  "lso_module": "EW-01",
+  "lso_lesson": "EW-01-05",
+  "level": "B2",
+  "lesson_number": 331,
+  "title_en": "The Interview",
+  "objective_ru": "You will learn to answer common interview questions: “I've led two projects so far”, “There was a time when a bus broke down”, “I used to find it hard to say no, but I've learned to…”, “Could you tell me what a typical day looks like?”.",
+  "objective_kk": "You will learn to answer common interview questions: “I've led two projects so far”, “There was a time when a bus broke down”, “I used to find it hard to say no, but I've learned to…”, “Could you tell me what a typical day looks like?”.",
+  "checklist": [
+    {
+      "chunk_en": "I've [led two projects] so far",
+      "slot_values": [
+        "trained three guides",
+        "led two projects",
+        "worked with twenty clients"
+      ],
+      "semantic_note": "Present perfect: up to now, no date.",
+      "l1_interference": {
+        "ru": "'I have led it last year' — with a date use the past simple: I led it last year."
+      }
+    },
+    {
+      "chunk_en": "There was a time when [our bus broke down]",
+      "slot_values": [
+        "a client got lost",
+        "our bus broke down",
+        "we lost a booking"
+      ],
+      "semantic_note": "Start of an example: situation, action, result."
+    },
+    {
+      "chunk_en": "What I did was [call every client myself]",
+      "slot_values": [
+        "ask for help",
+        "call every client myself",
+        "make a new plan"
+      ],
+      "semantic_note": "Puts the light on YOUR action."
+    },
+    {
+      "chunk_en": "In the end, [everyone got home on time]",
+      "slot_values": [
+        "the client thanked us",
+        "everyone got home on time",
+        "we found another hotel"
+      ],
+      "semantic_note": "in the end = the result after problems",
+      "l1_interference": {
+        "ru": "'at the end' is only the last part of something; the result is IN the end."
+      }
+    },
+    {
+      "chunk_en": "I used to find it hard to [say no], but I've learned to [explain what I can do]",
+      "slot_values": [
+        "speak in public",
+        "say no",
+        "explain what I can do",
+        "prepare well"
+      ],
+      "semantic_note": "A weak side that you are working on.",
+      "l1_interference": {
+        "ru": "'I find hard to' — I find IT hard to."
+      }
+    },
+    {
+      "chunk_en": "Could you tell me what [a typical day looks like]?",
+      "slot_values": [
+        "the team is like",
+        "a typical day looks like",
+        "the first month looks like"
+      ],
+      "semantic_note": "Your question at the end. Indirect question: normal word order.",
+      "l1_interference": {
+        "ru": "'Could you tell me what does it look like' — what it LOOKS like."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a strength"
+    },
+    {
+      "chunk_en": "a weakness"
+    },
+    {
+      "chunk_en": "under pressure"
+    },
+    {
+      "chunk_en": "a candidate"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A job interview for an invented position. Assel plays a polite interviewer and asks: tell me about yourself; tell me about a time when something went wrong; what is your weak side; do you have any questions? The student gives one example in three steps (situation, what I did, the result). If a question about family plans, age or religion comes up, teach the polite answer 'I'd prefer to talk about my experience' and move on. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Mrs Akhmetova: Tell me about a time when something went wrong.",
+      "Dana: There was a time when our bus broke down in the mountains with thirty people on it.",
+      "Mrs Akhmetova: What did you do?",
+      "Dana: What I did was call every family myself and find another bus. In the end, everyone got home on time.",
+      "Mrs Akhmetova: And your weak side?",
+      "Dana: I used to find it hard to say no, but I've learned to explain what I can do and when.",
+      "Mrs Akhmetova: Do you have any questions for me?",
+      "Dana: Yes. Could you tell me what a typical day looks like?"
+    ],
+    "context_ru": "Дана на собеседовании у миссис Ахметовой."
+  },
+  "lso_examples_kz": [
+    "a bus in the mountains",
+    "calling thirty families",
+    "a new team in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I would welcome the opportunity to [discuss my ideas]",
+      "from_lesson": "UIL_EW_01_04"
+    },
+    {
+      "chunk_en": "For instance, last [spring] I [organised a trip for forty people]",
+      "from_lesson": "UIL_EW_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: a review — the whole interview from start to finish.",
+  "preview_next_kk": "Next time: a review — the whole interview from start to finish.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'I have led it last year', 'at the end' for a result, 'I find hard to', 'what does it look like' inside another question."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "Getting the Job",
+    "kk": "Getting the Job"
+  }
+}

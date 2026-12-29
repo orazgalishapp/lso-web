@@ -28,6 +28,7 @@ const LEVEL_NAMES: Record<string, string> = {
   intermediate: "Intermediate",
   "upper-intermediate": "Upper-Intermediate",
   advanced: "Advanced",
+  "english-for-work": "English for Work",
 };
 
 const T = {

@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_01_03",
+  "lso_module": "EW-01",
+  "lso_lesson": "EW-01-03",
+  "level": "B2",
+  "lesson_number": 329,
+  "title_en": "A CV That Works",
+  "objective_ru": "You will learn to write short, strong CV lines: “Organised tours for groups of up to 40 people”, “Trained three new guides”, “Improved the booking system”, “Fluent in Kazakh and Russian”.",
+  "objective_kk": "You will learn to write short, strong CV lines: “Organised tours for groups of up to 40 people”, “Trained three new guides”, “Improved the booking system”, “Fluent in Kazakh and Russian”.",
+  "checklist": [
+    {
+      "chunk_en": "Organised [tours] for [groups of up to 40 people]",
+      "slot_values": [
+        "events",
+        "tours",
+        "groups of up to 40 people",
+        "new students"
+      ],
+      "semantic_note": "CV lines start with a verb in the past, without I."
+    },
+    {
+      "chunk_en": "Trained [three new guides]",
+      "slot_values": [
+        "two assistants",
+        "three new guides",
+        "the whole team"
+      ],
+      "semantic_note": "train somebody = teach them the job"
+    },
+    {
+      "chunk_en": "Improved [the booking system], which saved [five hours a week]",
+      "slot_values": [
+        "the website",
+        "the booking system",
+        "five hours a week",
+        "a lot of time"
+      ],
+      "semantic_note": "Result after which: this is what an employer looks for.",
+      "l1_interference": {
+        "ru": "'improved the system, what saved time' — WHICH saved time."
+      }
+    },
+    {
+      "chunk_en": "Responsible for [planning routes]",
+      "slot_values": [
+        "answering clients",
+        "planning routes",
+        "a budget"
+      ],
+      "semantic_note": "responsible FOR + -ing",
+      "l1_interference": {
+        "ru": "'responsible of / to plan' — responsible FOR planning."
+      }
+    },
+    {
+      "chunk_en": "Fluent in [Kazakh and Russian]; good working knowledge of [English]",
+      "slot_values": [
+        "Kazakh",
+        "Kazakh and Russian",
+        "English",
+        "Turkish"
+      ],
+      "semantic_note": "fluent IN a language"
+    },
+    {
+      "chunk_en": "Currently [managing a team of four]",
+      "slot_values": [
+        "studying part-time",
+        "managing a team of four",
+        "working as an assistant"
+      ],
+      "semantic_note": "For your present job use the -ing form or the present."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a gap in your CV"
+    },
+    {
+      "chunk_en": "references"
+    },
+    {
+      "chunk_en": "work experience"
+    },
+    {
+      "chunk_en": "education"
+    },
+    {
+      "chunk_en": "skills"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Assel helps the student turn long sentences into CV lines. The student first says what they did ('I was the person who planned the routes'), then makes a short line with a verb, a number and a result. Build at least four lines and one language line. Only true or clearly invented facts: never help to write a false degree or job; if asked, say an honest CV is the safe one and offer a strong true line instead. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Dana: Can you look at my CV? I wrote: “I was the person who was responsible for planning of the tours.”",
+      "Aliya: Too long. Start with a verb: “Planned tours for groups of up to 40 people.”",
+      "Dana: And this one? “I helped with new guides.”",
+      "Aliya: Helped how?",
+      "Dana: I trained three of them.",
+      "Aliya: Then write that! “Trained three new guides.” And what was the result of your new booking system?",
+      "Dana: It saved us five hours a week.",
+      "Aliya: Numbers! Employers love numbers."
+    ],
+    "context_ru": "Алия сокращает резюме Даны и просит цифры."
+  },
+  "lso_examples_kz": [
+    "Kazakh, Russian and English on a CV",
+    "planning tours to Charyn",
+    "a new booking table"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'm good at [explaining things]",
+      "from_lesson": "UIL_EW_01_02"
+    },
+    {
+      "chunk_en": "I have experience in [customer service]",
+      "from_lesson": "UIL_EW_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “A Cover Letter”.",
+  "preview_next_kk": "Next time: “A Cover Letter”.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'responsible of', 'what saved time', long lines with I, 'fluent on English'."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "Getting the Job",
+    "kk": "Getting the Job"
+  }
+}

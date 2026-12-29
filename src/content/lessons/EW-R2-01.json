@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_R2_01",
+  "lso_module": "EW-R2",
+  "lso_lesson": "EW-R2-01",
+  "level": "B2",
+  "lesson_number": 338,
+  "title_en": "Review: The Project That Went Wrong",
+  "objective_ru": "Review of part 2 and the whole course: a trip goes wrong and the team fixes it. You explain what happened, own your part, suggest a plan and agree who does what.",
+  "objective_kk": "Review of part 2 and the whole course: a trip goes wrong and the team fixes it. You explain what happened, own your part, suggest a plan and agree who does what.",
+  "checklist": [
+    {
+      "chunk_en": "I'm afraid we've got a problem: [the hotel has cancelled]",
+      "slot_values": [
+        "the guide is ill",
+        "the hotel has cancelled"
+      ],
+      "semantic_note": "Review of lesson 7."
+    },
+    {
+      "chunk_en": "We should have [confirmed it in writing]",
+      "slot_values": [
+        "called earlier",
+        "confirmed it in writing"
+      ],
+      "semantic_note": "Review of lesson 7.",
+      "l1_interference": {
+        "ru": "'should confirmed' — should HAVE confirmed."
+      }
+    },
+    {
+      "chunk_en": "What worries me is that [the group arrives tomorrow]",
+      "slot_values": [
+        "we have only one bus",
+        "the group arrives tomorrow"
+      ],
+      "semantic_note": "Review of lesson 8."
+    },
+    {
+      "chunk_en": "How about [calling the hotel next door]?",
+      "slot_values": [
+        "asking the client",
+        "calling the hotel next door"
+      ],
+      "semantic_note": "Review of lesson 10."
+    },
+    {
+      "chunk_en": "Unless [they answer by noon], we'll [need another plan]",
+      "slot_values": [
+        "the client agrees",
+        "they answer by noon",
+        "need another plan",
+        "change the date"
+      ],
+      "semantic_note": "Review of lesson 9.",
+      "l1_interference": {
+        "ru": "'Unless they will answer' — unless they ANSWER."
+      }
+    },
+    {
+      "chunk_en": "So [Marat] is going to [call the driver], and I'll [write to the client]",
+      "slot_values": [
+        "Kamila",
+        "Marat",
+        "call the driver",
+        "check the prices",
+        "write to the client"
+      ],
+      "semantic_note": "Review of lesson 10: names and actions."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a backup plan"
+    },
+    {
+      "chunk_en": "calm"
+    },
+    {
+      "chunk_en": "in writing"
+    },
+    {
+      "chunk_en": "learn from something"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A team problem the day before a trip (hotel cancelled, guide ill, wrong bus). Assel plays colleagues and then the manager. The student explains the problem, says what the team should have done, suggests two solutions, agrees who does what, and reports to the manager in 3-4 sentences. This is the end of the course: name 2-3 specific things the student now does well before at most 4 corrections; never compare with other students. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Kamila: I'm afraid we've got a problem. The hotel has cancelled.",
+      "Marat: But the group arrives tomorrow!",
+      "Dana: OK, let's stay calm. We should have confirmed it in writing. That was my job.",
+      "Kamila: How about calling the hotel next door?",
+      "Dana: Good idea. Unless they answer by noon, we'll need another plan.",
+      "Marat: My cousin has a guest house twenty minutes away.",
+      "Dana: Great. So Marat is going to call his cousin, Kamila will call the hotel, and I'll write to the client.",
+      "Erik: I came to help, but I see you don't need me!"
+    ],
+    "context_ru": "За день до поездки отель отменил бронь; команда находит выход."
+  },
+  "lso_examples_kz": [
+    "a guest house near the lake",
+    "a hotel booking by phone",
+    "a team of three"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I take full responsibility for [the mistake]",
+      "from_lesson": "UIL_EW_02_02"
+    },
+    {
+      "chunk_en": "I managed to [meet the deadline]",
+      "from_lesson": "UIL_EW_02_04"
+    },
+    {
+      "chunk_en": "What interests me most about this job is [the chance to lead a team]",
+      "from_lesson": "UIL_EW_R1_01"
+    },
+    {
+      "chunk_en": "I'm good at [explaining things]",
+      "from_lesson": "UIL_EW_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 5,
+    "max_items": 3,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "This is a review lesson: the student's weak areas from this course come first.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "You have finished English for Work. Congratulations!",
+  "preview_next_kk": "You have finished English for Work. Congratulations!",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new language; work mostly in simulation and keep the flow (R10). ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: the learner's own repeated errors first; 'should confirmed', 'unless they will', blaming one person."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "Review 2: the whole course",
+    "kk": "Review 2: the whole course"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_01_02",
+  "lso_module": "EW-01",
+  "lso_lesson": "EW-01-02",
+  "level": "B2",
+  "lesson_number": 328,
+  "title_en": "What I'm Good At",
+  "objective_ru": "You will learn to name your strong sides and prove them: “I'm good at explaining things”, “I have an eye for detail”, “I have three years' experience in sales”, “For instance, last spring I…”.",
+  "objective_kk": "You will learn to name your strong sides and prove them: “I'm good at explaining things”, “I have an eye for detail”, “I have three years' experience in sales”, “For instance, last spring I…”.",
+  "checklist": [
+    {
+      "chunk_en": "I'm good at [explaining things]",
+      "slot_values": [
+        "explaining things",
+        "solving problems",
+        "working with numbers"
+      ],
+      "semantic_note": "good at + -ing",
+      "l1_interference": {
+        "ru": "'good in explaining' — good AT explaining."
+      }
+    },
+    {
+      "chunk_en": "I have experience in [customer service]",
+      "slot_values": [
+        "customer service",
+        "sales",
+        "organising events"
+      ],
+      "semantic_note": "experience IN a field; experience WITH a tool or people",
+      "l1_interference": {
+        "ru": "'an experience' — experience (work) has no article."
+      }
+    },
+    {
+      "chunk_en": "I have an eye for [detail]",
+      "slot_values": [
+        "detail",
+        "design",
+        "good photos"
+      ],
+      "semantic_note": "notice small things others miss"
+    },
+    {
+      "chunk_en": "I have a way with [people]",
+      "slot_values": [
+        "people",
+        "children",
+        "difficult clients"
+      ],
+      "semantic_note": "people like and trust you"
+    },
+    {
+      "chunk_en": "I'm not great with [numbers], but I do [check everything twice]",
+      "slot_values": [
+        "figures",
+        "numbers",
+        "check everything twice",
+        "ask for help early"
+      ],
+      "semantic_note": "DO for emphasis + base form",
+      "l1_interference": {
+        "ru": "'I do checked' — DO + base form."
+      }
+    },
+    {
+      "chunk_en": "For instance, last [spring] I [organised a trip for forty people]",
+      "slot_values": [
+        "month",
+        "spring",
+        "organised a trip for forty people",
+        "trained two new colleagues"
+      ],
+      "semantic_note": "Always follow a strong side with proof."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a strength"
+    },
+    {
+      "chunk_en": "a skill"
+    },
+    {
+      "chunk_en": "reliable"
+    },
+    {
+      "chunk_en": "patient"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A colleague is helping the student prepare. Assel asks 'What are you good at?' and after every answer 'Can you prove it?'. The student names three strong sides, each with a short real or invented example, and one honest 'I'm not great with..., but I do...'. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Aliya: So, what are you good at?",
+      "Dana: Um… I'm hard-working?",
+      "Aliya: Everybody writes that! Give me proof.",
+      "Dana: OK. I'm good at organising things. For instance, last spring I organised a trip for forty people.",
+      "Aliya: Much better. What else?",
+      "Dana: I have a way with difficult clients. And I'm not great with numbers, but I do check everything twice.",
+      "Aliya: Honest and specific. Write that down!"
+    ],
+    "context_ru": "Алия помогает Дане найти сильные стороны и примеры к ним."
+  },
+  "lso_examples_kz": [
+    "a trip for forty people to the lakes",
+    "a difficult client",
+    "helping new colleagues"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I'd like to apply for [the team leader job]",
+      "from_lesson": "UIL_EW_01_01"
+    },
+    {
+      "chunk_en": "I've recently taken on [more responsibility]",
+      "from_lesson": "UIL_EW_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “A CV That Works” — your experience in short, strong lines.",
+  "preview_next_kk": "Next time: “A CV That Works” — your experience in short, strong lines.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'good in', 'an experience in sales', 'I do checked', a strong side without any example."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "Getting the Job",
+    "kk": "Getting the Job"
+  }
+}

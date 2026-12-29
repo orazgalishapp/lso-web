@@ -107,7 +107,7 @@ export const PI_09 = [
           rule(/\bwas (build|builded)\b/, "was built", "build → built. || build сөзінің үшінші формасы — built.", "passive"),
           rule(/\b(school|house|theatre|library|building|museum|mosque|station) built in\b(?! \w+ (?:is|was|has))/, "$1 was built in", W.passive, "passive"),
         ]),
-        talk("What's your favourite song, book or picture? Who was it made by?", "It was written / painted by …", "My favourite book was written by a Kazakh writer.", 7, /\bby\b/, [rule(/\bwas (write|wrote|paint|draw|drew|make|sing|sang)\b/, "was … (3)", W.third, "passive")]),
+        talk("What's your favourite song, book or picture? Who was it made by?", "It was written / painted by …", "My favourite book was written by a Kazakh writer.", 7, /\bby\b/, [rule(/(?<!\bdid )\bwas (write|wrote|paint|draw|drew|make|sing|sang)\b/, "was … (3)", W.third, "passive")]),
         talk("I say: “I've got a new watch!” Ask me two questions about it.", "Where was it …? Who was it … by?", "Where was it made? Who was it designed by?", 6, /\bwas it\b|\bmade\b/, [rule(/\b(when|where|who) it was (made|designed|built|invented)\b/i, "$1 was it $2", W.ask, "word_order")]),
       ],
     },

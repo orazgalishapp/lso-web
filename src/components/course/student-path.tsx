@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 const T = {
   ru: {
     progress: "Курс UiLearn: пройдено {done} из {total}",
+    extras: "Дополнительные курсы",
     start: "Начать с урока",
     continue: "Продолжить урок",
     next: "Следующий урок",
@@ -49,6 +50,7 @@ const T = {
   },
   kk: {
     progress: "UiLearn курсы: {total} сабақтың {done} өтілді",
+    extras: "Қосымша курстар",
     start: "Осы сабақтан бастау",
     continue: "Сабақты жалғастыру",
     next: "Келесі сабақ",
@@ -170,6 +172,8 @@ export function StudentPath({
     );
 
   const last = path.steps[0];
+  // Where this very lesson stopped: the latest step may be from an optional course.
+  const half = path.steps.find((s) => s.lesson.id === path.next?.lesson.id);
   const lessonLink = (id: string) =>
     `${href(lang, "/app/lessons/library")}?lesson=${id}`;
   const moduleTitle = (l: { moduleTitle: { ru: string; kk: string } }) =>
@@ -198,6 +202,16 @@ export function StudentPath({
         </div>
       </div>
 
+      {path.extras.some((c) => c.doneCount > 0) && (
+        <p className="text-muted-foreground">
+          {t.extras}:{" "}
+          {path.extras
+            .filter((c) => c.doneCount > 0)
+            .map((c) => `${c.title[lang]} — ${c.doneCount}/${c.total}`)
+            .join(", ")}
+        </p>
+      )}
+
       {path.next ? (
         <div className="rounded-2xl bg-brand-soft/60 p-3">
           <p className="text-xs font-semibold text-brand-dark uppercase">
@@ -209,9 +223,9 @@ export function StudentPath({
               · {moduleTitle(path.next.lesson)}
             </span>
           </p>
-          {path.next.reason === "continue" && last?.stoppedAt && (
+          {path.next.reason === "continue" && half?.stoppedAt && (
             <p className="mt-1">
-              {t.stopped}: {last.stoppedAt}
+              {t.stopped}: {half.stoppedAt}
             </p>
           )}
           {last?.note && (

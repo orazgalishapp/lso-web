@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_R1_01",
+  "lso_module": "EW-R1",
+  "lso_lesson": "EW-R1-01",
+  "level": "B2",
+  "lesson_number": 332,
+  "title_en": "Review: The Job at Erik's",
+  "objective_ru": "Review of part 1: the whole interview, from the first hello to your own questions. You talk about your path, your strong sides with proof, a difficult moment and your goal.",
+  "objective_kk": "Review of part 1: the whole interview, from the first hello to your own questions. You talk about your path, your strong sides with proof, a difficult moment and your goal.",
+  "checklist": [
+    {
+      "chunk_en": "I'd been [studying] for [four years] before I [joined the company]",
+      "slot_values": [
+        "working in sales",
+        "studying",
+        "four years",
+        "three years",
+        "joined the company",
+        "changed jobs"
+      ],
+      "semantic_note": "Review of lesson 1."
+    },
+    {
+      "chunk_en": "I'm good at [organising things]. For instance, [I planned a trip for forty people]",
+      "slot_values": [
+        "solving problems",
+        "organising things",
+        "I planned a trip for forty people",
+        "I trained two new colleagues"
+      ],
+      "semantic_note": "Review of lesson 2."
+    },
+    {
+      "chunk_en": "I was responsible for [planning routes]",
+      "slot_values": [
+        "answering clients",
+        "planning routes"
+      ],
+      "semantic_note": "Review of lesson 3.",
+      "l1_interference": {
+        "ru": "'responsible of' — responsible FOR."
+      }
+    },
+    {
+      "chunk_en": "There was a time when [we lost a booking]. In the end, [we found a better hotel]",
+      "slot_values": [
+        "a guide was ill",
+        "we lost a booking",
+        "we found a better hotel",
+        "nobody noticed"
+      ],
+      "semantic_note": "Review of lesson 5."
+    },
+    {
+      "chunk_en": "What interests me most about this job is [the chance to lead a team]",
+      "slot_values": [
+        "the variety",
+        "the chance to lead a team",
+        "working with people"
+      ],
+      "semantic_note": "Answers 'Why do you want this job?'"
+    },
+    {
+      "chunk_en": "When can I expect to hear from you?",
+      "slot_values": [],
+      "semantic_note": "A polite last question."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a candidate"
+    },
+    {
+      "chunk_en": "an offer"
+    },
+    {
+      "chunk_en": "notice"
+    },
+    {
+      "chunk_en": "on trial"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A full interview for an invented job the student chooses. Assel plays the interviewer: small talk, 'tell me about yourself', strong side with proof, a difficult moment, 'why this job?', the student's own two questions, a polite goodbye. The student may invent. Then name 2 specific things that worked well before at most 4 corrections. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Mrs Akhmetova: Good morning, Dana. Did you find the office all right?",
+      "Dana: Yes, thank you. I walk past it every day!",
+      "Mrs Akhmetova: Why do you want this job?",
+      "Dana: What interests me most is the chance to lead a team. I'm good at organising things. For instance, I planned a trip for forty people last spring.",
+      "Erik: And what was the hardest part?",
+      "Dana: We lost a booking two days before. In the end, we found a better hotel.",
+      "Mrs Akhmetova: Thank you. Do you have any questions?",
+      "Dana: Just one. When can I expect to hear from you?"
+    ],
+    "context_ru": "Последний этап: Дана говорит с миссис Ахметовой и Еріком."
+  },
+  "lso_examples_kz": [
+    "an interview in a small office",
+    "a lost hotel booking",
+    "a new team for business trips"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "I look forward to [hearing from you]",
+      "from_lesson": "UIL_EW_01_04"
+    },
+    {
+      "chunk_en": "I used to find it hard to [say no], but I've learned to [explain what I can do]",
+      "from_lesson": "UIL_EW_01_05"
+    },
+    {
+      "chunk_en": "I have an eye for [detail]",
+      "from_lesson": "UIL_EW_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 5,
+    "max_items": 3,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "This is a review lesson: the student's weak areas from this course come first.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Dana got the job! Next: part 2 — “First Week”.",
+  "preview_next_kk": "Dana got the job! Next: part 2 — “First Week”.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "Review lesson: no new language; work mostly in simulation and keep the flow (R10). ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: the learner's own repeated errors first; then 'responsible of', 'at the end', answers without an example."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "Review 1: the interview at Erik's",
+    "kk": "Review 1: the interview at Erik's"
+  }
+}

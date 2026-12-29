@@ -1,0 +1,168 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_01_01",
+  "lso_module": "EW-01",
+  "lso_lesson": "EW-01-01",
+  "level": "B2",
+  "lesson_number": 327,
+  "title_en": "Where I've Been, Where I'm Going",
+  "objective_ru": "You will learn to talk about your career so far and your plans: “I'd been working in a hotel for two years before I moved”, “I'd like to apply for the team leader job”, “My long-term goal is to run my own team”.",
+  "objective_kk": "You will learn to talk about your career so far and your plans: “I'd been working in a hotel for two years before I moved”, “I'd like to apply for the team leader job”, “My long-term goal is to run my own team”.",
+  "checklist": [
+    {
+      "chunk_en": "I'd been [working in a hotel] for [two years] before I [moved into tourism]",
+      "slot_values": [
+        "working in a hotel",
+        "teaching",
+        "studying law",
+        "two years",
+        "six months",
+        "moved into tourism",
+        "changed jobs"
+      ],
+      "semantic_note": "Past perfect continuous: how long, up to a past moment.",
+      "l1_interference": {
+        "ru": "'I worked there two years before' without FOR — for two years."
+      }
+    },
+    {
+      "chunk_en": "I've recently taken on [more responsibility]",
+      "slot_values": [
+        "more responsibility",
+        "a bigger project",
+        "two new clients"
+      ],
+      "semantic_note": "take on = accept more work"
+    },
+    {
+      "chunk_en": "I'd like to apply for [the team leader job]",
+      "slot_values": [
+        "the team leader job",
+        "an internship",
+        "a job in your office"
+      ],
+      "semantic_note": "apply FOR a job, apply TO a company",
+      "l1_interference": {
+        "ru": "'apply on a job' — apply FOR a job."
+      }
+    },
+    {
+      "chunk_en": "I'm thinking of [enrolling in a management course]",
+      "slot_values": [
+        "enrolling in a management course",
+        "switching to design",
+        "going back to university"
+      ],
+      "semantic_note": "thinking of + -ing",
+      "l1_interference": {
+        "ru": "'I'm thinking to change' — thinking OF changing."
+      }
+    },
+    {
+      "chunk_en": "I switched from [teaching] to [tourism]",
+      "slot_values": [
+        "sales",
+        "teaching",
+        "tourism",
+        "marketing"
+      ]
+    },
+    {
+      "chunk_en": "My long-term goal is to [run my own team]",
+      "slot_values": [
+        "run my own team",
+        "open a studio",
+        "work abroad"
+      ]
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a career"
+    },
+    {
+      "chunk_en": "a promotion"
+    },
+    {
+      "chunk_en": "a field"
+    },
+    {
+      "chunk_en": "short-term"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Two friends talk about work and plans. Assel (as Madina) asks how the student got to where they are now, what has changed recently and where they want to be in five years. The student tells the story in order and names one goal. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Dana: Erik is starting a new team for business trips, and he needs a team leader.",
+      "Madina: Are you going to apply for the job?",
+      "Dana: I think so. I'd been studying tourism for four years before I joined the company, and I've recently taken on more responsibility.",
+      "Madina: But you've never run a team.",
+      "Dana: True. That's why I'm thinking of enrolling in a short management course.",
+      "Madina: And where do you want to be in five years?",
+      "Dana: My long-term goal is to run a whole office."
+    ],
+    "context_ru": "Ерік открывает новую команду, и Дана думает, подавать ли заявку."
+  },
+  "lso_examples_kz": [
+    "a tour company in Almaty",
+    "a management course in the evenings",
+    "moving from teaching to IT"
+  ],
+  "scheduled_review": [],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “What I'm Good At” — your strong sides, with proof.",
+  "preview_next_kk": "Next time: “What I'm Good At” — your strong sides, with proof.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'apply on a job', 'thinking to change', 'I had been work', missing FOR with a length of time."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "Getting the Job",
+    "kk": "Getting the Job"
+  }
+}

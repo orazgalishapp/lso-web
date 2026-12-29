@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_02_05",
+  "lso_module": "EW-02",
+  "lso_lesson": "EW-02-05",
+  "level": "B2",
+  "lesson_number": 337,
+  "title_en": "In the Meeting",
+  "objective_ru": "You will learn to take part in a meeting: “Can I add something here?”, “I see your point, but…”, “How about offering two routes?”, “So we've agreed to…”, “Who's going to take care of…?”.",
+  "objective_kk": "You will learn to take part in a meeting: “Can I add something here?”, “I see your point, but…”, “How about offering two routes?”, “So we've agreed to…”, “Who's going to take care of…?”.",
+  "checklist": [
+    {
+      "chunk_en": "Can I [add something] here?",
+      "slot_values": [
+        "ask something",
+        "add something"
+      ],
+      "semantic_note": "A polite way to come in."
+    },
+    {
+      "chunk_en": "How about [offering two routes]?",
+      "slot_values": [
+        "asking the client",
+        "offering two routes",
+        "moving the date"
+      ],
+      "semantic_note": "How about + -ing?",
+      "l1_interference": {
+        "ru": "'How about to offer' — how about OFFERING."
+      }
+    },
+    {
+      "chunk_en": "I see your point, but [it might cost more]",
+      "slot_values": [
+        "we have no time",
+        "it might cost more",
+        "clients may not like it"
+      ],
+      "semantic_note": "Agree with a part, then disagree."
+    },
+    {
+      "chunk_en": "I'd suggest that we [start with one group]",
+      "slot_values": [
+        "wait a week",
+        "start with one group",
+        "ask for prices first"
+      ],
+      "semantic_note": "suggest that we + base form",
+      "l1_interference": {
+        "ru": "'I suggest you to start' — I suggest (that) we START."
+      }
+    },
+    {
+      "chunk_en": "So we've agreed to [test one route in May]",
+      "slot_values": [
+        "meet again on Monday",
+        "test one route in May"
+      ],
+      "semantic_note": "Sum up before people leave."
+    },
+    {
+      "chunk_en": "Who's going to take care of [the prices]?",
+      "slot_values": [
+        "the drivers",
+        "the prices",
+        "the emails"
+      ],
+      "semantic_note": "Every decision needs a name and a date."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "an agenda"
+    },
+    {
+      "chunk_en": "a point"
+    },
+    {
+      "chunk_en": "the minutes of a meeting"
+    },
+    {
+      "chunk_en": "go over something"
+    },
+    {
+      "chunk_en": "Let's move on"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "A short team meeting: choose between two plans (one long route or two short ones, a trip in May or in June). Assel plays one or two colleagues who disagree. The student comes in politely, suggests something, disagrees with a reason, then sums up: what was agreed, who does it, by when. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Dana: We have two ideas for the May trip. Marat, you first.",
+      "Marat: One long route. It's simple and cheap.",
+      "Kamila: Can I add something here? People get tired on a long route. How about offering two short ones?",
+      "Marat: I see your point, but it might cost more. We'd need two buses.",
+      "Dana: I'd suggest that we start with one group and test the short route.",
+      "Kamila: That sounds fair.",
+      "Dana: So we've agreed to test one short route in May. Who's going to take care of the prices?",
+      "Marat: I will. By Wednesday."
+    ],
+    "context_ru": "Команда решает, каким будет майский маршрут."
+  },
+  "lso_examples_kz": [
+    "a trip in May",
+    "one bus or two",
+    "a short meeting before lunch"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "What bothers me is that [the files come late]",
+      "from_lesson": "UIL_EW_02_03"
+    },
+    {
+      "chunk_en": "Unless it's [urgent], I [answer after lunch]",
+      "from_lesson": "UIL_EW_02_04"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: the last lesson — “The Project That Went Wrong”.",
+  "preview_next_kk": "Next time: the last lesson — “The Project That Went Wrong”.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'how about to', 'I suggest you to', 'I'm not agree' (I don't agree), leaving without who and when."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "On the Team",
+    "kk": "On the Team"
+  }
+}

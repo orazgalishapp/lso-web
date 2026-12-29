@@ -13,6 +13,9 @@ import { ActivityPing } from "@/components/learning/activity";
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
 export const instant = false;
 
+/** Optional courses (EXTRA_COURSES in lso-api/src/modules/course/levels.ts). */
+const OPTIONAL = ["english-for-work"];
+
 /** One page per lesson file — a new file in src/content/lessons/ gets its page at build time. */
 export async function generateStaticParams() {
   return (await getLessons()).map((l) => ({ id: l.lso_lesson }));
@@ -50,7 +53,8 @@ async function Lesson({ params }: { params: PageProps<"/[lang]/app/lesson/[id]">
         t={dict.app.board}
         langLabel={dict.nav.language}
         teacher={getTeacher(lang)}
-        courseHref={href(lang, "/app/course")}
+        // An optional course opens on its own list again, not on the student's level.
+        courseHref={href(lang, "/app/course") + (OPTIONAL.includes(lesson.lso_course) ? `?course=${lesson.lso_course}` : "")}
       />
     </>
   );

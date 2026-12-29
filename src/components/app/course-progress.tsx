@@ -144,8 +144,23 @@ export function CourseProgramme({
   lessons: LessonSummary[];
   text: Dictionary["app"]["course"];
 }) {
-  const { done, partial, nextId, path, setPath, lessons, loaded } = useCourse(all);
+  const { done, partial, nextId: levelNext, path, setPath, lessons: levelLessons, loaded } = useCourse(all);
   const [saving, setSaving] = useState(false);
+  // An optional course open on this page (?course=…, so «back» from a lesson returns to it). The level stays the same.
+  const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => {
+    const read = () => setOpen(new URLSearchParams(window.location.search).get("course"));
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, []);
+  const show = (id: string | null) => {
+    setOpen(id);
+    window.history.pushState(null, "", id ? `?course=${id}` : window.location.pathname);
+  };
+  const extra = path?.extras.find((c) => c.id === open) ?? null;
+  const lessons = extra ? all.filter((l) => l.lso_course === extra.id) : levelLessons;
+  const nextId = extra ? lessons.find((l) => !done.has(l.lso_lesson))?.lso_lesson : levelNext;
   const choose = (id: string | null) => {
     setSaving(true);
     api<CoursePath>("/course/me/course", { method: "PUT", body: { course: id } })
@@ -172,7 +187,8 @@ export function CourseProgramme({
           <p className="text-sm font-medium text-muted-foreground">{text.levels}</p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={text.levels}>
             {path.courses.map((c) => {
-              const on = c.id === path.course.id;
+              const current = c.id === path.course.id;
+              const on = current && !extra;
               return (
                 <button
                   key={c.id}
@@ -180,7 +196,10 @@ export function CourseProgramme({
                   role="radio"
                   aria-checked={on}
                   disabled={saving}
-                  onClick={() => !on && choose(c.id)}
+                  onClick={() => {
+                    if (extra) show(null);
+                    if (!current) choose(c.id);
+                  }}
                   className={cn(
                     "rounded-2xl px-4 py-2.5 text-left text-sm ring-1 transition disabled:opacity-60",
                     on
@@ -211,6 +230,45 @@ export function CourseProgramme({
               </>
             ) : (
               text.autoNote
+            )}
+          </p>
+        </div>
+      )}
+      {path && path.extras.length > 0 && (
+        <div className="grid gap-2">
+          <p className="text-sm font-medium text-muted-foreground">{text.extras}</p>
+          <div className="flex flex-wrap gap-2">
+            {path.extras.map((c) => {
+              const on = c.id === extra?.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => show(on ? null : c.id)}
+                  className={cn(
+                    "rounded-2xl px-4 py-2.5 text-left text-sm ring-1 transition",
+                    on ? "bg-brand text-white ring-brand" : "bg-background ring-border hover:ring-brand/40",
+                  )}
+                >
+                  <span className="block font-semibold">{c.title[lang] || c.title.ru}</span>
+                  <span className={cn("text-xs", on ? "text-white/80" : "text-muted-foreground")}>
+                    {c.doneCount}/{c.total}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {text.extrasNote}{" "}
+            {extra && (
+              <button
+                type="button"
+                onClick={() => show(null)}
+                className="font-medium text-brand underline-offset-2 hover:underline"
+              >
+                {text.backToLevel}
+              </button>
             )}
           </p>
         </div>
@@ -306,7 +364,7 @@ export function CourseProgramme({
                         ) : isPartial && !isNext ? (
                           <CircleDashedIcon className="size-5" />
                         ) : (
-                          l.lesson_number
+                          extra ? lessons.indexOf(l) + 1 : l.lesson_number
                         )}
                       </span>
                       <span className="min-w-0 flex-1">

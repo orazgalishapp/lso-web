@@ -6,7 +6,7 @@ import type { L1, Msg } from "@/content/practice/types";
  * tasks, explanations and Асель's chat. The site around the lesson stays in the student's language.
  * The API has the same list in `lso-api/src/modules/course/levels.ts`.
  */
-const ENGLISH_ONLY = ["intermediate", "upper-intermediate", "advanced"];
+const ENGLISH_ONLY = ["intermediate", "upper-intermediate", "advanced", "english-for-work"];
 
 export type LessonLang = Locale | "en";
 

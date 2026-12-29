@@ -4417,7 +4417,7 @@ export interface components {
             /** @example EL-02-04 */
             id: string;
             /** @enum {string} */
-            course: "elementary" | "pre-intermediate" | "intermediate" | "upper-intermediate" | "advanced";
+            course: "elementary" | "pre-intermediate" | "intermediate" | "upper-intermediate" | "advanced" | "english-for-work";
             /** @enum {string} */
             level: "A1" | "A2" | "B1" | "B2" | "C1";
             /** @example EL-02 */
@@ -4693,7 +4693,8 @@ export interface components {
         /**
          * @description The level shown: the one the student chose; otherwise the level of their latest course lesson (the next level
          *     once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate, B2 → upper-intermediate, C1 → advanced). `total`,
-         *     `doneCount` and `next` are for that level; `steps` are all levels.
+         *     `doneCount` and `next` are for that level; `steps` are all levels and optional courses.
+         *     `extras` are short optional courses: the platform never picks them, and their lessons do not change the level.
          */
         CoursePath: {
             student: {
@@ -4710,6 +4711,13 @@ export interface components {
             courses: {
                 /** @enum {string} */
                 id: "elementary" | "pre-intermediate" | "intermediate" | "upper-intermediate" | "advanced";
+                title: components["schemas"]["CourseText"];
+                total: number;
+                doneCount: number;
+            }[];
+            extras: {
+                /** @enum {string} */
+                id: "english-for-work";
                 title: components["schemas"]["CourseText"];
                 total: number;
                 doneCount: number;

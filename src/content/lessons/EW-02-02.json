@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_02_02",
+  "lso_module": "EW-02",
+  "lso_lesson": "EW-02-02",
+  "level": "B2",
+  "lesson_number": 334,
+  "title_en": "That Was My Fault",
+  "objective_ru": "You will learn to own a mistake at work and fix it: “That was my fault”, “I should have checked the date”, “I sent the wrong file, which caused a lot of confusion”, “I'll make sure it doesn't happen again”.",
+  "objective_kk": "You will learn to own a mistake at work and fix it: “That was my fault”, “I should have checked the date”, “I sent the wrong file, which caused a lot of confusion”, “I'll make sure it doesn't happen again”.",
+  "checklist": [
+    {
+      "chunk_en": "I'm afraid I've [sent the wrong file]",
+      "slot_values": [
+        "made a mistake",
+        "sent the wrong file",
+        "missed the deadline"
+      ],
+      "semantic_note": "Say it early and clearly."
+    },
+    {
+      "chunk_en": "That was my fault. I should have [checked the date]",
+      "slot_values": [
+        "asked you first",
+        "checked the date",
+        "read it again"
+      ],
+      "semantic_note": "should have + past participle: it was right, but I didn't do it.",
+      "l1_interference": {
+        "ru": "'I should checked' / 'I should have check' — should have CHECKED."
+      }
+    },
+    {
+      "chunk_en": "[I mixed up the dates], which [caused a lot of confusion]",
+      "slot_values": [
+        "I forgot to call",
+        "I mixed up the dates",
+        "caused a lot of confusion",
+        "meant extra work for you"
+      ],
+      "semantic_note": "which = the whole situation",
+      "l1_interference": {
+        "ru": "'what caused' — WHICH caused."
+      }
+    },
+    {
+      "chunk_en": "I take full responsibility for [the mistake]",
+      "slot_values": [
+        "the delay",
+        "the mistake"
+      ],
+      "semantic_note": "Formal: for a serious mistake or an email."
+    },
+    {
+      "chunk_en": "Here's what I'm going to do: [call the client today]",
+      "slot_values": [
+        "write to both drivers",
+        "call the client today",
+        "send a new plan by five"
+      ],
+      "semantic_note": "A plan is worth more than ten apologies."
+    },
+    {
+      "chunk_en": "I'll make sure it doesn't happen again",
+      "slot_values": [],
+      "l1_interference": {
+        "ru": "'it will not happen' after make sure — make sure it DOESN'T happen."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "mix up"
+    },
+    {
+      "chunk_en": "blame somebody"
+    },
+    {
+      "chunk_en": "make an excuse"
+    },
+    {
+      "chunk_en": "apologise for + -ing"
+    },
+    {
+      "chunk_en": "no harm done"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "The student has made a small mistake at an invented job (wrong date, wrong file, a forgotten call). Assel plays the manager: first surprised, then calm. The student says what happened, takes responsibility without blaming others, says what they should have done and offers a plan. Contrast an excuse ('The computer is slow') with owning it. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Dana: Mrs Akhmetova, do you have a minute? I'm afraid I've made a mistake.",
+      "Mrs Akhmetova: What happened?",
+      "Dana: I mixed up the dates, which means one group has no bus on Thursday.",
+      "Mrs Akhmetova: Thursday? That's in two days!",
+      "Dana: I know. That was my fault. I should have checked the date with Marat.",
+      "Mrs Akhmetova: So what now?",
+      "Dana: Here's what I'm going to do: call two bus companies this morning and write to the client before lunch.",
+      "Mrs Akhmetova: Good. Thank you for telling me straight away."
+    ],
+    "context_ru": "Дана перепутала даты и сразу говорит об этом."
+  },
+  "lso_examples_kz": [
+    "a group without a bus on Thursday",
+    "a wrong date in a table",
+    "a call to a client"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Just to check: do you mean [this Friday]?",
+      "from_lesson": "UIL_EW_02_01"
+    },
+    {
+      "chunk_en": "What I did was [call every client myself]",
+      "from_lesson": "UIL_EW_01_05"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “Could We Talk About Something?” — how to raise a problem calmly.",
+  "preview_next_kk": "Next time: “Could We Talk About Something?” — how to raise a problem calmly.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'should checked', 'what caused', 'apologise for be late', 'make sure it will not'."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "On the Team",
+    "kk": "On the Team"
+  }
+}

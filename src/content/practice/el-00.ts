@@ -51,7 +51,7 @@ export const EL_00 = [
       talk: [
         talk("Hi! I am Assel. What is your name?", "Hi, … I am …", "Hi, Assel! I am Dana.", 3, /\bi am\b|\bname\b/, [rule(/\bI name (?:is )?/, "my name is ", W.be, "to_be"), rule(/\bmy name (?!is\b|was\b)(\w+)/, "my name is $1", W.needBe, "to_be"), rule(/^(hi|hello),? I (?!am\b|have\b|like\b)(\w+)[.!]?$/, "$1, I am $2", W.needBe, "to_be")]),
         talk("I am your teacher.", "Nice to meet you, …", "Nice to meet you, Assel!", 4, /\bnice to meet you\b/),
-        talk("How old are you? You can say any number.", "I am …", "I am 30 years old.", 3, /\bi am\b/, [rule(/\bI have (\d+(?=[.!]?$)|(?:\d+|\w+(?:-\w+)?)(?= years))(?: years(?: old)?\b(?! of))?/, "I am $1 years old", "О возрасте — I am, не I have. || Жас туралы — I have емес, I am.", "vocabulary"), rule(/\bI (\d+)\b/, "I am $1", W.needBe, "to_be"), rule(/\bI am (\d+) years?\b(?! old)/, "I am $1 years old", "Или просто I am 30, или I am 30 years old. || Не жай I am 30, не I am 30 years old.", "vocabulary")]),
+        talk("How old are you? You can say any number.", "I am …", "I am 30 years old.", 3, /\bi am\b/, [rule(/\bI have (\d+(?=[.!]?$)|(?:\d+|\w+(?:-\w+)?)(?= years(?!'| of\b)))(?: years(?: old)?\b(?! of))?/, "I am $1 years old", "О возрасте — I am, не I have. || Жас туралы — I have емес, I am.", "vocabulary"), rule(/\bI (\d+)\b/, "I am $1", W.needBe, "to_be"), rule(/\bI am (\d+) years?\b(?! old)/, "I am $1 years old", "Или просто I am 30, или I am 30 years old. || Не жай I am 30, не I am 30 years old.", "vocabulary")]),
       ],
     },
   ),

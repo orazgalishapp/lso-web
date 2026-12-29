@@ -6,7 +6,7 @@ import { falseAlarms, problems } from "../src/content/practice/problems";
 const all = Object.values(LESSON_PRACTICE);
 
 test("every written practice passes the real answer checks", () => {
-  expect(all.length).toBeGreaterThanOrEqual(326);
+  expect(all.length).toBeGreaterThanOrEqual(338);
   expect(all.flatMap(problems)).toEqual([]);
 });
 
@@ -16,6 +16,10 @@ test("no correct sentence from the lessons is called a mistake", () => {
 
 /** Typical wrong answers → the correction the student sees. */
 for (const [id, i, wrong, right] of [
+  ["EW-01-02", 0, "I'm good at explain things. For instance, I taught my colleagues a new program last month.", "I'm good at explaining things. For instance, I taught my colleagues a new program last month."],
+  ["EW-01-04", 2, "I would welcome the opportunity to meet you. I look forward to hear from you.", "I would welcome the opportunity to meet you. I look forward to hearing from you."],
+  ["EW-02-02", 0, "I'm afraid I've sent the wrong price to a client. That was my fault. I should checked it.", "I'm afraid I've sent the wrong price to a client. That was my fault. I should have checked it."],
+  ["EW-02-05", 1, "I see your point, but I'm not agree with the time. We could meet twice a week.", "I see your point, but I don't agree with the time. We could meet twice a week."],
   ["EL-06-01", 0, "I was at home in yesterday with my family.", "I was at home yesterday with my family."],
   ["EL-06-03", 0, "When I was six, I could to read and swim.", "When I was six, I could read and swim."],
   ["EL-06-05", 2, "Finally, we arrived to home at ten. It was a good day!", "Finally, we arrived home at ten. It was a good day!"],

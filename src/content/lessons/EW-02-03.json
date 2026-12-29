@@ -1,0 +1,173 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_02_03",
+  "lso_module": "EW-02",
+  "lso_lesson": "EW-02-03",
+  "level": "B2",
+  "lesson_number": 335,
+  "title_en": "Could We Talk About Something?",
+  "objective_ru": "You will learn to raise a problem calmly and to react well to criticism: “There's something I'd like to talk about”, “What bothers me is that…”, “It would really help if you could…”, “I didn't realise. Thanks for telling me”.",
+  "objective_kk": "You will learn to raise a problem calmly and to react well to criticism: “There's something I'd like to talk about”, “What bothers me is that…”, “It would really help if you could…”, “I didn't realise. Thanks for telling me”.",
+  "checklist": [
+    {
+      "chunk_en": "There's something I'd like to [talk to you about]",
+      "slot_values": [
+        "ask you about",
+        "talk to you about"
+      ],
+      "semantic_note": "A calm start, in private."
+    },
+    {
+      "chunk_en": "What bothers me is that [the files come late]",
+      "slot_values": [
+        "we start late",
+        "the files come late",
+        "I hear about changes last"
+      ],
+      "semantic_note": "What ... is that ...: name the problem, not the person.",
+      "l1_interference": {
+        "ru": "'What bothers me it is' — no IT."
+      }
+    },
+    {
+      "chunk_en": "When [the plan comes late], I [have to work in the evening]",
+      "slot_values": [
+        "nobody answers",
+        "the plan comes late",
+        "have to work in the evening",
+        "can't finish my part"
+      ],
+      "semantic_note": "A fact and its effect on you — not 'you always'."
+    },
+    {
+      "chunk_en": "It would really help if you could [send it by noon]",
+      "slot_values": [
+        "tell me earlier",
+        "send it by noon",
+        "write a short message"
+      ],
+      "semantic_note": "A clear, polite request.",
+      "l1_interference": {
+        "ru": "'if you will send' — if you COULD send."
+      }
+    },
+    {
+      "chunk_en": "I didn't realise [it was a problem]. Thanks for telling me",
+      "slot_values": [
+        "you were waiting",
+        "it was a problem"
+      ],
+      "semantic_note": "A good answer to criticism."
+    },
+    {
+      "chunk_en": "I see what you mean, but [I was waiting for the prices]",
+      "slot_values": [
+        "I had no login that day",
+        "I was waiting for the prices"
+      ],
+      "semantic_note": "Explain without a fight."
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "criticism"
+    },
+    {
+      "chunk_en": "in private"
+    },
+    {
+      "chunk_en": "take it personally"
+    },
+    {
+      "chunk_en": "fair enough"
+    },
+    {
+      "chunk_en": "get on with somebody"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Two colleagues: something small but annoying keeps happening (late files, noise, missed messages). First the student raises the problem with Assel (as Kamila): a calm start, a fact, its effect, a request. Then swap: Assel raises a small problem and the student reacts well. Replace every 'you always / you never' with a fact. Never take sides about real colleagues. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Dana: Kamila, do you have five minutes? There's something I'd like to talk to you about.",
+      "Kamila: Sure. Is it about the brochure?",
+      "Dana: Yes. I love the design. What bothers me is that the files come late.",
+      "Kamila: It's only an hour or two…",
+      "Dana: I know, but when they come late, Marat and I have to work in the evening.",
+      "Kamila: Oh. I didn't realise it was a problem. Thanks for telling me.",
+      "Dana: It would really help if you could send them by noon.",
+      "Kamila: By noon. Fair enough."
+    ],
+    "context_ru": "Дана спокойно говорит с Камилой о файлах, которые приходят поздно."
+  },
+  "lso_examples_kz": [
+    "a brochure for a trip",
+    "working late because of a file",
+    "a talk over tea"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "That was my fault. I should have [checked the date]",
+      "from_lesson": "UIL_EW_02_02"
+    },
+    {
+      "chunk_en": "I was wondering if you could [show me the system]",
+      "from_lesson": "UIL_EW_02_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “How I Work Best” — focus, priorities and deadlines.",
+  "preview_next_kk": "Next time: “How I Work Best” — focus, priorities and deadlines.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'What bothers me it is', 'you always...', 'if you will send', 'say me' (tell me)."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "On the Team",
+    "kk": "On the Team"
+  }
+}

@@ -10,7 +10,7 @@ export function problems(p: LessonPracticeContent): string[] {
   if (sizes !== "3,4,3,3,3" && p.lessonId !== "IN-00-01") bad(`tasks per step ${sizes}`, "expected 3,4,3,3,3");
   if (p.phrases.length < 4 || p.phrases.length > 6) bad("4–6 phrases expected", String(p.phrases.length));
   const cyr = /[а-яёәғқңөұүһі]/i;
-  if (/^(IN|UP|AD)-/.test(p.lessonId)) {
+  if (/^(IN|UP|AD|EW)-/.test(p.lessonId)) {
     // «Әже» (grandma) is what the characters call her.
     if (cyr.test(JSON.stringify(p).replace(/Әже/g, ""))) bad("Russian or Kazakh text", "");
   } else {

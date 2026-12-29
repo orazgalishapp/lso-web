@@ -1,0 +1,179 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_02_04",
+  "lso_module": "EW-02",
+  "lso_lesson": "EW-02-04",
+  "level": "B2",
+  "lesson_number": 336,
+  "title_en": "How I Work Best",
+  "objective_ru": "You will learn to talk about focus, priorities and deadlines: “I work best in the morning”, “I get distracted by messages”, “I try not to put things off”, “Unless it's urgent, I answer after lunch”.",
+  "objective_kk": "You will learn to talk about focus, priorities and deadlines: “I work best in the morning”, “I get distracted by messages”, “I try not to put things off”, “Unless it's urgent, I answer after lunch”.",
+  "checklist": [
+    {
+      "chunk_en": "I work best [in the morning]",
+      "slot_values": [
+        "in a quiet room",
+        "in the morning",
+        "with music on"
+      ]
+    },
+    {
+      "chunk_en": "I get distracted by [messages]",
+      "slot_values": [
+        "noise",
+        "messages",
+        "phone calls"
+      ],
+      "semantic_note": "get distracted BY something",
+      "l1_interference": {
+        "ru": "'distracted from messages' — BY messages."
+      }
+    },
+    {
+      "chunk_en": "I try not to put things off until [the last minute]",
+      "slot_values": [
+        "Friday",
+        "the last minute"
+      ],
+      "semantic_note": "put off = do later",
+      "l1_interference": {
+        "ru": "'try to not put' is less natural — try NOT TO put things off."
+      }
+    },
+    {
+      "chunk_en": "Unless it's [urgent], I [answer after lunch]",
+      "slot_values": [
+        "my manager",
+        "urgent",
+        "answer after lunch",
+        "do it tomorrow"
+      ],
+      "semantic_note": "unless = if not",
+      "l1_interference": {
+        "ru": "'Unless it isn't urgent' — unless already means if NOT."
+      }
+    },
+    {
+      "chunk_en": "I always [start with the hardest task], otherwise I [never get round to it]",
+      "slot_values": [
+        "make a list",
+        "start with the hardest task",
+        "forget something",
+        "never get round to it"
+      ],
+      "semantic_note": "otherwise = if I don't"
+    },
+    {
+      "chunk_en": "I managed to [meet the deadline]",
+      "slot_values": [
+        "finish on time",
+        "meet the deadline"
+      ],
+      "semantic_note": "meet a deadline = finish on time",
+      "l1_interference": {
+        "ru": "'managed meeting' — managed TO meet."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a priority"
+    },
+    {
+      "chunk_en": "concentrate"
+    },
+    {
+      "chunk_en": "take a break"
+    },
+    {
+      "chunk_en": "a to-do list"
+    },
+    {
+      "chunk_en": "procrastinate"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "Assel (as a new colleague) and the student compare how they work: best time of day, what distracts them, what they do about it, how they meet deadlines. The student gives two habits that work and one they want to change. Light tone; no health or medical advice; if the student describes strong stress or not sleeping, be kind and suggest talking to someone they trust or a doctor. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Timur: You look tired. Too much work?",
+      "Dana: Too many messages! I get distracted by them all day, and then I work late.",
+      "Timur: I turn them off until eleven. Unless it's urgent, I answer after lunch.",
+      "Dana: And nobody gets angry?",
+      "Timur: No, I told the team why. I work best in the morning, so I start with the hardest task.",
+      "Dana: I always put the hard one off.",
+      "Timur: Try it for a week. Otherwise you'll never get round to it."
+    ],
+    "context_ru": "Тимур рассказывает Дане, как не отвлекаться на работе."
+  },
+  "lso_examples_kz": [
+    "phone messages all day",
+    "quiet mornings in the office",
+    "a to-do list on paper"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "It would really help if you could [send it by noon]",
+      "from_lesson": "UIL_EW_02_03"
+    },
+    {
+      "chunk_en": "I'm still getting used to [the new system]",
+      "from_lesson": "UIL_EW_02_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “In the Meeting” — suggest, disagree and agree on a plan.",
+  "preview_next_kk": "Next time: “In the Meeting” — suggest, disagree and agree on a plan.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'distracted from', 'unless it isn't', 'managed meeting', 'until the Friday'."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "On the Team",
+    "kk": "On the Team"
+  }
+}

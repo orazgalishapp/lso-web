@@ -1,0 +1,177 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_01_04",
+  "lso_module": "EW-01",
+  "lso_lesson": "EW-01-04",
+  "level": "B2",
+  "lesson_number": 330,
+  "title_en": "A Cover Letter",
+  "objective_ru": "You will write a cover letter (10–14 sentences): “I am writing to apply for the position of…”, “As you will see from my CV…”, “I would welcome the opportunity to…”, “I look forward to hearing from you”.",
+  "objective_kk": "You will write a cover letter (10–14 sentences): “I am writing to apply for the position of…”, “As you will see from my CV…”, “I would welcome the opportunity to…”, “I look forward to hearing from you”.",
+  "checklist": [
+    {
+      "chunk_en": "I am writing to apply for the position of [team leader]",
+      "slot_values": [
+        "assistant",
+        "team leader",
+        "office manager"
+      ],
+      "semantic_note": "Formal: no contractions in the letter."
+    },
+    {
+      "chunk_en": "I was interested to read your advertisement [on your website]",
+      "slot_values": [
+        "in the newspaper",
+        "on your website"
+      ],
+      "l1_interference": {
+        "ru": "'on the newspaper' — IN the newspaper, ON a website."
+      }
+    },
+    {
+      "chunk_en": "As you will see from my CV, I have [worked in tourism] for [three years]",
+      "slot_values": [
+        "been in sales",
+        "worked in tourism",
+        "three years",
+        "five years"
+      ],
+      "semantic_note": "Present perfect + for: you still do it.",
+      "l1_interference": {
+        "ru": "'I work in tourism three years' — I HAVE WORKED ... FOR three years."
+      }
+    },
+    {
+      "chunk_en": "I believe I would be a good fit for [the team] because [I enjoy solving problems]",
+      "slot_values": [
+        "the role",
+        "the team",
+        "I enjoy solving problems",
+        "I know the region well"
+      ],
+      "semantic_note": "a good fit = the right person for it"
+    },
+    {
+      "chunk_en": "I would welcome the opportunity to [discuss my ideas]",
+      "slot_values": [
+        "meet you",
+        "discuss my ideas",
+        "tell you more"
+      ],
+      "semantic_note": "Polite way to ask for an interview."
+    },
+    {
+      "chunk_en": "I look forward to [hearing from you]",
+      "slot_values": [
+        "meeting you",
+        "hearing from you"
+      ],
+      "semantic_note": "look forward to + -ing",
+      "l1_interference": {
+        "ru": "'look forward to hear' — look forward to HEARING."
+      }
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "Dear Mrs Akhmetova,"
+    },
+    {
+      "chunk_en": "Yours sincerely,"
+    },
+    {
+      "chunk_en": "please find attached"
+    },
+    {
+      "chunk_en": "a vacancy"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "The student writes a cover letter to an invented company in 4 short paragraphs: why I am writing; what I have done (2 facts with proof); why this team; a polite ending. Assel gives the plan, the student dictates or types paragraph by paragraph. Point out contractions and casual words ('Hi!', 'I wanna'). Dear + surname -> Yours sincerely; Dear Sir or Madam -> Yours faithfully. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Dana (reading): “Hi! I want this job because it's cool.”",
+      "Aliya: Dana!",
+      "Dana: I'm joking. Listen: “Dear Mrs Akhmetova, I am writing to apply for the position of team leader.”",
+      "Aliya: Good. Then one fact and one number.",
+      "Dana: “As you will see from my CV, I have worked in tourism for three years and have trained three new guides.”",
+      "Aliya: And the ending?",
+      "Dana: “I would welcome the opportunity to discuss my ideas. I look forward to hearing from you. Yours sincerely, Dana Seitkali.”"
+    ],
+    "context_ru": "Дана пишет сопроводительное письмо миссис Ахметовой."
+  },
+  "lso_examples_kz": [
+    "a letter to a tour company",
+    "a vacancy on a website",
+    "a small team in Almaty"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Trained [three new guides]",
+      "from_lesson": "UIL_EW_01_03"
+    },
+    {
+      "chunk_en": "Responsible for [planning routes]",
+      "from_lesson": "UIL_EW_01_03"
+    },
+    {
+      "chunk_en": "I have a way with [people]",
+      "from_lesson": "UIL_EW_01_02"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “The Interview” — common questions and good answers.",
+  "preview_next_kk": "Next time: “The Interview” — common questions and good answers.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'look forward to hear', 'I work here three years', contractions, 'Hi' and '!' in a formal letter."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "Getting the Job",
+    "kk": "Getting the Job"
+  }
+}

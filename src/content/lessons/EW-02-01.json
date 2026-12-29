@@ -1,0 +1,178 @@
+{
+  "schema_version": "5.1-declarative+lso.2",
+  "lesson_id": "UIL_EW_02_01",
+  "lso_module": "EW-02",
+  "lso_lesson": "EW-02-01",
+  "level": "B2",
+  "lesson_number": 333,
+  "title_en": "First Week",
+  "objective_ru": "You will learn to ask, check and get help politely in a new job: “I was wondering if you could show me…”, “Would you mind explaining that again?”, “Just to check: do you mean…?”, “Who should I talk to about…?”.",
+  "objective_kk": "You will learn to ask, check and get help politely in a new job: “I was wondering if you could show me…”, “Would you mind explaining that again?”, “Just to check: do you mean…?”, “Who should I talk to about…?”.",
+  "checklist": [
+    {
+      "chunk_en": "I was wondering if you could [show me the system]",
+      "slot_values": [
+        "help me with this",
+        "show me the system",
+        "send me the file"
+      ],
+      "semantic_note": "Very polite request.",
+      "l1_interference": {
+        "ru": "After IF use normal word order: 'if you could', not 'if could you'."
+      }
+    },
+    {
+      "chunk_en": "Would you mind [explaining that again]?",
+      "slot_values": [
+        "waiting a minute",
+        "explaining that again",
+        "sending it to me"
+      ],
+      "semantic_note": "mind + -ing. 'Not at all' = yes, I'll do it.",
+      "l1_interference": {
+        "ru": "'Would you mind to explain' — mind EXPLAINING."
+      }
+    },
+    {
+      "chunk_en": "Just to check: do you mean [this Friday]?",
+      "slot_values": [
+        "the old list",
+        "this Friday",
+        "both teams"
+      ],
+      "semantic_note": "Check instead of guessing."
+    },
+    {
+      "chunk_en": "Who should I talk to about [the budget]?",
+      "slot_values": [
+        "a new laptop",
+        "the budget",
+        "holidays"
+      ],
+      "l1_interference": {
+        "ru": "'Who should I talk about' without TO — talk TO somebody ABOUT something."
+      }
+    },
+    {
+      "chunk_en": "I'm still getting used to [the new system]",
+      "slot_values": [
+        "working here",
+        "the new system",
+        "so many names"
+      ],
+      "semantic_note": "get used to + noun / -ing"
+    },
+    {
+      "chunk_en": "I didn't quite catch [your name]",
+      "slot_values": [
+        "the last part",
+        "your name",
+        "the date"
+      ],
+      "semantic_note": "= I didn't hear or understand it well"
+    }
+  ],
+  "vocab_passive_allowed": [
+    {
+      "chunk_en": "a colleague"
+    },
+    {
+      "chunk_en": "a deadline"
+    },
+    {
+      "chunk_en": "Not at all"
+    },
+    {
+      "chunk_en": "a login"
+    },
+    {
+      "chunk_en": "settle in"
+    }
+  ],
+  "form_policy": "contractions_ok",
+  "personal_facts": {
+    "used": [
+      "work",
+      "studies"
+    ],
+    "fallback": {
+      "work": "the student's work, or an invented job if they prefer",
+      "studies": "the student's studies or courses"
+    }
+  },
+  "teacher_freedom": {
+    "can_choose_situation": true,
+    "must_cover_full_checklist": true,
+    "must_use_only_listed_vocab": false,
+    "situation_constraint": "The student's first week in a new office. Assel plays a busy but friendly colleague who speaks a little too fast and uses one unclear phrase ('the usual list'). The student asks for help, checks what is meant and asks who to talk to. Remind them that asking is normal in the first week. Work topics: invented companies only; never ask for the student's real employer, salary or colleagues' names; no legal advice about contracts, dismissal or visas (suggest an official source or a lawyer); never promise a job or an interview result. If the student describes harassment, threats or danger at work, stop the exercise and follow rule 3a."
+  },
+  "lso_story": {
+    "use": [
+      "setup_input",
+      "simulation_option"
+    ],
+    "episode_en": [
+      "Marat: Morning! We need the usual list by the end of the week.",
+      "Dana: Just to check: do you mean this Friday?",
+      "Marat: Yes. It's in the system.",
+      "Dana: I'm still getting used to the system. I was wondering if you could show me where it is.",
+      "Marat: Sure. Click here, then here, then here. Done!",
+      "Dana: Sorry, would you mind explaining that again?",
+      "Marat: Not at all. I was too fast.",
+      "Dana: Thanks. And who should I talk to about the budget?",
+      "Marat: Kamila knows everybody. Ask her."
+    ],
+    "context_ru": "Первая неделя: Дана просит Марата показать систему."
+  },
+  "lso_examples_kz": [
+    "a new office in Almaty",
+    "a shared list of drivers",
+    "lunch with new colleagues"
+  ],
+  "scheduled_review": [
+    {
+      "chunk_en": "Could you tell me what [a typical day looks like]?",
+      "from_lesson": "UIL_EW_01_05"
+    },
+    {
+      "chunk_en": "I've recently taken on [more responsibility]",
+      "from_lesson": "UIL_EW_01_01"
+    }
+  ],
+  "adaptive_review": {
+    "enabled": true,
+    "max_minutes": 2,
+    "max_items": 2,
+    "allowed_sources": [
+      "recent_progress.weak_areas",
+      "recent_progress.adaptive_review_queue",
+      "recent_progress.teaching_notes"
+    ],
+    "modes": [
+      "warm_up",
+      "embedded",
+      "contrastive",
+      "adaptive"
+    ],
+    "placement": [
+      "setup_warmup",
+      "simulation_repair",
+      "closing_memory"
+    ],
+    "relevance_rule": "Use weak areas that belong to today's work situation.",
+    "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+  },
+  "preview_next_ru": "Next time: “That Was My Fault” — how to own a mistake and fix it.",
+  "preview_next_kk": "Next time: “That Was My Fault” — how to own a mistake and fix it.",
+  "metadata": {
+    "duration_min": 20,
+    "audited_by_human": false,
+    "authored_by": "UiLearn",
+    "notes": "ENGLISH FOR WORK (optional course, B1+ -> B2). The student may come from Intermediate or higher, so don't assume the grammar of Upper-Intermediate and Advanced. The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for answers of 4-7 sentences with one concrete example. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson point out register: what sounds too direct or too casual at work. If the student has never worked, use studies, volunteering or an invented job. If the student is new, the episode explains who the characters are. Repairs: 'would you mind to explain', 'if could you', 'get used to work', 'explain me' (explain it TO me)."
+  },
+  "lso_course": "english-for-work",
+  "lso_module_title": {
+    "ru": "On the Team",
+    "kk": "On the Team"
+  }
+}

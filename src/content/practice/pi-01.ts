@@ -96,7 +96,7 @@ export const PI_01 = [
       talk: [
         talk("What are you interested in?", "I'm interested in …", "I'm interested in history and I often watch films about it.", 6, /\binterested in\b/, [
           rule(/\bI(?:'m| am) (very |really |so )?interesting (in|about|to)\b/, "I'm $1interested in", W.ed, "vocabulary"),
-          rule(/\binterested (?:about|on|to|for) (?!learn|know|hear|see)/, "interested in ", "interested in. || interested сөзімен in.", "prepositions"),
+          rule(/\binterested (?:about|on|to|for) (?!learn|know|hear|see|read)/, "interested in ", "interested in. || interested сөзімен in.", "prepositions"),
         ]),
         talk("What film or book was boring for you?", "… was boring because …", "The last film I saw was boring because nothing happened.", 7, /\bboring\b|\bbored\b/, [rule(/\b(film|book|movie|lesson|story|match|party|series) (was|is) (very |really |so |a bit )?bored\b/, "$1 $2 $3boring", W.ing, "vocabulary")]),
         talk("Tell me about an exciting or a tiring day.", "It was a really … day because …", "It was a really tiring day because we moved to a new flat.", 9, /\b\w+ing (day|trip|weekend|week|journey)\b|\bday\b/, [rule(/\bI (was|am) (very |really |so )?tiring\b/, "I $1 $2tired", W.ed, "vocabulary")]),

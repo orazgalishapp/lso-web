@@ -185,7 +185,7 @@ for (const [lang, id, line, translation, hint] of [
   });
 
 /** Whole lessons, answered from their own content: every right answer must be accepted on the screen. */
-for (const [id, site] of [["EL-00-02", "ru"], ["EL-02-01", "kk"], ["EL-03-04", "ru"], ["EL-05-02", "kk"], ["EL-06-06", "ru"], ["EL-07-04", "kk"], ["EL-08-03", "ru"], ["EL-09-05", "kk"], ["EL-10-05", "ru"], ["PI-00-03", "ru"], ["PI-03-03", "kk"], ["PI-05-03", "ru"], ["PI-06-04", "kk"], ["PI-08-03", "ru"], ["PI-R4-01", "kk"], ...["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "UP-09-04", "UP-R5-01", "AD-02-03", "AD-04-02", "AD-07-06", "AD-R5-01"].map((x) => [x, "ru"])] as [string, "ru" | "kk"][])
+for (const [id, site] of [["EL-00-02", "ru"], ["EL-02-01", "kk"], ["EL-03-04", "ru"], ["EL-05-02", "kk"], ["EL-06-06", "ru"], ["EL-07-04", "kk"], ["EL-08-03", "ru"], ["EL-09-05", "kk"], ["EL-10-05", "ru"], ["PI-00-03", "ru"], ["PI-03-03", "kk"], ["PI-05-03", "ru"], ["PI-06-04", "kk"], ["PI-08-03", "ru"], ["PI-R4-01", "kk"], ...["IN-05-03", "IN-09-04", "IN-R5-01", "UP-00-02", "UP-05-02", "UP-09-04", "UP-R5-01", "AD-02-03", "AD-04-02", "AD-07-06", "AD-R5-01", "EW-01-01", "EW-01-02", "EW-01-03", "EW-01-04", "EW-01-05", "EW-R1-01", "EW-02-01", "EW-02-02", "EW-02-03", "EW-02-04", "EW-02-05", "EW-R2-01"].map((x) => [x, "ru"])] as [string, "ru" | "kk"][])
   test(`the whole of ${id} can be done on the ${site} site`, async ({ page }, info) => {
     const ui = /^(EL|PI)/.test(id) ? UI[site] : UI.en;
     const { steps } = LESSON_PRACTICE[id]!;
