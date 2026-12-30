@@ -1,5 +1,6 @@
 "use client";
 
+import { bookingWord, WORDS, wordValue } from "./admin-text";
 import { useCallback, useEffect, useState } from "react";
 import { type Locale } from "@/i18n/config";
 import { api } from "@/lib/api/client";
@@ -256,7 +257,7 @@ export function ComplaintsTab({ t, lang, onOpen }: { t: ATx; lang: Locale; onOpe
     <section className={box}>
       <Chips value={status} onChange={setStatus} options={[["", t.all], ...(Object.entries(t.cStatus) as [Complaint["status"], string][])]} />
       <Err error={error} lang={lang} />
-      {items?.length === 0 && <p className="p-3 text-sm text-muted-foreground">—</p>}
+      {items?.length === 0 && <p className="p-3 text-sm text-muted-foreground">{lang === "kk" ? "Мұндай шағым жоқ." : "Таких жалоб нет."}</p>}
       <ul className="grid gap-3">
         {items?.map((c) => (
           <ComplaintCard key={c.id} c={c} t={t} lang={lang} onOpen={onOpen} onChanged={load} />
@@ -296,7 +297,7 @@ function ComplaintCard({ c, t, lang, onOpen, onChanged }: { c: Complaint; t: ATx
         <span className="text-muted-foreground">{when(c.createdAt, lang)}</span>
       </div>
       <p className="mt-2">
-        {t.from}: {person(c.author)} · {t.against}: {person(c.against)} · {t.lesson}: {when(c.booking.startsAt, lang)} ({c.booking.status})
+        {t.from}: {person(c.author)} · {t.against}: {person(c.against)} · {t.lesson}: {when(c.booking.startsAt, lang)} ({bookingWord(c.booking.status, lang)})
       </p>
       <p className="mt-2 rounded-xl bg-muted p-3 whitespace-pre-wrap">{c.text}</p>
       {c.reply && (
@@ -345,7 +346,7 @@ export function DataRequestsTab({ t, lang, onOpen }: { t: ATx; lang: Locale; onO
     <section className={box}>
       <Chips value={kind} onChange={setKind} options={[["", t.all], ...(Object.entries(t.kind) as [DataRequest["kind"], string][])]} />
       <Err error={error} lang={lang} />
-      {items?.length === 0 && <p className="p-3 text-sm text-muted-foreground">—</p>}
+      {items?.length === 0 && <p className="p-3 text-sm text-muted-foreground">{lang === "kk" ? "Сұрау жоқ: ешкім деректерін жүктеуді немесе жоюды сұраған жоқ." : "Запросов нет: никто не просил выгрузить или удалить данные."}</p>}
       <ul className="divide-y text-sm">
         {items?.map((r) => (
           <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
@@ -417,7 +418,7 @@ export function ViewAsBlock({ id, t, lang }: { id: string; t: ATx; lang: Locale 
         <ul className="grid gap-0.5">
           {items.map((b) => (
             <li key={b.id}>
-              {when(b.startsAt, lang)} · {b.counterpart.displayName} · {b.status}
+              {when(b.startsAt, lang)} · {b.counterpart.displayName} · {bookingWord(b.status, lang)}
             </li>
           ))}
         </ul>
@@ -434,7 +435,7 @@ export function ViewAsBlock({ id, t, lang }: { id: string; t: ATx; lang: Locale 
         <div className="rounded-2xl border-2 border-dashed border-amber-500 p-4 text-sm" aria-label={t.viewAs}>
           <p className="rounded-lg bg-amber-100 px-3 py-2 font-semibold text-amber-900">👁 {t.viewAs} — {t.viewAsNote}</p>
           <p className="mt-3">
-            <b>{v.user.displayName}</b> · {v.user.roles.join(", ")} · {v.user.uiLang} · {v.user.status}
+            <b>{v.user.displayName}</b> · {wordValue(v.user.roles, lang)} · {v.user.uiLang} · {wordValue(v.user.status, lang)}
           </p>
           {list(t.upcoming, v.lessons.upcoming)}
           {list(t.past, v.lessons.past)}
@@ -560,23 +561,26 @@ export function CancelLessonButton({ bookingId, t, lang, onDone }: { bookingId: 
 }
 
 /** Audit details: «было → стало» when the entry has before/after, the rest as short key: value. */
-export function AuditDetails({ details, t }: { details: Record<string, unknown> | null; t: ATx }) {
+export function AuditDetails({ details, t, lang }: { details: Record<string, unknown> | null; t: ATx; lang: Locale }) {
   if (!details) return null;
-  const { before, after, ...rest } = details as { before?: Record<string, unknown>; after?: Record<string, unknown> } & Record<string, unknown>;
-  const show = (v: unknown) => (v == null ? "—" : typeof v === "object" ? JSON.stringify(v) : String(v));
-  const keys = [...new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})])];
+  const { before, after, ...rest } = details as { before?: unknown; after?: unknown } & Record<string, unknown>;
+  const pairs = (v: unknown): Record<string, unknown> => (v && typeof v === "object" ? (v as Record<string, unknown>) : typeof v === "boolean" ? { hidden: v } : {});
+  const [b, a] = [pairs(before), pairs(after)];
+  const keys = [...new Set([...Object.keys(b), ...Object.keys(a)])];
+  const name = (k: string) => WORDS[lang].field[k] ?? k;
   return (
-    <div className="grid gap-0.5 font-mono text-xs">
+    <div className="grid gap-0.5 text-sm">
       {keys.map((k) => (
         <span key={k}>
-          {k}: <span className="text-muted-foreground line-through decoration-1">{show(before?.[k])}</span> → <b>{show(after?.[k])}</b>
+          {name(k)}: <span className="text-muted-foreground">{wordValue(b[k], lang, k)}</span> → <b className="font-medium">{wordValue(a[k], lang, k)}</b>
         </span>
       ))}
       {Object.entries(rest)
-        .filter(([k]) => !k.endsWith("Id"))
+        // Ids and inner settings say nothing to a person; what is already in «was → became» is not repeated.
+        .filter(([k, v]) => k in WORDS[lang].field && !keys.includes(k) && v != null)
         .map(([k, v]) => (
           <span key={k} className="max-w-80 truncate text-muted-foreground">
-            {k}: {show(v)}
+            {name(k)}: {wordValue(v, lang, k)}
           </span>
         ))}
       <span className="sr-only">

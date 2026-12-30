@@ -9743,7 +9743,10 @@ export interface operations {
     };
     adminAuditLog: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 1 = without the records about opening a person's card */
+                changes?: "1";
+            };
             header?: never;
             path?: never;
             cookie?: never;

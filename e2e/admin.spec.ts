@@ -45,8 +45,8 @@ test("admin: cancel a lesson, decide a complaint, consent history, read-only vie
   await expect(page.getByRole("listitem").filter({ hasText: "e2e: преподаватель не пришёл" })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Журнал", exact: true }).click();
-  await expect(page.getByText("complaint.status").first()).toBeVisible();
-  await expect(page.getByText(/status: .*→ resolved/).first()).toBeVisible();
+  await expect(page.getByText("Решение по жалобе").first()).toBeVisible();
+  await expect(page.getByText(/Статус: .*→ решена/).first()).toBeVisible();
 
   await page.getByRole("button", { name: "Люди", exact: true }).click();
   await page.getByPlaceholder("Имя, email или телефон").fill(student);

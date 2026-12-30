@@ -1,10 +1,16 @@
 "use client";
 
+import { AdminHome, type Overview } from "./admin-home";
+import { bookingWord, WORDS } from "./admin-text";
+import { ROLES, ROLE_T, RoleChips, RolesCard } from "./person-access";
 import { PlatformStatusTab } from "@/components/admin/platform-status";
 import { GiftsTab, StudentTags } from "@/components/admin/gifts-tab";
 import { AnalyticsTab } from "@/components/admin/analytics-tab";
 import { useCallback, useEffect, useState } from "react";
-import { MenuIcon } from "lucide-react";
+import {
+  ActivityIcon, CalendarDaysIcon, ChartColumnIcon, FileTextIcon, GiftIcon, HouseIcon, MenuIcon, MessageSquareWarningIcon, PresentationIcon,
+  RocketIcon, ShieldCheckIcon, UsersIcon, WalletIcon, type LucideIcon,
+} from "lucide-react";
 import { SwipeDrawer } from "@/components/admin/swipe-drawer";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
@@ -53,19 +59,6 @@ type Detail = {
   plan: StudentPlan | null;
   planPayments: PlanPayment[];
 };
-type Overview = {
-  users: number;
-  students: number;
-  tutors: number;
-  tutorApplicants: number;
-  tutorsWithPaidSubscription: number;
-  upcomingLessons: number;
-  lessonsCompleted30d: number;
-  lessonsMarkedPaid30d: number;
-  subscriptionRevenue30dKzt: number;
-  subscriptionPriceKzt: number;
-  planPaymentsToCheck: number;
-};
 type Audit = { id: string; action: string; admin: Person | null; target: Person | null; details: Record<string, unknown> | null; createdAt: string };
 
 // ---------------------------------------------------------------- texts
@@ -73,8 +66,22 @@ type Audit = { id: string; action: string; admin: Person | null; target: Person 
 const T = {
   ru: {
     title: "Админ-панель",
-    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Обзор", security: "Безопасность и бэкапы", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Оплаты", gifts: "Бесплатные уроки", requests: "Запросы данных", log: "Журнал" },
-    groups: { analytics: "Аналитика", people: "Люди", ops: "Уроки и оплаты", data: "Данные" },
+    tabs: { status: "Статус платформы", analytics: "Аналитика", overview: "Главная", security: "Безопасность и бэкапы", users: "Люди", tutors: "Преподаватели", lessons: "Уроки", complaints: "Жалобы", payments: "Оплаты", gifts: "Бесплатные уроки", requests: "Запросы данных", log: "Журнал" },
+    groups: { home: "", people: "Люди", ops: "Уроки и деньги", site: "Сайт" },
+    about: {
+      overview: "Что ждёт вашего решения и главные цифры школы.",
+      users: "Все, кто зарегистрировался. Нажмите на человека, чтобы дать роль, записать оплату или закрыть доступ.",
+      tutors: "Кого видят ученики, а кого нет и почему. Нажмите на преподавателя, чтобы одобрить или продлить подписку.",
+      lessons: "Назначенные и прошедшие уроки. Здесь можно отменить урок или сразу начать тестовый звонок.",
+      payments: "Оплаты учеников, которые нужно сверить с Kaspi, и подписки преподавателей.",
+      gifts: "Подарите уроки с Асель всем, по условиям или выбранным людям.",
+      complaints: "Прочитайте обе стороны, напишите решение. Его увидят оба.",
+      status: "Что готово к запуску, что осталось, и работает ли сайт сейчас.",
+      analytics: "Посетители, клики, возвраты, доходы и расходы.",
+      security: "Работают ли сейчас сервер, почта, видео и вход.",
+      requests: "Кто попросил выгрузить или удалить свои данные. Сайт делает это сам, здесь видно, когда.",
+      log: "Кто из админов что сделал и когда.",
+    },
     notFound: "Страница не найдена.",
     signedOut: "Войдите в аккаунт администратора.",
     reauth: "Для админ-панели нужен свежий вход (сессия администратора — 12 часов). Выйдите и войдите снова.",
@@ -98,10 +105,6 @@ const T = {
     kaspi: "Kaspi",
     sub: "Подписка до",
     lessonsDone: "Уроков проведено",
-    approve: "Одобрить",
-    suspend: "Приостановить",
-    disable: "Отключить",
-    toApplicant: "Вернуть в заявки",
     addPayment: "Записать оплату",
     studentPlan: "Уроки с Асель",
     left: "Осталось уроков: {n}, пропусков: {p}",
@@ -128,8 +131,6 @@ const T = {
     block: "Заблокировать",
     unblock: "Разблокировать",
     blockReason: "Причина блокировки",
-    grant: "Дать роль",
-    revoke: "Снять роль",
     when: "Когда",
     student: "Ученик",
     tutor: "Преподаватель",
@@ -142,6 +143,8 @@ const T = {
     who: "Кто",
     target: "Кого",
     details: "Детали",
+    account: "Данные аккаунта",
+    closeAccess: "Закрыть доступ",
     birth: "Дата рождения",
     lastLogin: "Последний вход",
     level: "Уровень",
@@ -150,25 +153,35 @@ const T = {
     warning: "Внимание",
     saved: "Готово",
     confirmBlock: "Заблокировать этого человека? Он сразу выйдет из всех сессий.",
-    ov: {
-      users: "Аккаунтов",
-      planPaymentsToCheck: "Оплат на проверке",
-      students: "Учеников",
-      tutors: "Преподавателей",
-      tutorApplicants: "Заявок преподавателей",
-      tutorsWithPaidSubscription: "С оплаченной подпиской",
-      upcomingLessons: "Будущих уроков",
-      lessonsCompleted30d: "Уроков за 30 дней",
-      lessonsMarkedPaid30d: "Отмечено «оплатил» за 30 дней",
-      subscriptionRevenue30dKzt: "Подписки за 30 дней, ₸",
-    },
     tutorStatus: { applicant: "заявка", approved: "одобрен", suspended: "приостановлен", disabled: "отключён" },
-    logNote: "Каждое действие и каждый просмотр карточки человека записываются в журнал.",
+    showViews: "Показать и просмотры карточек",
+    server: "Сайт",
+    seenBy: "Видят ученики",
+    seen: "Да",
+    why: { role: "нет роли", account: "аккаунт закрыт", approve: "не одобрен", sub: "нет подписки" },
+    tFilter: { all: "Все", seen: "Видны ученикам", hidden: "Не видны", applicant: "Заявки" },
+    noPrice: "не указана",
+    emptyUsers: "Никого не нашли. Проверьте написание или выберите «Все роли».",
+    emptyLessons: { upcoming: "Будущих уроков пока нет.", past: "Прошедших уроков пока нет." },
   },
   kk: {
     title: "Әкімші панелі",
-    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Шолу", security: "Қауіпсіздік және бэкап", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Төлемдер", gifts: "Тегін сабақтар", requests: "Деректер сұраулары", log: "Журнал" },
-    groups: { analytics: "Аналитика", people: "Адамдар", ops: "Сабақтар мен төлемдер", data: "Деректер" },
+    tabs: { status: "Платформа күйі", analytics: "Аналитика", overview: "Басты бет", security: "Қауіпсіздік және бэкап", users: "Адамдар", tutors: "Оқытушылар", lessons: "Сабақтар", complaints: "Шағымдар", payments: "Төлемдер", gifts: "Тегін сабақтар", requests: "Деректер сұраулары", log: "Журнал" },
+    groups: { home: "", people: "Адамдар", ops: "Сабақтар мен ақша", site: "Сайт" },
+    about: {
+      overview: "Сіздің шешіміңізді күтетін істер және мектептің негізгі сандары.",
+      users: "Тіркелгендердің бәрі. Рөл беру, төлем жазу немесе қолжетімділікті жабу үшін адамды басыңыз.",
+      tutors: "Оқушылар кімді көреді, кімді көрмейді және неге. Мақұлдау немесе жазылымды ұзарту үшін оқытушыны басыңыз.",
+      lessons: "Белгіленген және өткен сабақтар. Мұнда сабақты тоқтатуға немесе сынақ қоңырауын бірден бастауға болады.",
+      payments: "Kaspi-мен салыстыру керек оқушы төлемдері және оқытушылардың жазылымдары.",
+      gifts: "Әсельмен сабақтарды бәріне, шарт бойынша немесе таңдалған адамдарға сыйлаңыз.",
+      complaints: "Екі жақты да оқып, шешім жазыңыз. Оны екеуі де көреді.",
+      status: "Іске қосуға не дайын, не қалды және сайт қазір жұмыс істеп тұр ма.",
+      analytics: "Келушілер, басулар, қайта оралу, кіріс пен шығыс.",
+      security: "Сервер, пошта, бейне және кіру қазір жұмыс істеп тұр ма.",
+      requests: "Деректерін жүктеуді немесе жоюды кім сұрады. Мұны сайт өзі орындайды, мұнда қашан екені көрінеді.",
+      log: "Қай әкімші не істеді және қашан.",
+    },
     notFound: "Бет табылмады.",
     signedOut: "Әкімші аккаунтына кіріңіз.",
     reauth: "Әкімші панеліне жаңа кіру керек (әкімші сессиясы — 12 сағат). Шығып, қайта кіріңіз.",
@@ -192,10 +205,6 @@ const T = {
     kaspi: "Kaspi",
     sub: "Жазылым мерзімі",
     lessonsDone: "Өткізілген сабақтар",
-    approve: "Мақұлдау",
-    suspend: "Тоқтата тұру",
-    disable: "Өшіру",
-    toApplicant: "Өтінімге қайтару",
     addPayment: "Төлемді жазу",
     studentPlan: "Әсельмен сабақтар",
     left: "Қалған сабақ: {n}, рұқсат: {p}",
@@ -222,8 +231,6 @@ const T = {
     block: "Бұғаттау",
     unblock: "Бұғаттан шығару",
     blockReason: "Бұғаттау себебі",
-    grant: "Рөл беру",
-    revoke: "Рөлді алу",
     when: "Қашан",
     student: "Оқушы",
     tutor: "Оқытушы",
@@ -236,6 +243,8 @@ const T = {
     who: "Кім",
     target: "Кімге",
     details: "Толығырақ",
+    account: "Аккаунт деректері",
+    closeAccess: "Қолжетімділікті жабу",
     birth: "Туған күні",
     lastLogin: "Соңғы кіру",
     level: "Деңгей",
@@ -244,31 +253,36 @@ const T = {
     warning: "Назар аударыңыз",
     saved: "Дайын",
     confirmBlock: "Бұл адамды бұғаттау керек пе? Ол барлық сессиялардан бірден шығады.",
-    ov: {
-      users: "Аккаунттар",
-      planPaymentsToCheck: "Тексерілетін төлемдер",
-      students: "Оқушылар",
-      tutors: "Оқытушылар",
-      tutorApplicants: "Оқытушы өтінімдері",
-      tutorsWithPaidSubscription: "Жазылымы төленген",
-      upcomingLessons: "Алдағы сабақтар",
-      lessonsCompleted30d: "30 күндегі сабақтар",
-      lessonsMarkedPaid30d: "30 күнде «төледім» белгісі",
-      subscriptionRevenue30dKzt: "30 күндегі жазылымдар, ₸",
-    },
     tutorStatus: { applicant: "өтінім", approved: "мақұлданған", suspended: "тоқтатылған", disabled: "өшірілген" },
-    logNote: "Әр әрекет және адам карточкасын әр қарау журналға жазылады.",
+    showViews: "Карточка қарауларын да көрсету",
+    server: "Сайт",
+    seenBy: "Оқушылар көреді",
+    seen: "Иә",
+    why: { role: "рөлі жоқ", account: "аккаунт жабық", approve: "мақұлданбаған", sub: "жазылым жоқ" },
+    tFilter: { all: "Бәрі", seen: "Оқушыларға көрінеді", hidden: "Көрінбейді", applicant: "Өтінімдер" },
+    noPrice: "көрсетілмеген",
+    emptyUsers: "Ешкім табылмады. Жазылуын тексеріңіз немесе «Барлық рөлдер» таңдаңыз.",
+    emptyLessons: { upcoming: "Алдағы сабақтар әзірге жоқ.", past: "Өткен сабақтар әзірге жоқ." },
   },
 };
 type Tx = (typeof T)["ru"];
 type Tab = keyof Tx["tabs"];
 type GroupKey = keyof Tx["groups"];
 const NAV_GROUPS: { key: GroupKey; items: Tab[] }[] = [
-  { key: "analytics", items: ["status", "analytics", "overview", "security"] },
+  { key: "home", items: ["overview"] },
   { key: "people", items: ["users", "tutors"] },
   { key: "ops", items: ["lessons", "payments", "gifts", "complaints"] },
-  { key: "data", items: ["requests", "log"] },
+  { key: "site", items: ["status", "analytics", "security", "requests", "log"] },
 ];
+const ICONS: Record<Tab, LucideIcon> = {
+  overview: HouseIcon, users: UsersIcon, tutors: PresentationIcon, lessons: CalendarDaysIcon, payments: WalletIcon, gifts: GiftIcon, complaints: MessageSquareWarningIcon,
+  status: RocketIcon, analytics: ChartColumnIcon, security: ShieldCheckIcon, requests: FileTextIcon, log: ActivityIcon,
+};
+/** The open section lives in the address (#users): refresh, «back» and a saved link lead to the same place. */
+const tabFromUrl = (): Tab => {
+  const h = typeof location === "undefined" ? "" : location.hash.slice(1);
+  return h in ICONS ? (h as Tab) : "overview";
+};
 
 const dt = (iso: string | null, lang: Locale, time = true) =>
   iso
@@ -287,19 +301,44 @@ const kzt = (n: number | null) => (n == null ? "—" : `${n.toLocaleString("ru-R
 export function AdminApp({ lang }: { lang: Locale }) {
   const t = T[lang];
   const [gate, setGate] = useState<"loading" | "ok" | "signed_out" | "not_found" | "reauth">("loading");
-  const [tab, setTab] = useState<Tab>("status");
+  const [tab, setTabState] = useState<Tab>("overview");
+  const [overview, setOverview] = useState<Overview | null>(null);
+  const [userQuery, setUserQuery] = useState("");
   const [openUser, setOpenUser] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     api<Overview>("/admin/overview")
-      .then(() => setGate("ok"))
+      .then((o) => {
+        setOverview(o);
+        setTabState(tabFromUrl());
+        setGate("ok");
+      })
       .catch((err) => {
         if (err instanceof ApiError && err.status === 401) setGate("signed_out");
         else if (err instanceof ApiError && err.code === "reauth_required") setGate("reauth");
         else setGate("not_found");
       });
   }, []);
+
+  useEffect(() => {
+    const onBack = () => {
+      setOpenUser(null);
+      setTabState(tabFromUrl());
+    };
+    addEventListener("popstate", onBack);
+    return () => removeEventListener("popstate", onBack);
+  }, []);
+  // The counters in the menu and on the first screen stay fresh after an action.
+  const refresh = () => void api<Overview>("/admin/overview").then(setOverview, () => undefined);
+  function setTab(k: Tab, q = "") {
+    setUserQuery(q);
+    setTabState(k);
+    if (location.hash.slice(1) !== k) history.pushState(null, "", `#${k}`);
+    scrollTo({ top: 0 });
+    refresh();
+  }
+  const waiting: Partial<Record<Tab, number>> = overview ? { payments: overview.planPaymentsToCheck, complaints: overview.openComplaints, tutors: overview.tutorApplicants } : {};
 
   async function relogin() {
     await api("/auth/logout", { body: {} }).catch(() => undefined);
@@ -337,8 +376,8 @@ export function AdminApp({ lang }: { lang: Locale }) {
       {tab === "status" && <PlatformStatusTab lang={lang} />}
       {tab === "analytics" && <AnalyticsTab lang={lang} />}
       {tab === "security" && <SecurityTab lang={lang} />}
-      {tab === "overview" && <OverviewTab t={t} />}
-      {tab === "users" && <UsersTab t={t} lang={lang} onOpen={setOpenUser} />}
+      {tab === "overview" && <AdminHome data={overview} lang={lang} go={setTab} onOpen={setOpenUser} onSearch={(q) => setTab("users", q)} />}
+      {tab === "users" && <UsersTab key={userQuery} start={userQuery} t={t} lang={lang} onOpen={setOpenUser} />}
       {tab === "tutors" && <TutorsTab t={t} lang={lang} onOpen={setOpenUser} />}
       {tab === "lessons" && <LessonsTab t={t} lang={lang} onOpen={setOpenUser} />}
       {tab === "complaints" && <ComplaintsTab t={AT[lang]} lang={lang} onOpen={setOpenUser} />}
@@ -353,24 +392,34 @@ export function AdminApp({ lang }: { lang: Locale }) {
     <nav className="flex-1 overflow-y-auto px-3 py-4">
       {NAV_GROUPS.map((g) => (
         <div key={g.key} className="mb-5">
-          <p className="px-2 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground/70">{t.groups[g.key]}</p>
+          {t.groups[g.key] && <p className="px-2 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground/70">{t.groups[g.key]}</p>}
           <div className="flex flex-col gap-0.5">
-            {g.items.map((k) => (
-              <button
-                key={k}
-                onClick={() => {
-                  setTab(k);
-                  onPick?.();
-                  scrollTo({ top: 0 });
-                }}
-                className={cn(
-                  "rounded-xl px-3 py-2.5 text-left text-sm transition-colors md:py-2",
-                  tab === k ? "bg-brand font-medium text-white" : "text-foreground/80 hover:bg-muted",
-                )}
-              >
-                {t.tabs[k]}
-              </button>
-            ))}
+            {g.items.map((k) => {
+              const Icon = ICONS[k];
+              return (
+                <button
+                  key={k}
+                  aria-current={tab === k ? "page" : undefined}
+                  onClick={() => {
+                    setTab(k);
+                    onPick?.();
+                  }}
+                  className={cn(
+                    "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors md:py-2",
+                    tab === k ? "bg-brand font-medium text-white" : "text-foreground/80 hover:bg-muted",
+                  )}
+                >
+                  <Icon className="size-4.5 shrink-0 opacity-70" />
+                  <span className="min-w-0 flex-1">{t.tabs[k]}</span>
+                  {/* The same numbers are written out on «Главная». */}
+                  {!!waiting[k] && (
+                    <span aria-hidden className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-xs font-semibold text-white tabular-nums">
+                      {waiting[k]}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       ))}
@@ -423,9 +472,15 @@ export function AdminApp({ lang }: { lang: Locale }) {
         </header>
 
         {/* Wide tables scroll inside their card instead of widening the page on phones. */}
-        <main className="mx-auto w-full min-w-0 max-w-6xl px-4 py-6 [&_.grid>*]:min-w-0 [&_section]:min-w-0">{content}</main>
+        <main className="mx-auto w-full min-w-0 max-w-6xl px-4 py-6 [&_.grid>*]:min-w-0 [&_section]:min-w-0">
+          <header className="mb-4 px-1">
+            <h1 className="text-2xl font-semibold max-md:sr-only">{t.tabs[tab]}</h1>
+            <p className="text-sm text-muted-foreground md:mt-1">{t.about[tab]}</p>
+          </header>
+          {content}
+        </main>
       </div>
-      {openUser && <UserPanel key={openUser} id={openUser} t={t} lang={lang} onClose={() => setOpenUser(null)} />}
+      {openUser && <UserPanel key={openUser} id={openUser} t={t} lang={lang} onClose={() => { setOpenUser(null); refresh(); }} />}
     </div>
   );
 }
@@ -446,7 +501,7 @@ function Box({ children, className }: { children: React.ReactNode; className?: s
 
 function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead className="text-xs text-muted-foreground">
           <tr>
@@ -479,96 +534,120 @@ function Err({ error, lang }: { error: unknown; lang: Locale }) {
 
 // ---------------------------------------------------------------- tabs
 
-function OverviewTab({ t }: { t: Tx }) {
-  const { data } = useLoad<Overview>("/admin/overview");
-  if (!data) return null;
+const chip = (on: boolean) => cn("min-h-9 rounded-full px-3 text-sm", on ? "bg-brand text-white" : "bg-muted hover:bg-muted-foreground/15");
+
+/** The whole row opens the person; the name stays a real button for the keyboard. */
+function PersonRow({ p, onOpen, children }: { p: Person; onOpen: (id: string) => void; children: React.ReactNode }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {(Object.keys(t.ov) as (keyof Tx["ov"])[]).map((k) => (
-        <Box key={k}>
-          <p className="text-sm text-muted-foreground">{t.ov[k]}</p>
-          <p className="mt-1 text-3xl font-semibold tabular-nums">{data[k].toLocaleString("ru-RU")}</p>
-        </Box>
-      ))}
-    </div>
+    <tr className="cursor-pointer hover:bg-muted/60" onClick={() => onOpen(p.id)}>
+      <td className={td}>
+        <button className="text-left font-medium text-brand hover:underline" onClick={(e) => { e.stopPropagation(); onOpen(p.id); }}>
+          {p.displayName || p.id.slice(0, 8)}
+        </button>
+      </td>
+      {children}
+    </tr>
   );
 }
 
-function UsersTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string) => void }) {
-  const [q, setQ] = useState("");
+function UsersTab({ t, lang, start, onOpen }: { t: Tx; lang: Locale; start: string; onOpen: (id: string) => void }) {
+  const [q, setQ] = useState(start);
   const [role, setRole] = useState("");
-  const [query, setQuery] = useState("/admin/users");
+  const url = (text: string, r: string) => {
+    const p = new URLSearchParams({ limit: "200", ...(text.trim() ? { q: text.trim() } : {}), ...(r ? { role: r } : {}) });
+    return `/admin/users?${p}`;
+  };
+  const [query, setQuery] = useState(() => url(start, ""));
+  // The list follows the typing; «Найти» does it at once.
+  useEffect(() => {
+    const id = setTimeout(() => setQuery(url(q, role)), 350);
+    return () => clearTimeout(id);
+  }, [q, role]);
   const { data, error } = useLoad<{ items: AdminUser[] }>(query);
   return (
     <Box>
       <form
-        className="mb-4 flex flex-wrap gap-2"
+        className="mb-3 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          const p = new URLSearchParams({ ...(q.trim() ? { q: q.trim() } : {}), ...(role ? { role } : {}) });
-          setQuery(`/admin/users${p.size ? `?${p}` : ""}`);
+          setQuery(url(q, role));
         }}
       >
-        <input className="h-10 min-w-60 flex-1 rounded-xl border px-3 text-sm" placeholder={t.search} value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className="h-10 rounded-xl border px-3 text-sm" value={role} onChange={(e) => setRole(e.target.value)}>
-          <option value="">{t.all}</option>
-          {["student", "tutor", "methodist", "admin"].map((r) => (
-            <option key={r}>{r}</option>
-          ))}
-        </select>
-        <button className={buttonVariants()}>{t.find}</button>
+        <input className="h-10 min-w-0 flex-1 rounded-xl border px-3 text-sm" placeholder={t.search} aria-label={t.search} value={q} onChange={(e) => setQ(e.target.value)} />
+        <button className={cn(buttonVariants(), "h-10")}>{t.find}</button>
       </form>
+      <div className="mb-3 flex flex-wrap gap-1.5">
+        {["", ...ROLES].map((r) => (
+          <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)} className={chip(role === r)}>
+            {r ? ROLE_T[lang].names[r] : t.all}
+          </button>
+        ))}
+      </div>
       <Err error={error} lang={lang} />
       <Table head={[t.name, t.contact, t.roles, t.status, t.created]}>
         {data?.items.map((u) => (
-          <tr key={u.id}>
-            <td className={td}>
-              <PersonLink p={u} onOpen={onOpen} />
-            </td>
+          <PersonRow key={u.id} p={u} onOpen={onOpen}>
             <td className={td}>
               {u.email}
               {u.phone && <div className="text-xs text-muted-foreground">{u.phone}</div>}
             </td>
-            <td className={td}>{u.roles.join(", ")}</td>
-            <td className={cn(td, u.status !== "active" && "text-destructive")}>{u.status}</td>
+            <td className={td}>
+              <RoleChips roles={u.roles} lang={lang} />
+            </td>
+            <td className={cn(td, u.status !== "active" && "text-destructive")}>{ROLE_T[lang].status[u.status] ?? u.status}</td>
             <td className={td}>{dt(u.createdAt, lang, false)}</td>
-          </tr>
+          </PersonRow>
         ))}
       </Table>
-      {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.empty}</p>}
+      {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.emptyUsers}</p>}
     </Box>
   );
 }
 
 function TutorsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string) => void }) {
+  const [show, setShow] = useState<keyof Tx["tFilter"]>("all");
   const { data, error } = useLoad<{ items: (AdminUser & { tutor: AdminTutor; lessonsCompleted: number })[] }>("/admin/tutors");
+  // The same rule as on the server (bookableTutor): what is missing before students see the teacher.
+  const missing = (u: AdminUser & { tutor: AdminTutor }) =>
+    [u.status !== "active" && t.why.account, !u.roles.includes("tutor") && t.why.role, u.tutor.status !== "approved" && t.why.approve, !u.tutor.subscriptionActive && t.why.sub].filter((x) => x !== false);
+  const fits = (u: AdminUser & { tutor: AdminTutor }, k: keyof Tx["tFilter"]) => k === "all" || (k === "applicant" ? u.tutor.status === "applicant" : (missing(u).length === 0) === (k === "seen"));
+  const items = data?.items.filter((u) => fits(u, show));
   return (
     <Box>
-      <Err error={error} lang={lang} />
-      <Table head={[t.name, t.contact, t.status, t.price, t.kaspi, t.sub, t.lessonsDone]}>
-        {data?.items.map((u) => (
-          <tr key={u.id}>
-            <td className={td}>
-              <PersonLink p={u} onOpen={onOpen} />
-            </td>
-            <td className={td}>{u.email ?? u.phone}</td>
-            <td className={td}>
-              <span className={cn("rounded-full px-2 py-0.5 text-xs", u.tutor.status === "approved" ? "bg-mint-soft text-success" : "bg-sun-soft")}>{t.tutorStatus[u.tutor.status]}</span>
-            </td>
-            <td className={td}>{kzt(u.tutor.lessonPriceKzt)}</td>
-            <td className={td}>
-              {u.tutor.kaspiPhone ?? "—"}
-              {u.tutor.kaspiPayUrl && <div className="text-xs text-muted-foreground">Kaspi Pay</div>}
-            </td>
-            <td className={cn(td, !u.tutor.subscriptionActive && "text-destructive")}>{dt(u.tutor.subscriptionPaidUntil, lang, false)}</td>
-            <td className={td}>{u.lessonsCompleted}</td>
-          </tr>
+      <div className="mb-3 flex flex-wrap gap-1.5">
+        {(Object.keys(t.tFilter) as (keyof Tx["tFilter"])[]).map((k) => (
+          <button key={k} type="button" aria-pressed={show === k} onClick={() => setShow(k)} className={chip(show === k)}>
+            {t.tFilter[k]} {data && <span className="tabular-nums opacity-70">{data.items.filter((u) => fits(u, k)).length}</span>}
+          </button>
         ))}
+      </div>
+      <Err error={error} lang={lang} />
+      <Table head={[t.name, t.seenBy, t.price, t.kaspi, t.sub, t.lessonsDone, t.contact]}>
+        {items?.map((u) => {
+          const no = missing(u);
+          return (
+            <PersonRow key={u.id} p={u} onOpen={onOpen}>
+              <td className={td}>
+                <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium", no.length ? "bg-sun-soft" : "bg-mint-soft text-success")}>{no.length ? no.join(", ") : t.seen}</span>
+              </td>
+              <td className={cn(td, "whitespace-nowrap", u.tutor.lessonPriceKzt == null && "text-muted-foreground")}>{u.tutor.lessonPriceKzt == null ? t.noPrice : kzt(u.tutor.lessonPriceKzt)}</td>
+              <td className={td}>
+                {u.tutor.kaspiPhone ?? (u.tutor.kaspiPayUrl ? "" : "—")}
+                {u.tutor.kaspiPayUrl && <div className="text-xs text-muted-foreground">Kaspi Pay</div>}
+              </td>
+              <td className={cn(td, !u.tutor.subscriptionActive && "text-destructive")}>{dt(u.tutor.subscriptionPaidUntil, lang, false)}</td>
+              <td className={td}>{u.lessonsCompleted}</td>
+              <td className={td}>{u.email ?? u.phone}</td>
+            </PersonRow>
+          );
+        })}
       </Table>
-      {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.empty}</p>}
+      {items?.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.empty}</p>}
     </Box>
   );
 }
+
+const BOOKING_TONE: Record<string, string> = { booked: "bg-brand-soft text-brand", in_progress: "bg-brand text-white", completed: "bg-mint-soft text-success" };
 
 function LessonRows({ items, t, lang, onOpen, onChanged }: { items: AdminBooking[]; t: Tx; lang: Locale; onOpen: (id: string) => void; onChanged?: () => void }) {
   return (
@@ -583,8 +662,8 @@ function LessonRows({ items, t, lang, onOpen, onChanged }: { items: AdminBooking
             <PersonLink p={b.tutor} onOpen={onOpen} />
           </td>
           <td className={td}>
-            {b.status}
-            {b.lateCancel && " (late)"}
+            <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap", BOOKING_TONE[b.status] ?? "bg-sun-soft")}>{bookingWord(b.status, lang)}</span>
+            {b.lateCancel && <div className="mt-0.5 text-xs text-muted-foreground">{WORDS[lang].late}</div>}
           </td>
           <td className={td}>{b.studentPaidAt ? `✓ ${dt(b.studentPaidAt, lang)}` : "—"}</td>
           <td className={td}>{b.tutorReceivedAt ? `✓ ${dt(b.tutorReceivedAt, lang)}` : "—"}</td>
@@ -699,17 +778,19 @@ function LessonsTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: str
   const { data, error, reload } = useLoad<{ items: AdminBooking[] }>(`/admin/bookings?when=${when}`);
   return (
     <Box>
-      <TestCallBox lang={lang} onCreated={reload} />
       <div className="mb-3 flex gap-1">
         {(["upcoming", "past"] as const).map((w) => (
-          <button key={w} onClick={() => setWhen(w)} className={cn("rounded-full px-3 py-1 text-sm", when === w ? "bg-brand text-white" : "bg-muted")}>
+          <button key={w} onClick={() => setWhen(w)} aria-pressed={when === w} className={chip(when === w)}>
             {t[w]}
           </button>
         ))}
       </div>
       <Err error={error} lang={lang} />
       {data && <LessonRows items={data.items} t={t} lang={lang} onOpen={onOpen} onChanged={reload} />}
-      {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.empty}</p>}
+      {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.emptyLessons[when]}</p>}
+      <div className="mt-5">
+        <TestCallBox lang={lang} onCreated={reload} />
+      </div>
     </Box>
   );
 }
@@ -911,26 +992,32 @@ function PaymentList({ items, path, t, at, lang, onDone }: { items: (AdminPaymen
 }
 
 function LogTab({ t, lang, onOpen }: { t: Tx; lang: Locale; onOpen: (id: string) => void }) {
-  const { data, error } = useLoad<{ items: Audit[] }>("/admin/audit-log");
+  // Opening a card is logged too, but it hides the real changes in the list.
+  const [views, setViews] = useState(false);
+  const { data, error } = useLoad<{ items: Audit[] }>(`/admin/audit-log${views ? "" : "?changes=1"}`);
   return (
     <Box>
-      <p className="mb-3 text-sm text-muted-foreground">{t.logNote}</p>
+      <label className="mb-3 flex w-fit items-center gap-2 text-sm">
+        <input type="checkbox" className="size-4 accent-brand" checked={views} onChange={(e) => setViews(e.target.checked)} />
+        {t.showViews}
+      </label>
       <Err error={error} lang={lang} />
       <Table head={[t.when, t.who, t.action, t.target, t.details]}>
         {data?.items.map((a) => (
           <tr key={a.id}>
             <td className={td}>{dt(a.createdAt, lang)}</td>
-            <td className={td}>{a.admin ? <PersonLink p={a.admin} onOpen={onOpen} /> : "server"}</td>
-            <td className={cn(td, "font-mono text-xs")}>{a.action}</td>
+            <td className={td}>{a.admin ? <PersonLink p={a.admin} onOpen={onOpen} /> : t.server}</td>
+            <td className={cn(td, "font-medium")}>{WORDS[lang].action[a.action] ?? a.action}</td>
             <td className={td}>
               <PersonLink p={a.target} onOpen={onOpen} />
             </td>
             <td className={td}>
-              <AuditDetails details={a.details} t={AT[lang]} />
+              <AuditDetails details={a.details} t={AT[lang]} lang={lang} />
             </td>
           </tr>
         ))}
       </Table>
+      {data?.items.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t.empty}</p>}
     </Box>
   );
 }
@@ -981,7 +1068,21 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
     <div className="fixed inset-0 z-50 flex justify-end bg-black/30" onClick={onClose}>
       <aside className="h-full w-full max-w-2xl overflow-y-auto bg-page p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
-          <h2 className="text-xl font-semibold">{u?.displayName ?? "…"}</h2>
+          <div className="flex min-w-0 items-center gap-3">
+            <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-soft text-lg font-semibold text-brand">
+              {u?.displayName.trim().charAt(0).toUpperCase() || "…"}
+            </span>
+            <div className="min-w-0">
+              <h2 className="text-xl font-semibold">{u?.displayName ?? "…"}</h2>
+              {u && <p className="truncate text-sm text-muted-foreground">{u.email ?? u.phone ?? ""}</p>}
+              {u && (
+                <div className="mt-1 flex flex-wrap items-center gap-1">
+                  <RoleChips roles={u.roles} lang={lang} />
+                  {u.status !== "active" && <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">{ROLE_T[lang].status[u.status] ?? u.status}</span>}
+                </div>
+              )}
+            </div>
+          </div>
           <button className={buttonVariants({ variant: "outline" })} onClick={onClose}>
             {t.close}
           </button>
@@ -990,17 +1091,26 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
         {msg && <p className="mt-3 rounded-2xl bg-mint-soft p-3 text-sm text-success">{msg}</p>}
         {u && d && (
           <div className="mt-4 space-y-4">
+            <RolesCard
+              id={id}
+              roles={u.roles}
+              active={u.status === "active"}
+              tutor={d.tutor}
+              paidUntil={dt(d.tutor?.subscriptionPaidUntil ?? null, lang, false)}
+              busy={busy}
+              lang={lang}
+              run={run}
+            />
             <Box>
+              <h3 className="mb-2 font-semibold">{t.account}</h3>
               <dl className="grid grid-cols-[10rem_1fr] gap-x-3 gap-y-1.5 text-sm">
                 <dt className="text-muted-foreground">Email</dt>
                 <dd>{u.email ?? "—"}</dd>
                 <dt className="text-muted-foreground">{t.contact}</dt>
                 <dd>{u.phone ?? "—"}</dd>
-                <dt className="text-muted-foreground">{t.roles}</dt>
-                <dd>{u.roles.join(", ")}</dd>
                 <dt className="text-muted-foreground">{t.status}</dt>
                 <dd className={cn(u.status !== "active" && "text-destructive")}>
-                  {u.status}
+                  {ROLE_T[lang].status[u.status] ?? u.status}
                   {u.blockedReason && ` — ${u.blockedReason}`}
                 </dd>
                 <dt className="text-muted-foreground">{t.birth}</dt>
@@ -1016,42 +1126,6 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
                   </>
                 )}
               </dl>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["student", "tutor", "methodist", "admin"].map((r) => {
-                  const has = u.roles.includes(r);
-                  return (
-                    <button
-                      key={r}
-                      disabled={busy}
-                      className={cn(buttonVariants({ variant: "outline" }), "h-8 text-xs")}
-                      onClick={() => run(`/admin/users/${id}/roles`, { role: r, granted: !has })}
-                    >
-                      {has ? t.revoke : t.grant}: {r}
-                    </button>
-                  );
-                })}
-                {u.status === "blocked" ? (
-                  <button disabled={busy} className={cn(buttonVariants({ variant: "outline" }), "h-8 text-xs")} onClick={() => run(`/admin/users/${id}/unblock`, {})}>
-                    {t.unblock}
-                  </button>
-                ) : (
-                  <ConfirmAction
-                    t={at}
-                    lang={lang}
-                    title={t.block}
-                    text={t.confirmBlock}
-                    reasonLabel={t.blockReason}
-                    minReason={0}
-                    onConfirm={(reason) => run(`/admin/users/${id}/block`, reason ? { reason } : {}, undefined, true)}
-                    trigger={(o) => (
-                      <button disabled={busy} className={cn(buttonVariants({ variant: "outline" }), "h-8 text-xs text-destructive")} onClick={o}>
-                        {t.block}
-                      </button>
-                    )}
-                  />
-                )}
-                {u.status !== "deleting" && <DeleteOnRequest id={id} t={at} lang={lang} onDone={(text) => reload(text)} />}
-              </div>
             </Box>
 
             {u.roles.includes("student") && <StudentTags id={id} lang={lang} />}
@@ -1084,22 +1158,6 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
                 </dl>
                 {d.tutor.bio && <p className="mt-2 text-sm text-muted-foreground">{d.tutor.bio}</p>}
                 <DocumentCheck id={id} check={d.tutor.documentCheck} t={at} lang={lang} onDone={(r) => { setD(r as Detail); setMsg(t.saved); }} />
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {(
-                    [
-                      ["approved", t.approve],
-                      ["suspended", t.suspend],
-                      ["disabled", t.disable],
-                      ["applicant", t.toApplicant],
-                    ] as const
-                  )
-                    .filter(([s]) => s !== d.tutor!.status)
-                    .map(([s, label]) => (
-                      <button key={s} disabled={busy} className={cn(buttonVariants({ variant: s === "approved" ? "default" : "outline" }), "h-8 text-xs")} onClick={() => run(`/admin/tutors/${id}/status`, { status: s })}>
-                        {label}
-                      </button>
-                    ))}
-                </div>
                 <PaymentForm t={t} busy={busy} priceKzt={14_673} onRecord={(body, done) => run(`/admin/tutors/${id}/subscription`, body, done)} />
                 <PaymentList items={d.subscriptionPayments} path="/admin/subscription-payments" t={t} at={at} lang={lang} onDone={reload} />
               </Box>
@@ -1111,6 +1169,32 @@ function UserPanel({ id, t, lang, onClose }: { id: string; t: Tx; lang: Locale; 
             </Box>
             <ConsentHistory id={id} t={at} lang={lang} />
             <ViewAsBlock id={id} t={at} lang={lang} />
+            <Box>
+              <h3 className="mb-3 font-semibold">{t.closeAccess}</h3>
+              <div className="flex flex-wrap gap-2">
+                {u.status === "blocked" ? (
+                  <button disabled={busy} className={cn(buttonVariants({ variant: "outline" }), "h-8 text-xs")} onClick={() => run(`/admin/users/${id}/unblock`, {})}>
+                    {t.unblock}
+                  </button>
+                ) : (
+                  <ConfirmAction
+                    t={at}
+                    lang={lang}
+                    title={t.block}
+                    text={t.confirmBlock}
+                    reasonLabel={t.blockReason}
+                    minReason={0}
+                    onConfirm={(reason) => run(`/admin/users/${id}/block`, reason ? { reason } : {}, undefined, true)}
+                    trigger={(o) => (
+                      <button disabled={busy} className={cn(buttonVariants({ variant: "outline" }), "h-8 text-xs text-destructive")} onClick={o}>
+                        {t.block}
+                      </button>
+                    )}
+                  />
+                )}
+                {u.status !== "deleting" && <DeleteOnRequest id={id} t={at} lang={lang} onDone={(text) => reload(text)} />}
+              </div>
+            </Box>
           </div>
         )}
       </aside>
