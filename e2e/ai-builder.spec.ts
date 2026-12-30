@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
-import { as } from "./helpers";
+import { expect } from "@playwright/test";
+import { test } from "./test";
+import { as, skipTour } from "./helpers";
+
+// The welcome tour of a new account covers the page.
+test.beforeEach(({ page }) => skipTour(page));
 import { approveTutor } from "./db";
 
 test.use({ storageState: as("tutor") });
@@ -23,7 +27,8 @@ test("AI lesson: consent window, progress, draft opens in the editor with gramma
   await page.goto("/ru/app/lessons/plans");
   await page.getByRole("button", { name: "Сделать урок с ИИ" }).click();
   await page.getByLabel("Тема урока").fill("Past Simple — рассказ о выходных");
-  await page.getByRole("button", { name: "Собрать урок" }).click();
+  await page.getByRole("button", { name: "Предложить варианты" }).click();
+  await page.getByRole("button", { name: "Собрать этот урок" }).first().click();
 
   await expect(page.getByRole("heading", { name: /Согласие на использование ИИ/ })).toBeVisible();
   await page.getByRole("button", { name: "Согласен(на)" }).click();
@@ -35,7 +40,7 @@ test("AI lesson: consent window, progress, draft opens in the editor with gramma
   // Saving keeps the AI extras (the editor used to drop them).
   await page.getByLabel("Название урока").fill("Past Simple — weekend (e2e)");
   await page.getByRole("button", { name: "Сохранить" }).click();
-  await expect(page.getByText("Сохранено")).toBeVisible();
+  await expect(page.getByText("Сохранено").first()).toBeVisible();
   await page.reload();
   const links = page.getByRole("link", { name: /Найти в видео/ });
   if ((await links.count()) > 0) await expect(links.first()).toHaveAttribute("href", /youglish/);

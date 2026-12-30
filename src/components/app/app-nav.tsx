@@ -13,7 +13,6 @@ import {
   Gamepad2Icon,
   HomeIcon,
   MessagesSquareIcon,
-  MessageCircleIcon,
   SendIcon,
   SettingsIcon,
   SparklesIcon,
@@ -56,7 +55,6 @@ function items(n: NavText, me: Me): Item[] {
         { path: "/app/tutors", label: n.tutors, icon: UsersIcon },
         { path: "/app/lessons", label: n.lessons, icon: CalendarIcon },
         { path: "/app/progress", label: n.progress, icon: TrendingUpIcon },
-        { path: "/app/messages", label: n.messages, icon: MessageCircleIcon, soon: true },
         { path: "/app/billing", label: n.billing, icon: CreditCardIcon },
         { path: "/app/settings", label: n.settings, icon: SettingsIcon },
       ];
@@ -67,7 +65,7 @@ function items(n: NavText, me: Me): Item[] {
 /** Phone bottom bar: 5 items. Student: Главная · Учиться · Клуб · Уроки · Ещё (settings). Tutor: Уроки · Расписание · Профиль · Планы · Настройки (the rest is in the side menu). */
 function fiveFor(all: Item[], n: NavText, me: Me): Item[] {
   if (isTutor(me)) return [all[0], all[1], all[2], all[3], all[8]];
-  return [all[0], all[1], all[4], all[7], { ...all[11], label: n.more }];
+  return [all[0], all[1], all[4], all[7], { ...all[10], label: n.more }];
 }
 
 /** `data-tour` name for the step-by-step hints: "/app/lessons/plans" → "nav-app-lessons-plans". */

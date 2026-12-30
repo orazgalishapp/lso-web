@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { checkTalk } from "../src/components/lesson-steps/check";
 import { LESSON_PRACTICE } from "../src/content/practice/index";
 import { falseAlarms, problems } from "../src/content/practice/problems";

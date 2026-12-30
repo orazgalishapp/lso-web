@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BookmarkCheckIcon,
@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils";
 import { isQuiet } from "@/lib/quiet-mode";
 import { fmtClock, hideContacts, useMounted, useNow } from "@/components/live/helpers";
 import { checkText, initialState, opening, reply, suggestions, type Check, type EngineState, type Fix } from "./engine";
+import { withFocus } from "./focus";
 import { readClubPrefs, saveMistake, type ClubPrefs } from "./prefs";
 
 type T = Dictionary["app"]["club"];
@@ -77,8 +78,9 @@ function speak(text: string) {
   speechSynthesis.speak(u);
 }
 
-function Talk({ topic, t, lang, clubHref, homeHref, teacher }: Props) {
-  const [prefs] = useState<ClubPrefs>(() => readClubPrefs(topic.id, lang));
+function Talk({ topic: base, t, lang, clubHref, homeHref, teacher }: Props) {
+  const [prefs] = useState<ClubPrefs>(() => readClubPrefs(base.id, lang));
+  const topic = useMemo(() => withFocus(base, prefs.focus), [base, prefs.focus]);
   const debate = prefs.mode === "debate" && !!topic.sides;
   const ex = prefs.expl;
 

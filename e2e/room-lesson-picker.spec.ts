@@ -1,6 +1,7 @@
-import { chromium, expect, test } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
+import { silent, test } from "./test";
 import { createAccount } from "./accounts";
-import { addLesson, sql, userId } from "./db";
+import { addLesson, approveTutor, sql, userId } from "./db";
 
 test.skip(({ isMobile }) => isMobile, "opens its own two windows: once is enough");
 
@@ -11,7 +12,9 @@ test("tutor picks and changes the lesson inside the call; the student sees its s
   try {
     const open = async (role: "student" | "tutor") => {
       const ctx = await browser.newContext({ baseURL, locale: "ru-RU", viewport: { width: 1280, height: 800 } });
+      await silent(ctx);
       const { email } = await createAccount(ctx.request, role);
+      if (role === "tutor") approveTutor(email);
       return { email, page: await ctx.newPage() };
     };
     const [t, s] = await Promise.all([open("tutor"), open("student")]);

@@ -6,6 +6,11 @@ import type { Locale } from "@/i18n/config";
  * Kazakh lines need a native speaker's check.
  */
 const ru = {
+  stepWho: "С кем поговорим?",
+  stepTopic: "О чём?",
+  stepFocus: "Что именно?",
+  settings: "Настройки",
+  back: "Назад",
   channel: { voice: "Говорить", chat: "Писать в чате" },
   channelHint: {
     voice: "Разговорный клуб: вы говорите вслух, собеседник отвечает голосом.",
@@ -103,6 +108,11 @@ const ru = {
 export type SpeakText = typeof ru;
 
 const kk: SpeakText = {
+  stepWho: "Кіммен сөйлесеміз?",
+  stepTopic: "Не туралы?",
+  stepFocus: "Нақты не жайлы?",
+  settings: "Баптаулар",
+  back: "Артқа",
   channel: { voice: "Сөйлеу", chat: "Чатта жазу" },
   channelHint: {
     voice: "Сөйлесу клубы: сіз дауыстап сөйлейсіз, әңгімелесуші дауыспен жауап береді.",

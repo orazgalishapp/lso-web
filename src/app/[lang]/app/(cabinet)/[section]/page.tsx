@@ -13,7 +13,6 @@ export const instant = false;
 /** Menu sections that are not built yet → «Скоро» page. Slug → key in dict.app.nav. */
 const SECTIONS = {
   "ai-teacher": "aiTeacher",
-  messages: "messages",
   notifications: "notifications",
 } as const;
 

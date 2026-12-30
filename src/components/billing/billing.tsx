@@ -56,7 +56,7 @@ function State({ error, retry, onRetry }: { error: string | null; retry: string;
   );
 }
 
-/** /app/billing: the tutor's UiLearn subscription, or for a student «платформа бесплатна» + lesson payment marks. */
+/** /app/billing: the tutor's UiLearn subscription, or for a student the sets of lessons with Асель (prices only until they are on sale) + lesson payment marks. */
 export function Billing({ lang, t }: { lang: Locale; t: Text }) {
   const { me } = useSession();
   return (
@@ -157,10 +157,23 @@ function StudentBilling({ lang, t }: { lang: Locale; t: Text }) {
   return (
     <>
       {plan.data?.enabled && <LessonSets plan={plan.data} onPlan={plan.setData} lang={lang} t={t} />}
+      {plan.data && !offered && (
+        // Not on sale yet: the prices, without buttons.
+        <section className="rounded-3xl bg-background p-6 shadow-soft">
+          <h2 className="text-lg font-semibold">{t.studentTitle}</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {plan.data.sets.map((x) => (
+              <li key={x.lessons} className="rounded-2xl bg-page p-4 text-center">
+                <p className="text-sm text-muted-foreground">{fill(x.lessons < 5 ? t.setsLessons.few : t.setsLessons.many, { n: x.lessons })}</p>
+                <p className="mt-1 font-semibold tabular-nums">{tenge(x.priceKzt)}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-muted-foreground">{t.studentSoon}</p>
+        </section>
+      )}
       <section className="rounded-3xl bg-mint-soft/60 p-6">
-        {!offered && <h2 className="text-lg font-semibold">{t.studentTitle}</h2>}
-        <p className={cn(!offered && "mt-2")}>{offered ? t.setsTutor : t.studentText}</p>
-        {!offered && <p className="mt-2 text-sm text-muted-foreground">{t.studentSoon}</p>}
+        <p>{offered ? t.setsTutor : t.studentText}</p>
       </section>
       <section className="rounded-3xl bg-background p-6 shadow-soft">
         <h2 className="font-semibold">{t.plan}</h2>

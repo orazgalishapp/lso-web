@@ -1,5 +1,9 @@
-import { expect, test } from "@playwright/test";
-import { api, as } from "./helpers";
+import { expect } from "@playwright/test";
+import { test } from "./test";
+import { api, as, skipTour } from "./helpers";
+
+// The welcome tour of a new account covers the page.
+test.beforeEach(({ page }) => skipTour(page));
 
 test.use({ storageState: as("student") });
 

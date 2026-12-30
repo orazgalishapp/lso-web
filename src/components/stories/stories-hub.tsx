@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useUrlTopic } from "@/lib/url-topic";
-import { BookMarkedIcon, SparklesIcon, WandSparklesIcon } from "lucide-react";
+import { BookMarkedIcon, ChevronDownIcon, SparklesIcon, WandSparklesIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { FORMAT_INFO, pickFormat } from "@/lib/stories/formats";
 import { FORMATS, type Answers, type StoryFormat, type StoryResponse } from "@/lib/stories/types";
@@ -268,11 +268,14 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
         )}
       </section>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold">{t.formatsTitle}</h2>
+      <details className="group mt-6 rounded-3xl bg-background px-5 py-4 shadow-soft">
+        <summary className="flex min-h-9 cursor-pointer list-none items-center gap-3 font-semibold [&::-webkit-details-marker]:hidden">
+          {t.formatsTitle}
+          <ChevronDownIcon className="ml-auto size-5 text-muted-foreground transition group-open:rotate-180" />
+        </summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {FORMATS.map((f) => (
-            <div key={f} className="flex gap-3 rounded-3xl bg-background p-4 shadow-soft">
+            <div key={f} className="flex gap-3 rounded-2xl bg-page p-4">
               <span className="text-2xl" aria-hidden>
                 {FORMAT_EMOJI[f]}
               </span>
@@ -283,7 +286,7 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
             </div>
           ))}
         </div>
-      </section>
+      </details>
     </div>
   );
 }

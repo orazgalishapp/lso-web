@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { api, freshAccount, hideDevBadge, skipTour } from "./helpers";
 
 test("optional course: opens next to the level, a lesson brings you back, the level stays", async ({ page }, info) => {
@@ -28,7 +29,8 @@ test("optional course: opens next to the level, a lesson brings you back, the le
   await api(page, "post", "/course/me/steps", { lessonIds: ["EW-01-01"] });
   await page.goto("/ru/app/course");
   await expect(page.getByRole("button", { name: /English for Work/ })).toContainText("1/12");
-  await expect(page.getByRole("radio", { name: /^Elementary/ })).toBeChecked();
+  await expect(page.getByRole("heading", { name: /Elementary/ })).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0); // the level is never picked by hand
 
   // «Back to the level» closes the optional course.
   await page.getByRole("button", { name: /English for Work/ }).click();

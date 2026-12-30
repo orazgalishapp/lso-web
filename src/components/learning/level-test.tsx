@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Loader2Icon, XIcon } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
-import { api, ApiError, type Schemas } from "@/lib/api/client";
+import { api, ApiError, type CoursePath, type Schemas } from "@/lib/api/client";
 import { errorText } from "@/lib/api/messages";
 import { kzDay } from "@/lib/kz-time";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -200,8 +200,10 @@ export function LevelTestScreen({ lang, t }: { lang: Locale; t: Text }) {
 export function LevelTestResult({ lang, t }: { lang: Locale; t: Text }) {
   const [test, setTest] = useState<LevelTest | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
+  const [path, setPath] = useState<CoursePath | null>(null);
 
   useEffect(() => {
+    api<CoursePath>("/course/me").then(setPath, () => undefined);
     api<LevelTest>("/level-test")
       .then(setTest)
       .catch((err) => (err instanceof ApiError && err.status === 404 ? setTest(null) : setError(errorText(err, lang))));
@@ -227,6 +229,7 @@ export function LevelTestResult({ lang, t }: { lang: Locale; t: Text }) {
     );
   }
   const level = t.levels[r.level];
+  const course = path?.courses.find((c) => c.id === path.course.id);
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 py-4">
@@ -234,6 +237,14 @@ export function LevelTestResult({ lang, t }: { lang: Locale; t: Text }) {
         <p className="text-sm text-muted-foreground">{t.resultTitle}</p>
         <p className="mt-2 text-4xl font-semibold tracking-tight text-brand">{level.name}</p>
         <p className="mx-auto mt-4 max-w-md text-muted-foreground">{level.text}</p>
+        {course && (
+          <p className="mx-auto mt-5 max-w-md rounded-2xl bg-mint-soft px-4 py-3 font-medium">
+            {t.built.replace("{course}", course.title[lang]).replace("{n}", String(course.total))}
+          </p>
+        )}
+        <Link href={href(lang, "/app/course")} className={cn(buttonVariants({ size: "xl" }), "mt-5 w-full sm:w-auto")}>
+          {t.startCourse}
+        </Link>
       </section>
 
       <section className="rounded-3xl bg-background p-6 shadow-soft">
@@ -272,9 +283,6 @@ export function LevelTestResult({ lang, t }: { lang: Locale; t: Text }) {
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <Link href={href(lang, "/app/course")} className={buttonVariants({ size: "xl" })}>
-          {t.startCourse}
-        </Link>
         <Link href={href(lang, "/app/tutors")} className={buttonVariants({ size: "xl", variant: "outline" })}>
           {t.trialLesson}
         </Link>

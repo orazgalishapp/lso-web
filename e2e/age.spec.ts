@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 
 const yearsAgo = (y: number, plusDays = 0) => {
   const d = new Date();
@@ -19,7 +20,7 @@ async function fill(page: import("@playwright/test").Page, birth: string) {
 
 test("sign-up refuses under 16 with the new text", async ({ page }) => {
   await page.goto("/ru/signup");
-  await expect(page.getByText("Регистрация — с 16 лет.")).toBeVisible();
+  await expect(page.getByRole("main").getByText("Регистрация — с 16 лет.")).toBeVisible();
   await fill(page, yearsAgo(16, 3)); // turns 16 in a few days (margin for the Almaty date)
   await page.getByRole("button", { name: "Создать аккаунт" }).click();
   await expect(page.getByText("Регистрация доступна с 16 лет.")).toBeVisible();

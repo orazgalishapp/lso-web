@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { as, skipTour } from "./helpers";
 import { addLesson, approveTutor, sql, userId } from "./db";
 
@@ -68,9 +69,9 @@ test.describe("student", () => {
     sql(`delete from bookings where tutor_id = '${tutor}' and room_name not like 'e2e-%'`);
   });
 
-  test("billing says the platform is free for students", async ({ page }) => {
+  test("billing shows the paid lessons with Асель", async ({ page }) => {
     await page.goto("/ru/app/billing");
-    await expect(page.getByText("Для учеников UiLearn бесплатен")).toBeVisible();
+    await expect(page.getByText("Уроки с ИИ-учителем Асель")).toBeVisible();
   });
 
   test("tutor invite link opens booking with that tutor", async ({ page }) => {
@@ -100,7 +101,7 @@ test.describe("tutor", () => {
     await expect(page.getByText("14 673 ₸ в месяц")).toBeVisible();
     await expect(page.getByText("Активна")).toBeVisible();
 
-    await page.goto("/ru/app/lessons/schedule");
+    await page.goto("/ru/app/lessons/profile");
     await expect(page.getByLabel("Ваша ссылка для учеников")).toHaveValue(/\/ru\/tutors\/[0-9a-f-]+\?invite=/);
     await expect(page.getByText("Согласен(на), что номер Kaspi увидят мои ученики")).toBeVisible();
   });

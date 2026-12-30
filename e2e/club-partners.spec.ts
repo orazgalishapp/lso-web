@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./test";
 import { as, hideDevBadge, skipTour } from "./helpers";
 
 test.use({ storageState: as("student"), actionTimeout: 20_000 });
@@ -52,23 +53,29 @@ async function prepare(page: Page) {
   return { asked, rates: () => page.evaluate(() => (window as unknown as { rates: number[] }).rates) };
 }
 
-async function setup(page: Page) {
+/** Club start: who → topic → what exactly. */
+async function setup(page: Page, who: string) {
   await page.goto("/ru/app/club");
-  for (const accent of ["Дмитрий", "Сакура", "Асель"]) await expect(page.locator("main li").filter({ hasText: accent })).toHaveCount(0);
-  await page.getByRole("button", { name: /Remote work|remote/i }).first().click();
-  return page.getByRole("dialog");
+  await expect(page.getByRole("heading", { name: "С кем поговорим?" })).toBeVisible();
+  for (const n of NAMES) await expect(page.getByRole("main").getByRole("button", { name: n })).toHaveCount(1);
+  for (const n of ["Дмитрий", "Сакура", "Асель"]) await expect(page.getByRole("main").getByRole("button", { name: n })).toHaveCount(0);
+  await page.getByRole("main").getByRole("button", { name: who }).click();
+  await expect(page.getByRole("heading", { name: "О чём?" })).toBeVisible();
 }
 
 test("seven partners; the first sentence is asked for separately; «Медленнее» slows the playback; switching", async ({ page }, info) => {
   const { asked, rates } = await prepare(page);
-  const dialog = await setup(page);
-  for (const n of NAMES) await expect(dialog.getByRole("radio", { name: n })).toHaveCount(1);
-  await expect(dialog.getByText("Асель")).toHaveCount(0);
+  await setup(page, "Серена");
+  await page.getByRole("button", { name: "Удалёнка или офис?" }).click();
+  await expect(page.getByRole("heading", { name: "Что именно?" })).toBeVisible();
+  // «Back» on the phone goes one step back, not out of the club.
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "О чём?" })).toBeVisible();
+  await page.getByRole("button", { name: "Удалёнка или офис?" }).click();
   // Nothing runs off the edge of the window.
-  expect(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/club-setup-${info.project.name}.png` });
-  await dialog.getByRole("radio", { name: "Серена" }).click();
-  await dialog.getByRole("button", { name: "Начать говорить" }).click();
+  await page.getByRole("button", { name: "Начать говорить" }).click();
   await page.getByRole("button", { name: "Включить микрофон и начать" }).click();
 
   await expect.poll(() => asked.length).toBe(2);
@@ -95,13 +102,15 @@ test("seven partners; the first sentence is asked for separately; «Медлен
 
 test("«Удиви меня» before the talk; a hidden partner saved earlier becomes a club partner", async ({ page }) => {
   const { asked } = await prepare(page);
-  const dialog = await setup(page);
-  await dialog.getByRole("radio", { name: "Удиви меня" }).click();
-  await expect(dialog.getByText("Кто ответит")).toBeVisible();
-  await dialog.getByRole("button", { name: "Начать говорить" }).click();
+  await setup(page, "Удиви меня");
+  // The free topic: the talk opens with what was picked.
+  await page.getByRole("button", { name: "Свободная тема" }).click();
+  await page.getByRole("radio", { name: "Музыка" }).click();
+  await page.getByRole("button", { name: "Начать говорить" }).click();
   await page.getByRole("button", { name: "Включить микрофон и начать" }).click();
   await expect.poll(() => asked.length).toBeGreaterThan(0);
   expect(IDS).toContain(asked[0].partner);
+  await expect.poll(() => asked.map((a) => a.text).join(" ")).toContain("Let's talk about music");
 
   await page.evaluate(() => {
     const p = JSON.parse(sessionStorage.getItem("lso_club_prefs")!);

@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { api, as, freshAccount, skipTour } from "./helpers";
 
 test.beforeEach(({ page }) => skipTour(page));

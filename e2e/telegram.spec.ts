@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { api, freshAccount, skipTour } from "./helpers";
 
 const consent = { version: "2026-12-01", title: { ru: "Согласие", kk: "Келісім" }, url: { ru: "/ru/legal/telegram", kk: "/kk/legal/telegram" } };

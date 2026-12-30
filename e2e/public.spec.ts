@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 
 test("pricing: students free, tutors 14 673 ₸, comparison opens", async ({ page }) => {
   await page.goto("/ru/pricing");

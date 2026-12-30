@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { LESSON_PRACTICE } from "../src/content/practice/index";
 import { api, as } from "./helpers";
 

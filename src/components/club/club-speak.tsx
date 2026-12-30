@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   CaptionsIcon,
@@ -30,6 +30,7 @@ import { playVoice, stopVoice } from "@/lib/voice";
 import { fmtClock, hideContacts, useMounted, useNow } from "@/components/live/helpers";
 import { Report } from "./club-talk";
 import { checkText, handover, initialState, opening, reply, suggestions, type Check, type EngineState, type Fix, type Greeter } from "./engine";
+import { withFocus } from "./focus";
 import { readClubPrefs, readTalkMode, saveMistake, saveTalkMode, type ClubPrefs } from "./prefs";
 import { PartnerAvatar, type AvatarState } from "./partner-avatar";
 import { speakText, type SpeakText } from "./speak-text";
@@ -166,9 +167,10 @@ const appleSpeech = (): "mac" | "ios" | null => {
   return /Macintosh/.test(ua) && !/Chrom|Edg|Firefox/.test(ua) ? "mac" : null;
 };
 
-function Room({ topic, t, lang, clubHref, chatHref, homeHref, teacher }: Props) {
+function Room({ topic: base, t, lang, clubHref, chatHref, homeHref, teacher }: Props) {
   const s = speakText(lang);
-  const [prefs] = useState<ClubPrefs>(() => readClubPrefs(topic.id, lang));
+  const [prefs] = useState<ClubPrefs>(() => readClubPrefs(base.id, lang));
+  const topic = useMemo(() => withFocus(base, prefs.focus), [base, prefs.focus]);
   const debate = prefs.mode === "debate" && !!topic.sides;
   const ex = prefs.expl;
   const canListen = getRecognition() !== undefined;

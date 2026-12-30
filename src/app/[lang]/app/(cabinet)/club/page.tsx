@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { href } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { clubTopics, freeTopic } from "@/lib/club";
-import { getTeacher } from "@/lib/teacher";
 import { ClubPicker } from "@/components/club/club-picker";
 
 // Signed-in page: shown after the session check in the browser, so not validated for instant navigation.
@@ -17,7 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ClubPage() {
   const lang = await getLocale();
   const dict = await getDictionary();
-  const teacher = getTeacher(lang);
 
   return (
     <ClubPicker
@@ -27,8 +25,6 @@ export default async function ClubPage() {
       lang={lang}
       talkHref={href(lang, "/app/talk")}
       speakHref={href(lang, "/app/speak")}
-      face={teacher.face}
-      teacherName={teacher.name}
     />
   );
 }

@@ -197,3 +197,26 @@
   background-image: radial-gradient(circle, #d4d4d4 1.1px, transparent 1.3px);
   background-size: 24px 24px;
 }
+
+/* Pictures of the games on their cards (components/games/game-art.tsx). `--x`/`--y`: where a piece comes from. */
+@keyframes ga-go { 0%, 12% { transform: translate(var(--x, 0), var(--y, 0)); } 40%, 88% { transform: none; } 100% { transform: translate(var(--x, 0), var(--y, 0)); } }
+@keyframes ga-show { 0%, 42% { opacity: 0; transform: scale(0.4); } 55%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(0.4); } }
+@keyframes ga-hide { 0%, 34% { opacity: 1; } 42%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ga-spin { to { transform: rotate(360deg); } }
+@keyframes ga-pulse { 0%, 45%, 100% { transform: none; } 22% { transform: scale(1.18); } }
+@keyframes ga-fall { 0%, 20% { transform: none; } 45%, 88% { transform: rotate(24deg); } 100% { transform: none; } }
+@keyframes ga-climb { 0%, 10% { transform: none; } 30%, 45% { transform: translate(52px, -34px); } 65%, 90% { transform: translate(104px, -68px); } 100% { transform: none; } }
+@keyframes ga-look { 0%, 100% { transform: none; } 35% { transform: translate(-96px, 14px); } 70%, 85% { transform: translate(-46px, 42px); } }
+/* Written out in full: the short `animation` without a name is dropped by the CSS build. The name is set on the piece. */
+.game-art .m {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 4.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-art .m { animation-name: none !important; }
+  .game-art .m-before { opacity: 0; } /* the picture stands at its end: «goes», not «go» */
+}

@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { as, skipTour } from "./helpers";
 
 const logo = "header a[aria-label='UiLearn']:visible, aside a[aria-label='UiLearn']:visible";

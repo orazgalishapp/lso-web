@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { createAccount } from "./accounts";
 import { makeAdmin, sql, userId } from "./db";
 import { freshAccount } from "./helpers";

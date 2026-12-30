@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import { freshAccount } from "./helpers";
 import { addLesson, makeAdmin, sql, userId } from "./db";
 
