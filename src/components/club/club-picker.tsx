@@ -90,16 +90,16 @@ export function ClubPicker({ topics, free, t, lang, talkHref, speakHref }: { top
                 onClick={() => go(x.id)}
                 className="flex flex-col items-center gap-3 rounded-3xl bg-background p-5 shadow-soft transition hover:-translate-y-0.5 hover:ring-2 hover:ring-brand/30"
               >
-                <PartnerAvatar partner={x} size={96} />
+                <PartnerAvatar partner={x} size={112} />
                 <span className="font-semibold">{x.name[lang]}</span>
               </button>
             ))}
             <button
               type="button"
               onClick={() => go(SURPRISE)}
-              className="flex flex-col items-center gap-3 rounded-3xl bg-sun-soft p-5 transition hover:-translate-y-0.5 hover:ring-2 hover:ring-sun"
+              className="flex flex-col items-center justify-between gap-3 rounded-3xl bg-sun-soft p-5 transition hover:-translate-y-0.5 hover:ring-2 hover:ring-sun"
             >
-              <span className="grid size-24 place-items-center rounded-full bg-background/70">
+              <span className="grid size-28 place-items-center rounded-full bg-background/70">
                 <ShuffleIcon className="size-9" />
               </span>
               <span className="font-semibold">{s.surprise}</span>

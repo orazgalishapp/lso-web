@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/ru";
 import { CEFR } from "@/lib/games/types";
 import { CITY_OPTIONS, LEARN_OPTIONS, MINUTE_OPTIONS, MOOD_OPTIONS } from "@/lib/stories/formats";
+import { READY_TOPICS } from "@/lib/stories/ready";
 import type { Answers } from "@/lib/stories/types";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/components/games/kit";
@@ -110,7 +111,7 @@ export function Questionnaire({ t, lang, initial, onDone, onCancel }: { t: ST; l
             />
             {error && <p className="mt-1 text-sm text-destructive">{t.needTopic}</p>}
             <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label={q.topicTitle}>
-              {q.topicChips.map((c) => (
+              {READY_TOPICS.map((x) => x[lang]).map((c) => (
                 <Chip
                   key={c}
                   on={a.topic === c}

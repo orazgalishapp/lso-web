@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { useUrlTopic } from "@/lib/url-topic";
 import { BookMarkedIcon, ChevronDownIcon, SparklesIcon, WandSparklesIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import { FORMAT_INFO, pickFormat } from "@/lib/stories/formats";
+import { FORMAT_INFO } from "@/lib/stories/formats";
 import { FORMATS, type Answers, type StoryFormat, type StoryResponse } from "@/lib/stories/types";
-import { STORY_SAMPLES } from "@/lib/stories/samples";
+import { READY_TOPICS, readyStory } from "@/lib/stories/ready";
 import { api, ApiError } from "@/lib/api/client";
 import { AiConsentDeclined, useAiConsent } from "@/components/app/ai-consent";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ type ApiBook = NonNullable<StoryResponse["book"]>;
 const toBook = (b: ApiBook): Book => ({ id: b.id, answers: b.answers, chapters: b.chapters, at: Date.parse(b.updatedAt) });
 const offline = (e: unknown) => e instanceof ApiError && (e.status === 0 || e.code === "service_unavailable");
 
-type View = { v: "home" } | { v: "quiz" } | { v: "loading"; format: StoryFormat } | { v: "read"; data: StoryResponse; book: string; answers: Answers };
+type View = { v: "home" } | { v: "quiz" } | { v: "loading" } | { v: "none"; answers: Answers; allowAi: boolean } | { v: "read"; data: StoryResponse; book: string; answers: Answers };
 
 const FORMAT_EMOJI: Record<StoryFormat, string> = { classic: "📖", fairytale: "🧚", metaphor: "⏳", branching: "🔀", messenger: "💬", mystery: "🕵️" };
 
@@ -82,11 +82,11 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
 
   const top = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  /** POST /v1/stories (saved library → AI → built-in sample). `askConsent`: the student pressed «Разрешить ИИ». */
+  /** POST /v1/stories (saved library → AI → a ready story on the same grammar). `askConsent`: the student pressed «Разрешить ИИ». */
   async function create(answers: Answers, askConsent = false) {
     saveAnswers(answers);
     setError(null);
-    setView({ v: "loading", format: pickFormat(answers) });
+    setView({ v: "loading" });
     top();
     const call = () => api<StoryResponse>("/stories", { body: { answers, ...(askConsent ? { askConsent: true } : {}) } });
     try {
@@ -95,12 +95,16 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
       setView({ v: "read", data, book, answers });
     } catch (e) {
       if (offline(e)) {
-        const data: StoryResponse = { story: STORY_SAMPLES[pickFormat(answers)], source: "sample", note: "offline" };
+        const story = readyStory(answers);
+        if (!story) return setView({ v: "none", answers, allowAi: false });
+        const data: StoryResponse = { story, source: "sample", note: "offline" };
         const book = `b${Date.now().toString(36)}`;
         saveChapter(book, answers, data.story);
         setView({ v: "read", data, book, answers });
         return;
       }
+      // No ready story on this grammar: say so and offer the topics that have one, never a story on another rule.
+      if (e instanceof ApiError && e.code === "no_ready_story") return setView({ v: "none", answers, allowAi: e.params.reason === "consent_required" });
       setError(errorText(e, t.consentDeclined));
       setView({ v: "quiz" });
     }
@@ -141,7 +145,6 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
   }
 
   if (view.v === "loading") {
-    const info = FORMAT_INFO[view.format];
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-4 py-16 text-center">
         <div className="relative">
@@ -151,17 +154,41 @@ export function StoriesHub({ t, lang, teacher }: { t: ST; lang: Locale; teacher:
             <WandSparklesIcon className="size-4" />
           </span>
         </div>
-        <div className="rounded-3xl bg-ai-soft p-4">
-          <p className="text-lg font-semibold">
-            {FORMAT_EMOJI[view.format]} {fmt(t.picked, { format: info.name[lang] })}
-          </p>
-          <p className="mt-1 text-sm text-foreground/80">{fmt(t.because, { why: info.because[lang] })}</p>
-        </div>
         <p className="text-xl font-semibold">{fmt(t.writing, { name: teacher.name })}</p>
         <p className="text-muted-foreground">{t.writingHint}</p>
         <div className="mt-2 grid w-full gap-2" aria-hidden>
           {[0, 1, 2, 3].map((i) => (
             <span key={i} className="h-4 animate-pulse rounded-full bg-muted" style={{ animationDelay: `${i * 150}ms`, width: `${100 - i * 12}%` }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (view.v === "none") {
+    const { answers } = view;
+    return (
+      <div className="mx-auto max-w-xl">
+        <h1 className="text-2xl font-semibold text-balance">{fmt(t.none, { topic: answers.topic })}</h1>
+        {view.allowAi ? (
+          <Button variant="ai" size="xl" className="mt-5 w-full" onClick={() => void create(answers, true)}>
+            <SparklesIcon />
+            {t.allowAi}
+          </Button>
+        ) : (
+          <p className="mt-1 text-muted-foreground">{t.noneHint}</p>
+        )}
+        <p className="mt-6 font-semibold">{t.nonePick}</p>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          {READY_TOPICS.map((x) => (
+            <button
+              key={x.ru}
+              type="button"
+              onClick={() => void create({ ...answers, topic: x[lang] })}
+              className="min-h-16 rounded-2xl bg-background px-4 py-3 text-left font-semibold leading-snug shadow-soft transition hover:-translate-y-0.5 hover:ring-2 hover:ring-ai/30"
+            >
+              {x[lang]}
+            </button>
           ))}
         </div>
       </div>

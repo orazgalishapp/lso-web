@@ -2918,7 +2918,9 @@ export interface paths {
         put?: never;
         /**
          * A story for a grammar topic, or the next chapter of my book
-         * @description New story: same order as games (library → AI → sample; `stories_per_day`). Every new story starts a book in
+         * @description New story: same order as games (library → AI → sample; `stories_per_day`). The sample is a ready story on the
+         *     grammar the student typed; when there is none: `422 no_ready_story` (`params.reason` = demo, consent_required
+         *     or ai_failed), never a story on another rule. Every new story starts a book in
          *     «Мои книги». With `bookId` the AI writes the next chapter (not shared, not from the library):
          *     `503 continue_needs_ai` with the local fake AI, `422 consent_required` without the AI consent.
          */
@@ -3621,7 +3623,7 @@ export interface components {
          * @description Stable error codes. The frontend maps them to kk/ru texts.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "phone_invalid" | "contacts_not_allowed" | "email_invalid" | "under_16" | "under_18" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "offer_closed" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed" | "picture_not_found";
+        ErrorCode: "validation_failed" | "phone_invalid" | "contacts_not_allowed" | "email_invalid" | "under_16" | "under_18" | "consent_required" | "consent_outdated" | "code_invalid" | "code_expired" | "too_many_attempts" | "rate_limited" | "phone_not_registered" | "invalid_credentials" | "email_not_verified" | "password_weak" | "challenge_required" | "challenge_not_found" | "reset_token_invalid" | "account_blocked" | "unauthenticated" | "reauth_required" | "forbidden" | "not_found" | "idempotency_key_reused" | "client_header_missing" | "payload_too_large" | "internal_error" | "service_unavailable" | "slot_taken" | "offer_closed" | "booking_time_invalid" | "booking_not_cancellable" | "room_not_open" | "lesson_not_editable" | "limit_reached" | "lesson_finished" | "complaint_not_allowed" | "account_has_future_lessons" | "subscription_required" | "ai_failed" | "off_topic" | "continue_needs_ai" | "no_ready_story" | "too_early_to_finish" | "too_late_to_reschedule" | "rating_closed" | "lesson_not_completed" | "picture_not_found";
         FieldError: {
             /** @description Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`. */
             field: string;

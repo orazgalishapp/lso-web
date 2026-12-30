@@ -5,7 +5,7 @@ import { Dolphin, hasDolphin } from "./dolphin";
 export type AvatarState = "idle" | "listening" | "thinking" | "speaking";
 
 /**
- * A partner's face. Асель has her drawn portrait, the club's partners are dolphins (./dolphin.tsx), the characters
+ * A partner's face. Асель has her drawn portrait, the club's partners are the dolphins from the videos (./dolphin.tsx), the characters
  * set aside for now keep simple drawn faces. The state animates the face: mouth moves while
  * speaking, a slow nod while listening, eyes up while thinking.
  */
@@ -21,7 +21,7 @@ export function PartnerAvatar({ partner, size = 48, state = "idle", className }:
         // eslint-disable-next-line @next/next/no-img-element
         <img src={partner.image} alt="" className="size-full rounded-full object-cover" />
       ) : hasDolphin(partner.id) ? (
-        <Dolphin id={partner.id} state={state} />
+        <Dolphin id={partner.id} state={state} close={size <= 48} />
       ) : (
         <Face partner={partner} state={state} />
       )}

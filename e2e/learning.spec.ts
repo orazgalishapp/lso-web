@@ -68,8 +68,15 @@ test.describe("new student", () => {
 
     await page.getByRole("button", { name: "Работа и карьера" }).click();
     await page.getByRole("button", { name: "Далее" }).click();
-    await page.getByRole("button", { name: "20 минут" }).click();
+    await page.getByRole("button", { name: "Музыка" }).click();
     await page.getByRole("button", { name: "Далее" }).click();
+    await page.getByRole("button", { name: "20 минут" }).click(); // one answer: goes on by itself
+    await expect(page).toHaveURL(/step=4/);
+    await page.goBack();
+    await expect(page.getByRole("button", { name: "20 минут" })).toHaveAttribute("aria-pressed", "true");
+    await page.goForward();
+    await page.getByRole("button", { name: "Вечером" }).click();
+    await page.getByRole("button", { name: "Страх говорить" }).click();
     await page.getByRole("button", { name: "Готово" }).click();
     await expect(page).toHaveURL(/\/ru\/app\/test$/);
 
